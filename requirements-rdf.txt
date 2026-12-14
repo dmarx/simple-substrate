@@ -1,0 +1,2 @@
+pyoxigraph==0.5.14
+pyshacl[oxigraph]==0.40.2

@@ -1,0 +1,43 @@
+name: Oxigraph and Salsa probes
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scale:
+        type: choice
+        options: [100k, 1m]
+        default: 100k
+permissions:
+  contents: read
+jobs:
+  rdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-rdf.txt
+      - run: python -m unittest discover -s tests -p test_oxigraph_validation.py -v
+      - name: Disk-backed graph and direct SHACL comparison
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then
+            claims=400000; evidence=100000
+          else
+            claims=40000; evidence=10000
+          fi
+          python -m experiments.oxigraph_validation --claims "$claims" --evidence "$evidence" --edits 20 --disk --output results/oxigraph.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oxigraph-results
+          path: results/oxigraph.json
+  tracked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --manifest-path rust/quad-tracking/Cargo.toml
