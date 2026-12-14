@@ -1,7 +1,7 @@
 """Experimental schema-driven action and view interpreter; no domain ontology."""
 import json
 from hashlib import sha256
-from uuid import UUID
+from uuid import UUID, uuid4
 from urllib.parse import quote
 from jinja2 import DictLoader, StrictUndefined
 from jinja2.sandbox import SandboxedEnvironment
@@ -125,58 +125,75 @@ def condition_holds(spec,key,provided):
     return any(v in c["values"] for v in (value if isinstance(value,list) else [value]))
 
 
+def plan_action(r,p,name,inputs):
+    """Validate an invocation against a coherent base and chosen profile."""
+    if name not in p["actions"]:raise ValueError("unknown action: "+name)
+    a=p["actions"][name];scheme=a["scheme"];fields=p["catalog"]["schemes"][scheme]["fields"]
+    if a["operation"]=="create":
+        supplied=set(inputs)
+        if not {"title","body"}<=supplied or not set(a.get("required",[]))<=supplied:
+            raise ValueError("missing action input")
+        if supplied-({"title","body"}|set(a["inputs"])):raise ValueError("unknown action input")
+        if not all(isinstance(inputs[k],str) and inputs[k].strip() for k in ("title","body")):
+            raise ValueError("title/body required")
+        raw={**a.get("fixed",{}),**{k:v for k,v in inputs.items() if k not in ("title","body")}}
+        prepared={k:values(fields[k],v) for k,v in raw.items()}
+        for k,spec in fields.items():
+            if spec.get("derived") or spec.get("source"):continue
+            if k in raw and condition_holds(spec,"forbidden_when",raw):raise ValueError("forbidden field: "+k)
+            if condition_holds(spec,"required_when",raw) and k not in raw:
+                raise ValueError("conditional field required: "+k)
+        for k,vs in prepared.items():
+            if fields[k]["kind"]=="reference":
+                for target in vs:check_target(r,fields[k],target)
+    else:
+        if set(inputs)!={"source","target"}:raise ValueError("link requires source and target")
+        source,target=UUID(inputs["source"]),UUID(inputs["target"])
+        if r.values(source,SCHEME)!=frozenset([Literal(scheme)]):raise ValueError("source scheme mismatch")
+        spec=fields[a["field"]];check_target(r,spec,str(target))
+        # Existing cardinality and order, protected by expected generation.
+        q=PREFIX+"SELECT ?a ?t ?n WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(source))+" ; ss:predicate <"+predicate(a["field"])+"> ; ss:target ?t ; sf:index ?n }"
+        rows=r.query(q)
+        if (rows and not spec["many"]) or any(row["t"]==entity_iri(target) for row in rows):
+            raise Conflict("reference cardinality or duplicate target")
+        index=max((int(row["n"].value) for row in rows),default=-1)+1
+    return {"action":a,"scheme":scheme,"fields":fields,"inputs":inputs,
+            **({"prepared":prepared} if a["operation"]=="create" else
+               {"source":source,"target":target,"index":index})}
+
+
+def stage_action(tx,p,plan,actor,allocate=uuid4):
+    """Stage one planned action; caller owns policy and transaction."""
+    a=plan["action"];scheme=plan["scheme"];fields=plan["fields"];inputs=plan["inputs"]
+    if a["operation"]=="create":prepared=plan["prepared"]
+    else:source,target,index=plan["source"],plan["target"],plan["index"]
+    if a["operation"]=="create":
+        id=tx.create(id=allocate())
+        tx.set_values(id,SCHEME,[scheme]);tx.set_values(id,TITLE,[inputs["title"]])
+        tx.set_values(id,DIGEST,[digest(p)])
+        tx.attach(id,BODY,tx.introduce(inputs["body"],actor,id=allocate()),id=allocate())
+        for k,vs in sorted(prepared.items()):
+            spec=fields[k]
+            if spec["kind"]=="reference":
+                for i,v in enumerate(vs):
+                    edge=tx.connect(id,predicate(k),UUID(v),id=allocate())
+                    tx.set_values(edge,INDEX,[i])
+                    tx.set_values(edge,DIGEST,[digest(p)])
+            else:
+                tx.set_values(id,field(k),[canonical(vs) if spec["many"] else vs[0]])
+    else:
+        id=tx.connect(source,predicate(a["field"]),target,id=allocate())
+        tx.set_values(id,INDEX,[index]);tx.set_values(id,DIGEST,[digest(p)])
+    return id
+
+
 def invoke(db,name,inputs,*,actor,reason):
     if not actor.strip() or not reason.strip():raise ValueError("actor and reason required")
     with db.read() as r:
         p=load(r);generation=r.generation
-        if name not in p["actions"]:raise ValueError("unknown action: "+name)
-        a=p["actions"][name];scheme=a["scheme"];fields=p["catalog"]["schemes"][scheme]["fields"]
-        if a["operation"]=="create":
-            supplied=set(inputs)
-            if not {"title","body"}<=supplied or not set(a.get("required",[]))<=supplied:
-                raise ValueError("missing action input")
-            if supplied-({"title","body"}|set(a["inputs"])):raise ValueError("unknown action input")
-            if not all(isinstance(inputs[k],str) and inputs[k].strip() for k in ("title","body")):
-                raise ValueError("title/body required")
-            raw={**a.get("fixed",{}),**{k:v for k,v in inputs.items() if k not in ("title","body")}}
-            prepared={k:values(fields[k],v) for k,v in raw.items()}
-            for k,spec in fields.items():
-                if spec.get("derived") or spec.get("source"):continue
-                if k in raw and condition_holds(spec,"forbidden_when",raw):raise ValueError("forbidden field: "+k)
-                if condition_holds(spec,"required_when",raw) and k not in raw:
-                    raise ValueError("conditional field required: "+k)
-            for k,vs in prepared.items():
-                if fields[k]["kind"]=="reference":
-                    for target in vs:check_target(r,fields[k],target)
-        else:
-            if set(inputs)!={"source","target"}:raise ValueError("link requires source and target")
-            source,target=UUID(inputs["source"]),UUID(inputs["target"])
-            if r.values(source,SCHEME)!=frozenset([Literal(scheme)]):raise ValueError("source scheme mismatch")
-            spec=fields[a["field"]];check_target(r,spec,str(target))
-            # Existing cardinality and order, protected by expected generation.
-            q=PREFIX+"SELECT ?a ?t ?n WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(source))+" ; ss:predicate <"+predicate(a["field"])+"> ; ss:target ?t ; sf:index ?n }"
-            rows=r.query(q)
-            if (rows and not spec["many"]) or any(row["t"]==entity_iri(target) for row in rows):
-                raise Conflict("reference cardinality or duplicate target")
-            index=max((int(row["n"].value) for row in rows),default=-1)+1
+        plan=plan_action(r,p,name,inputs)
     with db.transaction(actor=actor,message=reason,expected_generation=generation) as tx:
-        if a["operation"]=="create":
-            id=tx.create()
-            tx.set_values(id,SCHEME,[scheme]);tx.set_values(id,TITLE,[inputs["title"]])
-            tx.set_values(id,DIGEST,[digest(p)])
-            tx.attach(id,BODY,tx.introduce(inputs["body"],actor))
-            for k,vs in prepared.items():
-                spec=fields[k]
-                if spec["kind"]=="reference":
-                    for i,v in enumerate(vs):
-                        edge=tx.connect(id,predicate(k),UUID(v))
-                        tx.set_values(edge,INDEX,[i])
-                        tx.set_values(edge,DIGEST,[digest(p)])
-                else:
-                    tx.set_values(id,field(k),[canonical(vs) if spec["many"] else vs[0]])
-        else:
-            id=tx.connect(source,predicate(a["field"]),target)
-            tx.set_values(id,INDEX,[index]);tx.set_values(id,DIGEST,[digest(p)])
+        id=stage_action(tx,p,plan,actor)
         checks(tx,p)
     return id
 
@@ -221,7 +238,7 @@ def review_amendment(view,new):
     old=load(view);validate_profile(new)
     # Bounded extension only. No removal, meaning edits or policy relaxation.
     for key in old:
-        if key not in ("catalog","actions","views") and old[key]!=new.get(key):
+        if key not in ("catalog","actions","views","templates") and old[key]!=new.get(key):
             raise ValueError("nonadditive profile change: "+key)
     if set(new)!=set(old):raise ValueError("profile envelope changed")
     for k,v in old["catalog"].items():
@@ -240,12 +257,13 @@ def review_amendment(view,new):
                 raise ValueError("new requirement needs migration")
             count=view.query(PREFIX+"SELECT (COUNT(?id) AS ?n) WHERE { ?id sf:scheme "+str(Literal(scheme))+" }")
             added[scheme]={"fields":fields,"existing_entries":int(count[0]["n"].value)}
-    for family in ("actions","views"):
+    for family in ("actions","views","templates"):
         if any(new[family].get(k)!=v for k,v in old[family].items()):raise ValueError("existing "+family+" changed")
     return {"base_generation":view.generation,"base_digest":digest(old),"candidate_digest":digest(new),
             "added_fields":added,"added_schemes":sorted(set(new["catalog"]["schemes"])-set(old["catalog"]["schemes"])),
             "added_actions":sorted(set(new["actions"])-set(old["actions"])),
-            "added_views":sorted(set(new["views"])-set(old["views"]))}
+            "added_views":sorted(set(new["views"])-set(old["views"])),
+            "added_templates":sorted(set(new["templates"])-set(old["templates"]))}
 
 
 def amend(db,new,review,*,actor,reason):
