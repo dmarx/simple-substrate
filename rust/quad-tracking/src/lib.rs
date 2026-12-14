@@ -69,9 +69,10 @@ impl Database {
         assert_eq!(q.graph_name, GraphName::DefaultGraph);
         // No reads between store mutation and epoch updates; no concurrent DB
         // clones/queries are exposed by this private test harness.
-        let changed = if insert { self.store.insert(q).unwrap() }
-                      else { self.store.remove(q).unwrap() };
-        if !changed { return; }
+        let present = self.store.contains(q).unwrap();
+        if present == insert { return; }
+        if insert { self.store.insert(q).unwrap(); }
+        else { self.store.remove(q).unwrap(); }
         let terms: [Term;3] = [q.subject.clone().into(),q.predicate.clone().into(),q.object.clone()];
         let mut touched = std::collections::BTreeSet::new();
         // All bound/unbound patterns a changed triple could match. Hash
