@@ -36,8 +36,10 @@ jobs:
           path: results/oxigraph.json
   tracked:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --manifest-path rust/quad-tracking/Cargo.toml
+      - run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml
+      - name: 100K logical elements and dynamic SELECT domain
+        run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml scale_dynamic_domain -- --ignored --nocapture

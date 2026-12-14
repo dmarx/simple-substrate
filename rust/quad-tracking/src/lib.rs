@@ -417,4 +417,79 @@ mod tests {
         check(&db,b,true);
         assert_eq!(db.executions.load(Ordering::SeqCst),3);
     }
+    // Explicitly opted-in scale test, separate from small semantic fixtures.
+    // A domain SELECT is memoized; the driver visits every current subject.
+    // Actual execution counts include domain and subject queries.
+    #[test]
+    #[ignore = "run the scale experiment explicitly in release mode"]
+    fn scale_dynamic_domain() {
+        use std::collections::{BTreeSet,HashMap};
+        use std::time::Instant;
+        let claims=40_000usize;
+        let evidence=10_000usize;
+        for buckets in [8192,131072] {
+            let start=Instant::now();
+            let mut db=Database::with_buckets(buckets);
+            let mut quads=Vec::new();
+            for i in 0..claims {
+                let c=format!("c{i}");
+                quads.push(edge(&c,"type","Claim"));
+                quads.push(edge(&c,"type","ActiveClaim"));
+                quads.push(edge(&c,"active","yes"));
+                quads.push(edge(&c,"supports",&format!("e{}",i%evidence)));
+            }
+            for i in 0..evidence {
+                let e=format!("e{i}");
+                quads.push(edge(&e,"type","Evidence"));
+                quads.push(edge(&e,"active","yes"));
+                quads.push(edge(&format!("c{i}"),"supports",&format!("e{}",(i+1)%evidence)));
+            }
+            assert_eq!(quads.len(),190_000);
+            db.store.extend(quads).unwrap();
+            let load_ms=start.elapsed().as_secs_f64()*1000.0;
+            let domain=query(&db,"SELECT ?c WHERE { ?c ex:type ex:ActiveClaim }");
+            let full=query(&db,"SELECT ?c WHERE { ?c ex:type ex:ActiveClaim FILTER NOT EXISTS { ?c ex:supports ?e . ?e ex:type ex:Evidence ; ex:active ex:yes } }");
+            let mut queries=HashMap::<String,Inquiry>::new();
+            let mut samples=Vec::new();
+            let mutations=[
+                (edge("e0","active","yes"),false),
+                (edge("e0","active","yes"),true),
+                (edge("e1","active","yes"),false),
+                (edge("e1","active","yes"),true),
+                (edge("new","type","ActiveClaim"),true),
+                (edge("new","type","ActiveClaim"),false),
+            ];
+            for step in 0..=mutations.len() {
+                let write=Instant::now();
+                if step>0 {
+                    let (q,insert)=&mutations[step-1];
+                    db.mutate(q,*insert);
+                }
+                let mutation_ms=write.elapsed().as_secs_f64()*1000.0;
+                let before=db.executions.load(Ordering::SeqCst);
+                let tick=Instant::now();
+                let roots=select(&db,domain).1.iter().map(|r|r[0].clone().unwrap()).collect::<Vec<_>>();
+                let mut found=BTreeSet::new();
+                for root in &roots {
+                    let id=*queries.entry(root.clone()).or_insert_with(||ask(&db,&format!(
+                        "{root} ex:type ex:ActiveClaim FILTER NOT EXISTS {{ {root} ex:supports ?e . ?e ex:type ex:Evidence ; ex:active ex:yes }}")));
+                    if answer(&db,id) {found.insert(root.clone());}
+                }
+                let tracked_ms=tick.elapsed().as_secs_f64()*1000.0;
+                let executions=db.executions.load(Ordering::SeqCst)-before;
+                let tick=Instant::now();
+                #[allow(deprecated)]
+                let fresh=collect_rows(db.store.query(full.text(&db).as_str()).unwrap(),false);
+                let full_ms=tick.elapsed().as_secs_f64()*1000.0;
+                let expected=fresh.1.into_iter().map(|r|r[0].clone().unwrap()).collect::<BTreeSet<_>>();
+                assert_eq!(found,expected);
+                match step {0|2|4|6=>assert!(found.is_empty()),1|3=>assert_eq!(found.len(),3),
+                    5=>assert_eq!(found.len(),1),_=>unreachable!()}
+                if step>0 { assert!(executions<claims/10,"unexpected broad invalidation"); }
+                samples.push(format!("{{\"step\":{step},\"roots\":{},\"findings\":{},\"executions\":{executions},\"mutation_ms\":{mutation_ms:.6},\"tracked_ms\":{tracked_ms:.6},\"full_ms\":{full_ms:.6}}}",roots.len(),found.len()));
+            }
+            println!("TRACKED_SCALE {{\"nodes\":50000,\"edges\":50000,\"quads\":190000,\"buckets\":{buckets},\"load_ms\":{load_ms:.6},\"samples\":[{}]}}",samples.join(","));
+        }
+    }
+
 }
