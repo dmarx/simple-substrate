@@ -136,6 +136,38 @@ class StoreTests(unittest.TestCase):
                 self.assertEqual(r.entity(x).target,b)
                 self.assertEqual(r.composition(address).placements,())
 
+    def test_scope_not_transferable(self):
+        with Store() as db:
+            with db.transaction() as t:
+                a=t.create()
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    with self.assertRaises(SubstrateError):pool.submit(t.entity,a).result()
+                    with self.assertRaises(SubstrateError):pool.submit(t.create).result()
+                self.assertEqual(t.entity(a).id,a)
+            with db.read() as r:self.assertEqual(r.generation,1)
+
+    def test_uncertain_acknowledgement_requires_reopen(self):
+        # Fault injection at the commit boundary: the real update succeeds
+        # but the caller observes an error. Do not infer rollback.
+        class LostAck:
+            def __init__(self,db):self.db=db
+            def __getattr__(self,k):return getattr(self.db,k)
+            def update(self,query):
+                self.db.update(query)
+                raise OSError("simulated lost acknowledgement")
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"db"
+            id=uuid4()
+            with Store(path) as db:
+                db._db=LostAck(db._db)
+                with self.assertRaises(OSError):
+                    with db.transaction() as t:t.create(id=id)
+                with self.assertRaises(SubstrateError):
+                    with db.read():pass
+            with Store(path) as db, db.read() as r:
+                self.assertEqual(r.entity(id).id,id)
+                self.assertEqual(r.generation,1)
+
     def test_scopes_and_serialized_writers(self):
         with Store() as db:
             with db.transaction() as t:

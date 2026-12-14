@@ -7,7 +7,7 @@ copy, second database, query cache or rule engine.
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
-from threading import RLock
+from threading import RLock, get_ident
 from uuid import UUID, uuid4
 
 from pyoxigraph import Store as RDFStore, NamedNode, Literal, Quad, DefaultGraph, QuerySolutions, QueryBoolean, QueryTriples
@@ -139,10 +139,13 @@ class Reader:
     def __init__(self,host):
         self._host=host
         self._active=True
+        self._thread=get_ident()
 
     def _check(self):
         if not self._active:
             raise SubstrateError("scope closed")
+        if get_ident()!=self._thread:
+            raise SubstrateError("scope belongs to another thread")
         self._host._check()
 
     def _pairs(self,s):
@@ -392,6 +395,7 @@ def guarded(method):
     from functools import wraps
     @wraps(method)
     def wrapped(self,*args,**kwargs):
+        self._check()
         if self._failed:raise SubstrateError("failed transaction")
         try:return method(self,*args,**kwargs)
         except BaseException:

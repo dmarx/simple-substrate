@@ -54,7 +54,7 @@ reopened). Explicit flush and reopen tests are not crash-durability proofs.
 Public read scopes hold the same host lock and fully consume native SPARQL
 results before release. Native queries are committed-state only; arbitrary
 candidate SPARQL is deliberately rejected. Write scopes can read staged
-material, properties, entity and reference descriptors. No reentrant scopes.
+material, properties, entity and reference descriptors. No reentrant scopes; a scope cannot be transferred to another thread.
 No promise of multiple independent process writers, cross-process read
 snapshots, concurrent throughput or crash recovery beyond Oxigraph's own
 contract. The lock is not an authorization mechanism. Use trusted query
