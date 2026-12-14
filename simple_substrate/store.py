@@ -381,6 +381,17 @@ class HistoricalReader(Reader):
         raise SubstrateError("historical SPARQL is not supported; use historical structured reads")
 
 
+class CapabilityUnavailable(SubstrateError):
+    """The installed Oxigraph binding lacks a requested capability."""
+
+
+class Rejected(SubstrateError):
+    """A checked candidate was discarded. Results describe the candidate."""
+    def __init__(self,results):
+        super().__init__("candidate check failed; transaction discarded")
+        self.results=results
+
+
 class Transaction(Reader):
     def __init__(self,host,*,actor=None,message=None,expected_generation=None,id=None):
         super().__init__(host)
@@ -388,6 +399,9 @@ class Transaction(Reader):
         self._after={}
         self._changed_compositions=set()
         self._failed=False
+        self._checks=[]
+        self._results=None
+        self._accepted=None
         if expected_generation is not None and (type(expected_generation) is not int or
                                                 expected_generation!=self.generation):
             raise Conflict("stale store generation")
@@ -425,7 +439,51 @@ class Transaction(Reader):
         self._put(s,TYPE,term(kind))
 
     def query(self,*args,**kwargs):
-        raise SubstrateError("candidate SPARQL is not supported; use staged structured reads")
+        raise SubstrateError("interactive candidate SPARQL is not supported; register final-state checks")
+
+    def check(self,query,*,expect=None):
+        """Register a native query over the final candidate at scope exit.
+
+        None observes; empty/nonempty checks SELECT or graph results;
+        true/false checks ASK. Every query is fully evaluated even on
+        rejection. Requires a binding with native checked_update.
+        """
+        if not callable(getattr(self._host._db,"checked_update",None)):
+            raise CapabilityUnavailable("installed PyOxigraph lacks native checked_update")
+        if not isinstance(query,str) or not query.strip():
+            raise SubstrateError("expected nonempty SPARQL query")
+        if expect not in (None,"empty","nonempty","true","false"):
+            raise SubstrateError("unknown check expectation")
+        self._checks.append((query,expect))
+
+    @property
+    def results(self):
+        """Detached results in registration order, or None before acknowledgement."""
+        return self._results
+
+    @property
+    def accepted(self):
+        """True after acknowledged success, False after veto, None otherwise."""
+        return self._accepted
+
+    def _publish(self,update):
+        try:
+            if self._checks:
+                accepted,results=self._host._db.checked_update(update,self._checks)
+                if type(accepted) is not bool or len(results)!=len(self._checks):
+                    raise SubstrateError("invalid checked update acknowledgement")
+                self._results=tuple(results)
+                self._accepted=accepted
+            else:
+                self._host._db.update(update)
+                self._accepted=True
+        except BaseException:
+            # The binding may fail after native commit but before returning
+            # detached Python values. Do not infer rollback from an error.
+            self._host._uncertain=True
+            raise
+        if self._accepted is False:
+            raise Rejected(self._results)
 
     def create(self,*,id=None):
         id=uuid4() if id is None else uid(id)
@@ -553,7 +611,12 @@ class Transaction(Reader):
     def _commit(self):
         self._check()
         if self._failed:raise SubstrateError("failed transaction cannot commit")
-        if not any(self._after[s]!=self._before[s] for s in self._after):return
+        if not any(self._after[s]!=self._before[s] for s in self._after):
+            if self._checks:
+                # Evaluate the existing state without creating a generation.
+                self._publish("INSERT DATA {}")
+            else:self._accepted=True
+            return
         number=self.generation+1
         # History captures the net domain delta, not transient operations.
         # Current-state generation and commit metadata are excluded.
@@ -581,13 +644,7 @@ class Transaction(Reader):
                  ([graph(delta_graph(number,"remove"),deletes)] if deletes else []))+"\n}"]
         # One atomic SPARQL Update publishes current values, exact delta
         # graphs and commit descriptor. No separate replay journal.
-        try:
-            self._host._db.update(";\n".join(update))
-        except BaseException:
-            # A failed acknowledgement must not be mistaken for a known
-            # rollback. Reopen persistent storage to establish actual state.
-            self._host._uncertain=True
-            raise
+        self._publish(";\n".join(update))
 
 
 def guarded(method):
@@ -604,7 +661,7 @@ def guarded(method):
     return wrapped
 
 
-for _name in ("create","connect","set_values","attach","introduce","compose","replace"):
+for _name in ("create","connect","set_values","attach","introduce","compose","replace","check"):
     setattr(Transaction,_name,guarded(getattr(Transaction,_name)))
 
 
