@@ -20,7 +20,10 @@ fn bucket(pattern: &Pattern) -> usize {
 }
 
 #[salsa::input]
-struct Epoch { generation: u64 }
+struct Epoch {
+    #[returns(copy)]
+    generation: u64,
+}
 
 #[salsa::input]
 struct Inquiry {
@@ -137,7 +140,7 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
     fn externalize_term(&self, term:Term)->Result<Term,Infallible> { Ok(term) }
 }
 
-#[salsa::tracked]
+#[salsa::tracked(returns(copy))]
 fn answer(db:&dyn Db, inquiry:Inquiry)->bool {
     db.executions().fetch_add(1,Ordering::SeqCst);
     let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
@@ -148,13 +151,18 @@ fn answer(db:&dyn Db, inquiry:Inquiry)->bool {
 }
 
 // A downstream computation, allowing Salsa red/green reuse to be observed.
-#[salsa::tracked]
+#[salsa::tracked(returns(copy))]
 fn combined(db:&dyn Db, pair:InquiryPair)->bool {
     answer(db,pair.left(db)) && answer(db,pair.right(db))
 }
 
 #[salsa::input]
-struct InquiryPair { left:Inquiry, right:Inquiry }
+struct InquiryPair {
+    #[returns(copy)]
+    left:Inquiry,
+    #[returns(copy)]
+    right:Inquiry,
+}
 
 #[cfg(test)]
 mod tests {

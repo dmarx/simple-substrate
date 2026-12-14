@@ -53,3 +53,14 @@ No need to implement a new query language or graph engine.
 The two arms are separate experiments. Python SHACL does not yet use
 Salsa. RDF4J ShaclSail, SHACL-to-Cypher, actual Nucleation and broader
 concurrency/scale remain independent gates.
+
+## First verification correction
+
+CI run 49383738607 failed the nested qualified-shape focus-only test and
+Rust compilation. The latter exposed the actual unit-returning mutation
+API and reference-returning Salsa macros. For pySHACL 0.40.2, source
+inspection of shape.py and validator.py shows focus-only filtering
+also applies to nested shape calls. Use explicit shape + focus selection,
+with target membership checked separately, and retain the nonconforming
+evidence fixture as a regression control. This correction is not a
+general automatic focus-selection strategy.

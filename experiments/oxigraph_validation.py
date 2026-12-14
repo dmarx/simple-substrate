@@ -79,7 +79,18 @@ def shacl(store,subjects=None):
         return frozenset()
     shapes=Graph().parse(SHAPE,format="turtle")
     # Use direct Oxigraph backing; no whole graph RDFLib conversion.
-    opts={} if subjects is None else {"focus_nodes":sorted(subjects)}
+    opts={}
+    if subjects is not None:
+        # pySHACL 0.40.2's focus-only filter also reaches nested shape
+        # validation (see shape.py and validator.py). It can skip evidence
+        # nodes, incorrectly treating them as conforming. Explicit shape +
+        # focus selection disables that filter, but bypasses targeting:
+        # establish actual target membership first.
+        targets=sorted(s for s in subjects
+                       if quad(NamedNode(s),TYPE,ACTIVE_CLAIM) in store)
+        if not targets:
+            return frozenset()
+        opts={"focus_nodes":targets,"use_shapes":[EX+"ActiveClaimShape"]}
     conforms,report,_=validate(store,shacl_graph=shapes,inference="none",**opts)
     if not isinstance(report,Graph):
         raise AssertionError(str(report))
@@ -115,7 +126,7 @@ def verify(store,baseline,subjects):
     start=perf_counter()
     focused=shacl(store,subjects)
     focused_s=perf_counter()-start
-    assert focused==found
+    assert focused==found,(focused,found,subjects)
     return candidate,{"affected":len(subjects),"findings":len(fresh),"local_s":local_s,
                       "full_s":full_s,"focused_shacl_s":focused_s}
 
