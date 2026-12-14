@@ -38,6 +38,7 @@ def result(db,q):
 class Capture:
     def __init__(self,db):self.db=db;self.updates=[]
     def __getattr__(self,k):return getattr(self.db,k)
+    def __str__(self):return str(self.db)
     def update(self,query):
         self.updates.append(query)
         self.db.update(query)
