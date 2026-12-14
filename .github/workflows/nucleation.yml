@@ -1,0 +1,57 @@
+name: Pinned Nucleation query portfolio
+on:
+  pull_request:
+    paths:
+      - experiments/nucleation/**
+      - .github/workflows/nucleation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      graph:
+        image: neo4j:5.26.0-community
+        env:
+          NEO4J_AUTH: none
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -a bolt://localhost:7687 'RETURN 1'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/luria
+          ref: 6a9d836918445dae08bdeeaad90b2daa9b8c6bb8
+          path: _luria
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 09e09f9ec8296e8e714388e2cd042505d6a5990a
+          path: _nucleation
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          test "$(git -C _luria rev-parse HEAD)" = 6a9d836918445dae08bdeeaad90b2daa9b8c6bb8
+          test "$(git -C _nucleation rev-parse HEAD)" = 09e09f9ec8296e8e714388e2cd042505d6a5990a
+          pip install ./_luria neo4j==5.28.1 pyoxigraph==0.5.14
+      - run: |
+          export LURIA_ROOT="$PWD/_nucleation"
+          python experiments/nucleation/probe.py --uri bolt://localhost:7687 --output results/nucleation.json
+          git -C _nucleation diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nucleation-query-results
+          path: results/nucleation.json
