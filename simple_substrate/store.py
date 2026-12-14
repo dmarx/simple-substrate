@@ -10,14 +10,14 @@ import json
 from threading import RLock, get_ident
 from uuid import UUID, uuid4
 
-from pyoxigraph import Store as RDFStore, NamedNode, Literal, Quad, DefaultGraph, QuerySolutions, QueryBoolean, QueryTriples
+from pyoxigraph import Store as RDFStore, NamedNode, Literal, Quad, Triple, DefaultGraph, QuerySolutions, QueryBoolean, QueryTriples
 from .material import (
     Fragment, FragmentAddress, CompositionAddress, CompositionRevision,
     Interval, Placement, Origin, Selection, Material, SourceSpan, cut,
-    SubstrateError, Conflict, Missing,
+    SubstrateError, Conflict, Missing, text_value,
 )
 
-NS = "urn:simple-substrate:v2:"
+NS = "urn:simple-substrate:v3:"
 TYPE = NamedNode("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
 META = NamedNode(NS+"store")
 G = DefaultGraph()
@@ -25,6 +25,34 @@ G = DefaultGraph()
 
 def term(name):
     return NamedNode(NS+name)
+
+
+HISTORY = term("history")
+DELTA_PREFIX = NS+"delta/"
+
+
+def delta_graph(number,kind):
+    return term(f"delta/{number}/{kind}")
+
+
+def commit_iri(number):
+    return term(f"commit/{number}")
+
+
+@dataclass(frozen=True,slots=True)
+class Commit:
+    generation:int
+    id:UUID
+    actor:str|None
+    message:str|None
+    additions:int
+    removals:int
+
+
+@dataclass(frozen=True,slots=True)
+class Changes:
+    added:frozenset[Triple]
+    removed:frozenset[Triple]
 
 
 def uid(value):
@@ -155,6 +183,34 @@ class Reader:
     def generation(self):
         return int(self._one(META,term("generation")).value)
 
+    def _commit_number(self,number):
+        self._check()
+        if type(number) is not int or not 1<=number<=self.generation:
+            raise Missing(f"commit unavailable: {number}")
+
+    def commit(self,number):
+        """Return the immutable commit descriptor; metadata is asserted, not authenticated."""
+        self._commit_number(number)
+        s=commit_iri(number)
+        pairs=dict((q.predicate,q.object) for q in self._host._db.quads_for_pattern(s,None,None,HISTORY))
+        if pairs.get(TYPE)!=term("Commit"):raise SubstrateError("missing commit metadata")
+        def optional(key):
+            v=pairs.get(term(key))
+            return None if v is None else v.value
+        return Commit(number,UUID(pairs[term("id")].value),optional("actor"),optional("message"),
+                      int(pairs[term("additions")].value),int(pairs[term("removals")].value))
+
+    def changes(self,number):
+        """Exact committed domain triples, excluding store metadata and history."""
+        commit=self.commit(number)
+        def get(kind):
+            return frozenset(Triple(q.subject,q.predicate,q.object) for q in
+                             self._host._db.quads_for_pattern(None,None,None,delta_graph(number,kind)))
+        result=Changes(get("add"),get("remove"))
+        if len(result.added)!=commit.additions or len(result.removed)!=commit.removals:
+            raise SubstrateError("commit delta count mismatch")
+        return result
+
     def entity(self,id):
         s=entity_iri(id)
         kind=self._kind(s)
@@ -276,13 +332,61 @@ class Reader:
         raise SubstrateError("unsupported query result")
 
 
+class HistoricalReader(Reader):
+    """Subject-local temporal lookup over immutable delta graphs.
+
+    For each requested triple, find the latest event at or before the
+    selected generation. No whole-store replay or materialized snapshot.
+    """
+    def __init__(self,host,at):
+        super().__init__(host)
+        latest=Reader(host).generation
+        if type(at) is not int or not 0<=at<=latest:
+            raise Missing(f"generation unavailable: {at}")
+        self._at=at
+
+    @property
+    def generation(self):
+        self._check()
+        return self._at
+
+    def _pairs(self,s):
+        self._check()
+        latest={}
+        for q in self._host._db.quads_for_pattern(s,None,None,None):
+            g=q.graph_name
+            if not isinstance(g,NamedNode) or not g.value.startswith(DELTA_PREFIX):
+                continue
+            number,kind=g.value[len(DELTA_PREFIX):].split("/")
+            number=int(number)
+            if number>self._at:continue
+            if kind not in ("add","remove"):raise SubstrateError("invalid history graph")
+            key=q.predicate,q.object
+            if key not in latest or latest[key][0]<number:
+                latest[key]=(number,kind)
+        return {key for key,(_,kind) in latest.items() if kind=="add"}
+
+    def query(self,*args,**kwargs):
+        raise SubstrateError("historical SPARQL is not supported; use historical structured reads")
+
+
 class Transaction(Reader):
-    def __init__(self,host):
+    def __init__(self,host,*,actor=None,message=None,expected_generation=None,id=None):
         super().__init__(host)
         self._before={}
         self._after={}
         self._changed_compositions=set()
         self._failed=False
+        if expected_generation is not None and (type(expected_generation) is not int or
+                                                expected_generation!=self.generation):
+            raise Conflict("stale store generation")
+        self.id=uuid4() if id is None else uid(id)
+        if actor is not None:text_value(actor)
+        if message is not None:text_value(message)
+        self._actor=actor
+        self._message=message
+        if any(host._db.quads_for_pattern(None,term("id"),Literal(str(self.id)),HISTORY)):
+            raise Conflict("commit identity already used")
 
     def _pairs(self,s):
         self._check()
@@ -428,17 +532,33 @@ class Transaction(Reader):
         self._check()
         if self._failed:raise SubstrateError("failed transaction cannot commit")
         if not any(self._after[s]!=self._before[s] for s in self._after):return
-        self._set(META,term("generation"),[Literal(self.generation+1)])
+        number=self.generation+1
+        # History captures the net domain delta, not transient operations.
+        # Current-state generation and commit metadata are excluded.
         deletes=[];inserts=[]
-        for s,after in self._after.items():
-            before=self._before[s]
-            deletes.extend(f"{s} {p} {o} ." for p,o in before-after)
-            inserts.extend(f"{s} {p} {o} ." for p,o in after-before)
-        # Oxigraph applies a SPARQL Update request atomically. Only trusted
-        # RDF terms serialized by PyOxigraph are interpolated, not raw syntax.
-        update=[]
-        if deletes:update.append("DELETE DATA {\n"+"\n".join(sorted(deletes))+"\n}")
-        if inserts:update.append("INSERT DATA {\n"+"\n".join(sorted(inserts))+"\n}")
+        for subject,after in self._after.items():
+            before=self._before[subject]
+            deletes.extend(f"{subject} {p} {o} ." for p,o in before-after)
+            inserts.extend(f"{subject} {p} {o} ." for p,o in after-before)
+        deletes.sort();inserts.sort()
+        old_gen=f"{META} {term('generation')} {Literal(number-1)} ."
+        new_gen=f"{META} {term('generation')} {Literal(number)} ."
+        commit=commit_iri(number)
+        metadata=[f"{commit} {TYPE} {term('Commit')} .",
+                  f"{commit} {term('id')} {Literal(str(self.id))} .",
+                  f"{commit} {term('generation')} {Literal(number)} .",
+                  f"{commit} {term('additions')} {Literal(len(inserts))} .",
+                  f"{commit} {term('removals')} {Literal(len(deletes))} ."]
+        for key,value in (("actor",self._actor),("message",self._message)):
+            if value is not None:metadata.append(f"{commit} {term(key)} {Literal(value)} .")
+        def graph(name,lines):
+            return f"GRAPH {name} {{\n"+"\n".join(lines)+"\n}"
+        update=["DELETE DATA {\n"+"\n".join(deletes+[old_gen])+"\n}",
+                "INSERT DATA {\n"+"\n".join(inserts+[new_gen,graph(HISTORY,metadata)]+
+                 ([graph(delta_graph(number,"add"),inserts)] if inserts else [])+
+                 ([graph(delta_graph(number,"remove"),deletes)] if deletes else []))+"\n}"]
+        # One atomic SPARQL Update publishes current values, exact delta
+        # graphs and commit descriptor. No separate replay journal.
         try:
             self._host._db.update(";\n".join(update))
         except BaseException:
@@ -484,8 +604,8 @@ class Store:
                 kind=r._kind(META)
                 if kind is None:
                     if len(self._db):raise SubstrateError("not an empty or initialized substrate")
-                    self._db.update(f"INSERT DATA {{ {META} {TYPE} {term('Store')} ; {term('schemaVersion')} 2 ; {term('generation')} 0 . }}")
-                elif kind!=term("Store") or r._one(META,term("schemaVersion"))!=Literal(2):
+                    self._db.update(f"INSERT DATA {{ {META} {TYPE} {term('Store')} ; {term('schemaVersion')} 3 ; {term('generation')} 0 . }}")
+                elif kind!=term("Store") or r._one(META,term("schemaVersion"))!=Literal(3):
                     raise SubstrateError("unsupported substrate schema")
                 if r.generation<0:raise SubstrateError("invalid generation")
         except BaseException:
@@ -497,21 +617,26 @@ class Store:
         if self._uncertain:raise SubstrateError("uncertain commit; close and reopen")
 
     @contextmanager
-    def _session(self,cls):
+    def _session(self,cls,**kwargs):
         with self._lock:
             self._check()
             if self._scope:raise SubstrateError("nested scope not supported")
             self._scope=True
-            view=cls(self)
+            view=None
             try:
+                view=cls(self,**kwargs)
                 yield view
                 if isinstance(view,Transaction):view._commit()
             finally:
-                view._active=False
+                if view is not None:view._active=False
                 self._scope=False
 
-    def read(self):return self._session(Reader)
-    def transaction(self):return self._session(Transaction)
+    def read(self,*,at=None):
+        return self._session(Reader) if at is None else self._session(HistoricalReader,at=at)
+
+    def transaction(self,*,actor=None,message=None,expected_generation=None,id=None):
+        return self._session(Transaction,actor=actor,message=message,
+                             expected_generation=expected_generation,id=id)
 
     def query(self,sparql,**options):
         with self.read() as view:return view.query(sparql,**options)

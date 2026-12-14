@@ -22,7 +22,7 @@ with Store("knowledge.db") as store:
         print(result.text)
         print(result.spans)
         print(view.query("""
-            PREFIX ss: <urn:simple-substrate:v2:>
+            PREFIX ss: <urn:simple-substrate:v3:>
             SELECT ?claim ?evidence WHERE {
                 ?assertion a ss:Assertion ;
                     ss:source ?claim ;
@@ -40,6 +40,25 @@ Graph and material writes commit together. Native SPARQL reads committed
 state; structured reads see staged state. No candidate SPARQL yet.
 
 See [architecture](docs/architecture.md). API and storage format are
-provisional. The original integration draft's v1 database is not supported
-by this v2 implementation. No code from the independent experimental
+provisional. Prior unmerged draft database formats are not supported by v3. No code from the independent experimental
 branches is required.
+
+## History
+
+```python
+with store.transaction(actor="Alice", message="Update title") as tx:
+    tx.set_values(claim, "urn:example:title", ["Updated title"])
+
+with store.read() as view:
+    print(view.commit(view.generation))
+    print(view.changes(view.generation))
+
+with store.read(at=1) as view:
+    print(view.entity(claim))
+    print(view.material(reference).text)
+```
+
+Commit descriptors and exact net domain changes are retained atomically
+in the same Oxigraph database. Historical structured reads are supported;
+historical arbitrary SPARQL is not. Current-state SPARQL still uses the
+default graph unless an explicit alternative dataset is requested.

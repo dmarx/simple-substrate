@@ -6,11 +6,11 @@ dependency. Material is implemented inside Simple Substrate. No separate
 material service, standalone store, generalized material algebra, external
 bundle protocol, edit proposal API, Salsa or application ontology.
 
-Default graph; reserved urn:simple-substrate:v2: vocabulary. Objects,
+Current state in default graph; reserved urn:simple-substrate:v3: vocabulary. Objects,
 assertions and material references are independent UUID-addressed entities.
 Assertions have immutable source, predicate and target and can themselves
 be endpoints. Application properties are RDF sets. No duplicate direct-edge
-projection, deletion or graph-property history yet.
+projection or entity deletion yet.
 
 ## Material
 
@@ -42,8 +42,7 @@ queryable membership. Placement descriptors store exact fragment bounds
 and optional immediate origin (with queryable revision/placement links).
 Retained placement descriptors are not duplicated. Material references
 point to exact revision or fragment IRIs. Offsets are Unicode code points.
-The schema is provisional v2; the unmerged v1 draft is intentionally
-unsupported, not silently migrated.
+The schema is provisional v3; earlier unmerged draft stores are intentionally unsupported, not silently migrated.
 
 ## Transactions and limits
 
@@ -57,6 +56,37 @@ results within a read scope; candidate SPARQL is not available. No reentrant
 scopes, external writers, authorization or query sandbox; trusted queries
 and direct internal RDF are assumed. Large transactions buffer updates;
 no proven crash durability, million-element performance, or concurrent
-multi-process writing. Graph history, candidate querying, portable exchange
+multi-process writing. Candidate querying, deletion policy, portable exchange
 and representative workload tests are later gates. Consider extraction of
 a standalone material library only if real consumers justify it.
+
+## Historical reads and change representation
+
+Each nonempty transaction publishes an immutable descriptor (generation,
+caller-supplied or generated UUID, optional asserted actor/message and exact
+added/removed triple counts) in the reserved history named graph. The
+same atomic update records net added and removed domain triples in
+generation-specific named graphs, alongside the current default graph.
+Transient staged changes and no-op transactions produce no history.
+Generation starts at zero, is local to this store, and advances only
+on successful nonempty commits. Expected generation is optional optimistic
+checking under the host lock. Commit UUID reuse is rejected; caller can
+supply a UUID to reconcile ambiguous acknowledgement after reopening.
+No authenticated identity, wall-clock ordering, external replay log,
+independent authority or distributed revision claim.
+
+History includes both graph and material changes, including composition heads;
+immutable material is not reserialized per revision, but introduced triples
+are also retained logically in the addition graph. Physical storage overhead
+and named-graph proliferation need measurement. No deletion or pruning yet.
+`read(at=N)` resolves exact past structured state by looking up only the
+requested RDF subjects across indexed delta graphs and selecting the latest
+event at or before N for each predicate/object pair. This is subject-local
+history traversal, not whole-graph replay. It can still cost proportional to
+a heavily changed subject's history; no temporal complexity promise.
+Generation zero contains no domain entities. Historical SPARQL is explicitly
+unsupported. Ordinary native SPARQL defaults to current graph; explicit
+GRAPH or union-dataset options can see the retained historical statements.
+These are not current assertions or automatically a historical snapshot.
+Commit and changes reads are bounded by the read scope's generation.
+No migration from prior unmerged drafts.
