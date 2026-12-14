@@ -1,0 +1,2 @@
+pyoxigraph==0.5.14
+neo4j==5.28.1

@@ -1,0 +1,94 @@
+name: Native graph engine comparison without Salsa
+on:
+  pull_request:
+    paths:
+      - experiments/native_graph/**
+      - .github/workflows/native-graph.yml
+  workflow_dispatch:
+    inputs:
+      scale:
+        type: choice
+        options: [100k, 1m]
+        default: 100k
+permissions:
+  contents: read
+jobs:
+  primary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      graph:
+        image: neo4j:5.26.0-community
+        env:
+          NEO4J_AUTH: none
+          NEO4J_server_memory_heap_initial__size: 512m
+          NEO4J_server_memory_heap_max__size: 2G
+          NEO4J_server_memory_pagecache_size: 512m
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -a bolt://localhost:7687 'RETURN 1'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r experiments/native_graph/requirements.txt
+      - run: python -m unittest discover -s experiments/native_graph -p test_probe.py -v
+      - name: Same-worker native committed-state comparisons
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then claims=400000; evidence=100000; else claims=40000; evidence=10000; fi
+          mkdir -p results
+          for spec in neo4j:cypher ox-disk:minus ox-memory:minus; do
+            engine=${spec%:*}; form=${spec#*:}
+            out="results/$engine.json"
+            set +e
+            timeout 180s python experiments/native_graph/probe.py --engine "$engine" --form "$form" --claims "$claims" --evidence "$evidence" --output "$out"
+            rc=$?
+            set -e
+            if [ "$rc" -eq 124 ]; then
+              printf '{"status":"timeout","engine":"%s","form":"%s","wall_budget_s":180,"includes_setup":true}\n' "$engine" "$form" > "$out"
+              cat "$out"
+            elif [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-comparison
+          path: results/
+  formulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r experiments/native_graph/requirements.txt
+      - name: Diagnose equivalent SPARQL formulations
+        run: |
+          mkdir -p results
+          for claims in 400 4000 40000; do
+            evidence=$((claims/4))
+            for form in exists minus two-query; do
+              out="results/$claims-$form.json"
+              set +e
+              timeout 45s python experiments/native_graph/probe.py --engine ox-disk --form "$form" --claims "$claims" --evidence "$evidence" --diagnostic --output "$out"
+              rc=$?
+              set -e
+              if [ "$rc" -eq 124 ]; then
+                printf '{"status":"timeout","claims":%s,"form":"%s","wall_budget_s":45,"includes_setup":true}\n' "$claims" "$form" > "$out"
+                cat "$out"
+              elif [ "$rc" -ne 0 ]; then exit "$rc"; fi
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sparql-formulations
+          path: results/
