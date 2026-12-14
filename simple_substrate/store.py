@@ -11,14 +11,13 @@ from threading import RLock, get_ident
 from uuid import UUID, uuid4
 
 from pyoxigraph import Store as RDFStore, NamedNode, Literal, Quad, DefaultGraph, QuerySolutions, QueryBoolean, QueryTriples
-from fancydoc import (
+from .material import (
     Fragment, FragmentAddress, CompositionAddress, CompositionRevision,
-    MaterialRange, Interval, Placement, TraceStep, Selection, MaterialChange,
-    UnavailableMaterial, select, resolve,
+    Interval, Placement, Origin, Selection, Material, SourceSpan, cut,
+    SubstrateError, Conflict, Missing,
 )
-from fancydoc.validation import validate_change
 
-NS = "urn:simple-substrate:v1:"
+NS = "urn:simple-substrate:v2:"
 TYPE = NamedNode("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
 META = NamedNode(NS+"store")
 G = DefaultGraph()
@@ -59,7 +58,7 @@ def address_iri(address):
         return fragment_iri(address.fragment)
     if isinstance(address,CompositionAddress):
         return revision_iri(address)
-    raise TypeError("expected exact FancyDoc address")
+    raise TypeError("expected exact material address")
 
 
 def decode_address(iri):
@@ -96,18 +95,6 @@ def rdf_value(value):
     if type(value) in (str,bool,int,float):
         return Literal(value)
     raise TypeError("expected RDF named node, literal, str, bool, int or float")
-
-
-class SubstrateError(ValueError):
-    pass
-
-
-class Conflict(SubstrateError):
-    pass
-
-
-class Missing(SubstrateError):
-    pass
 
 
 @dataclass(frozen=True,slots=True)
@@ -192,7 +179,7 @@ class Reader:
     def fragment(self,id):
         s=fragment_iri(id)
         if self._kind(s)!=term("Fragment"):
-            raise UnavailableMaterial(f"fragment unavailable: {id}")
+            raise Missing(f"fragment unavailable: {id}")
         source=self._one(s,term("sourceLocator"),optional=True)
         return Fragment(id,self._one(s,term("text")).value,
                         tuple(json.loads(self._one(s,term("authors")).value)),
@@ -209,14 +196,17 @@ class Reader:
         if self._kind(s)!=term("Placement"):raise SubstrateError("invalid placement kind")
         f=UUID(self._one(s,term("fragment")).value.removeprefix(NS+"fragment/"))
         interval=Interval(int(self._one(s,term("start")).value),int(self._one(s,term("end")).value))
-        lineage=tuple(TraceStep(CompositionAddress(UUID(c),r),UUID(p),Interval(a,b))
-                      for c,r,p,a,b in json.loads(self._one(s,term("lineage")).value))
-        return Placement(id,MaterialRange(f,interval),lineage)
+        raw=self._one(s,term("origin"),optional=True)
+        origin=None
+        if raw is not None:
+            c,r,p,a,b=json.loads(raw.value)
+            origin=Origin(CompositionAddress(UUID(c),r),UUID(p),Interval(a,b))
+        return Placement(id,f,interval,origin)
 
     def composition(self,address):
         s=revision_iri(address)
         if self._kind(s)!=term("Revision"):
-            raise UnavailableMaterial(f"revision unavailable: {address}")
+            raise Missing(f"revision unavailable: {address}")
         # Ordered occurrence membership is encoded once in the revision.
         # Individual descriptors and fragment text are never duplicated.
         ids=json.loads(self._one(s,term("order")).value)
@@ -226,13 +216,49 @@ class Reader:
 
     def current(self,id):
         n=self.head(id)
-        if n is None:raise UnavailableMaterial(f"composition unavailable: {id}")
+        if n is None:raise Missing(f"composition unavailable: {id}")
         return self.composition(CompositionAddress(id,n))
+
+    def _target(self,target):
+        """Resolve exact target and ordered ranges, distinguishing empty/missing."""
+        address=target.target if isinstance(target,Selection) else target
+        if isinstance(address,FragmentAddress):
+            size=len(self.fragment(address.fragment).text)
+            placements=None
+        elif isinstance(address,CompositionAddress):
+            revision=self.composition(address)
+            size=len(revision)
+            placements=revision.placements
+        else:raise TypeError("expected exact material address or selection")
+        ranges=target.intervals if isinstance(target,Selection) else ((Interval(0,size),) if size else ())
+        if ranges and ranges[-1].end>size:raise SubstrateError("selection outside target")
+        return address,placements,ranges
+
+    def _pieces(self,target):
+        address,placements,ranges=self._target(target)
+        for interval in ranges:
+            if placements is None:
+                yield address.fragment,interval,None
+            else:
+                for p,absolute,leaf in cut(placements,interval.start,interval.end):
+                    yield p.fragment,leaf,Origin(address,p.id,absolute)
+
+    def resolve(self,target):
+        """Return detached text and exact leaf/occurrence correspondence."""
+        chunks=[];spans=[];cache={};offset=0
+        for fragment,interval,origin in self._pieces(target):
+            if fragment not in cache:cache[fragment]=self.fragment(fragment).text
+            text=cache[fragment]
+            if interval.end>len(text):raise SubstrateError("placement outside fragment")
+            chunks.append(text[interval.start:interval.end])
+            spans.append(SourceSpan(Interval(offset,offset+len(interval)),fragment,interval,origin))
+            offset+=len(interval)
+        return Material("".join(chunks),tuple(spans))
 
     def material(self,reference):
         ref=self.entity(reference)
         if not isinstance(ref,MaterialReference):raise SubstrateError("not a material reference")
-        return resolve(ref.address,self) if ref.selection is None else select(ref.selection,self)
+        return self.resolve(ref.address if ref.selection is None else ref.selection)
 
     def query(self,sparql,**options):
         """Native committed SPARQL; detach all results before releasing lock.
@@ -311,13 +337,7 @@ class Transaction(Reader):
     def attach(self,owner,role,target,*,id=None):
         self.entity(owner)
         role=iri(role)
-        address=target.target if isinstance(target,Selection) else target
-        # Validate exact target and bounds before allocating a reference.
-        if isinstance(address,FragmentAddress):length=len(self.fragment(address.fragment).text)
-        elif isinstance(address,CompositionAddress):length=len(self.composition(address))
-        else:raise TypeError("expected exact FancyDoc address or selection")
-        if isinstance(target,Selection) and target.intervals[-1].end>length:
-            raise SubstrateError("selection outside target")
+        address,_,_=self._target(target)
         id=uuid4() if id is None else uid(id)
         s=entity_iri(id)
         self._new(s,"MaterialReference")
@@ -328,42 +348,80 @@ class Transaction(Reader):
             self._put(s,term("intervals"),packed([[i.start,i.end] for i in target.intervals]))
         return id
 
-    def apply(self,change):
-        if not isinstance(change,MaterialChange):raise TypeError("expected FancyDoc MaterialChange")
-        if change.composition in self._changed_compositions:
-            raise Conflict("one revision per composition per transaction")
-        # All semantic validation is FancyDoc's. Previously staged material
-        # is visible; no forward references to not-yet-staged changes.
-        validate_change(change,self.fragment,self.composition,self._placement,self.head)
-        for f in change.new_fragments:
-            s=fragment_iri(f.id)
-            if self._kind(s) is not None:continue
-            self._new(s,"Fragment")
-            self._put(s,term("text"),Literal(f.text))
-            self._put(s,term("authors"),packed(list(f.authors)))
-            if f.source is not None:self._put(s,term("sourceLocator"),Literal(f.source))
-        for p in change.placements:
-            s=placement_iri(change.composition,p.id)
-            if self._kind(s) is not None:continue
+    def introduce(self,text,authors,*,source=None,id=None):
+        """Persist an independent immutable fragment; no composition required."""
+        id=uuid4() if id is None else uid(id)
+        authors=(authors,) if isinstance(authors,str) else tuple(authors)
+        fragment=Fragment(id,text,authors,source)
+        s=fragment_iri(id)
+        if self._pairs(s):
+            if self.fragment(id)!=fragment:raise Conflict("immutable fragment identity collision")
+            return FragmentAddress(id)
+        self._new(s,"Fragment")
+        self._put(s,term("text"),Literal(text))
+        self._put(s,term("authors"),packed(list(authors)))
+        if source is not None:self._put(s,term("sourceLocator"),Literal(source))
+        return FragmentAddress(id)
+
+    def _copy_parts(self,parts):
+        return tuple(Placement(uuid4(),f,r,origin)
+                     for part in parts for f,r,origin in self._pieces(part))
+
+    def compose(self,parts,*,id=None):
+        """Create a composition from exact fragments, revisions or selections."""
+        id=uuid4() if id is None else uid(id)
+        if self.head(id) is not None:raise Conflict("composition already exists")
+        return self._publish_revision(CompositionAddress(id,1),self._copy_parts(parts))
+
+    def replace(self,base,start,end,parts):
+        """Replace a range of the expected current revision, preserving whole
+        untouched occurrences. Split/copy origins are generated by the store.
+        """
+        if not isinstance(base,CompositionAddress):raise TypeError("expected composition address")
+        if self.head(base.composition)!=base.revision:raise Conflict("stale composition revision")
+        old=self.composition(base)
+        if type(start) is not int or type(end) is not int or not 0<=start<=end<=len(old):
+            raise SubstrateError("replacement outside composition")
+        inserted=self._copy_parts(parts)
+        if start==end and not inserted:raise SubstrateError("empty edit")
+        def retained(a,b):
+            for p,absolute,leaf in cut(old.placements,a,b):
+                if leaf==p.interval:yield p
+                else:yield Placement(uuid4(),p.fragment,leaf,Origin(base,p.id,absolute))
+        placements=tuple(retained(0,start))+inserted+tuple(retained(end,len(old)))
+        return self._publish_revision(CompositionAddress(base.composition,base.revision+1),placements)
+
+    def _publish_revision(self,address,placements):
+        id=address.composition
+        if id in self._changed_compositions:raise Conflict("one revision per composition per transaction")
+        if len({p.id for p in placements})!=len(placements):raise Conflict("duplicate placement identity")
+        for p in placements:
+            s=placement_iri(id,p.id)
+            old=self._placement(id,p.id)
+            if old is not None:
+                if old!=p:raise Conflict("immutable occurrence collision")
+                continue
             self._new(s,"Placement")
-            self._put(s,term("fragment"),fragment_iri(p.material.fragment))
-            self._put(s,term("start"),Literal(p.material.interval.start))
-            self._put(s,term("end"),Literal(p.material.interval.end))
-            self._put(s,term("lineage"),packed([[str(t.address.composition),t.address.revision,str(t.placement),
-                      t.interval.start,t.interval.end] for t in p.lineage]))
-        address=change.address
+            self._put(s,term("fragment"),fragment_iri(p.fragment))
+            self._put(s,term("start"),Literal(p.interval.start))
+            self._put(s,term("end"),Literal(p.interval.end))
+            if p.origin is not None:
+                o=p.origin
+                self._put(s,term("origin"),packed([str(o.address.composition),o.address.revision,
+                    str(o.placement),o.interval.start,o.interval.end]))
+                self._put(s,term("originRevision"),revision_iri(o.address))
+                self._put(s,term("originPlacement"),placement_iri(o.address.composition,o.placement))
         s=revision_iri(address)
         self._new(s,"Revision")
-        comp=composition_iri(change.composition)
+        comp=composition_iri(id)
         if self._kind(comp) is None:self._new(comp,"Composition")
         self._put(s,term("composition"),comp)
         self._put(s,term("revisionNumber"),Literal(address.revision))
-        self._put(s,term("order"),packed([str(p.id) for p in change.placements]))
-        for p in change.placements:
-            self._put(s,term("placement"),placement_iri(change.composition,p.id))
+        self._put(s,term("order"),packed([str(p.id) for p in placements]))
+        for p in placements:self._put(s,term("placement"),placement_iri(id,p.id))
         self._set(comp,term("headNumber"),[Literal(address.revision)])
         self._set(comp,term("head"),[s])
-        self._changed_compositions.add(change.composition)
+        self._changed_compositions.add(id)
         return address
 
     def _commit(self):
@@ -404,7 +462,7 @@ def guarded(method):
     return wrapped
 
 
-for _name in ("create","connect","set_values","attach","apply"):
+for _name in ("create","connect","set_values","attach","introduce","compose","replace"):
     setattr(Transaction,_name,guarded(getattr(Transaction,_name)))
 
 
@@ -426,8 +484,8 @@ class Store:
                 kind=r._kind(META)
                 if kind is None:
                     if len(self._db):raise SubstrateError("not an empty or initialized substrate")
-                    self._db.update(f"INSERT DATA {{ {META} {TYPE} {term('Store')} ; {term('schemaVersion')} 1 ; {term('generation')} 0 . }}")
-                elif kind!=term("Store") or r._one(META,term("schemaVersion"))!=Literal(1):
+                    self._db.update(f"INSERT DATA {{ {META} {TYPE} {term('Store')} ; {term('schemaVersion')} 2 ; {term('generation')} 0 . }}")
+                elif kind!=term("Store") or r._one(META,term("schemaVersion"))!=Literal(2):
                     raise SubstrateError("unsupported substrate schema")
                 if r.generation<0:raise SubstrateError("invalid generation")
         except BaseException:

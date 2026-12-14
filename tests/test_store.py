@@ -4,11 +4,9 @@ from pathlib import Path
 from uuid import uuid4
 from concurrent.futures import ThreadPoolExecutor
 from pyoxigraph import Literal,NamedNode
-from fancydoc import (Fragment,FragmentAddress,CompositionAddress,Interval,
-    Selection,from_fragment,from_composition,materialize,replace_range,
-    MaterialChange,Placement,MaterialRange,TraceStep,Conflict as MaterialConflict,
-    UnavailableMaterial,MaterialError)
-from simple_substrate import Store,Conflict,Missing,SubstrateError,Assertion,MaterialReference,entity_iri,NS
+from simple_substrate import (Store,Conflict,Missing,SubstrateError,Assertion,
+    MaterialReference,entity_iri,NS,Fragment,FragmentAddress,CompositionAddress,
+    Selection,Interval,Origin)
 
 P="urn:test:supports"
 TITLE="urn:test:title"
@@ -34,63 +32,75 @@ class StoreTests(unittest.TestCase):
             with db.transaction() as t:t.set_values(x,TITLE,[])
             with db.read() as r:self.assertEqual(r.values(x,TITLE),frozenset())
 
-    def test_material_atomic_pin_and_reuse(self):
+    def test_native_fragment_and_exact_material(self):
         with Store() as db:
-            f=Fragment.introduce("a😀é\nβ",("Alice","Bob"),source="urn:source:1")
             comp=uuid4()
             with db.transaction() as t:
                 owner=t.create()
-                a=t.apply(materialize(from_fragment(f)+from_fragment(f),comp,new_fragments=(f,)))
+                f=t.introduce("a😀é\nβ",("Alice","Bob"),source="urn:source:1")
+                direct=t.attach(owner,ROLE,Selection(f,(Interval(1,3),)))
+                a=t.compose([f,f],id=comp)
                 pin=t.attach(owner,ROLE,Selection(a,(Interval(1,3),Interval(6,8))))
-                self.assertEqual(t.material(pin).render(t),"😀é😀é")
+                self.assertEqual(t.material(direct).text,"😀é")
+                self.assertEqual(t.material(pin).text,"😀é😀é")
+                spans=t.material(pin).spans
+                self.assertEqual([s.interval for s in spans],[Interval(1,3)]*2)
+                self.assertNotEqual(spans[0].occurrence.placement,spans[1].occurrence.placement)
             with db.read() as r:
                 old=r.current(comp)
-                self.assertEqual(r.fragment(f.id),f)
-                self.assertEqual(r.material(pin).render(r),"😀é😀é")
-            g=Fragment.introduce("prefix ","Carol")
+                self.assertEqual(r.fragment(f.fragment),Fragment(f.fragment,"a😀é\nβ",("Alice","Bob"),"urn:source:1"))
             with db.transaction() as t:
-                b=t.apply(replace_range(old,0,0,from_fragment(g),new_fragments=(g,)))
+                g=t.introduce("prefix ","Carol")
+                b=t.replace(a,0,0,[g])
                 new=t.attach(owner,ROLE,b)
             with db.read() as r:
                 self.assertEqual(r.head(comp),2)
                 self.assertEqual(r.composition(a),old)
-                self.assertEqual(r.material(pin).render(r),"😀é😀é")
-                self.assertEqual(r.material(new).render(r),"prefix "+f.text*2)
+                self.assertEqual(r.material(pin).text,"😀é😀é")
+                self.assertEqual(r.material(new).text,"prefix "+"a😀é\nβ"*2)
                 self.assertEqual(r.current(comp).placements[1:],old.placements)
                 self.assertEqual(r.entity(pin),MaterialReference(pin,owner,NamedNode(ROLE),a,(Interval(1,3),Interval(6,8))))
                 rows=r.query(f"PREFIX ss: <{NS}> SELECT ?f WHERE {{ ?f a ss:Fragment }}")
                 self.assertEqual(len(rows),2)
 
-    def test_history_lineage_and_stale(self):
+    def test_immediate_origin_split_and_stale(self):
         with Store() as db:
-            f=Fragment.introduce("abcdef","A")
-            c,d=uuid4(),uuid4()
             with db.transaction() as t:
-                a=t.apply(materialize(from_fragment(f),c,new_fragments=(f,)))
-                b=t.apply(materialize(from_composition(t.composition(a))[1:4],d))
-                owner=t.create()
-                ref=t.attach(owner,ROLE,b)
+                f=t.introduce("abcdef","A")
+                a=t.compose([f])
+                b=t.compose([Selection(a,(Interval(1,4),))])
+                p=t.composition(a).placements[0]
+                self.assertEqual(t.composition(b).placements[0].origin,Origin(a,p.id,Interval(1,4)))
+            with db.transaction() as t:
+                g=t.introduce("!","B")
+                c=t.replace(a,2,4,[g])
             with db.read() as r:
-                self.assertEqual(r.material(ref).render(r),"bcd")
-                self.assertEqual(r.composition(b).placements[0].lineage[0].address,a)
-                self.assertEqual(r.generation,1)
-            with self.assertRaises(MaterialConflict):
-                with db.transaction() as t:t.apply(MaterialChange(c,None,(),()))
-            with db.read() as r:self.assertEqual(r.generation,1)
+                self.assertEqual(r.resolve(b).text,"bcd")
+                self.assertEqual(r.resolve(c).text,"ab!ef")
+                first,middle,last=r.composition(c).placements
+                self.assertEqual(first.origin,Origin(a,p.id,Interval(0,2)))
+                self.assertEqual(last.origin,Origin(a,p.id,Interval(4,6)))
+                self.assertIsNone(middle.origin)
+                self.assertNotEqual(first.id,p.id)
+                self.assertNotEqual(first.id,last.id)
+                self.assertEqual(r.resolve(a).text,"abcdef")
+            with self.assertRaises(Conflict):
+                with db.transaction() as t:t.replace(a,0,1,[])
+            with db.read() as r:self.assertEqual(r.generation,2)
 
     def test_rollback_and_caught_failure_poison(self):
         with Store() as db:
-            a=uuid4();c=uuid4()
-            f=Fragment.introduce("x","A")
+            a,c,f=uuid4(),uuid4(),uuid4()
             with self.assertRaises(RuntimeError):
                 with db.transaction() as t:
                     t.create(id=a)
-                    t.apply(materialize(from_fragment(f),c,new_fragments=(f,)))
+                    address=t.introduce("x","A",id=f)
+                    t.compose([address],id=c)
                     raise RuntimeError("abort")
             with db.read() as r:
                 self.assertEqual(r.generation,0)
                 with self.assertRaises(Missing):r.entity(a)
-                with self.assertRaises(UnavailableMaterial):r.fragment(f.id)
+                with self.assertRaises(Missing):r.fragment(f)
             with self.assertRaises(SubstrateError):
                 with db.transaction() as t:
                     t.create(id=a)
@@ -100,21 +110,50 @@ class StoreTests(unittest.TestCase):
                 self.assertEqual(r.generation,0)
                 with self.assertRaises(Missing):r.entity(a)
 
-    def test_immutable_descriptor_and_bounds(self):
+    def test_immutable_identity_and_bounds(self):
         with Store() as db:
-            f=Fragment.introduce("abcd","A");c=uuid4()
             with db.transaction() as t:
-                a=t.apply(materialize(from_fragment(f),c,new_fragments=(f,)))
+                f=t.introduce("abcd","A")
+                a=t.compose([f])
                 owner=t.create()
-            with db.read() as r:p=r.composition(a).placements[0]
-            forged=Placement(p.id,MaterialRange(f.id,Interval(0,2)))
-            with self.assertRaises(MaterialConflict):
-                with db.transaction() as t:t.apply(MaterialChange(c,1,(),(forged,)))
+                self.assertEqual(t.introduce("abcd","A",id=f.fragment),f)
+            with self.assertRaises(Conflict):
+                with db.transaction() as t:t.introduce("changed","A",id=f.fragment)
             with self.assertRaises(SubstrateError):
                 with db.transaction() as t:t.attach(owner,ROLE,Selection(a,(Interval(0,5),)))
             with self.assertRaises(SubstrateError):
+                with db.transaction() as t:t.compose([Selection(f,(Interval(0,5),))])
+            with self.assertRaises(SubstrateError):
                 with db.transaction() as t:t.set_values(owner,NS+"source",["counterfeit"])
-            with db.read() as r:self.assertEqual(r.head(c),1)
+            with self.assertRaises(SubstrateError):
+                with db.transaction() as t:t.introduce("x",["bad\x00"])
+            with self.assertRaises(Conflict):
+                with db.transaction() as t:t.compose([],id=a.composition)
+            with db.read() as r:self.assertEqual(r.head(a.composition),1)
+
+    def test_edit_oracle_and_detached_material(self):
+        import random
+        rng=random.Random(7)
+        with Store() as db:
+            with db.transaction() as t:
+                f=t.introduce("aé😀","A")
+                a=t.compose([f,f])
+            # Independent per-character oracle for exact leaf correspondence.
+            expected=[(f.fragment,i,c) for i,c in enumerate("aé😀")]*2
+            for step in range(25):
+                start=rng.randrange(len(expected)+1)
+                end=rng.randrange(start,len(expected)+1)
+                text=rng.choice(["x","雪😀",""])
+                if start==end and not text:text="!"
+                with db.transaction() as t:
+                    g=t.introduce(text,"B")
+                    a=t.replace(a,start,end,[g])
+                expected[start:end]=[(g.fragment,i,c) for i,c in enumerate(text)]
+                with db.read() as r:m=r.resolve(a)
+                self.assertEqual(m.text,"".join(c for _,_,c in expected))
+                actual=[(span.fragment,i) for span in m.spans for i in range(span.interval.start,span.interval.end)]
+                self.assertEqual(actual,[(f,i) for f,i,_ in expected])
+                self.assertEqual(sum(len(s.output) for s in m.spans),len(expected))
 
     def test_reopen_empty_and_noop(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -125,16 +164,19 @@ class StoreTests(unittest.TestCase):
                     a=t.create();b=t.create()
                     t.set_values(a,TITLE,["雪\n\t\"\\😀"])
                     x=t.connect(a,P,b)
-                    address=t.apply(MaterialChange(c,None,(),()))
+                    address=t.compose([],id=c)
+                    empty=t.introduce("","A")
+                    empty_ref=t.attach(x,ROLE,empty)
                     ref=t.attach(x,ROLE,address)
                 with db.transaction() as t:t.set_values(a,TITLE,["雪\n\t\"\\😀"])
                 db.flush()
             with Store(path) as db, db.read() as r:
                 self.assertEqual(r.generation,1)
                 self.assertEqual(r.values(a,TITLE),frozenset([Literal("雪\n\t\"\\😀")]))
-                self.assertEqual(r.material(ref).render(r),"")
+                self.assertEqual(r.material(ref).text,"")
                 self.assertEqual(r.entity(x).target,b)
                 self.assertEqual(r.composition(address).placements,())
+                self.assertEqual(r.material(empty_ref).text,"")
 
     def test_scope_not_transferable(self):
         with Store() as db:

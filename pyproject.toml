@@ -10,7 +10,6 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pyoxigraph==0.5.14",
-    "fancydoc @ git+https://github.com/dmarx/fancydoc.git@bf38871ba6cbe5fa833b94ebb4416b72812db3f8",
 ]
 
 [tool.setuptools.packages.find]
