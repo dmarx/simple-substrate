@@ -110,6 +110,11 @@ class Ox:
         if not roots:return set()
         return self.select("VALUES ?c { "+" ".join(str(node(c)) for c in sorted(roots))+" } "+NOT_EXISTS)
 
+    def local_bounded(self,roots):
+        if not roots:return set()
+        values="VALUES ?c { "+" ".join(str(node(c)) for c in sorted(roots))+" } "
+        return self.select(values+DOMAIN+" MINUS { "+values+SUPPORT+" }")
+
     def affected(self,e):
         return {q.subject.value.removeprefix(EX+"object/") for q in
                 self.store.quads_for_pattern(None,SUPPORTS,node(e),DefaultGraph())}
@@ -220,8 +225,12 @@ def run(engine,form,claims,evidence,edits,uri=None,diagnostic=False):
                     full,full_s=timed(db.full,form)
                 assert full==expected
                 assert local==expected&affected
+                bounded_s=None
+                if engine!="neo4j":
+                    bounded,bounded_s=timed(db.local_bounded,affected)
+                    assert bounded==local
                 row={"edit":i,"active":active,"affected":len(affected),"findings":len(full),
-                     "discovery_s":discovery_s,"mutation_s":mutation_s,"full_s":full_s,"local_s":local_s}
+                     "discovery_s":discovery_s,"mutation_s":mutation_s,"full_s":full_s,"local_s":local_s,"bounded_local_s":bounded_s}
                 samples.append(row)
                 emit("NATIVE_EDIT",{"engine":engine,"form":form,**row})
             assert not f.expected()
@@ -231,7 +240,7 @@ def run(engine,form,claims,evidence,edits,uri=None,diagnostic=False):
                 assert db.full(form)==f.expected()
             return {**meta,"status":"completed","diagnostic":False,"initial_full_s":initial_s,
                     "edits":edits,"samples":samples,"disk_bytes":disk_bytes,"mismatches":0,
-                    "median":{k:median(s[k] for s in samples) for k in ("affected","discovery_s","mutation_s","local_s","full_s")}}
+                    "median":{k:median(s[k] for s in samples) for k in ("affected","discovery_s","mutation_s","local_s","full_s","bounded_local_s") if samples[0][k] is not None}}
         finally:db.close()
 
 

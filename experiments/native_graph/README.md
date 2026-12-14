@@ -41,3 +41,16 @@ The prior pinned-corpus experiment already compared native Cypher/SPARQL
 on actual Nucleation with nonempty status mutations; this experiment
 isolates the synthetic pathological query and matches the earlier scale
 fixture. No production backend selection is made.
+
+## Follow-up: million-element and bounded local query
+
+The first 100K run completed with zero mismatches. See the preserved
+[report](../../reports/experiment-008.md). The follow-up uses both 100K
+(20 edits) and 1M (six edits) primary jobs, with a 420-second per-arm
+budget including setup. It also measures a native local MINUS query with
+the affected root VALUES on both sides; the original local NOT EXISTS
+query remains for comparison. Each result must agree with the independent
+adjacency oracle. No Salsa or SHACL dependency added. The million-element
+graph contains 1.9M quads in the RDF encoding. This tests one rule,
+single-writer, regular topology, not concurrent capacity or arbitrary
+query performance.

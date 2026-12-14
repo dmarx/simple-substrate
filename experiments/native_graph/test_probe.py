@@ -11,6 +11,8 @@ class NativeQueryTests(unittest.TestCase):
                 for form in ("exists","minus","two-query"):
                     self.assertEqual(db.full(form),f.expected())
                 self.assertEqual(db.local(f.active_claims),f.expected())
+                self.assertEqual(db.local_bounded(f.active_claims),f.expected())
+                self.assertEqual(db.local_bounded({'c3','new'}),f.expected()&{'c3','new'})
             check()
             db.toggle("e0",False);f.toggle("e0",False);check()
             self.assertEqual(f.expected(),{"c3","c6","c9"})

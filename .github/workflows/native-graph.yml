@@ -15,7 +15,11 @@ permissions:
 jobs:
   primary:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scale: [100k, 1m]
     services:
       graph:
         image: neo4j:5.26.0-community
@@ -40,26 +44,26 @@ jobs:
       - run: python -m unittest discover -s experiments/native_graph -p test_probe.py -v
       - name: Same-worker native committed-state comparisons
         env:
-          SCALE: ${{ inputs.scale || '100k' }}
+          SCALE: ${{ matrix.scale }}
         run: |
-          if [ "$SCALE" = "1m" ]; then claims=400000; evidence=100000; else claims=40000; evidence=10000; fi
+          if [ "$SCALE" = "1m" ]; then claims=400000; evidence=100000; edits=6; else claims=40000; evidence=10000; edits=20; fi
           mkdir -p results
           for spec in neo4j:cypher ox-disk:minus ox-memory:minus; do
             engine=${spec%:*}; form=${spec#*:}
             out="results/$engine.json"
             set +e
-            timeout 180s python experiments/native_graph/probe.py --engine "$engine" --form "$form" --claims "$claims" --evidence "$evidence" --output "$out"
+            timeout 420s python experiments/native_graph/probe.py --engine "$engine" --form "$form" --claims "$claims" --evidence "$evidence" --edits "$edits" --output "$out"
             rc=$?
             set -e
             if [ "$rc" -eq 124 ]; then
-              printf '{"status":"timeout","engine":"%s","form":"%s","wall_budget_s":180,"includes_setup":true}\n' "$engine" "$form" > "$out"
+              printf '{"status":"timeout","engine":"%s","form":"%s","wall_budget_s":420,"includes_setup":true}\n' "$engine" "$form" > "$out"
               cat "$out"
             elif [ "$rc" -ne 0 ]; then exit "$rc"; fi
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-comparison
+          name: native-comparison-${{ matrix.scale }}
           path: results/
   formulation:
     runs-on: ubuntu-latest

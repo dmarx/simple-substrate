@@ -1,0 +1,790 @@
+{
+  "source_run": 49403205132,
+  "source_commit": "6f278c878d599f92a6b4ab5615ef309b0fa25f96",
+  "primary": [
+    {
+      "diagnostic": false,
+      "disk_bytes": null,
+      "edges": 50000,
+      "edits": 20,
+      "encoded_quads": null,
+      "engine": "neo4j",
+      "form": "cypher",
+      "initial_full_s": 0.3158259540000188,
+      "load_s": 15.900505519999996,
+      "median": {
+        "affected": 5,
+        "discovery_s": 0.006229275000009693,
+        "full_s": 0.0348169855000009,
+        "local_s": 0.002954670500002976,
+        "mutation_s": 0.0037825710000021218
+      },
+      "mismatches": 0,
+      "nodes": 50000,
+      "samples": [
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.1254482610000025,
+          "edit": 0,
+          "findings": 3,
+          "full_s": 0.13401735599998688,
+          "local_s": 0.16032663299998262,
+          "mutation_s": 0.08120157899998048
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.013012882999987596,
+          "edit": 1,
+          "findings": 0,
+          "full_s": 0.04733543699998677,
+          "local_s": 0.0033476730000074895,
+          "mutation_s": 0.006027037999984941
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.005888682000005474,
+          "edit": 2,
+          "findings": 3,
+          "full_s": 0.049754189999987375,
+          "local_s": 0.0048169199999961165,
+          "mutation_s": 0.0038356290000081117
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.008287157000012257,
+          "edit": 3,
+          "findings": 0,
+          "full_s": 0.07336266499999056,
+          "local_s": 0.004224515999993628,
+          "mutation_s": 0.0039262379999911445
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.006978497000005746,
+          "edit": 4,
+          "findings": 3,
+          "full_s": 0.03490762900000277,
+          "local_s": 0.003190243999995346,
+          "mutation_s": 0.004893097000007174
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.010112818000010293,
+          "edit": 5,
+          "findings": 0,
+          "full_s": 0.03444723699999486,
+          "local_s": 0.0025793559999840454,
+          "mutation_s": 0.003346708999998782
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.007032113999997591,
+          "edit": 6,
+          "findings": 3,
+          "full_s": 0.05216822799999932,
+          "local_s": 0.002918561999990743,
+          "mutation_s": 0.003490589999984195
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0077539530000194645,
+          "edit": 7,
+          "findings": 0,
+          "full_s": 0.03407712800000695,
+          "local_s": 0.00325744899998881,
+          "mutation_s": 0.0037150690000089526
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.005476874000009957,
+          "edit": 8,
+          "findings": 3,
+          "full_s": 0.03472634199999902,
+          "local_s": 0.0030595089999962966,
+          "mutation_s": 0.01003342900000348
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.006072993999993059,
+          "edit": 9,
+          "findings": 0,
+          "full_s": 0.03776216100001761,
+          "local_s": 0.0030806059999974877,
+          "mutation_s": 0.0034499980000077812
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.0064569070000288775,
+          "edit": 10,
+          "findings": 3,
+          "full_s": 0.0355512079999869,
+          "local_s": 0.009715129999989358,
+          "mutation_s": 0.0082296260000021
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0060074589999885575,
+          "edit": 11,
+          "findings": 0,
+          "full_s": 0.03379049599999462,
+          "local_s": 0.002990779000015209,
+          "mutation_s": 0.003729512999996132
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.006648102999974981,
+          "edit": 12,
+          "findings": 3,
+          "full_s": 0.036615183999998635,
+          "local_s": 0.0028253600000027745,
+          "mutation_s": 0.004647115000011581
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.004788671999989447,
+          "edit": 13,
+          "findings": 0,
+          "full_s": 0.03393933699999252,
+          "local_s": 0.002401809000019739,
+          "mutation_s": 0.0028665460000070198
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.004406149000004689,
+          "edit": 14,
+          "findings": 3,
+          "full_s": 0.033170288000007986,
+          "local_s": 0.0023308609999901364,
+          "mutation_s": 0.002913575000007995
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00546890399999711,
+          "edit": 15,
+          "findings": 0,
+          "full_s": 0.03351993200001857,
+          "local_s": 0.002388884000026792,
+          "mutation_s": 0.015216168999984347
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.006385556000026327,
+          "edit": 16,
+          "findings": 3,
+          "full_s": 0.03275007400000618,
+          "local_s": 0.0023588210000013987,
+          "mutation_s": 0.003094949999990604
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.004804948999975522,
+          "edit": 17,
+          "findings": 0,
+          "full_s": 0.03301404900000193,
+          "local_s": 0.0021332620000009683,
+          "mutation_s": 0.0035045609999997396
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.004573270999998158,
+          "edit": 18,
+          "findings": 3,
+          "full_s": 0.04063480400000685,
+          "local_s": 0.0023276059999943755,
+          "mutation_s": 0.0031716430000017226
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.005026296999972146,
+          "edit": 19,
+          "findings": 0,
+          "full_s": 0.034122693999989906,
+          "local_s": 0.002614456000003429,
+          "mutation_s": 0.0038384499999892796
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "diagnostic": false,
+      "disk_bytes": 12965961,
+      "edges": 50000,
+      "edits": 20,
+      "encoded_quads": 190000,
+      "engine": "ox-disk",
+      "form": "minus",
+      "initial_full_s": 0.30200175199999535,
+      "load_s": 1.1698076779999838,
+      "median": {
+        "affected": 5,
+        "discovery_s": 0.00020109550000313448,
+        "full_s": 0.2115712814999995,
+        "local_s": 0.07121607499999527,
+        "mutation_s": 0.0002600250000170945
+      },
+      "mismatches": 0,
+      "nodes": 50000,
+      "samples": [
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.0006059000000391279,
+          "edit": 0,
+          "findings": 3,
+          "full_s": 0.25823322000002236,
+          "local_s": 0.08800657000000456,
+          "mutation_s": 0.00040651799997704074
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0002350979999903302,
+          "edit": 1,
+          "findings": 0,
+          "full_s": 0.2132369550000135,
+          "local_s": 0.057347461000006206,
+          "mutation_s": 0.00022743600001717823
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00016929099999174468,
+          "edit": 2,
+          "findings": 3,
+          "full_s": 0.21131253000001493,
+          "local_s": 0.08124847199999863,
+          "mutation_s": 0.00018897400002515496
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0002144839999971282,
+          "edit": 3,
+          "findings": 0,
+          "full_s": 0.20847728499998652,
+          "local_s": 0.030075175000007448,
+          "mutation_s": 0.0002748969999970541
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00016758600000343904,
+          "edit": 4,
+          "findings": 3,
+          "full_s": 0.2153766019999921,
+          "local_s": 0.07337142600002267,
+          "mutation_s": 0.00022960100000091188
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0002043910000111282,
+          "edit": 5,
+          "findings": 0,
+          "full_s": 0.20860003700002494,
+          "local_s": 0.07207497800001761,
+          "mutation_s": 0.00029137300001025324
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00018663899999182831,
+          "edit": 6,
+          "findings": 3,
+          "full_s": 0.20930191900001205,
+          "local_s": 0.07565160199999355,
+          "mutation_s": 0.00028255399999466135
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00022487500001489025,
+          "edit": 7,
+          "findings": 0,
+          "full_s": 0.2100856790000023,
+          "local_s": 0.0764858030000255,
+          "mutation_s": 0.0003002890000232128
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00019108899999764617,
+          "edit": 8,
+          "findings": 3,
+          "full_s": 0.21303332900001237,
+          "local_s": 0.07890501099998914,
+          "mutation_s": 0.0002541130000111025
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0002249989999825175,
+          "edit": 9,
+          "findings": 0,
+          "full_s": 0.21049709400000438,
+          "local_s": 0.040774112000008245,
+          "mutation_s": 0.00029672799999502786
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00015707999997971456,
+          "edit": 10,
+          "findings": 3,
+          "full_s": 0.2156692100000157,
+          "local_s": 0.07200462399998742,
+          "mutation_s": 0.00023211499998865293
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00023481500002731082,
+          "edit": 11,
+          "findings": 0,
+          "full_s": 0.21183003299998404,
+          "local_s": 0.04822340399999803,
+          "mutation_s": 0.00026416699998321747
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00017248899999344758,
+          "edit": 12,
+          "findings": 3,
+          "full_s": 0.20925534799999923,
+          "local_s": 0.07042752600000313,
+          "mutation_s": 0.00023819800000524083
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0002100190000078328,
+          "edit": 13,
+          "findings": 0,
+          "full_s": 0.20376604300000167,
+          "local_s": 0.05981834000002095,
+          "mutation_s": 0.00026208000002725385
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00018735000000447144,
+          "edit": 14,
+          "findings": 3,
+          "full_s": 0.21677385499998536,
+          "local_s": 0.08001878199999624,
+          "mutation_s": 0.00025797000000693515
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00020518499999866435,
+          "edit": 15,
+          "findings": 0,
+          "full_s": 0.20919290999998452,
+          "local_s": 0.05029878900000995,
+          "mutation_s": 0.0002283809999994446
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00016621500000724154,
+          "edit": 16,
+          "findings": 3,
+          "full_s": 0.2112796959999912,
+          "local_s": 0.06757895699999494,
+          "mutation_s": 0.0001968660000102318
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00019779999999514075,
+          "edit": 17,
+          "findings": 0,
+          "full_s": 0.21229585699998665,
+          "local_s": 0.06131381000000147,
+          "mutation_s": 0.00022061999999323234
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00019001500001536442,
+          "edit": 18,
+          "findings": 3,
+          "full_s": 0.2955914039999925,
+          "local_s": 0.072985081000013,
+          "mutation_s": 0.0002690569999970194
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00023492500000088512,
+          "edit": 19,
+          "findings": 0,
+          "full_s": 0.28664819499999794,
+          "local_s": 0.041320130000002564,
+          "mutation_s": 0.00026423999997859937
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "diagnostic": false,
+      "disk_bytes": null,
+      "edges": 50000,
+      "edits": 20,
+      "encoded_quads": 190000,
+      "engine": "ox-memory",
+      "form": "minus",
+      "initial_full_s": 0.08354041599997686,
+      "load_s": 0.6672076719999893,
+      "median": {
+        "affected": 5,
+        "discovery_s": 0.00005261600000494582,
+        "full_s": 0.09858867500000201,
+        "local_s": 0.032305396499978656,
+        "mutation_s": 0.00015352849999317186
+      },
+      "mismatches": 0,
+      "nodes": 50000,
+      "samples": [
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00009311599998795828,
+          "edit": 0,
+          "findings": 3,
+          "full_s": 0.09892922599999565,
+          "local_s": 0.048328199999986055,
+          "mutation_s": 0.0001776290000066183
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.000056619999980966895,
+          "edit": 1,
+          "findings": 0,
+          "full_s": 0.0922464459999901,
+          "local_s": 0.018162582000002203,
+          "mutation_s": 0.00016213199998560412
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005958100001635103,
+          "edit": 2,
+          "findings": 3,
+          "full_s": 0.10105974600000422,
+          "local_s": 0.048972883000004686,
+          "mutation_s": 0.00013350500000797183
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.000057907000012846765,
+          "edit": 3,
+          "findings": 0,
+          "full_s": 0.08897567100001424,
+          "local_s": 0.019958746999975574,
+          "mutation_s": 0.00016796799999951872
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005314899999575573,
+          "edit": 4,
+          "findings": 3,
+          "full_s": 0.10275150500001473,
+          "local_s": 0.04985562400000276,
+          "mutation_s": 0.00012634500001240667
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00004618700000946774,
+          "edit": 5,
+          "findings": 0,
+          "full_s": 0.09367605299999582,
+          "local_s": 0.018628710000001547,
+          "mutation_s": 0.00016899799999237075
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.000052083000014135905,
+          "edit": 6,
+          "findings": 3,
+          "full_s": 0.09729808800000228,
+          "local_s": 0.048254619999994475,
+          "mutation_s": 0.00011138600001459054
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.000050737000009348776,
+          "edit": 7,
+          "findings": 0,
+          "full_s": 0.09866938900000832,
+          "local_s": 0.017428448999993407,
+          "mutation_s": 0.00015926199998261836
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005430199999523211,
+          "edit": 8,
+          "findings": 3,
+          "full_s": 0.10345671300001413,
+          "local_s": 0.05011257600000363,
+          "mutation_s": 0.00011271500000020751
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00005149800000481264,
+          "edit": 9,
+          "findings": 0,
+          "full_s": 0.09990104100000963,
+          "local_s": 0.01650698500000658,
+          "mutation_s": 0.00018890499998747146
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00006045799997878021,
+          "edit": 10,
+          "findings": 3,
+          "full_s": 0.1045217980000075,
+          "local_s": 0.04816484799999898,
+          "mutation_s": 0.0001510090000067521
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00004854099998397032,
+          "edit": 11,
+          "findings": 0,
+          "full_s": 0.09900267100002225,
+          "local_s": 0.015537816999994902,
+          "mutation_s": 0.0001699629999905028
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005784300003597309,
+          "edit": 12,
+          "findings": 3,
+          "full_s": 0.10399867999998946,
+          "local_s": 0.04738452000000848,
+          "mutation_s": 0.00014571299999488474
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.000049383999993324323,
+          "edit": 13,
+          "findings": 0,
+          "full_s": 0.09492903099999239,
+          "local_s": 0.014251766999990423,
+          "mutation_s": 0.00017638799999986077
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005907700000307159,
+          "edit": 14,
+          "findings": 3,
+          "full_s": 0.1005256690000067,
+          "local_s": 0.04603684500000327,
+          "mutation_s": 0.00014599100001078114
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00004242599999315644,
+          "edit": 15,
+          "findings": 0,
+          "full_s": 0.09011587800000598,
+          "local_s": 0.013096797999992305,
+          "mutation_s": 0.00013375000000337423
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.00005002599999670565,
+          "edit": 16,
+          "findings": 3,
+          "full_s": 0.09395687600002134,
+          "local_s": 0.04465204599998174,
+          "mutation_s": 0.00010749300000156836
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.0000513129999717421,
+          "edit": 17,
+          "findings": 0,
+          "full_s": 0.0905371639999828,
+          "local_s": 0.012236704999992298,
+          "mutation_s": 0.00015604799997959162
+        },
+        {
+          "active": false,
+          "affected": 5,
+          "discovery_s": 0.000057132000023329965,
+          "edit": 18,
+          "findings": 3,
+          "full_s": 0.0985079609999957,
+          "local_s": 0.04672876600000109,
+          "mutation_s": 0.00013487699999359393
+        },
+        {
+          "active": true,
+          "affected": 5,
+          "discovery_s": 0.00004767499999047686,
+          "edit": 19,
+          "findings": 0,
+          "full_s": 0.09123388499997986,
+          "local_s": 0.01121557300001541,
+          "mutation_s": 0.00017075499999918975
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "diagnostic": [
+    {
+      "diagnostic": true,
+      "edges": 500,
+      "encoded_quads": 1900,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "exists",
+      "full_s": 0.059913706999992655,
+      "load_s": 0.023405385000003776,
+      "mismatches": 0,
+      "nodes": 500,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 500,
+      "encoded_quads": 1900,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "minus",
+      "full_s": 0.003418584000002056,
+      "load_s": 0.01749730999999599,
+      "mismatches": 0,
+      "nodes": 500,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 500,
+      "encoded_quads": 1900,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "two-query",
+      "full_s": 0.006686395000002676,
+      "load_s": 0.02337849399999925,
+      "mismatches": 0,
+      "nodes": 500,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 5000,
+      "encoded_quads": 19000,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "exists",
+      "full_s": 5.431996025000004,
+      "load_s": 0.10391083200001106,
+      "mismatches": 0,
+      "nodes": 5000,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 5000,
+      "encoded_quads": 19000,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "minus",
+      "full_s": 0.027789518999995266,
+      "load_s": 0.10180530099999885,
+      "mismatches": 0,
+      "nodes": 5000,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 5000,
+      "encoded_quads": 19000,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "two-query",
+      "full_s": 0.06065452699999696,
+      "load_s": 0.10332290299999158,
+      "mismatches": 0,
+      "nodes": 5000,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 50000,
+      "encoded_quads": 190000,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "minus",
+      "full_s": 0.293753928000001,
+      "load_s": 1.1143307299999776,
+      "mismatches": 0,
+      "nodes": 50000,
+      "status": "completed"
+    },
+    {
+      "diagnostic": true,
+      "edges": 50000,
+      "encoded_quads": 190000,
+      "engine": "ox-disk",
+      "findings": 3,
+      "form": "two-query",
+      "full_s": 0.6407760639999935,
+      "load_s": 1.0774065350000228,
+      "mismatches": 0,
+      "nodes": 50000,
+      "status": "completed"
+    }
+  ],
+  "timeouts": [
+    {
+      "status": "timeout",
+      "claims": 40000,
+      "form": "exists",
+      "wall_budget_s": 45,
+      "includes_setup": true
+    }
+  ]
+}
