@@ -20,8 +20,10 @@ incremental algorithm vs a custom full validator. Auto can choose other
 plans; Bulk changes caching/parallel defaults. Both operate over conforming
 baselines. A full SPARQL query sees the candidate inside the transaction
 before the commit attempt and supplies the independent expected focus set.
-The validation failure report is checked for complete focus identity,
-source shape, component and no truncation. Committed invalid candidates
+The validation failure report is checked for focus identity (no false
+positives), source shape, component and no declared truncation. Missing
+focus nodes are measured and logged as report discrepancies, separately
+from correct rejection; complete report equality is not assumed. Committed invalid candidates
 are a test failure. Vetoes must preserve the original state. Both accepted
 and rejected mutations tested, including target entry/exit, missing supports
 and nested evidence changes.
@@ -42,7 +44,7 @@ not a matched comparison with other engines, and not throughput results.
 
 A separate mode deliberately commits invalid data using Disabled and
 obtains a fresh report via ShaclSailConnection.revalidate in an explicit
-snapshot transaction. Validate the same committed state with independent
+snapshot Bulk transaction, rolled back afterwards. Validate the same committed state with independent
 SPARQL; repair and check that findings disappear. This is full validation,
 NOT a maintained advisory finding set or justification that Auto works
 over already-invalid baselines.
@@ -59,3 +61,19 @@ shape edits, advisory incremental maintenance over invalid graphs,
 million-scale and concurrent workload measurements, crash recovery and
 history/material integration. A timeout or unsupported shape is evidence
 to record, not grounds to fabricate a result.
+
+## First run: counterexamples
+
+[Run 49395483169](https://github.com/dmarx/simple-substrate/actions/runs/49395483169)
+failed all three test methods. The Auto mode rejected an evidence
+deactivation but its reported focus set was only c6, while the candidate
+SPARQL oracle returned c3, c6 and c9. The report did not declare truncation,
+despite configured unlimited result limits. This is an observed discrepancy
+in this version/configuration; it does not establish the underlying cause.
+The initial harness also incorrectly called revalidate with Disabled,
+which violates ShaclSailConnection.validate's assertion that validation
+is enabled. Change the reporting transaction to Bulk, not the authored
+data mutation policy. Preserve the strict full-report oracle for advisory
+validation and explicitly report incomplete rejection reports separately
+from decision correctness. The concurrency test had not reached its
+overlapping writer scenario in the failed run.

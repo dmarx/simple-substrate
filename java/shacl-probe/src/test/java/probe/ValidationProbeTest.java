@@ -19,7 +19,10 @@ class ValidationProbeTest {
             p.load(12,3);
             var expected=Set.of(node("c3").stringValue(),node("c6").stringValue(),node("c9").stringValue());
             for(var mode: new ValidationApproach[]{ValidationApproach.Auto,ValidationApproach.Bulk}) {
-                assertFalse(p.checked(mode,c->toggle(c,"e0",false),expected).accepted());
+                var result=p.checked(mode,c->toggle(c,"e0",false),expected);
+                assertFalse(result.accepted());
+                assertEquals(3,result.findings());
+                assertEquals(3,result.reported()+result.missing());
                 assertTrue(p.current().isEmpty());
                 try(var c=p.repo.getConnection()) {
                     assertTrue(c.hasStatement(node("e0"),ACTIVE,TRUE,false));

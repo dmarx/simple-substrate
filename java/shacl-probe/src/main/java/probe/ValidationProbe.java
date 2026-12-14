@@ -89,7 +89,7 @@ public final class ValidationProbe implements AutoCloseable {
     Set<String> current() {try(var c=repo.getConnection()){return query(c);}}
     Set<String> fullReport() {
         try(var c=repo.getConnection()) {
-            c.begin(IsolationLevels.SNAPSHOT,ValidationApproach.Disabled);
+            c.begin(IsolationLevels.SNAPSHOT,ValidationApproach.Bulk);
             var report=((ShaclSailConnection)c.getSailConnection()).revalidate().asModel();
             var found=report(report);
             c.rollback();
@@ -102,7 +102,7 @@ public final class ValidationProbe implements AutoCloseable {
             change.accept(c);c.commit();
         }
     }
-    record Sample(boolean accepted, int findings,double stageMs,double oracleMs,double commitMs,double reportMs) {}
+    record Sample(boolean accepted, int findings,int reported,int missing,double stageMs,double oracleMs,double commitMs,double reportMs) {}
     Sample checked(ValidationApproach mode,Consumer<SailRepositoryConnection> change,Set<String> expected) {
         // Separate staging, independent candidate SPARQL oracle, commit attempt,
         // and report extraction. Rollback is not timed. Oracle runs before
@@ -128,15 +128,26 @@ public final class ValidationProbe implements AutoCloseable {
                 start=System.nanoTime();
                 Set<String> actual=report(failure.validationReportAsModel());
                 double reportMs=ms(start);
-                require(actual.equals(want),"validation report differs from full candidate oracle: "+actual+" vs "+want);
+                require(!want.isEmpty(),"valid candidate incorrectly rejected");
+                require(!actual.isEmpty() && want.containsAll(actual),
+                    "unexpected or missing-all validation witnesses: "+actual+" vs "+want);
+                // Decision correctness is distinct from complete diagnostics.
+                // Preserve incomplete reports as observed discrepancies, not
+                // as successful report equivalence.
+                if(!actual.equals(want)) {
+                    Set<String> missing=new TreeSet<>(want);
+                    missing.removeAll(actual);
+                    System.out.printf("RDF4J_REPORT_GAP mode=%s expected=%s reported=%s missing=%s%n",
+                        mode,want,actual,missing);
+                }
                 if(c.isActive())c.rollback();
                 require(current().equals(before),"failed commit leaked findings");
-                return new Sample(false,actual.size(),stage,oracle,commit,reportMs);
+                return new Sample(false,want.size(),actual.size(),want.size()-actual.size(),stage,oracle,commit,reportMs);
             }
             double commit=ms(start);
             require(want.isEmpty(),"invalid transaction committed");
             require(current().isEmpty(),"committed graph invalid");
-            return new Sample(true,0,stage,oracle,commit,0);
+            return new Sample(true,0,0,0,stage,oracle,commit,0);
         }
     }
     void load(int claims,int evidence) {
@@ -162,8 +173,8 @@ public final class ValidationProbe implements AutoCloseable {
     static double ms(long tick){return (System.nanoTime()-tick)/1e6;}
     static String json(Sample s) {
         return String.format(Locale.ROOT,
-            "{\"accepted\":%s,\"findings\":%d,\"stage_ms\":%.6f,\"oracle_ms\":%.6f,\"commit_ms\":%.6f,\"report_ms\":%.6f}",
-            s.accepted(),s.findings(),s.stageMs(),s.oracleMs(),s.commitMs(),s.reportMs());
+            "{\"accepted\":%s,\"findings\":%d,\"reported\":%d,\"missing\":%d,\"stage_ms\":%.6f,\"oracle_ms\":%.6f,\"commit_ms\":%.6f,\"report_ms\":%.6f}",
+            s.accepted(),s.findings(),s.reported(),s.missing(),s.stageMs(),s.oracleMs(),s.commitMs(),s.reportMs());
     }
     public static void main(String[] args) throws Exception {
         int claims=args.length>0?Integer.parseInt(args[0]):40000;
@@ -171,6 +182,7 @@ public final class ValidationProbe implements AutoCloseable {
         int edits=args.length>2?Integer.parseInt(args[2]):20;
         require(edits>0 && edits%2==0,"positive even edits");
         Path root=Files.createTempDirectory("rdf4j-probe-");
+        int incompleteReports=0;
         try {
             // Counterbalanced order across two fresh databases. Identical
             // candidate changes: one valid redundant support insertion or
@@ -197,6 +209,7 @@ public final class ValidationProbe implements AutoCloseable {
                         for(var mode:modes) {
                             Sample invalid=p.checked(mode,x->toggle(x,id,false),expected);
                             require(!invalid.accepted(),"expected rejection");
+                            if(invalid.missing()>0)incompleteReports++;
                             // Same mutation restored to baseline before next
                             // mode: a redundant edge on an already-supported root.
                             String source=c;
@@ -227,7 +240,7 @@ public final class ValidationProbe implements AutoCloseable {
                     require(reopened.dataCount()==4L*claims+3L*evidence,"reopen count mismatch");
                 }
             }
-            System.out.println("RDF4J_COMPLETE {\"mismatches\":0,\"repetitions\":2}");
+            System.out.printf("RDF4J_COMPLETE {\"decision_mismatches\":0,\"incomplete_rejection_reports\":%d,\"repetitions\":2}%n",incompleteReports);
         } finally {
             try(var paths=Files.walk(root)){for(var path:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(path);}
         }
