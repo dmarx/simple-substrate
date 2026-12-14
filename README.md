@@ -21,7 +21,7 @@ Python 3.11+, Docker, a disposable local Neo4j database:
     . .venv/bin/activate
     pip install -r requirements-experiment.txt
     export SUBSTRATE_EXPERIMENT_URI=bolt://localhost:7687
-    python -m unittest discover -s tests -v
+    python -m unittest discover -s tests -p test_graph_validation.py -v
     python -m experiments.graph_validation --claims 40000 --evidence 10000 --edits 20
 
 The benchmark destroys only nodes labeled SSPilot, in the explicitly
@@ -31,3 +31,11 @@ Stop with `docker compose down -v`.
 CI runs the small semantic tests and the 100K-element graph workload.
 A million-element run can be selected by workflow dispatch. These workloads
 are synthetic; actual Nucleation query/data evaluation is a separate gate.
+
+## Embedded RDF and tracked query experiment
+
+See [experiment 003](experiments/oxigraph.md). Install `requirements-rdf.txt` in a separate environment, then run:
+
+    python -m unittest discover -s tests -p test_oxigraph_validation.py -v
+    python -m experiments.oxigraph_validation --disk
+    cargo test --manifest-path rust/quad-tracking/Cargo.toml

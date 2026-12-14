@@ -24,7 +24,7 @@ ACTIVE_CLAIM = NamedNode(EX+"ActiveClaim")
 EVIDENCE = NamedNode(EX+"Evidence")
 TRUE, FALSE = Literal(True), Literal(False)
 SHAPE = Path(__file__).with_name("claim-shape.ttl")
-PREFIX = f"PREFIX ex: <{EX}> PREFIX rdf: <{RDF.type}>\n"
+PREFIX = f"PREFIX ex: <{EX}> PREFIX rdf: <{RDF}>\n"
 RULE = """
     ?c rdf:type ex:ActiveClaim .
     FILTER NOT EXISTS {
