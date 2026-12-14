@@ -144,7 +144,7 @@ def batches(rows,n=2000):
         yield rows[i:i+n]
 
 
-def cypher(uri,docs,statuses,relations):
+def cypher(uri,docs,statuses,relations,*,after_load=None):
     with GraphDatabase.driver(uri,auth=None) as driver, driver.session(database="neo4j") as session:
         def run(q,**params):
             return session.run(q,**params).data()
@@ -162,6 +162,8 @@ def cypher(uri,docs,statuses,relations):
         load_s=perf_counter()-start
         assert run("MATCH (n:CorpusDoc) RETURN count(n) AS n")[0]["n"]==len(docs)
         assert run("MATCH (:CorpusDoc)-[r:HELD]->(:CorpusDoc) RETURN count(r) AS n")[0]["n"]==len(relations)
+        if after_load is not None:
+            return after_load(session)
         result,timings={},{}
         for name,(_,body,_,variables) in CASES.items():
             start=perf_counter()
@@ -171,7 +173,7 @@ def cypher(uri,docs,statuses,relations):
         return result,{"load_s":load_s,"query_s":timings}
 
 
-def rdf(docs,statuses,relations):
+def rdf(docs,statuses,relations,*,after_load=None):
     def node(c):return NamedNode(DOC+quote(c,safe=""))
     def quad(s,p,o):return Quad(s,p,o,DefaultGraph())
     store=Store()
@@ -185,6 +187,8 @@ def rdf(docs,statuses,relations):
     store.bulk_extend(quads())
     load_s=perf_counter()-start
     assert len(store)==2*len(docs)+len(relations)
+    if after_load is not None:
+        return after_load(store)
     result,timings={},{}
     for name,(_,_,body,variables) in CASES.items():
         q=f"PREFIX ex: <{EX}> PREFIX rel: <{REL}> SELECT DISTINCT "+" ".join("?"+v for v in variables)+" WHERE { "+body+" }"

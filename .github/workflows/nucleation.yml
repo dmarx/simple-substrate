@@ -50,8 +50,9 @@ jobs:
       - run: |
           export LURIA_ROOT="$PWD/_nucleation"
           python experiments/nucleation/probe.py --uri bolt://localhost:7687 --output results/nucleation.json
+          python experiments/nucleation/mutations.py --uri bolt://localhost:7687 --output results/nucleation-mutations.json
           git -C _nucleation diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
           name: nucleation-query-results
-          path: results/nucleation.json
+          path: results/*.json
