@@ -7,6 +7,11 @@ use salsa::Setter;
 use spareval::{InternalQuad, QueryEvaluator, QueryResults, QueryableDataset};
 use spargebra::SparqlParser;
 use std::convert::Infallible;
+use std::cell::RefCell;
+use std::collections::{BTreeSet, HashMap};
+use std::sync::Mutex;
+
+mod reverse;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::{Arc, atomic::{AtomicUsize, Ordering}};
 
@@ -39,6 +44,7 @@ trait Db: salsa::Database {
     fn epochs(&self) -> &[Epoch];
     fn executions(&self) -> &AtomicUsize;
     fn catalog(&self) -> Epoch;
+    fn observations(&self) -> &Mutex<HashMap<Inquiry,BTreeSet<usize>>>;
 }
 
 #[salsa::db]
@@ -49,6 +55,7 @@ struct Database {
     epochs: Arc<Vec<Epoch>>,
     executions: Arc<AtomicUsize>,
     catalog: Option<Epoch>,
+    observations: Arc<Mutex<HashMap<Inquiry,BTreeSet<usize>>>>,
 }
 
 #[salsa::db]
@@ -60,6 +67,7 @@ impl Db for Database {
     fn epochs(&self) -> &[Epoch] { &self.epochs }
     fn executions(&self) -> &AtomicUsize { &self.executions }
     fn catalog(&self) -> Epoch { self.catalog.unwrap() }
+    fn observations(&self) -> &Mutex<HashMap<Inquiry,BTreeSet<usize>>> { &self.observations }
 }
 
 impl Database {
@@ -72,6 +80,7 @@ impl Database {
             epochs: Arc::new(Vec::new()),
             executions: Arc::new(AtomicUsize::new(0)),
             catalog: None,
+            observations: Arc::new(Mutex::new(HashMap::new())),
         };
         db.epochs = Arc::new((0..size).map(|_| Epoch::new(&db, 0)).collect());
         db.catalog = Some(Epoch::new(&db, 0));
@@ -82,7 +91,7 @@ impl Database {
         epoch.set_generation(self).to(value.checked_add(1).unwrap());
     }
 
-    fn invalidate(&mut self, quads: impl IntoIterator<Item=Quad>) {
+    fn invalidate(&mut self, quads: impl IntoIterator<Item=Quad>) -> BTreeSet<usize> {
         let mut touched=std::collections::BTreeSet::new();
         for q in quads {
             let terms: [Term;3]=[q.subject.into(),q.predicate.into(),q.object];
@@ -100,14 +109,15 @@ impl Database {
                 }
             }
         }
-        for i in touched { self.bump(self.epochs[i]); }
+        for &i in &touched { self.bump(self.epochs[i]); }
+        touched
     }
 
-    fn mutate(&mut self,q:&Quad,insert:bool) {
+    fn mutate(&mut self,q:&Quad,insert:bool) -> BTreeSet<usize> {
         // Private sequential harness: no observations between the store
         // commit and epoch publication. No shared mutable DB exposed.
         let present=self.store.contains(q).unwrap();
-        if present==insert { return; }
+        if present==insert { return BTreeSet::new(); }
         let name=match &q.graph_name {
             GraphName::DefaultGraph=>None,
             GraphName::NamedNode(n)=>Some(NamedOrBlankNode::from(n.clone())),
@@ -117,31 +127,37 @@ impl Database {
             !self.store.contains_named_graph(n).unwrap());
         if insert { self.store.insert(q).unwrap(); }
         else { self.store.remove(q).unwrap(); }
-        self.invalidate([q.clone()]);
-        if new_graph { self.bump(self.catalog()); }
+        let mut touched=self.invalidate([q.clone()]);
+        if new_graph { self.bump(self.catalog()); touched.insert(self.epochs.len()); }
+        touched
     }
 
-    fn create_graph(&mut self,name:&NamedOrBlankNode) {
+    fn create_graph(&mut self,name:&NamedOrBlankNode) -> BTreeSet<usize> {
         if !self.store.contains_named_graph(name).unwrap() {
             self.store.insert_named_graph(name).unwrap();
             self.bump(self.catalog());
+            return BTreeSet::from([self.epochs.len()]);
         }
+        BTreeSet::new()
     }
 
-    fn drop_graph(&mut self,name:&NamedOrBlankNode) {
+    fn drop_graph(&mut self,name:&NamedOrBlankNode) -> BTreeSet<usize> {
         if self.store.contains_named_graph(name).unwrap() {
             let graph=GraphName::from(name.clone());
             let removed=self.store.quads_for_pattern(None,None,None,Some(graph.as_ref()))
                 .collect::<Result<Vec<_>,_>>().unwrap();
             self.store.remove_named_graph(name).unwrap();
-            self.invalidate(removed);
+            let mut touched=self.invalidate(removed);
             self.bump(self.catalog());
+            touched.insert(self.epochs.len());
+            return touched;
         }
+        BTreeSet::new()
     }
 
 }
 
-struct TrackedDataset<'a> { db: &'a dyn Db }
+struct TrackedDataset<'a> { db: &'a dyn Db, reads: &'a RefCell<BTreeSet<usize>> }
 
 impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
     type InternalTerm = Term;
@@ -157,7 +173,9 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
             None=>Scope::AnyNamed,
         };
         let pattern=([s.cloned(),p.cloned(),o.cloned()],scope.clone());
-        let _generation=self.db.epochs()[bucket(&pattern,self.db.epochs().len())].generation(self.db);
+        let key=bucket(&pattern,self.db.epochs().len());
+        self.reads.borrow_mut().insert(key);
+        let _generation=self.db.epochs()[key].generation(self.db);
         // Track the pattern BEFORE accessing storage, even when no match.
         let subject = match s.map(|v| NamedOrBlankNode::try_from(v.clone())) {
             Some(Ok(v)) => Some(v),
@@ -196,11 +214,13 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
         }).collect::<Vec<_>>().into_iter()
     }
     fn internal_named_graphs(&self)->impl Iterator<Item=Result<Term,Infallible>>+use<'a> {
+        self.reads.borrow_mut().insert(self.db.epochs().len());
         let _generation=self.db.catalog().generation(self.db);
         self.db.store().named_graphs().map(|g| Ok(g.unwrap().into()))
             .collect::<Vec<_>>().into_iter()
     }
     fn contains_internal_graph_name(&self,name:&Term)->Result<bool,Infallible> {
+        self.reads.borrow_mut().insert(self.db.epochs().len());
         let _generation=self.db.catalog().generation(self.db);
         Ok(NamedOrBlankNode::try_from(name.clone()).is_ok_and(|n|
             self.db.store().contains_named_graph(&n).unwrap()))
@@ -213,10 +233,13 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
 fn answer(db:&dyn Db, inquiry:Inquiry)->bool {
     db.executions().fetch_add(1,Ordering::SeqCst);
     let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
-    match QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db}).unwrap() {
+    let reads=RefCell::new(BTreeSet::new());
+    let value=match QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db,reads:&reads}).unwrap() {
         QueryResults::Boolean(b)=>b,
         _=>panic!("ASK only"),
-    }
+    };
+    db.observations().lock().unwrap().insert(inquiry,reads.into_inner());
+    value
 }
 
 // Complete result consumption. Preserve column names, unbound cells and
@@ -240,14 +263,20 @@ fn collect_rows(results:QueryResults<'_>,ordered:bool)->Rows {
 fn select(db:&dyn Db,inquiry:Inquiry)->Rows {
     db.executions().fetch_add(1,Ordering::SeqCst);
     let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
-    collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db}).unwrap(),false)
+    let reads=RefCell::new(BTreeSet::new());
+    let value=collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db,reads:&reads}).unwrap(),false);
+    db.observations().lock().unwrap().insert(inquiry,reads.into_inner());
+    value
 }
 
 #[salsa::tracked]
 fn select_ordered(db:&dyn Db,inquiry:Inquiry)->Rows {
     db.executions().fetch_add(1,Ordering::SeqCst);
     let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
-    collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db}).unwrap(),true)
+    let reads=RefCell::new(BTreeSet::new());
+    let value=collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db,reads:&reads}).unwrap(),true);
+    db.observations().lock().unwrap().insert(inquiry,reads.into_inner());
+    value
 }
 
 // A downstream computation, allowing Salsa red/green reuse to be observed.

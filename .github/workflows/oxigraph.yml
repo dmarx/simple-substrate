@@ -63,3 +63,12 @@ jobs:
       - run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml
       - name: 100K logical elements and dynamic SELECT domain
         run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml scale_dynamic_domain -- --ignored --nocapture
+  reverse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml reverse_
+      - name: Reverse-index scale experiment
+        run: cargo test --release --manifest-path rust/quad-tracking/Cargo.toml scale_reverse_index -- --ignored --nocapture
