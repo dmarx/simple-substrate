@@ -1,5 +1,5 @@
-//! Restricted single-writer feasibility probe. Default graph, deterministic
-//! ASK queries only. Existing Oxigraph query engine and storage, actual Salsa
+//! Restricted single-writer feasibility probe. Deterministic local ASK and
+//! SELECT queries on default/named graphs. Existing Oxigraph query engine and storage, actual Salsa
 //! memoization. No arbitrary-query dependency claim, no candidate transactions.
 use oxigraph::store::Store;
 use oxrdf::{GraphName, NamedNode, NamedOrBlankNode, Quad, Term};
@@ -11,12 +11,14 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::{Arc, atomic::{AtomicUsize, Ordering}};
 
 const BUCKETS: usize = 8192;
-type Pattern = [Option<Term>; 3];
+#[derive(Clone, Debug, Hash, Eq, PartialEq)]
+enum Scope { Default, Named(Term), AnyNamed }
+type Pattern = ([Option<Term>; 3], Scope);
 
-fn bucket(pattern: &Pattern) -> usize {
+fn bucket(pattern: &Pattern, size: usize) -> usize {
     let mut hash = DefaultHasher::new();
     pattern.hash(&mut hash);
-    hash.finish() as usize % BUCKETS
+    hash.finish() as usize % size
 }
 
 #[salsa::input]
@@ -36,6 +38,7 @@ trait Db: salsa::Database {
     fn store(&self) -> &Store;
     fn epochs(&self) -> &[Epoch];
     fn executions(&self) -> &AtomicUsize;
+    fn catalog(&self) -> Epoch;
 }
 
 #[salsa::db]
@@ -45,6 +48,7 @@ struct Database {
     store: Store,
     epochs: Arc<Vec<Epoch>>,
     executions: Arc<AtomicUsize>,
+    catalog: Option<Epoch>,
 }
 
 #[salsa::db]
@@ -55,43 +59,86 @@ impl Db for Database {
     fn store(&self) -> &Store { &self.store }
     fn epochs(&self) -> &[Epoch] { &self.epochs }
     fn executions(&self) -> &AtomicUsize { &self.executions }
+    fn catalog(&self) -> Epoch { self.catalog.unwrap() }
 }
 
 impl Database {
-    fn new() -> Self {
+    fn new() -> Self { Self::with_buckets(BUCKETS) }
+    fn with_buckets(size: usize) -> Self {
+        assert!(size > 0);
         let mut db = Self {
             storage: salsa::Storage::default(),
             store: Store::new().unwrap(),
             epochs: Arc::new(Vec::new()),
             executions: Arc::new(AtomicUsize::new(0)),
+            catalog: None,
         };
-        db.epochs = Arc::new((0..BUCKETS).map(|_| Epoch::new(&db, 0)).collect());
+        db.epochs = Arc::new((0..size).map(|_| Epoch::new(&db, 0)).collect());
+        db.catalog = Some(Epoch::new(&db, 0));
         db
     }
-    fn mutate(&mut self, q: &Quad, insert: bool) {
-        assert_eq!(q.graph_name, GraphName::DefaultGraph);
-        // No reads between store mutation and epoch updates; no concurrent DB
-        // clones/queries are exposed by this private test harness.
-        let present = self.store.contains(q).unwrap();
-        if present == insert { return; }
+    fn bump(&mut self, epoch: Epoch) {
+        let value=epoch.generation(self);
+        epoch.set_generation(self).to(value.checked_add(1).unwrap());
+    }
+
+    fn invalidate(&mut self, quads: impl IntoIterator<Item=Quad>) {
+        let mut touched=std::collections::BTreeSet::new();
+        for q in quads {
+            let terms: [Term;3]=[q.subject.into(),q.predicate.into(),q.object];
+            let scopes=match q.graph_name {
+                GraphName::DefaultGraph=>vec![Scope::Default],
+                GraphName::NamedNode(n)=>vec![Scope::Named(n.into()),Scope::AnyNamed],
+                GraphName::BlankNode(n)=>vec![Scope::Named(n.into()),Scope::AnyNamed],
+            };
+            for mask in 0..8 {
+                let pattern=std::array::from_fn(|i| if mask & (1<<i)!=0 {
+                    Some(terms[i].clone())
+                } else { None });
+                for scope in &scopes {
+                    touched.insert(bucket(&(pattern.clone(),scope.clone()),self.epochs.len()));
+                }
+            }
+        }
+        for i in touched { self.bump(self.epochs[i]); }
+    }
+
+    fn mutate(&mut self,q:&Quad,insert:bool) {
+        // Private sequential harness: no observations between the store
+        // commit and epoch publication. No shared mutable DB exposed.
+        let present=self.store.contains(q).unwrap();
+        if present==insert { return; }
+        let name=match &q.graph_name {
+            GraphName::DefaultGraph=>None,
+            GraphName::NamedNode(n)=>Some(NamedOrBlankNode::from(n.clone())),
+            GraphName::BlankNode(n)=>Some(NamedOrBlankNode::from(n.clone())),
+        };
+        let new_graph=insert && name.as_ref().is_some_and(|n|
+            !self.store.contains_named_graph(n).unwrap());
         if insert { self.store.insert(q).unwrap(); }
         else { self.store.remove(q).unwrap(); }
-        let terms: [Term;3] = [q.subject.clone().into(),q.predicate.clone().into(),q.object.clone()];
-        let mut touched = std::collections::BTreeSet::new();
-        // All bound/unbound patterns a changed triple could match. Hash
-        // collisions are conservative over-invalidation, never missed reads.
-        for mask in 0..8 {
-            let pattern = std::array::from_fn(|i| if mask & (1<<i) != 0 {
-                Some(terms[i].clone())
-            } else { None });
-            touched.insert(bucket(&pattern));
-        }
-        for i in touched {
-            let epoch = self.epochs[i];
-            let value = epoch.generation(self);
-            epoch.set_generation(self).to(value+1);
+        self.invalidate([q.clone()]);
+        if new_graph { self.bump(self.catalog()); }
+    }
+
+    fn create_graph(&mut self,name:&NamedOrBlankNode) {
+        if !self.store.contains_named_graph(name).unwrap() {
+            self.store.insert_named_graph(name).unwrap();
+            self.bump(self.catalog());
         }
     }
+
+    fn drop_graph(&mut self,name:&NamedOrBlankNode) {
+        if self.store.contains_named_graph(name).unwrap() {
+            let graph=GraphName::from(name.clone());
+            let removed=self.store.quads_for_pattern(None,None,None,Some(graph.as_ref()))
+                .collect::<Result<Vec<_>,_>>().unwrap();
+            self.store.remove_named_graph(name).unwrap();
+            self.invalidate(removed);
+            self.bump(self.catalog());
+        }
+    }
+
 }
 
 struct TrackedDataset<'a> { db: &'a dyn Db }
@@ -104,12 +151,13 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
         &self, s: Option<&Term>, p: Option<&Term>, o: Option<&Term>,
         graph: Option<Option<&Term>>,
     ) -> impl Iterator<Item=Result<InternalQuad<Term>,Infallible>> + use<'a> {
-        // Named graphs are outside this experiment and cannot be inserted.
-        if graph != Some(None) {
-            return Vec::new().into_iter();
-        }
-        let pattern = [s.cloned(),p.cloned(),o.cloned()];
-        let _generation = self.db.epochs()[bucket(&pattern)].generation(self.db);
+        let scope=match graph {
+            Some(None)=>Scope::Default,
+            Some(Some(g))=>Scope::Named(g.clone()),
+            None=>Scope::AnyNamed,
+        };
+        let pattern=([s.cloned(),p.cloned(),o.cloned()],scope.clone());
+        let _generation=self.db.epochs()[bucket(&pattern,self.db.epochs().len())].generation(self.db);
         // Track the pattern BEFORE accessing storage, even when no match.
         let subject = match s.map(|v| NamedOrBlankNode::try_from(v.clone())) {
             Some(Ok(v)) => Some(v),
@@ -121,20 +169,41 @@ impl<'a> QueryableDataset<'a> for TrackedDataset<'a> {
             Some(Err(_)) => return Vec::new().into_iter(),
             None => None,
         };
+        let graph_name=match &scope {
+            Scope::Default=>Some(GraphName::DefaultGraph),
+            Scope::AnyNamed=>None,
+            Scope::Named(term)=>match NamedOrBlankNode::try_from(term.clone()) {
+                Ok(n)=>Some(GraphName::from(n)),
+                Err(_)=>return Vec::new().into_iter(),
+            },
+        };
         // Eagerly collect each pattern for this small probe. A production
         // adapter needs streaming/error propagation and pinned snapshots.
         self.db.store().quads_for_pattern(
             subject.as_ref().map(|s| s.as_ref()),
             predicate.as_ref().map(|p| p.as_ref()),
             o.map(|o| o.as_ref()),
-            Some(GraphName::DefaultGraph.as_ref()),
-        ).map(|q| {
-            let q = q.unwrap();
+            graph_name.as_ref().map(|g| g.as_ref()),
+        ).map(|q| q.unwrap()).filter(|q| scope != Scope::AnyNamed || q.graph_name != GraphName::DefaultGraph).map(|q| {
             Ok(InternalQuad {
                 subject:q.subject.into(),predicate:q.predicate.into(),
-                object:q.object,graph_name:None,
+                object:q.object,graph_name:match q.graph_name {
+                    GraphName::DefaultGraph=>None,
+                    GraphName::NamedNode(n)=>Some(n.into()),
+                    GraphName::BlankNode(n)=>Some(n.into()),
+                },
             })
         }).collect::<Vec<_>>().into_iter()
+    }
+    fn internal_named_graphs(&self)->impl Iterator<Item=Result<Term,Infallible>>+use<'a> {
+        let _generation=self.db.catalog().generation(self.db);
+        self.db.store().named_graphs().map(|g| Ok(g.unwrap().into()))
+            .collect::<Vec<_>>().into_iter()
+    }
+    fn contains_internal_graph_name(&self,name:&Term)->Result<bool,Infallible> {
+        let _generation=self.db.catalog().generation(self.db);
+        Ok(NamedOrBlankNode::try_from(name.clone()).is_ok_and(|n|
+            self.db.store().contains_named_graph(&n).unwrap()))
     }
     fn internalize_term(&self, term:Term)->Result<Term,Infallible> { Ok(term) }
     fn externalize_term(&self, term:Term)->Result<Term,Infallible> { Ok(term) }
@@ -148,6 +217,37 @@ fn answer(db:&dyn Db, inquiry:Inquiry)->bool {
         QueryResults::Boolean(b)=>b,
         _=>panic!("ASK only"),
     }
+}
+
+// Complete result consumption. Preserve column names, unbound cells and
+// multiplicities. Normalize ONLY unordered bags, not ordered sequences.
+// Terms are serialized with Oxigraph's RDF term Display (including datatype,
+// language and blank-node identity) for this bounded in-process comparison.
+type Rows=(Vec<String>,Vec<Vec<Option<String>>>);
+
+fn collect_rows(results:QueryResults<'_>,ordered:bool)->Rows {
+    let QueryResults::Solutions(solutions)=results else { panic!("SELECT only"); };
+    let vars=solutions.variables().iter().map(|v|v.as_str().to_owned()).collect::<Vec<_>>();
+    let mut rows=solutions.map(|row| {
+        let row=row.unwrap();
+        vars.iter().map(|v|row.get(v.as_str()).map(ToString::to_string)).collect::<Vec<_>>()
+    }).collect::<Vec<_>>();
+    if !ordered { rows.sort(); }
+    (vars,rows)
+}
+
+#[salsa::tracked]
+fn select(db:&dyn Db,inquiry:Inquiry)->Rows {
+    db.executions().fetch_add(1,Ordering::SeqCst);
+    let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
+    collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db}).unwrap(),false)
+}
+
+#[salsa::tracked]
+fn select_ordered(db:&dyn Db,inquiry:Inquiry)->Rows {
+    db.executions().fetch_add(1,Ordering::SeqCst);
+    let query=SparqlParser::new().parse_query(inquiry.text(db)).unwrap();
+    collect_rows(QueryEvaluator::new().prepare(&query).execute(TrackedDataset{db}).unwrap(),true)
 }
 
 // A downstream computation, allowing Salsa red/green reuse to be observed.
@@ -184,6 +284,70 @@ mod tests {
     fn check(db:&Database,q:Inquiry,expected:bool) {
         assert_eq!(answer(db,q),expected);
         assert_eq!(fresh(db,q),expected);
+    }
+
+    fn query(db:&Database,text:&str)->Inquiry {
+        Inquiry::new(db,format!("PREFIX ex: <https://example.invalid/> {text}"))
+    }
+
+    fn check_select(db:&Database,q:Inquiry,ordered:bool) {
+        #[allow(deprecated)]
+        let expected=collect_rows(db.store.query(q.text(db).as_str()).unwrap(),ordered);
+        assert_eq!(if ordered {select_ordered(db,q)} else {select(db,q)},&expected);
+    }
+
+    #[test]
+    fn named_graph_catalog_and_scope() {
+        let mut db=Database::new();
+        let catalog=query(&db,"SELECT ?g WHERE { GRAPH ?g {} }");
+        let named=query(&db,"SELECT ?g ?s WHERE { GRAPH ?g { ?s ex:p ex:o } }");
+        let default=ask(&db,"ex:a ex:p ex:o");
+        let missing=ask(&db,"GRAPH ex:g { ex:a ex:p ex:o }");
+        let empty=ask(&db,"GRAPH ex:g {}");
+        let g=NamedOrBlankNode::from(node("g"));
+        let h=NamedOrBlankNode::from(node("h"));
+        let q=Quad::new(node("a"),node("p"),node("o"),node("g"));
+        check_select(&db,catalog,false); check_select(&db,named,false);
+        check(&db,empty,false); check(&db,missing,false); check(&db,default,false);
+        db.create_graph(&g);
+        check_select(&db,catalog,false); assert_eq!(select(&db,catalog).1.len(),1);
+        check(&db,empty,true); check(&db,missing,false);
+        db.mutate(&q,true);
+        check_select(&db,named,false); assert_eq!(select(&db,named).1.len(),1);
+        check(&db,missing,true); check(&db,default,false);
+        db.mutate(&edge("a","p","o"),true);
+        check(&db,default,true); check_select(&db,named,false);
+        db.mutate(&q,false);
+        check(&db,empty,true); check(&db,missing,false);
+        check_select(&db,named,false); assert!(select(&db,named).1.is_empty());
+        db.create_graph(&h); db.mutate(&q,true);
+        db.drop_graph(&g);
+        check_select(&db,catalog,false); assert_eq!(select(&db,catalog).1.len(),1);
+        check_select(&db,named,false); check(&db,empty,false);
+        check(&db,missing,false); check(&db,default,true);
+    }
+
+    #[test]
+    fn complete_select_bag_order_optional_and_aggregation() {
+        let mut db=Database::new();
+        let bag=query(&db,"SELECT ?s WHERE { ?s ex:p ?o }");
+        let optional=query(&db,"SELECT ?s ?v WHERE { ?s ex:p ?o OPTIONAL { ?s ex:label ?v } }");
+        let ordered=query(&db,"SELECT ?s ?o WHERE { ?s ex:p ?o } ORDER BY ?s ?o");
+        let counts=query(&db,"SELECT ?s (COUNT(?o) AS ?n) WHERE { ?s ex:p ?o } GROUP BY ?s");
+        for (q,insert) in [
+            (edge("a","p","z"),true),(edge("a","p","b"),true),
+            (edge("b","p","a"),true),(edge("a","label","v"),true),
+            (edge("a","p","z"),false),(edge("a","label","v"),false),
+        ] {
+            db.mutate(&q,insert);
+            for q in [bag,optional,counts] {check_select(&db,q,false);}
+            check_select(&db,ordered,true);
+        }
+        assert_eq!(select(&db,bag).1.len(),2);
+        assert!(select(&db,optional).1.iter().all(|r|r[1].is_none()));
+        db.mutate(&edge("a","p","z"),true);
+        check_select(&db,bag,false);
+        assert_eq!(select(&db,bag).1.iter().filter(|r|r[0]==Some(node("a").to_string())).count(),2);
     }
 
     #[test]
