@@ -64,3 +64,11 @@ also applies to nested shape calls. Use explicit shape + focus selection,
 with target membership checked separately, and retain the nonconforming
 evidence fixture as a regression control. This correction is not a
 general automatic focus-selection strategy.
+
+The explicit shape + focus attempt also failed in run 49383985775.
+The next correction uses standard sh:targetNode declarations in a fresh
+copy of the shape graph, replacing only the top-level targetClass with
+the independently verified affected active claims. Nested shapes are
+evaluated normally without the focus filter. This is a bounded equivalent
+retargeting of this single shape, not a general SHACL incremental API.
+Both earlier failures remain part of the experiment history.

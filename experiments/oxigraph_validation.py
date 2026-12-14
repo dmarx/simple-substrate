@@ -12,7 +12,7 @@ from time import perf_counter
 
 from pyoxigraph import Store, NamedNode, Literal, Quad, DefaultGraph
 from pyshacl import validate
-from rdflib import Graph, RDF
+from rdflib import Graph, RDF, URIRef
 from rdflib.namespace import SH
 
 EX = "https://example.invalid/substrate/"
@@ -79,19 +79,19 @@ def shacl(store,subjects=None):
         return frozenset()
     shapes=Graph().parse(SHAPE,format="turtle")
     # Use direct Oxigraph backing; no whole graph RDFLib conversion.
-    opts={}
     if subjects is not None:
-        # pySHACL 0.40.2's focus-only filter also reaches nested shape
-        # validation (see shape.py and validator.py). It can skip evidence
-        # nodes, incorrectly treating them as conforming. Explicit shape +
-        # focus selection disables that filter, but bypasses targeting:
-        # establish actual target membership first.
+        # Restrict ONLY top-level targets, not nested evidence evaluation.
+        # Both focus-only and explicit shape + focus failed the counterexample.
+        # The fixture has exactly one target class and no entailment.
+        root=URIRef(EX+"ActiveClaimShape")
         targets=sorted(s for s in subjects
                        if quad(NamedNode(s),TYPE,ACTIVE_CLAIM) in store)
         if not targets:
             return frozenset()
-        opts={"focus_nodes":targets,"use_shapes":[EX+"ActiveClaimShape"]}
-    conforms,report,_=validate(store,shacl_graph=shapes,inference="none",**opts)
+        shapes.remove((root,SH.targetClass,None))
+        for target in targets:
+            shapes.add((root,SH.targetNode,URIRef(target)))
+    conforms,report,_=validate(store,shacl_graph=shapes,inference="none")
     if not isinstance(report,Graph):
         raise AssertionError(str(report))
     findings=set()
