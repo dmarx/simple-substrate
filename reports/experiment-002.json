@@ -1,0 +1,214 @@
+{
+  "source_run": 49392088571,
+  "source_commit": "b94f53e28523507083a82c74f8af8a68645d4672",
+  "cases": {
+    "answered_but_open": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "answered_but_open_reading": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "argued_for": {
+      "matches": 358,
+      "sha256": "38570289059180373eb7a8f265a8526cf44c21afd97f28847601cba2c0e72e24",
+      "witness_arity": 2
+    },
+    "argued_for_undercut": {
+      "matches": 41,
+      "sha256": "b305a049ab4f6f1e68862a320b334b494a624a5a94662748bf35efa87cc43fc5",
+      "witness_arity": 3
+    },
+    "argued_from": {
+      "matches": 109,
+      "sha256": "9f36f6dc4e8efe6f5648ccf319a612142b0d78ef99a870ff3c575f3ff0747711",
+      "witness_arity": 3
+    },
+    "current_account_on_superseded_account": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "current_account_on_superseded_claim": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "inverted_ground": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "inverted_premise": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "read_but_unfetched": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "read_but_unreached": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "read_but_unreviewed": {
+      "matches": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "witness_arity": 2
+    },
+    "supersedes_claim": {
+      "matches": 33,
+      "sha256": "65fba1e70333b80d96c4d3de08067b29022424a79155fc0726109c09ab474db7",
+      "witness_arity": 2
+    }
+  },
+  "cypher": {
+    "load_s": 5.9853488819999825,
+    "query_s": {
+      "answered_but_open": 0.10730091799999286,
+      "answered_but_open_reading": 0.09363568700001679,
+      "argued_for": 0.21115372899998874,
+      "argued_for_undercut": 0.21974405900002125,
+      "argued_from": 0.2047058899999854,
+      "current_account_on_superseded_account": 0.10861740000001419,
+      "current_account_on_superseded_claim": 0.22907212700002333,
+      "inverted_ground": 0.10380778399999713,
+      "inverted_premise": 0.13665318299999285,
+      "read_but_unfetched": 0.09094351300001335,
+      "read_but_unreached": 0.0941178040000068,
+      "read_but_unreviewed": 0.02149353000001497,
+      "supersedes_claim": 0.11209633699999699
+    }
+  },
+  "inventory": {
+    "all_selected_source_facts": 377184,
+    "degree": {
+      "isolated": 1474,
+      "max": 268,
+      "median": 3,
+      "p95": 23
+    },
+    "distinct_raw_edge_facts": 26326,
+    "documents": 14096,
+    "field_value_facts": 252378,
+    "logical_elements": 59485,
+    "projection_sha256": "7b6137d80521c5c5211ae5ec2d7aa95cd7e8150ed728d0659005b80ec71cc9f7:b08299f3b99a2e9930ba453bbb8c5207e8e8e22a94b4d5102ea43632331dcc5e",
+    "reference_value_facts": 26327,
+    "relations": {
+      "advanced_by": 1475,
+      "advances": 1475,
+      "answered_by": 222,
+      "answers": 222,
+      "argued_by": 360,
+      "bearing": 3283,
+      "bears_on": 3283,
+      "between": 66,
+      "bounded_by": 112,
+      "bounds": 112,
+      "compared_against": 80,
+      "complements": 3672,
+      "concludes": 360,
+      "corrected_by": 24,
+      "corrects": 24,
+      "corroborated_by": 826,
+      "corroborates": 826,
+      "countered_by": 3,
+      "counterexample_to": 3,
+      "denied_by": 2,
+      "denies": 2,
+      "distinguished_by": 66,
+      "drawn_on_by": 540,
+      "draws_on": 540,
+      "extended_by": 518,
+      "extends": 518,
+      "grounds": 2254,
+      "illustrated_by": 554,
+      "illustrates": 554,
+      "integrated_by": 3308,
+      "integrates": 3308,
+      "objected_by": 241,
+      "objects_to": 241,
+      "operationalized_in": 85,
+      "operationalizes": 85,
+      "paper": 2581,
+      "presupposed_by": 72,
+      "presupposes": 72,
+      "prompted": 17,
+      "prompted_by": 17,
+      "refined_by": 259,
+      "refines": 259,
+      "reported_in": 194,
+      "reports": 194,
+      "rests_on": 1926,
+      "reviewed_by": 151,
+      "reviews": 151,
+      "rivals": 186,
+      "source": 3186,
+      "substituted_by": 2,
+      "substitutes_for": 2,
+      "summarized_by": 4,
+      "summarizes": 4,
+      "superseded_by": 148,
+      "supersedes": 148,
+      "supports": 4180,
+      "undercut_by": 34,
+      "undercuts": 34,
+      "used_by": 1022,
+      "uses": 1022,
+      "variant_of": 136,
+      "variants": 136,
+      "witnessed_by": 4,
+      "witnesses": 4
+    },
+    "schemes": {
+      "ADR": 196,
+      "ARG": 339,
+      "CASE": 501,
+      "CLAIM": 2003,
+      "DISTINCTION": 27,
+      "DP": 7,
+      "EXEC": 24,
+      "LEAD": 502,
+      "LIT": 4191,
+      "NOTE": 2581,
+      "POSTMORTEM": 4,
+      "QUESTION": 627,
+      "RETRO": 19,
+      "SYNTHESIS": 135,
+      "TERM": 262,
+      "THEORY": 2678
+    },
+    "semantic_held_edges": 45389
+  },
+  "mismatches": 0,
+  "scope": "pinned semantic held projection; source clingo oracle; thirteen set-valued fixed path patterns; not lossless import or closure parity",
+  "source": {
+    "source_facts_s": 9.409630076,
+    "source_logic_s": 3.1770622939999953
+  },
+  "sparql": {
+    "load_s": 0.657941889,
+    "quads": 73581,
+    "query_s": {
+      "answered_but_open": 0.0020863199999894277,
+      "answered_but_open_reading": 0.0013764979999848492,
+      "argued_for": 0.005918715999996493,
+      "argued_for_undercut": 0.004320742999993854,
+      "argued_from": 0.005916743000000224,
+      "current_account_on_superseded_account": 0.0006009870000127648,
+      "current_account_on_superseded_claim": 0.001130536999994547,
+      "inverted_ground": 0.004368004000014025,
+      "inverted_premise": 0.0051069299999824125,
+      "read_but_unfetched": 0.008011475000017754,
+      "read_but_unreached": 0.008318489000004092,
+      "read_but_unreviewed": 0.007504329999989068,
+      "supersedes_claim": 0.0027878190000194536
+    }
+  }
+}
