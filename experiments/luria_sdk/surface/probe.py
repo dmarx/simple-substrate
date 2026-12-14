@@ -16,14 +16,8 @@ ACTOR="Synthetic pilot"
 
 def profile(name,catalog,strict=False):
     cfg=CONFIGS[name]
-    # Example parameterized role brief over a project-specific selection.
-    query=PREFIX+"SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; sf:title ?title . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?title ?ref"
-    p={"format":1,"catalog":catalog,"actions":cfg["actions"],
-       "views":{"brief":{"parameters":{"scheme":[cfg["view_scheme"]],"role":["reader","writer"]},
-                        "query":query,"template":"brief"}},
-       "templates":{"brief":"{% include 'standing' %}\n{% for e in entries %}{{ e.text }}\n{% endfor %}",
-                    "standing":"Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Read only.{% else %}File contributions for review.{% endif %}"},
-       "checks":[]}
+    p={"format":1,"catalog":catalog,"actions":deepcopy(cfg["actions"]),
+       "views":deepcopy(cfg["views"]),"templates":deepcopy(cfg["templates"]),"checks":[]}
     if strict:
         p["checks"]=[{"query":PREFIX+"SELECT ?title WHERE { ?a sf:scheme ?s ; sf:title ?title . ?b sf:scheme ?s ; sf:title ?title . FILTER(?a != ?b) }","expect":"empty"}]
     return p
@@ -82,7 +76,7 @@ def run(name,root,native):
     with TemporaryDirectory() as tmp,Store(Path(tmp)/"db") as db:
         install(db,p,actor=ACTOR)
         made=author(db,name,cat)
-        params={"scheme":CONFIGS[name]["view_scheme"],"role":"reader"}
+        params={k:choices[0] for k,choices in p["views"]["brief"]["parameters"].items()}
         with db.read() as r:
             surface=discover(r);base=preview(r,"brief",params)
             other=preview(r,"brief",{**params,"role":"writer"})
