@@ -52,11 +52,11 @@ if caught. A successful exit publishes graph and material differences plus
 generation in one atomic SPARQL Update. No-op scopes do not increment
 generation. Ambiguous commit acknowledgement disables access until reopening.
 No independent material commit. Public native SPARQL consumes committed
-results within a read scope; candidate SPARQL is not available. No reentrant
+results within a read scope; interactive candidate SPARQL is not available. Final-state checked queries require the experimental native binding. No reentrant
 scopes, external writers, authorization or query sandbox; trusted queries
 and direct internal RDF are assumed. Large transactions buffer updates;
 no proven crash durability, million-element performance, or concurrent
-multi-process writing. Candidate querying, deletion policy, portable exchange
+multi-process writing. Interactive candidate querying, deletion policy, portable exchange
 and representative workload tests are later gates. Consider extraction of
 a standalone material library only if real consumers justify it.
 
@@ -98,3 +98,37 @@ lexical spellings of typed values. This adds a native query for a set
 containing typed application literals; benchmark this cost before choosing
 a bulk-ingestion path. Find committed UUIDs via `find_commit(id)`, bounded
 by the selected generation.
+
+## Optional native checked updates
+
+The released PyOxigraph 0.5.14 binding has no candidate-transaction query
+interface. The experimental fork exposes Store.checked_update. The host
+does not emulate it or fall back to committed-state validation. A call
+to tx.check on a binding without the capability raises CapabilityUnavailable
+and poisons the staged transaction. Ordinary unchecked transactions remain
+available with the stock wheel.
+
+tx.check(query, expect=None) registers a final-state SPARQL query at scope
+exit, not an interactive query. Expectations: None (observe only),
+empty/nonempty (SELECT or graph result), true/false (ASK). All registered
+queries see the same final candidate, including provisional commit/delta
+graphs and generation; every query is consumed, even when an earlier
+expectation fails. The native binding applies the exact update, executes
+queries and commits only if every expectation succeeds. A veto raises
+Rejected with detached candidate results and leaves current graph,
+material and history unchanged. Observation-only checks can commit an
+invalid knowledge state. A checked no-op evaluates existing state without
+advancing generation. tx.accepted is None until acknowledgement, True
+on success, False on veto; tx.results holds detached ordered results.
+SELECT results retain variables, row order, duplicate rows and unbound
+values; ASK returns bool, graph queries return triples. Results on veto
+are counterexamples, not committed observations. No Python callback
+or query iterator crosses the native transaction boundary.
+
+As with normal commit, any exception from the native publish call may
+be an ambiguous acknowledgement; fail-stop until reopening. A declared
+veto is distinct and does not poison the store. No new runtime package
+or storage-format migration; experimental binding build/installation is
+a separate gate. Query text is trusted; no resource limits, interactive
+candidate queries, automatic invalidation, SHACL compiler or semantic
+enforcement policy. Do not use stock wheels as if checks had run.

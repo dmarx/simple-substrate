@@ -62,3 +62,24 @@ Commit descriptors and exact net domain changes are retained atomically
 in the same Oxigraph database. Historical structured reads are supported;
 historical arbitrary SPARQL is not. Current-state SPARQL still uses the
 default graph unless an explicit alternative dataset is requested.
+
+## Experimental checked transactions
+
+With the patched PyOxigraph binding (see
+[Oxigraph fork](https://github.com/dmarx/oxigraph/pull/1)):
+
+```python
+from simple_substrate import Rejected
+
+try:
+    with store.transaction() as tx:
+        tx.set_values(claim, "urn:example:title", ["Updated"])
+        tx.check("ASK { ?s <urn:example:title> \"Updated\" }", expect="true")
+except Rejected as error:
+    print(error.results)  # actual rejected candidate results
+```
+
+Checks run on the final native candidate; no commit on veto.
+Without the patched binding, registering a check raises
+CapabilityUnavailable, rather than silently skipping it.
+Ordinary transactions work on the released wheel.
