@@ -200,6 +200,17 @@ class Reader:
         return Commit(number,UUID(pairs[term("id")].value),optional("actor"),optional("message"),
                       int(pairs[term("additions")].value),int(pairs[term("removals")].value))
 
+    def find_commit(self,id):
+        """Find a committed UUID within this read scope, or return None."""
+        self._check()
+        nodes={q.subject for q in self._host._db.quads_for_pattern(
+            None,term("id"),Literal(str(uid(id))),HISTORY)}
+        if not nodes:return None
+        if len(nodes)!=1:raise SubstrateError("duplicate commit identity")
+        node=next(iter(nodes))
+        number=int(node.value.removeprefix(NS+"commit/"))
+        return self.commit(number) if number<=self.generation else None
+
     def changes(self,number):
         """Exact committed domain triples, excluding store metadata and history."""
         commit=self.commit(number)
@@ -436,6 +447,17 @@ class Transaction(Reader):
         self.entity(id)
         predicate=property_iri(predicate)
         values={rdf_value(v) for v in values}
+        # Oxigraph uses encoded value forms for several XSD datatypes.
+        # Round-trip typed literals through the native dataset evaluator
+        # before comparing staged and persisted RDF terms. This is a read
+        # of constants, not a second store or candidate graph query.
+        typed={v for v in values if isinstance(v,Literal) and
+               v.datatype.value not in ("http://www.w3.org/2001/XMLSchema#string",
+                                        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString")}
+        if typed:
+            rows=self._host._db.query("SELECT DISTINCT ?v WHERE { VALUES ?v { "+
+                                      " ".join(sorted(map(str,typed)))+" } }")
+            values=(values-typed)|{row["v"] for row in rows}
         self._set(entity_iri(id),predicate,values)
 
     def attach(self,owner,role,target,*,id=None):

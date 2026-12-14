@@ -90,3 +90,11 @@ GRAPH or union-dataset options can see the retained historical statements.
 These are not current assertions or automatically a historical snapshot.
 Commit and changes reads are bounded by the read scope's generation.
 No migration from prior unmerged drafts.
+
+Typed application literals are normalized through Oxigraph's native
+constant-query evaluation before delta comparison (e.g. integer 01 and
+1, boolean 1 and true). History describes stored RDF terms, not original
+lexical spellings of typed values. This adds a native query for a set
+containing typed application literals; benchmark this cost before choosing
+a bulk-ingestion path. Find committed UUIDs via `find_commit(id)`, bounded
+by the selected generation.

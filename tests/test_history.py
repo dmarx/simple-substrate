@@ -30,6 +30,8 @@ class HistoryTests(unittest.TestCase):
                 self.assertEqual(delta.added,one-before)
                 self.assertEqual(delta.removed,before-one)
                 self.assertEqual(r.commit(1).id,id)
+                self.assertEqual(r.find_commit(id),r.commit(1))
+                self.assertIsNone(r.find_commit(uuid4()))
                 self.assertEqual(r.commit(1).actor,"Alice")
                 self.assertEqual(r.commit(1).message,"introduce")
             with db.transaction(expected_generation=1) as t:
@@ -103,6 +105,29 @@ class HistoryTests(unittest.TestCase):
                     self.assertTrue(r.query(f"ASK {{ GRAPH <{NS}delta/1/add> {{ {entity_iri(a)} <{P}> ?v }} }}"))
                 with db.read(at=1) as r:self.assertEqual(r.values(a,P),frozenset([Literal("a")]))
 
+    def test_typed_literal_normalization_and_exact_noop(self):
+        xsd="http://www.w3.org/2001/XMLSchema#"
+        integer=NamedNode(xsd+"integer")
+        boolean=NamedNode(xsd+"boolean")
+        with Store() as db:
+            with db.transaction() as t:
+                a=t.create()
+                t.set_values(a,P,[Literal("01",datatype=integer),Literal(1),
+                                  Literal("1",datatype=boolean),Literal(True)])
+                self.assertEqual(t.values(a,P),frozenset([Literal(1),Literal(True)]))
+            with db.read() as r:
+                first=snapshot(r)
+                self.assertEqual(r.changes(1).added,first)
+                self.assertEqual(r.values(a,P),frozenset([Literal(1),Literal(True)]))
+            with db.transaction() as t:
+                t.set_values(a,P,[Literal("+1",datatype=integer),Literal("true",datatype=boolean)])
+            with db.read() as r:
+                self.assertEqual(r.generation,1)
+                self.assertEqual(snapshot(r),first)
+            with db.transaction() as t:t.set_values(a,P,[])
+            with db.read() as r:self.assertEqual(r.changes(2).removed,first-snapshot(r))
+            with db.read(at=1) as r:self.assertEqual(r.values(a,P),frozenset([Literal(1),Literal(True)]))
+
     def test_ack_failure_history_atomic(self):
         class LostAck:
             def __init__(self,db):self.db=db
@@ -121,7 +146,7 @@ class HistoryTests(unittest.TestCase):
                         ref=t.attach(a,R,f)
             with Store(path) as db, db.read() as r:
                 self.assertEqual(r.generation,1)
-                self.assertEqual(r.commit(1).id,cid)
+                self.assertEqual(r.find_commit(cid),r.commit(1))
                 self.assertEqual(r.material(ref).text,"hello")
                 self.assertEqual(r.changes(1).added,snapshot(r))
 
