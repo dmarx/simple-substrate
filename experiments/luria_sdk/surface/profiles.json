@@ -1,0 +1,104 @@
+{
+  "luria": {
+    "actions": {
+      "file-decision": {
+        "label": "File decision",
+        "operation": "create",
+        "scheme": "ADR",
+        "inputs": [
+          "tags"
+        ],
+        "required": [
+          "tags"
+        ],
+        "fixed": {
+          "status": "Active"
+        }
+      },
+      "file-principle": {
+        "label": "File principle",
+        "operation": "create",
+        "scheme": "DP",
+        "inputs": [
+          "tags"
+        ],
+        "required": [
+          "tags"
+        ],
+        "fixed": {
+          "status": "Active"
+        }
+      }
+    },
+    "view_scheme": "ADR"
+  },
+  "anthology": {
+    "actions": {
+      "register-work": {
+        "label": "Register work",
+        "operation": "create",
+        "scheme": "LIT",
+        "inputs": [
+          "published",
+          "tags"
+        ],
+        "required": [
+          "published",
+          "tags"
+        ],
+        "fixed": {
+          "status": "Active"
+        }
+      },
+      "recommend-practice": {
+        "label": "Recommend practice",
+        "operation": "create",
+        "scheme": "SOTA",
+        "inputs": [
+          "source",
+          "tags",
+          "consensus"
+        ],
+        "required": [
+          "source",
+          "tags",
+          "consensus"
+        ],
+        "fixed": {
+          "status": "Active"
+        }
+      }
+    },
+    "view_scheme": "SOTA"
+  },
+  "nucleation": {
+    "actions": {
+      "file-claim": {
+        "label": "File claim",
+        "operation": "create",
+        "scheme": "CLAIM",
+        "inputs": [
+          "role",
+          "warrant",
+          "tags",
+          "defeated_if"
+        ],
+        "required": [
+          "role",
+          "warrant",
+          "tags"
+        ],
+        "fixed": {
+          "status": "Active"
+        }
+      },
+      "record-reliance": {
+        "label": "Record necessary premise",
+        "operation": "link",
+        "scheme": "CLAIM",
+        "field": "rests_on"
+      }
+    },
+    "view_scheme": "CLAIM"
+  }
+}

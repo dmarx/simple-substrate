@@ -1,0 +1,72 @@
+name: Configurable collaboration surface
+on:
+  pull_request:
+    paths:
+      - experiments/luria_sdk/surface/**
+      - .github/workflows/configurable-surface.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        binding: [stock, patched]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/luria
+          ref: 6a9d836918445dae08bdeeaad90b2daa9b8c6bb8
+          path: _luria
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 09e09f9ec8296e8e714388e2cd042505d6a5990a
+          path: _nucleation
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/anthology-of-the-sota
+          ref: ec878ed7440fb38b1531f49c792b44f284bf6502
+          path: _anthology
+          persist-credentials: false
+      - run: pip install -e . ./_luria
+      - uses: actions/checkout@v4
+        if: matrix.binding == 'patched'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.binding == 'patched'
+      - name: Build pinned binding
+        if: matrix.binding == 'patched'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out wheels --locked --features abi3
+          pip install --force-reinstall wheels/*.whl
+      - name: Verify project-configured surfaces
+        env:
+          BINDING: ${{ matrix.binding }}
+        run: |
+          extra=""
+          if [ "$BINDING" = patched ]; then extra="--native"; fi
+          python experiments/luria_sdk/surface/probe.py --luria _luria --anthology _anthology --nucleation _nucleation --output results/surface.json $extra
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: surface-${{ matrix.binding }}
+          path: results/
