@@ -25,6 +25,7 @@ def profile(name,catalog,strict=False):
 
 def term(catalog,scheme,name,preferred=None):
     spec=catalog["schemes"][scheme]["fields"][name]
+    if spec["kind"]=="text":return preferred or "synthetic-pilot"
     terms=spec["terms"]
     if preferred in terms:return preferred
     if not terms:raise AssertionError("missing vocabulary: "+name)
