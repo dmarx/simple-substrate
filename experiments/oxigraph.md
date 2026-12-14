@@ -72,3 +72,17 @@ the independently verified affected active claims. Nested shapes are
 evaluated normally without the focus filter. This is a bounded equivalent
 retargeting of this single shape, not a general SHACL incremental API.
 Both earlier failures remain part of the experiment history.
+
+## Separate full-SHACL budget (follow-up)
+
+The original 100K run (49384184737) had not returned a scale result when
+the next experiment began, although its small fixtures passed. Do not
+infer a successful full validation or any particular latency. The
+follow-up CI independently measures disk-backed local/full SPARQL and
+retargeted SHACL, with per-edit logs, and runs one full SHACL nonempty
+checkpoint in a separate invocation with a 180-second wall budget
+(including setup). The original three-checkpoint mode remains available
+and is exercised by small semantic tests. A budget timeout is explicitly
+recorded as a timeout, not a successful validation. The retargeted
+large workload checks against full SPARQL every edit, not full SHACL.
+No general performance or validation claim follows from the budget.

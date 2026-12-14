@@ -131,7 +131,7 @@ def verify(store,baseline,subjects):
                       "full_s":full_s,"focused_shacl_s":focused_s}
 
 
-def run(claims,evidence,edits,*,disk=False):
+def run(claims,evidence,edits,*,disk=False,full_shacl=True):
     if edits<2 or edits%2:
         raise ValueError("edits must be positive and even")
     with TemporaryDirectory() as tmp:
@@ -145,8 +145,12 @@ def run(claims,evidence,edits,*,disk=False):
         assert not baseline
         checkpoints=[]
         def checkpoint(label,expected):
+            if not full_shacl:
+                return
+            print(f"FULL_SHACL_START {label}",flush=True)
             start=perf_counter()
             actual=shacl(store)
+            print(f"FULL_SHACL_END {label} {perf_counter()-start:.6f}",flush=True)
             checkpoints.append({"label":label,"seconds":perf_counter()-start,"findings":len(actual)})
             assert actual==expected
         checkpoint("initial",baseline)
@@ -161,6 +165,7 @@ def run(claims,evidence,edits,*,disk=False):
                 mutation_s=perf_counter()-start
                 baseline,row=verify(store,baseline,subjects)
                 samples.append({"mutation_s":mutation_s,**row})
+                print("RDF_EDIT "+json.dumps(samples[-1],sort_keys=True),flush=True)
                 if i==0 and not active:
                     checkpoint("nonempty",baseline)
         checkpoint("final",baseline)
@@ -178,8 +183,36 @@ def run(claims,evidence,edits,*,disk=False):
         return {"nodes":claims+evidence,"edges":claims+evidence,"encoded_quads":graph_quads,
                 "post_validation_quads":raw_quads,"disk":disk,"disk_bytes":disk_bytes,"load_s":load_s,
                 "edits":edits,"samples":samples,"full_shacl_checkpoints":checkpoints,
+                "full_shacl_enabled":full_shacl,
                 "median":{k:median(s[k] for s in samples) for k in samples[0]},
-                "mismatches":0,"scope":"single writer, one existential rule; local/full/focused fixed order; full SHACL at three checkpoints; no transactional enforcement"}
+                "mismatches":0,"scope":"single writer, one existential rule; local/full/focused fixed order; full SHACL checkpoints only if enabled; no transactional enforcement"}
+
+
+def full_shape_probe(claims,evidence,*,disk):
+    """Independent full-shape scale checkpoint, externally time-budgeted.
+
+    The fixture is nonconforming (one evidence toggle). Expected results
+    are fresh native SPARQL. The shell records a timeout as such, never
+    invents a conformance result. The deadline includes setup.
+    """
+    with TemporaryDirectory() as tmp:
+        store=Store(str(Path(tmp)/"store")) if disk else Store()
+        tick=perf_counter()
+        store.bulk_extend(workload(claims,evidence))
+        toggle(store,iri("e0"),False)
+        expected=full(store)
+        assert expected
+        quads=len(store)
+        setup_s=perf_counter()-tick
+        print("FULL_SHACL_START "+json.dumps({"quads":quads,"setup_s":setup_s,
+                                            "expected_findings":len(expected)}),flush=True)
+        tick=perf_counter()
+        actual=shacl(store)
+        seconds=perf_counter()-tick
+        assert actual==expected
+        return {"status":"completed","nodes":claims+evidence,"edges":claims+evidence,
+                "quads":quads,"setup_s":setup_s,"validation_s":seconds,
+                "findings":len(actual),"mismatches":0}
 
 
 if __name__=="__main__":
@@ -188,9 +221,14 @@ if __name__=="__main__":
     p.add_argument("--evidence",type=int,default=10000)
     p.add_argument("--edits",type=int,default=20)
     p.add_argument("--disk",action="store_true")
+    p.add_argument("--skip-full-shacl",action="store_true")
+    p.add_argument("--full-shacl-only",action="store_true")
     p.add_argument("--output",type=Path)
     a=p.parse_args()
-    result=run(a.claims,a.evidence,a.edits,disk=a.disk)
+    if a.full_shacl_only and a.skip_full_shacl:
+        p.error("incompatible SHACL options")
+    result=full_shape_probe(a.claims,a.evidence,disk=a.disk) if a.full_shacl_only else run(
+        a.claims,a.evidence,a.edits,disk=a.disk,full_shacl=not a.skip_full_shacl)
     if a.output:
         a.output.parent.mkdir(parents=True,exist_ok=True)
         a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")

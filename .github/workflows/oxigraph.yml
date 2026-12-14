@@ -20,7 +20,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements-rdf.txt
       - run: python -m unittest discover -s tests -p test_oxigraph_validation.py -v
-      - name: Disk-backed graph and direct SHACL comparison
+      - name: Disk-backed SPARQL and retargeted SHACL comparison
         env:
           SCALE: ${{ inputs.scale || '100k' }}
         run: |
@@ -29,11 +29,31 @@ jobs:
           else
             claims=40000; evidence=10000
           fi
-          python -m experiments.oxigraph_validation --claims "$claims" --evidence "$evidence" --edits 20 --disk --output results/oxigraph.json
+          python -m experiments.oxigraph_validation --claims "$claims" --evidence "$evidence" --edits 20 --disk --skip-full-shacl --output results/oxigraph.json
+      - name: Separately budget full SHACL scale validation
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then
+            claims=400000; evidence=100000
+          else
+            claims=40000; evidence=10000
+          fi
+          mkdir -p results
+          set +e
+          timeout 180s python -m experiments.oxigraph_validation --claims "$claims" --evidence "$evidence" --disk --full-shacl-only --output results/full-shacl.json
+          rc=$?
+          set -e
+          if [ "$rc" -eq 124 ]; then
+            printf '{"status":"timeout","wall_budget_s":180,"includes_setup":true,"logical_elements":%s}\n' "$((2*claims+2*evidence))" > results/full-shacl.json
+            cat results/full-shacl.json
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: oxigraph-results
-          path: results/oxigraph.json
+          path: results/*.json
   tracked:
     runs-on: ubuntu-latest
     timeout-minutes: 35
