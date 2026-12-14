@@ -30,7 +30,25 @@
         }
       }
     },
-    "view_scheme": "ADR"
+    "views": {
+      "brief": {
+        "parameters": {
+          "scheme": [
+            "ADR"
+          ],
+          "role": [
+            "reader",
+            "writer"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; sf:title ?title . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?title ?ref",
+        "template": "brief"
+      }
+    },
+    "templates": {
+      "brief": "{% include 'standing' %}\nProject decisions\n{% for e in entries %}{{ e.text }}\n{% endfor %}",
+      "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Read only.{% else %}File contributions for review.{% endif %}"
+    }
   },
   "anthology": {
     "actions": {
@@ -69,7 +87,28 @@
         }
       }
     },
-    "view_scheme": "SOTA"
+    "views": {
+      "brief": {
+        "parameters": {
+          "scheme": [
+            "SOTA"
+          ],
+          "role": [
+            "reader",
+            "writer"
+          ],
+          "consensus": [
+            "unassessed"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; sf:title ?title . ?id <urn:luria:surface:v1:field/consensus> ?consensus . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?title ?ref",
+        "template": "brief"
+      }
+    },
+    "templates": {
+      "brief": "{% include 'standing' %}\nPractice recommendations (consensus: {{ parameters.consensus }})\n{% for e in entries %}{{ e.text }}\n{% endfor %}",
+      "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Read only.{% else %}File contributions for review.{% endif %}"
+    }
   },
   "nucleation": {
     "actions": {
@@ -99,6 +138,27 @@
         "field": "rests_on"
       }
     },
-    "view_scheme": "CLAIM"
+    "views": {
+      "brief": {
+        "parameters": {
+          "scheme": [
+            "CLAIM"
+          ],
+          "role": [
+            "reader",
+            "writer"
+          ],
+          "warrant": [
+            "interpretive"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; sf:title ?title . ?id <urn:luria:surface:v1:field/warrant> ?warrant . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?title ?ref",
+        "template": "brief"
+      }
+    },
+    "templates": {
+      "brief": "{% include 'standing' %}\nClaims (warrant: {{ parameters.warrant }})\n{% for e in entries %}{{ e.text }}\n{% endfor %}",
+      "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Read only.{% else %}File contributions for review.{% endif %}"
+    }
   }
 }

@@ -61,3 +61,23 @@ CASE-131. Demonstrate no fabricated rests_on dependency, unchanged old
 capture and historical profile. The patched arm also tests strict
 profile-defined check rejection; stock arm checks fail-closed capability.
 No new runtime dependency in Simple Substrate.
+
+## CLI example
+
+Assemble a portable profile from the actual normalized catalog and the
+project's declared actions, queries and templates. These are trusted local
+configuration artifacts; do not install unreviewed profiles.
+
+    python experiments/luria_sdk/surface/cli.py assemble --root /path/to/luria --definitions experiments/luria_sdk/surface/profiles.json --project luria > /tmp/profile.json
+    python experiments/luria_sdk/surface/cli.py init --db /tmp/surface-db --profile /tmp/profile.json --actor collaborator
+    python experiments/luria_sdk/surface/cli.py discover --db /tmp/surface-db
+
+Use `invoke NAME --inputs input.json --actor NAME --reason REASON` for
+a declared action, `preview NAME --inputs parameters.json` for a
+read-only brief, `capture NAME --inputs parameters.json --actor NAME`
+for an exact capture, or `review-amendment --profile candidate.json`
+followed by `amend --profile candidate.json --review reviewed.json
+--actor NAME --reason REASON` after explicit review. All database
+commands take `--db`. JSON files are explicit input values, not a new
+query language. The CLI does not claim authorization, portable
+contribution exchange or complete schema validation.
