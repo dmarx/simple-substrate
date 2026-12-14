@@ -1,0 +1,46 @@
+name: RDF4J incremental SHACL comparator
+on:
+  pull_request:
+    paths:
+      - java/shacl-probe/**
+      - .github/workflows/rdf4j.yml
+  workflow_dispatch:
+    inputs:
+      scale:
+        type: choice
+        options: [100k, 1m]
+        default: 100k
+permissions:
+  contents: read
+jobs:
+  shacl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Semantic and concurrent transaction counterexamples
+        run: mvn -B -f java/shacl-probe/pom.xml test
+      - name: NativeStore validation comparison
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then
+            claims=400000; evidence=100000
+          else
+            claims=40000; evidence=10000
+          fi
+          mkdir -p results
+          set -o pipefail
+          mvn -B -f java/shacl-probe/pom.xml exec:java -Dexec.mainClass=probe.ValidationProbe "-Dexec.args=$claims $evidence 20" | tee results/rdf4j.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rdf4j-observations
+          path: |
+            results/rdf4j.log
+            java/shacl-probe/target/surefire-reports/
