@@ -1,0 +1,166 @@
+{
+  "source_run": 49381917235,
+  "source_commit": "0b2f293dfff7f7a6c3ffcf68e30d7816188fec8f",
+  "edges": 50000,
+  "edits": 20,
+  "engine": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.0"
+      ]
+    }
+  ],
+  "load_s": 8.468591977000017,
+  "median": {
+    "affected": 5,
+    "full_s": 0.05776254799999947,
+    "local_s": 0.0022725665000393747,
+    "mutation_s": 0.007120522000008123
+  },
+  "mismatches": 0,
+  "nodes": 50000,
+  "samples": [
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.2460224129999915,
+      "local_s": 0.0038639730000227246,
+      "mutation_s": 0.14402860999996392
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.05438288300001659,
+      "local_s": 0.10177315600003567,
+      "mutation_s": 0.007479746000001342
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.053434426000023905,
+      "local_s": 0.0023539259999552087,
+      "mutation_s": 0.0064414080000005924
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.060533614000007674,
+      "local_s": 0.0018455000000017208,
+      "mutation_s": 0.006868364000013116
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.05891997399999127,
+      "local_s": 0.0024827059999665835,
+      "mutation_s": 0.007035614000017176
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.05936225499999637,
+      "local_s": 0.0019291490000341582,
+      "mutation_s": 0.007167473999970753
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.05434732599997005,
+      "local_s": 0.002808035000043674,
+      "mutation_s": 0.006727941999997711
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.054934920999983206,
+      "local_s": 0.0025704710000127307,
+      "mutation_s": 0.008167663999984143
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.05660512200000767,
+      "local_s": 0.0030507920000104605,
+      "mutation_s": 0.007126195000012103
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.059726312999998754,
+      "local_s": 0.0017219740000200545,
+      "mutation_s": 0.0069860899999980575
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.06288090499998589,
+      "local_s": 0.0022331930000518696,
+      "mutation_s": 0.017034699000021192
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.054641042999946876,
+      "local_s": 0.00925752799997781,
+      "mutation_s": 0.007810689999985243
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.059941221999963545,
+      "local_s": 0.0029597979999493873,
+      "mutation_s": 0.006981710000047769
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.05357709999998406,
+      "local_s": 0.002207404999978735,
+      "mutation_s": 0.007476857000028758
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.05428549000004068,
+      "local_s": 0.0023119400000268797,
+      "mutation_s": 0.008735239000031925
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.056019753999976274,
+      "local_s": 0.001981663999970351,
+      "mutation_s": 0.007257058999982746
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.05969659900000579,
+      "local_s": 0.0022302430000422646,
+      "mutation_s": 0.005946312999981274
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.05349556800001665,
+      "local_s": 0.0016430640000066887,
+      "mutation_s": 0.005714492999970844
+    },
+    {
+      "affected": 5,
+      "findings": 3,
+      "full_s": 0.0593471870000144,
+      "local_s": 0.0017131629999767028,
+      "mutation_s": 0.005705476999992243
+    },
+    {
+      "affected": 5,
+      "findings": 0,
+      "full_s": 0.07459012300000722,
+      "local_s": 0.002176394999992226,
+      "mutation_s": 0.007114849000004142
+    }
+  ],
+  "scope": "synthetic single-writer, one rule; local/full same candidate, local first; no general incremental or matched end-to-end speedup claim"
+}
