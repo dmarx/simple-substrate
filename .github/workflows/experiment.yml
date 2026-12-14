@@ -1,0 +1,54 @@
+name: Graph validation experiment
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: Combined graph elements (100k or 1m)
+        type: choice
+        options: [100k, 1m]
+        default: 100k
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      graph:
+        image: neo4j:5.26.0-community
+        env:
+          NEO4J_AUTH: none
+          NEO4J_server_memory_heap_initial__size: 512m
+          NEO4J_server_memory_heap_max__size: 2G
+          NEO4J_server_memory_pagecache_size: 512m
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -a bolt://localhost:7687 'RETURN 1'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      SUBSTRATE_EXPERIMENT_URI: bolt://localhost:7687
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-experiment.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Run synthetic graph scale experiment
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then
+            claims=400000; evidence=100000
+          else
+            claims=40000; evidence=10000
+          fi
+          python -m experiments.graph_validation --claims "$claims" --evidence "$evidence" --edits 20 --output results/graph-validation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-validation
+          path: results/graph-validation.json

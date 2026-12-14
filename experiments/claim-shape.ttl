@@ -1,0 +1,17 @@
+@prefix ex: <https://example.invalid/substrate/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:ActiveClaimShape a sh:NodeShape ;
+    sh:targetClass ex:ActiveClaim ;
+    sh:property ex:SupportShape .
+
+ex:SupportShape a sh:PropertyShape ;
+    sh:path ex:supports ;
+    sh:qualifiedValueShape [
+        sh:class ex:Evidence ;
+        sh:property [
+            sh:path ex:active ;
+            sh:hasValue true
+        ]
+    ] ;
+    sh:qualifiedMinCount 1 .
