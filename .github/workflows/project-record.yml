@@ -1,0 +1,52 @@
+name: Native project record pilot
+on:
+  pull_request:
+    paths:
+      - experiments/luria_sdk/project_*
+      - experiments/luria_sdk/test_project_record.py
+      - .github/workflows/project-record.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        binding: [stock, patched]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -e .
+      - uses: actions/checkout@v4
+        if: matrix.binding == 'patched'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.binding == 'patched'
+      - name: Build pinned binding
+        if: matrix.binding == 'patched'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out wheels --locked --features abi3
+          pip install --force-reinstall wheels/*.whl
+          python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+      - run: python -m unittest discover -s experiments/luria_sdk -p test_project_record.py -v
+      - name: Exercise actual CLI
+        if: matrix.binding == 'patched'
+        run: |
+          python experiments/luria_sdk/project_record.py --db "${{ runner.temp }}/record" init
+          python experiments/luria_sdk/project_record.py --db "${{ runner.temp }}/record" check
+          python experiments/luria_sdk/project_record.py --db "${{ runner.temp }}/record" context
+          python experiments/luria_sdk/project_record.py --db "${{ runner.temp }}/record" capture --actor "CI fixture"
