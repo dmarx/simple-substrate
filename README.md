@@ -1,3 +1,64 @@
 # Simple Substrate
 
-Clean-slate investigation of scalable graph querying, attributed material and incremental validation for knowledge systems. No backend selected yet.
+Embedded graph and attributed material on [Oxigraph](https://github.com/oxigraph/oxigraph).
+Python 3.11+. Install with `pip install -e .`; test with
+`python -m unittest discover -s tests -v`. PyOxigraph is the sole runtime
+dependency. The earlier standalone FancyDoc experiment is set aside.
+
+```python
+from simple_substrate import Store, Selection, Interval
+
+with Store("knowledge.db") as store:
+    with store.transaction() as tx:
+        claim = tx.create()
+        evidence = tx.create()
+        assertion = tx.connect(claim, "urn:example:supportedBy", evidence)
+        fragment = tx.introduce("A supporting passage.", "Alice")
+        quotation = Selection(fragment, (Interval(2, 12),))
+        reference = tx.attach(assertion, "urn:example:quotation", quotation)
+        document = tx.compose([fragment, fragment])
+    with store.read() as view:
+        result = view.material(reference)
+        print(result.text)
+        print(result.spans)
+        print(view.query("""
+            PREFIX ss: <urn:simple-substrate:v3:>
+            SELECT ?claim ?evidence WHERE {
+                ?assertion a ss:Assertion ;
+                    ss:source ?claim ;
+                    ss:predicate <urn:example:supportedBy> ;
+                    ss:target ?evidence .
+            }
+        """))
+```
+
+A fragment is independently addressable; compositions are optional.
+`tx.replace(document, start, end, parts)` revises the current composition,
+preserving untouched occurrences and generating exact immediate origins
+for split or copied ranges. Pinned references remain unchanged.
+Graph and material writes commit together. Native SPARQL reads committed
+state; structured reads see staged state. No candidate SPARQL yet.
+
+See [architecture](docs/architecture.md). API and storage format are
+provisional. Prior unmerged draft database formats are not supported by v3. No code from the independent experimental
+branches is required.
+
+## History
+
+```python
+with store.transaction(actor="Alice", message="Update title") as tx:
+    tx.set_values(claim, "urn:example:title", ["Updated title"])
+
+with store.read() as view:
+    print(view.commit(view.generation))
+    print(view.changes(view.generation))
+
+with store.read(at=1) as view:
+    print(view.entity(claim))
+    print(view.material(reference).text)
+```
+
+Commit descriptors and exact net domain changes are retained atomically
+in the same Oxigraph database. Historical structured reads are supported;
+historical arbitrary SPARQL is not. Current-state SPARQL still uses the
+default graph unless an explicit alternative dataset is requested.
