@@ -134,22 +134,91 @@ def resolve_slice(repo, repository_id, pin):
     return tuple(text[a:b] for a,b in pin["intervals"])
 
 
+# Endpoint correspondence, not causal lineage. Bound work and fail closed.
+CORRESPONDENCE_METHOD = "unique-exact-unchanged-line-block-v1"
+MAX_TEXT_CODEPOINTS = 1_000_000
+MAX_LINE_PAIRS = 4_000_000
+MAX_SELECTION_INTERVALS = 256
+
+
+def correspond(old, new, intervals):
+    """Map an entire selection only through unique exact unchanged diff blocks.
+
+    Equal substrings alone do not establish occurrence continuity. Require
+    uniqueness in both endpoints and a consistent unchanged-line alignment
+    from a deterministic bounded diff. This is a textual correspondence
+    witness, not a proof of semantic equivalence or intermediate history.
+    All ranges are Unicode codepoints. No source text in the result.
+    """
+    from difflib import SequenceMatcher
+    # Validate ordered, nonempty source intervals even for direct callers.
+    slice_hash(old, intervals)
+    result = {"method":CORRESPONDENCE_METHOD, "status":"unresolved",
+              "mapped_intervals":None, "witnesses":[]}
+    if (max(len(old), len(new)) > MAX_TEXT_CODEPOINTS or
+            len(intervals) > MAX_SELECTION_INTERVALS):
+        return {**result, "status":"limit-exceeded"}
+    # splitlines preserves original terminators, including CRLF and Unicode.
+    a_lines, b_lines = old.splitlines(keepends=True), new.splitlines(keepends=True)
+    if len(a_lines)*len(b_lines) > MAX_LINE_PAIRS:
+        return {**result, "status":"limit-exceeded"}
+    def offsets(lines):
+        result = [0]
+        for line in lines:
+            result.append(result[-1]+len(line))
+        return result
+    a_offsets, b_offsets = offsets(a_lines), offsets(b_lines)
+    blocks = []
+    for a,b,n in SequenceMatcher(None,a_lines,b_lines,autojunk=False).get_matching_blocks():
+        if n:
+            blocks.append((a_offsets[a],a_offsets[a+n],b_offsets[b],b_offsets[b+n]))
+    mapped = []
+    witnesses = []
+    previous_end = 0
+    for i,(a,b) in enumerate(intervals):
+        text = old[a:b]
+        old_first = old.find(text)
+        new_first = new.find(text)
+        if old_first != a or old.find(text,old_first+1) >= 0:
+            return {**result,"status":"ambiguous","failed_interval":i,"reason":"nonunique-original-content"}
+        if new_first < 0:
+            return {**result,"status":"not-found","failed_interval":i,"reason":"exact-content-absent"}
+        if new.find(text,new_first+1) >= 0:
+            return {**result,"status":"ambiguous","failed_interval":i,"reason":"nonunique-current-content"}
+        candidate = [new_first,new_first+len(text)]
+        matches = [(x,y,u,v) for x,y,u,v in blocks
+                   if x <= a < b <= y and [u+a-x,u+b-x] == candidate]
+        if len(matches) != 1 or candidate[0] < previous_end:
+            return {**result,"status":"unresolved","failed_interval":i,"reason":"not-aligned-in-one-unchanged-block"}
+        x,y,u,v = matches[0]
+        mapped.append(candidate)
+        witnesses.append({"old_interval":[a,b],"new_interval":candidate,
+                          "old_equal_block":[x,y],"new_equal_block":[u,v]})
+        previous_end = candidate[1]
+    # Independent byte-equivalence check for the entire ordered selection.
+    if slice_hash(new,mapped) != slice_hash(old,intervals):
+        raise Conflict("internal correspondence hash mismatch")
+    return {**result,"status":"same-position" if mapped==intervals else "relocated",
+            "mapped_intervals":mapped,"witnesses":witnesses}
+
+
 def observe(repo, repository_id, pin, ref, head=None):
     """Compare against a coherent observed head; uncertain never means fresh.
 
-    No fuzzy relocation. Even an equal slice at old offsets is only a
-    content check, not proof of semantic correspondence. File scope is
-    the conservative default; slice scope is an explicitly bounded contract.
+    Textual correspondence is distinct from semantic validity. File scope
+    is conservative even for a relocated equal slice; slice scope permits
+    proven bounded endpoint equality. Neither scope automatically repins.
     """
     # A malformed/wrong historical pin is not an upstream change finding.
     resolve_slice(repo, repository_id, pin)
     at = datetime.now(timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
-    result = {"format":1, "repository_id":repository_id, "pin_sha256":digest(pin),
+    result = {"format":2, "repository_id":repository_id, "pin_sha256":digest(pin),
               "ref":ref, "head":head, "head_basis":"resolved-local-ref" if head is None else "caller-supplied-commit",
               "observed_at":at, "path":pin["path"],
               "pinned_blob":pin["blob"], "scope":pin["scope"],
               "observed_blob":None, "same_slice_at_original_offsets":None,
-              "ancestry":"unknown"}
+              "ancestry":"unknown", "correspondence":{"method":CORRESPONDENCE_METHOD,
+                  "status":"not-evaluated","mapped_intervals":None,"witnesses":[]}}
     try:
         actual = resolve_ref(repo, ref) if head is None else commit_id(repo, head)
         result["head"] = actual
@@ -162,25 +231,38 @@ def observe(repo, repository_id, pin, ref, head=None):
         elif blob == pin["blob"]:
             result["same_slice_at_original_offsets"] = True
             result["state"] = "unchanged" if ancestor == 0 else "history-diverged"
+            if ancestor == 0:
+                result["correspondence"] = {"method":"identical-blob-v1","status":"same-position",
+                    "mapped_intervals":pin["intervals"],"witnesses":[]}
+        elif ancestor != 0:
+            result["state"] = "history-diverged"
         else:
             try:
-                same = slice_hash(blob_text(repo,blob),pin["intervals"]) == pin["slice_sha256"]
+                new = blob_text(repo,blob)
+                try:
+                    same = slice_hash(new,pin["intervals"]) == pin["slice_sha256"]
+                except Conflict:
+                    same = None
+                result["same_slice_at_original_offsets"] = same
+                c = correspond(blob_text(repo,pin["blob"]),new,pin["intervals"])
+                result["correspondence"] = c
+                if c["status"] in ("same-position","relocated"):
+                    if pin["scope"] == "file":
+                        result["state"] = "context-changed"
+                    else:
+                        result["state"] = "slice-relocated" if c["status"] == "relocated" else "slice-content-unchanged"
+                elif c["status"] == "ambiguous":
+                    result["state"] = "slice-ambiguous"
+                elif c["status"] == "not-found":
+                    # Exact old text absent; no claim to know whether edited or deleted.
+                    result["state"] = "slice-changed"
+                else:
+                    result["state"] = "slice-unresolved"
             except Conflict:
-                same = None
-            result["same_slice_at_original_offsets"] = same
-            if ancestor != 0:
-                result["state"] = "history-diverged"
-            elif same is True and pin["scope"] == "slice":
-                result["state"] = "slice-content-unchanged"
-            elif same is True:
-                result["state"] = "context-changed"
-            elif same is False:
-                result["state"] = "slice-changed"
-            else:
                 result["state"] = "slice-unresolved"
     except Conflict:
         result["state"] = "unknown"
-    result["review_required"] = result["state"] not in ("unchanged","slice-content-unchanged")
+    result["review_required"] = result["state"] not in ("unchanged","slice-content-unchanged","slice-relocated")
     return result
 
 
@@ -275,13 +357,17 @@ def findings(view, pin_id, observation, expected_head, expected_ref):
     raw = view.values(pin_id,PIN)
     if len(raw) != 1:raise Conflict("missing or ambiguous pin")
     pin = json.loads(next(iter(raw)).value)
-    usable = (observation is not None and observation.get("pin_sha256")==digest(pin)
+    # Older endpoint-only observations remain historical evidence but cannot
+    # establish freshness under this stronger comparison contract.
+    usable = (observation is not None and observation.get("format")==2
+              and observation.get("pin_sha256")==digest(pin)
               and observation.get("repository_id")==pin["repository_id"]
               and observation.get("ref")==expected_ref and observation.get("head_basis")=="resolved-local-ref"
               and expected_head is not None
               and observation.get("head")==expected_head)
     state = observation["state"] if usable else "unknown"
-    needs_review = not usable or observation["review_required"]
+    needs_review = (not usable or state not in ("unchanged","slice-content-unchanged","slice-relocated")
+                    or observation.get("review_required") is not False)
     edges = view.query(PREFIX+"SELECT ?a ?s ?t WHERE { ?a a ss:Assertion ; ss:source ?s ; ss:predicate <"+RELIANCE+"> ; ss:target ?t }")
     reverse = {}
     for row in edges:
