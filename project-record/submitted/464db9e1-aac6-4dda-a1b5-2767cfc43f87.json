@@ -1,0 +1,34 @@
+{
+  "format": 3,
+  "id": "464db9e1-aac6-4dda-a1b5-2767cfc43f87",
+  "base": {
+    "format": 1,
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Link the observed live result to the proposed decision as evaluation evidence; do not alter motivating evidence, acceptance criteria, or standing.",
+  "action": {
+    "name": "record-evaluation-evidence",
+    "inputs": {
+      "source": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "target": "7d057f6a-1b63-5065-91b1-48ec2066399d"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "4d06cbab-aad1-4424-abeb-03684c5c596c"
+  ],
+  "requires": [
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}
