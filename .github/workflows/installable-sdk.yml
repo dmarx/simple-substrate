@@ -1,0 +1,69 @@
+name: Installed SDK wheel
+on:
+  pull_request:
+    paths:
+      - luria_sdk/**
+      - pyproject.toml
+      - experiments/luria_sdk/surface/installed_probe.py
+      - .github/workflows/installable-sdk.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        binding: [stock, patched]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build substrate wheel
+        run: pip wheel --no-deps . --wheel-dir dist
+      - uses: actions/checkout@v4
+        if: matrix.binding == 'patched'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.binding == 'patched'
+      - name: Build pinned checked-update wheel
+        if: matrix.binding == 'patched'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out native-wheels --locked --features abi3
+      - name: Install into isolated environment
+        env:
+          BINDING: ${{ matrix.binding }}
+        run: |
+          python -m venv "${{ runner.temp }}/sdk-env"
+          py="${{ runner.temp }}/sdk-env/bin/python"
+          if [ "$BINDING" = patched ]; then "$py" -m pip install native-wheels/*.whl; fi
+          wheel=$(realpath dist/*.whl)
+          "$py" -m pip install "$wheel[sdk]"
+          "$py" -m pip check
+          sha256sum dist/*.whl > dist/SHA256SUMS
+          if [ "$BINDING" = patched ]; then sha256sum native-wheels/*.whl >> dist/SHA256SUMS; fi
+      - name: Test installed CLI without legacy Luria
+        env:
+          BINDING: ${{ matrix.binding }}
+        run: |
+          cp experiments/luria_sdk/surface/installed_probe.py "${{ runner.temp }}/installed_probe.py"
+          cd "${{ runner.temp }}"
+          sdk-env/bin/python -I installed_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installed-sdk-${{ matrix.binding }}
+          path: |
+            dist/
+            native-wheels/

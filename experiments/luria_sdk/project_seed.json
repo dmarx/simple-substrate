@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "code": "OBS-001",
+      "scheme": "OBSERVATION",
+      "status": "Observed",
+      "title": "Native database comparison",
+      "body": "The standalone Oxigraph experiment completed the 100K graph workload with zero mismatches. The set-oriented SPARQL MINUS formulation avoided the correlated negation timeout. These are synthetic workload results, not a general database ranking.\n",
+      "source": "https://github.com/dmarx/simple-substrate/actions/runs/49403205132"
+    },
+    {
+      "code": "OBS-002",
+      "scheme": "OBSERVATION",
+      "status": "Observed",
+      "title": "Native substrate benchmark",
+      "body": "The public API benchmark loaded 100,000 graph elements in 11.23 seconds, with zero mismatches. Median full query 461.33 ms, bounded local query 0.45 ms, affected-subject discovery 91.07 ms, committed mutation 0.94 ms. Physical size 172 MB including history. Single writer, synthetic topology, stock wheel.\n",
+      "source": "https://github.com/dmarx/simple-substrate/actions/runs/49415210707"
+    },
+    {
+      "code": "OBS-003",
+      "scheme": "OBSERVATION",
+      "status": "Observed",
+      "title": "Checked-update verification",
+      "body": "The patched Oxigraph wheel passed 3 new tests, 41 existing store tests and 17 substrate tests on Linux Python 3.13. One stock-only test was skipped. Native persistent and memory transaction probes agreed with the nine reference query results. This does not establish cross-platform distribution or production concurrency.\n",
+      "source": "https://github.com/dmarx/oxigraph/actions/runs/49411438785"
+    },
+    {
+      "code": "OBS-004",
+      "scheme": "OBSERVATION",
+      "status": "Observed",
+      "title": "Legacy collaboration workflows",
+      "body": "The earlier experimental native record was used to file proposals, inspect evidence and reliance, select governing context, capture material and explicitly review changes. Treat this as usage evidence, not an inherited architecture or governing commitment.\n",
+      "source": "https://github.com/dmarx/luria-substrate/blob/9ec678caaf147fa4e20f800e3269ad236cb091f9/docs/project-record.md"
+    },
+    {
+      "code": "ADR-001",
+      "scheme": "DECISION",
+      "status": "Active",
+      "title": "Use Oxigraph for Simple Substrate",
+      "body": "Use Oxigraph as the authoritative embedded graph store. The owner selected Oxigraph after the standalone comparison. This records the owner's direction, not a claim that all performance or concurrency requirements are already met.\n",
+      "basis": "Owner direction in development conversation: selected Oxigraph after native database comparison (paraphrase; no public conversation locator).",
+      "evidence": [
+        "OBS-001"
+      ]
+    },
+    {
+      "code": "ADR-002",
+      "scheme": "DECISION",
+      "status": "Active",
+      "title": "Implement material natively",
+      "body": "Set aside the standalone FancyDoc experiment. Implement immediate attributed material needs inside Simple Substrate; consider extraction later when useful. Do not depend on the experimental FancyDoc package.\n",
+      "basis": "Owner direction in development conversation: explicitly requested setting aside FancyDoc and implementing material inside Simple Substrate (paraphrase).",
+      "evidence": [
+        "OBS-004"
+      ],
+      "depends_on": [
+        "ADR-001"
+      ]
+    },
+    {
+      "code": "ADR-003",
+      "scheme": "DECISION",
+      "status": "Active",
+      "title": "Pilot the Luria SDK here",
+      "body": "Develop the initial opt-in Luria SDK pilot in Simple Substrate, informed by how the earlier native record was used. Do not change the shipping Markdown record or bring the old experimental engine back as a dependency.\n",
+      "basis": "Owner direction in development conversation: agreed to the integration pilot in Simple Substrate and requested review of prior luria-substrate usage (paraphrase).",
+      "evidence": [
+        "OBS-004"
+      ],
+      "depends_on": [
+        "ADR-001",
+        "ADR-002"
+      ]
+    },
+    {
+      "code": "PROP-001",
+      "scheme": "DECISION",
+      "status": "Proposed",
+      "title": "Benchmark affected-subject lookup",
+      "body": "Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.\n",
+      "condition": "Review reproducible measurements and correctness parity; explicit owner decision.",
+      "evidence": [
+        "OBS-002"
+      ],
+      "depends_on": [
+        "ADR-001"
+      ]
+    },
+    {
+      "code": "PROP-002",
+      "scheme": "DECISION",
+      "status": "Proposed",
+      "title": "Distribute a reproducible checked-update binding",
+      "body": "Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.\n",
+      "condition": "Review packaging, platform test results and dependency policy; explicit owner decision.",
+      "evidence": [
+        "OBS-003"
+      ],
+      "depends_on": [
+        "ADR-001"
+      ]
+    }
+  ]
+}

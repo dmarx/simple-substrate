@@ -135,6 +135,7 @@ class Assertion(Entity):
     source:UUID
     predicate:NamedNode
     target:UUID
+    retired:bool=False
 
 
 @dataclass(frozen=True,slots=True)
@@ -143,6 +144,7 @@ class MaterialReference(Entity):
     role:NamedNode
     address:FragmentAddress|CompositionAddress
     intervals:tuple[Interval,...]|None
+    retired:bool=False
 
     @property
     def selection(self):
@@ -230,13 +232,13 @@ class Reader:
             return UUID(self._one(s,term(name)).value.removeprefix(NS+"entity/"))
         if kind==term("Object"):
             return Entity(id)
-        if kind==term("Assertion"):
-            return Assertion(id,ref("source"),self._one(s,term("predicate")),ref("target"))
-        if kind==term("MaterialReference"):
+        if kind in (term("Assertion"),term("RetiredAssertion")):
+            return Assertion(id,ref("source"),self._one(s,term("predicate")),ref("target"),kind==term("RetiredAssertion"))
+        if kind in (term("MaterialReference"),term("RetiredMaterialReference")):
             raw=self._one(s,term("intervals"),optional=True)
             intervals=None if raw is None else tuple(Interval(*v) for v in json.loads(raw.value))
             return MaterialReference(id,ref("owner"),self._one(s,term("role")),
-                                     decode_address(self._one(s,term("material"))),intervals)
+                                     decode_address(self._one(s,term("material"))),intervals,kind==term("RetiredMaterialReference"))
         raise SubstrateError("unrecognized entity kind")
 
     def values(self,id,predicate):
@@ -501,6 +503,15 @@ class Transaction(Reader):
         self._put(s,term("target"),entity_iri(target))
         return id
 
+    def retire(self,id):
+        """Retire a live assertion or material reference without erasing it."""
+        ref=self.entity(id)
+        if not isinstance(ref,(Assertion,MaterialReference)):
+            raise SubstrateError("only assertions and material references can be retired")
+        if ref.retired:raise Conflict("already retired")
+        kind="RetiredAssertion" if isinstance(ref,Assertion) else "RetiredMaterialReference"
+        self._set(entity_iri(id),TYPE,[term(kind)])
+
     def set_values(self,id,predicate,values):
         self.entity(id)
         predicate=property_iri(predicate)
@@ -661,7 +672,7 @@ def guarded(method):
     return wrapped
 
 
-for _name in ("create","connect","set_values","attach","introduce","compose","replace","check"):
+for _name in ("create","connect","retire","set_values","attach","introduce","compose","replace","check"):
     setattr(Transaction,_name,guarded(getattr(Transaction,_name)))
 
 
