@@ -4,11 +4,15 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, edited]
   merge_group:
     types: [checks_requested]
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   publication:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -53,30 +57,48 @@ jobs:
           "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
           "$py" -m pip check
       - name: Checkout actual PR base
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           path: review-base
           persist-credentials: false
       - name: Verify publication or generate candidate
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           TARGET_BRANCH: ${{ github.base_ref || github.event.merge_group.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}"
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}" --base-sha "$BASE_SHA"
       - name: Exercise reusable publication
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_publish_record.py
       - name: Verify concurrent authoring and semantic rebase
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_concurrent_intents.py
       - name: Verify serialized integration candidate and retries
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_integrate_submission.py
       - name: Verify bounded schema revision and evaluation view
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py
+      - name: Review authoritative inbox
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          AUTHORITY_SHA: ${{ github.sha }}
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/review_inbox.py --git-head "$AUTHORITY_SHA" --output "${{ runner.temp }}/authoritative-review"
       - uses: actions/upload-artifact@v4
-        if: hashFiles('project-record/submitted/*.json') != ''
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        with:
+          name: authoritative-review
+          path: ${{ runner.temp }}/authoritative-review/
+      - uses: actions/upload-artifact@v4
+        if: (github.event_name == 'pull_request' || github.event_name == 'merge_group') && hashFiles('project-record/submitted/*.json') != ''
         with:
           name: candidate-integration
           path: ${{ runner.temp }}/integration/

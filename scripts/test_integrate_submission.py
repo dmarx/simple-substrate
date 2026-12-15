@@ -11,6 +11,7 @@ from authorization import authorize
 from publish_record import read,write,validate_pr
 from test_publish_record import observation,submit,rejected,quiet
 from luria_sdk import intent
+from review_inbox import review_inbox
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
 
@@ -30,6 +31,11 @@ def main():
         git(repo,"update-ref",AUTHORITY,head)
         a_packet=review_packet(repo,a["id"],head)["packet"]
         b_packet=review_packet(repo,b["id"],head)["packet"]
+        inbox=root/"inbox"
+        report=review_inbox(repo,head,inbox)
+        assert report["submissions"][a["id"]]["state"]=="reviewed"
+        assert read(inbox/a["id"]/"packet.json")["packet"]==a_packet
+        assert read(inbox/b["id"]/"packet.json")["packet"]==b_packet
         auth=authorize(a_packet,actor="Fixture reviewer",reason="Reviewed exact effects")
         b_auth=authorize(b_packet,actor="Fixture reviewer",reason="Reviewed exact effects")
         tamper=deepcopy(auth);tamper["packet"]["review"]["delta"]["added"]+=1
@@ -44,6 +50,7 @@ def main():
         candidate=root/"candidate";checkout_record(repo,first["commit"],candidate)
         assert a["id"] not in {p.stem for p in (candidate/"submitted").glob("*.json")}
         assert (candidate/"submitted"/(b["id"]+".json")).is_file()
+        rejected(lambda:validate_pr(record,candidate,root/"wrong-target",base_sha="0"*40),"authorization Git head differs")
         missing=root/"missing";shutil.copytree(candidate,missing)
         (missing/"contributions"/a["id"]/"authorization.json").unlink()
         rejected(lambda:validate_pr(record,missing,root/"missing-out"),"archive")

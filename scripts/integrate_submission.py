@@ -120,7 +120,7 @@ def stage(repo,auth):
         write(head/"contributions"/id/"authorization.json",auth)
         (head/"submitted"/(id+".json")).unlink()
         # Verify the exact same transition the PR check will verify.
-        validate_pr(record,head,root/"verify")
+        validate_pr(record,head,root/"verify",base_sha=sha)
         # Re-check the fetched head before preparing Git objects as well as
         # atomically in the ref transaction below.
         require(ref(repo)==sha,"fetched authoritative Git head changed during staging")

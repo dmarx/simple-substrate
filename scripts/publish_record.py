@@ -186,7 +186,7 @@ def print_chunks(out):
             print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
 
 
-def validate_pr(base,head,out):
+def validate_pr(base,head,out,*,base_sha=None):
     """Base and head directories must come from actual Git trees."""
     config=read(head/"publication.json")
     old=files(base/"baseline");new=files(head/"baseline")
@@ -228,7 +228,8 @@ def validate_pr(base,head,out):
     submissions.check_integration(id,changes,base_subs,new_archive[id+"/contribution.json"])
     require(id in base_subs,"integration requires submission on authoritative base")
     archived=head/"contributions"/id
-    verify_authorization(read(archived/"authorization.json"),(archived/"contribution.json").read_bytes(),read(archived/"review.json"))
+    authorized=verify_authorization(read(archived/"authorization.json"),(archived/"contribution.json").read_bytes(),read(archived/"review.json"))
+    if base_sha is not None:require(authorized["git_head"]==base_sha,"authorization Git head differs from actual target; request fresh review")
     result=generate(base/"baseline",config,archived/"contribution.json",out,review_file=archived/"review.json")
     (out/"contributions"/id/"authorization.json").write_bytes((archived/"authorization.json").read_bytes())
     require(files(out/"baseline")==new,"candidate snapshot or projections differ from replay")
@@ -243,8 +244,9 @@ def main():
     p.add_argument("--record",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--target-branch",default="main")
+    p.add_argument("--base-sha",required=True,help="actual target Git commit")
     a=p.parse_args()
     require(a.target_branch=="main" or files(a.base)==files(a.record),"record changes must target authoritative main")
-    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve())
+    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve(),base_sha=a.base_sha)
 
 if __name__=="__main__":main()

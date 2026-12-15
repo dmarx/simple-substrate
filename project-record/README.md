@@ -77,3 +77,24 @@ integrator has no authority to enforce GitHub repository settings.
 The publication workflow runs on every PR so it can be a required check;
 the merge-group check supports one integration transition per group.
 No background publisher or privileged CI token is necessary.
+
+## GitHub-only review
+
+On pushes to main (or a manual workflow run on main), the read-only
+publication workflow reviews the authoritative inbox. The
+`authoritative-review` artifact contains inbox.json and, for each eligible
+submission UUID, packet.json plus the candidate baseline and archive.
+The same text files are emitted as bounded PUBLICATION_NEXT_CHUNK log
+lines. A blocked or stale submission is reported rather than published.
+The packet identifies the exact main Git commit, not the submitting PR.
+These artifacts are **reviews**, not authorization or publication.
+
+An authorized integrator can inspect the packet, explicitly attest
+authorization and stage the candidate with the local tool, or construct
+an equivalent integration PR from the artifacts. Archive authorization.json
+and remove the original submission; do not include packet.json in the
+record. The publication check verifies that the authorized Git head is
+the actual target commit in addition to replaying the exact native delta.
+If main moves, request a new packet and authorization. CI has no Git
+write token. Required checks and protected-main rules are still needed
+to enforce the boundary.
