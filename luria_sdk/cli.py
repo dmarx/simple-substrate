@@ -56,7 +56,7 @@ def parser():
     q=sub.add_parser("review-difference");q.add_argument("--previous",required=True);q.add_argument("--current",required=True)
     q=sub.add_parser("draft",help="author offline against an exported baseline")
     q.add_argument("--base",required=True);q.add_argument("--actor",required=True);q.add_argument("--reason",required=True)
-    q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile");q.add_argument("--migration",help="explicit bounded vocabulary rename (requires --profile, no action)")
+    q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile");q.add_argument("--migration",help="explicit bounded vocabulary rename or label reallocation (requires --profile, no action)")
     q.add_argument("--concurrent",action="store_true");q.add_argument("--allow-rebase",action="store_true");q.add_argument("--allow-profile-extension",action="store_true",help="opt in to unchanged create grammar across additive profile extensions");q.add_argument("--depends-on",action="append",default=[]);q.add_argument("--requires",help="JSON list of exact field guards");q.add_argument("--id",type=UUID)
     for name in ("init","discover","profile","invoke","preview","capture","review-amendment","amend",
                  "export","restore","review","apply","query","inspect","commit","check"):

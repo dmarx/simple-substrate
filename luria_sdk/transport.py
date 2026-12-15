@@ -74,7 +74,7 @@ def contribution(base,*,actor,reason,action=None,inputs=None,profile=None,id=Non
 
 
 def revision_contribution(base,*,actor,reason,profile,migration,id=None):
-    """Explicit v2 one-term migration; v1 artifacts remain unchanged."""
+    """Explicit v2 bounded migration; v1 artifacts remain unchanged."""
     result=contribution(base,actor=actor,reason=reason,profile=profile,id=id)
     result["format"]=2
     result["migration"]=migration

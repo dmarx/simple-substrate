@@ -42,3 +42,17 @@ Publish the other three G19 intents first: they do not contain the
 cross-profile extension opt-in. The new additive amendment with first
 use may be reviewed against the later native head with its authored
 G20 descriptor intact. Review/authorize each transition separately.
+
+
+## Display label normalization
+
+Permanent UUIDs, not display labels, preserve historical continuity.
+The bounded reallocation migration reuses the existing scheme-based
+allocator, clears noncanonical or missing labels in the candidate
+plan, and allocates by native object-creation generation then UUID.
+See [schema revision](schema-revision.md#reallocate-display-labels).
+Legacy decision creators can be explicitly retired in the same
+reviewed transition. Historical labels and action definitions remain
+recoverable; the review records the old-to-new mapping by UUID.
+Until that transition is published, the legacy labels and actions
+remain current. Historical prose is not silently rewritten.
