@@ -12,6 +12,7 @@ from simple_substrate import Store, Conflict, Rejected, CapabilityUnavailable, N
 from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, load,
                      plan_action, stage_action, review_amendment, checks)
 from .revision import plan_revision, stage_revision
+from .concurrent import verify_intent
 
 
 def hash_bytes(data):return sha256(data).hexdigest()
@@ -82,14 +83,16 @@ def revision_contribution(base,*,actor,reason,profile,migration,id=None):
 def prepare(view,c):
     keys={"format","id","base","actor","reason","action","profile"}
     if c.get("format")==2:keys.add("migration")
-    if c.get("format") not in (1,2) or set(c)!=keys:
+    if c.get("format")==3:keys.update(("depends_on","requires","rebase"))
+    if c.get("format") not in (1,2,3) or set(c)!=keys:
         raise ValueError("unsupported contribution envelope")
     id=UUID(c["id"])
     if str(id)!=c["id"]:raise ValueError("noncanonical contribution UUID")
     if not all(isinstance(c[k],str) and c[k].strip() for k in ("actor","reason")):
         raise ValueError("actor and reason required")
     actual,_=snapshot(view)
-    if actual!=c["base"]:raise Conflict("contribution base differs")
+    if c["format"]==3:verify_intent(view,c,actual)
+    elif actual!=c["base"]:raise Conflict("contribution base differs")
     if view.find_commit(id) is not None:raise Conflict("contribution already committed")
     old=load(view)
     amendment=None
@@ -160,8 +163,10 @@ def satisfied(expect,result):
 
 def evaluate(db,c):
     """Native candidate review, guaranteed veto. Never publish a preview."""
-    with db.read() as r:id,p,amendment,plan=prepare(r,c)
-    n=c["base"]["generation"]+1
+    with db.read() as r:
+        id,p,amendment,plan=prepare(r,c)
+        integration_base=snapshot(r)[0] if c["format"]==3 else c["base"]
+    n=integration_base["generation"]+1
     try:
         with db.transaction(id=id,actor=c["actor"],message=c["reason"],
                             expected_generation=n-1) as tx:
@@ -180,12 +185,14 @@ def evaluate(db,c):
                        "expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),
                        "result":normalized})
     delta={"added":triple_rows(result[-3]),"removed":triple_rows(result[-2])}
-    summary={"format":c["format"],"contribution_sha256":digest(c),"base":c["base"],
+    summary={"format":c["format"],"contribution_sha256":digest(c),"base":integration_base,
              "identity":str(identity) if identity else None,"amendment":amendment,
              "action":c["action"],"actor":c["actor"],"reason":c["reason"],
              "candidate_profile":digest(p),"candidate_generation":n,
              "delta":{"sha256":digest(delta),"added":len(delta["added"]),"removed":len(delta["removed"])},
              "checks":policy,"eligible":all(x["satisfied"] for x in policy)}
+    if c["format"]==3:
+        summary.update(authored_base=c["base"],depends_on=c["depends_on"],requires=c["requires"],rebased=integration_base!=c["base"])
     return summary,delta
 
 
@@ -217,4 +224,6 @@ def apply(db,c,reviewed):
         checks(tx,p)
         tx.check(exact_delta_query(n,"add",delta["added"]),expect="true")
         tx.check(exact_delta_query(n,"remove",delta["removed"]),expect="true")
-    return {"commit":str(id),"generation":n,"identity":str(identity) if identity else None}
+    receipt={"commit":str(id),"generation":n,"identity":str(identity) if identity else None}
+    if c["format"]==3:receipt.update(authored_base=c["base"],integration_base=fresh["base"],intent_sha256=digest(c))
+    return receipt
