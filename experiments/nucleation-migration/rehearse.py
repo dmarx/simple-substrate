@@ -60,6 +60,7 @@ def run(root,legacy,out):
         "query":PREFIX+"SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; <"+field("code")+"> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
         "template":"directory"}
     p["templates"]["directory"]="{% for e in entries %}{{ e.reference }}\n{% endfor %}"
+    profile_digest=digest(p)
     docs={};edges=[];unprojected=[];counts=Counter();coverage=Counter()
     def gap(code,name,value,reason):
         unprojected.append({"code":code,"field":name,"value":jsonable(value),"reason":reason})
@@ -130,7 +131,7 @@ def run(root,legacy,out):
             with db.transaction(message="Import pinned authored documents") as tx:
                 for code in batch:
                     d=docs[code];id=tx.create(id=ident("entry",code))
-                    for k,v in ((SCHEME,d["scheme"]),(TITLE,d["title"]),(DIGEST,digest(p)),
+                    for k,v in ((SCHEME,d["scheme"]),(TITLE,d["title"]),(DIGEST,profile_digest),
                                 (MIG+"source",SOURCE+"/blob/"+PIN+"/"+d["path"]),(MIG+"sha256",d["sha256"]),
                                 (MIG+"rawFrontmatter",canonical(d["raw"]))):
                         tx.set_values(id,k,[v])
@@ -154,10 +155,15 @@ def run(root,legacy,out):
             actual=r.query(PREFIX+"SELECT ?a ?s ?p ?t ?i ?w WHERE { ?a a ss:Assertion ; ss:source ?s ; ss:predicate ?p ; ss:target ?t ; sf:index ?i ; <"+MIG+"written> ?w }")
             expected={(a["id"],docs[a["source"]]["id"],predicate(a["field"]),docs[a["target"]]["id"],a["index"],canonical(a["written"])) for a in edges}
             assert {(str(uid(x["a"])),str(uid(x["s"])),x["p"].value,str(uid(x["t"])),int(x["i"].value),x["w"].value) for x in actual}==expected
+            assert int(r.query(PREFIX+"SELECT (COUNT(*) AS ?n) WHERE { ?a a ss:Assertion }")[0]["n"].value)==len(edges)
             for code,d in docs.items():
                 from uuid import UUID
                 id=UUID(d["id"])
                 assert hash_bytes(r.material(UUID(d["ref"])).text.encode("utf-8"))==d["sha256"]
+                assert r.values(id,SCHEME)==frozenset([Literal(d["scheme"])])
+                assert r.values(id,TITLE)==frozenset([Literal(d["title"])])
+                assert r.values(id,MIG+"source")==frozenset([Literal(SOURCE+"/blob/"+PIN+"/"+d["path"])])
+                assert r.values(id,MIG+"sha256")==frozenset([Literal(d["sha256"])])
                 assert r.values(id,MIG+"rawFrontmatter")==frozenset([Literal(canonical(d["raw"]))])
                 for k,v in d["fields"].items():
                     assert r.values(id,field(k))==frozenset([Literal(canonical(v) if isinstance(v,list) else v)])
@@ -166,7 +172,7 @@ def run(root,legacy,out):
         verify_s=perf_counter()-start
     authored={(a["source"],a["field"],a["target"]) for a in edges}
     report={"format":1,"scope":"read-only authored projection; NOT semantic parity or cutover","source":PIN,"legacy_reader":LEGACY,
-        "source_config_sha256":hash_bytes(raw_cfg),"profile_sha256":digest(p),"documents":len(docs),"source_bytes":sum(d["bytes"] for d in docs.values()),
+        "source_config_sha256":hash_bytes(raw_cfg),"profile_sha256":profile_digest,"documents":len(docs),"source_bytes":sum(d["bytes"] for d in docs.values()),
         "schemes":dict(Counter(d["scheme"] for d in docs.values())),"aliases":len(aliases),"explicit_occurrences":len(edges),
         "authored_edge_set":len(authored),"legacy_held_edge_set":len(held),"held_only":len(held-authored),"authored_only":len(authored-held),
         "projected_values":dict(coverage),"unprojected":dict(counts),"generation":generation,"current_triples":triple_count,
