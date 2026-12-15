@@ -1,0 +1,729 @@
+{
+  "format": 1,
+  "repository": "dmarx/simple-substrate",
+  "correlation": "live-opted-in-create-reconciliation-g24-g26",
+  "scope": "Three merged PRs and six publication jobs; one successful attempt each. Pages and chat events excluded. Provider times as returned; observation time unavailable.",
+  "prs": [
+    {
+      "number": 52,
+      "title": "Live PROP-004 exercise: additive guidance view and opted-in Standing concept",
+      "created_at": "2026-12-15T18:38:55Z",
+      "merged_at": "2026-12-15T18:43:35Z",
+      "head_sha": "fadf71481f5e29f77bbed8dc7a78a5d40f1781a9",
+      "merge_sha": "38194d8bd2606d225f1315114998dbb6c948ef21",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/pulls/52"
+    },
+    {
+      "number": 53,
+      "title": "Publish adopted-guidelines view extension (G25)",
+      "created_at": "2026-12-15T18:47:59Z",
+      "merged_at": "2026-12-15T18:53:45Z",
+      "head_sha": "c9723235cedd08575fac3a280934813c1affb52f",
+      "merge_sha": "bc46456bc648e4e9e41d6b11e52dba01b57aaeb7",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/pulls/53"
+    },
+    {
+      "number": 54,
+      "title": "Publish CON-003: Standing via cross-profile reconciliation (G26)",
+      "created_at": "2026-12-15T19:01:14Z",
+      "merged_at": "2026-12-15T19:05:26Z",
+      "head_sha": "6d2e8152ab97506cda5b27be7457b04c9dd7a90b",
+      "merge_sha": "db5485a04f33acfc808e6f9509e387fc8b27c5a0",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/pulls/54"
+    }
+  ],
+  "jobs": [
+    {
+      "pr": 52,
+      "phase": "pr",
+      "run_id": 49617452298,
+      "job_id": 152803220854,
+      "attempt": 1,
+      "head_sha": "fadf71481f5e29f77bbed8dc7a78a5d40f1781a9",
+      "created_at": "2026-12-15T18:39:00Z",
+      "started_at": "2026-12-15T18:39:02Z",
+      "completed_at": "2026-12-15T18:41:00Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49617452298/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T18:39:03Z",
+          "completed_at": "2026-12-15T18:39:10Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:39:10Z",
+          "completed_at": "2026-12-15T18:39:15Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:39:15Z",
+          "completed_at": "2026-12-15T18:39:15Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T18:39:15Z",
+          "completed_at": "2026-12-15T18:39:18Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T18:39:18Z",
+          "completed_at": "2026-12-15T18:39:29Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Checkout actual PR base",
+          "started_at": "2026-12-15T18:39:29Z",
+          "completed_at": "2026-12-15T18:39:29Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Verify publication or generate candidate",
+          "started_at": "2026-12-15T18:39:29Z",
+          "completed_at": "2026-12-15T18:39:33Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Exercise reusable publication",
+          "started_at": "2026-12-15T18:39:33Z",
+          "completed_at": "2026-12-15T18:39:44Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Verify concurrent authoring and semantic rebase",
+          "started_at": "2026-12-15T18:39:44Z",
+          "completed_at": "2026-12-15T18:40:03Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Verify additive profile reconciliation against actual G17 submissions",
+          "started_at": "2026-12-15T18:40:03Z",
+          "completed_at": "2026-12-15T18:40:17Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Verify opted-in create intents across additive profiles",
+          "started_at": "2026-12-15T18:40:17Z",
+          "completed_at": "2026-12-15T18:40:31Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Verify guideline and policy scheme standing",
+          "started_at": "2026-12-15T18:40:31Z",
+          "completed_at": "2026-12-15T18:40:31Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Verify serialized integration candidate and retries",
+          "started_at": "2026-12-15T18:40:31Z",
+          "completed_at": "2026-12-15T18:40:54Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Verify bounded schema revision and evaluation view",
+          "started_at": "2026-12-15T18:40:54Z",
+          "completed_at": "2026-12-15T18:40:55Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 20,
+          "name": "Run actions/upload-artifact@v4",
+          "started_at": "2026-12-15T18:40:55Z",
+          "completed_at": "2026-12-15T18:40:56Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 38,
+          "name": "Post Checkout actual PR base",
+          "started_at": "2026-12-15T18:40:56Z",
+          "completed_at": "2026-12-15T18:40:57Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:40:57Z",
+          "completed_at": "2026-12-15T18:40:57Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:40:57Z",
+          "completed_at": "2026-12-15T18:40:57Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T18:40:57Z",
+          "completed_at": "2026-12-15T18:40:57Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 52,
+      "phase": "main",
+      "run_id": 49618409800,
+      "job_id": 152806648369,
+      "attempt": 1,
+      "head_sha": "38194d8bd2606d225f1315114998dbb6c948ef21",
+      "created_at": "2026-12-15T18:43:38Z",
+      "started_at": "2026-12-15T18:43:40Z",
+      "completed_at": "2026-12-15T18:43:56Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49618409800/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T18:43:41Z",
+          "completed_at": "2026-12-15T18:43:42Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:43:42Z",
+          "completed_at": "2026-12-15T18:43:43Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:43:43Z",
+          "completed_at": "2026-12-15T18:43:43Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T18:43:43Z",
+          "completed_at": "2026-12-15T18:43:45Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T18:43:45Z",
+          "completed_at": "2026-12-15T18:43:49Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Review authoritative inbox",
+          "started_at": "2026-12-15T18:43:49Z",
+          "completed_at": "2026-12-15T18:43:53Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Run actions/upload-artifact@v4",
+          "started_at": "2026-12-15T18:43:53Z",
+          "completed_at": "2026-12-15T18:43:54Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:43:54Z",
+          "completed_at": "2026-12-15T18:43:54Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:43:54Z",
+          "completed_at": "2026-12-15T18:43:54Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T18:43:54Z",
+          "completed_at": "2026-12-15T18:43:54Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 53,
+      "phase": "pr",
+      "run_id": 49619310440,
+      "job_id": 152809907653,
+      "attempt": 1,
+      "head_sha": "c9723235cedd08575fac3a280934813c1affb52f",
+      "created_at": "2026-12-15T18:48:03Z",
+      "started_at": "2026-12-15T18:48:06Z",
+      "completed_at": "2026-12-15T18:51:24Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49619310440/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T18:48:07Z",
+          "completed_at": "2026-12-15T18:48:09Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:48:09Z",
+          "completed_at": "2026-12-15T18:48:10Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:48:10Z",
+          "completed_at": "2026-12-15T18:48:10Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T18:48:10Z",
+          "completed_at": "2026-12-15T18:48:12Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T18:48:12Z",
+          "completed_at": "2026-12-15T18:48:18Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Checkout actual PR base",
+          "started_at": "2026-12-15T18:48:18Z",
+          "completed_at": "2026-12-15T18:48:19Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Verify publication or generate candidate",
+          "started_at": "2026-12-15T18:48:19Z",
+          "completed_at": "2026-12-15T18:48:26Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Exercise reusable publication",
+          "started_at": "2026-12-15T18:48:26Z",
+          "completed_at": "2026-12-15T18:48:49Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Verify concurrent authoring and semantic rebase",
+          "started_at": "2026-12-15T18:48:49Z",
+          "completed_at": "2026-12-15T18:49:32Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Verify additive profile reconciliation against actual G17 submissions",
+          "started_at": "2026-12-15T18:49:32Z",
+          "completed_at": "2026-12-15T18:50:00Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Verify opted-in create intents across additive profiles",
+          "started_at": "2026-12-15T18:50:00Z",
+          "completed_at": "2026-12-15T18:50:29Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Verify guideline and policy scheme standing",
+          "started_at": "2026-12-15T18:50:29Z",
+          "completed_at": "2026-12-15T18:50:30Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Verify serialized integration candidate and retries",
+          "started_at": "2026-12-15T18:50:30Z",
+          "completed_at": "2026-12-15T18:51:18Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Verify bounded schema revision and evaluation view",
+          "started_at": "2026-12-15T18:51:18Z",
+          "completed_at": "2026-12-15T18:51:19Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 20,
+          "name": "Run actions/upload-artifact@v4",
+          "started_at": "2026-12-15T18:51:19Z",
+          "completed_at": "2026-12-15T18:51:21Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 38,
+          "name": "Post Checkout actual PR base",
+          "started_at": "2026-12-15T18:51:21Z",
+          "completed_at": "2026-12-15T18:51:21Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:51:21Z",
+          "completed_at": "2026-12-15T18:51:21Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:51:21Z",
+          "completed_at": "2026-12-15T18:51:21Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T18:51:21Z",
+          "completed_at": "2026-12-15T18:51:21Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 53,
+      "phase": "main",
+      "run_id": 49620487158,
+      "job_id": 152814098361,
+      "attempt": 1,
+      "head_sha": "bc46456bc648e4e9e41d6b11e52dba01b57aaeb7",
+      "created_at": "2026-12-15T18:53:48Z",
+      "started_at": "2026-12-15T18:53:51Z",
+      "completed_at": "2026-12-15T18:54:15Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49620487158/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T18:53:51Z",
+          "completed_at": "2026-12-15T18:53:57Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:53:57Z",
+          "completed_at": "2026-12-15T18:53:58Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:53:58Z",
+          "completed_at": "2026-12-15T18:53:59Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T18:53:59Z",
+          "completed_at": "2026-12-15T18:54:01Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T18:54:01Z",
+          "completed_at": "2026-12-15T18:54:06Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Review authoritative inbox",
+          "started_at": "2026-12-15T18:54:06Z",
+          "completed_at": "2026-12-15T18:54:09Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Run actions/upload-artifact@v4",
+          "started_at": "2026-12-15T18:54:09Z",
+          "completed_at": "2026-12-15T18:54:11Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T18:54:11Z",
+          "completed_at": "2026-12-15T18:54:11Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T18:54:11Z",
+          "completed_at": "2026-12-15T18:54:11Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T18:54:11Z",
+          "completed_at": "2026-12-15T18:54:11Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 54,
+      "phase": "pr",
+      "run_id": 49622028788,
+      "job_id": 152819617847,
+      "attempt": 1,
+      "head_sha": "6d2e8152ab97506cda5b27be7457b04c9dd7a90b",
+      "created_at": "2026-12-15T19:01:20Z",
+      "started_at": "2026-12-15T19:01:22Z",
+      "completed_at": "2026-12-15T19:04:42Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49622028788/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T19:01:23Z",
+          "completed_at": "2026-12-15T19:01:25Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T19:01:25Z",
+          "completed_at": "2026-12-15T19:01:26Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T19:01:26Z",
+          "completed_at": "2026-12-15T19:01:27Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T19:01:27Z",
+          "completed_at": "2026-12-15T19:01:29Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T19:01:29Z",
+          "completed_at": "2026-12-15T19:01:37Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Checkout actual PR base",
+          "started_at": "2026-12-15T19:01:37Z",
+          "completed_at": "2026-12-15T19:01:38Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Verify publication or generate candidate",
+          "started_at": "2026-12-15T19:01:38Z",
+          "completed_at": "2026-12-15T19:01:42Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Exercise reusable publication",
+          "started_at": "2026-12-15T19:01:42Z",
+          "completed_at": "2026-12-15T19:02:06Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Verify concurrent authoring and semantic rebase",
+          "started_at": "2026-12-15T19:02:06Z",
+          "completed_at": "2026-12-15T19:02:50Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Verify additive profile reconciliation against actual G17 submissions",
+          "started_at": "2026-12-15T19:02:50Z",
+          "completed_at": "2026-12-15T19:03:17Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Verify opted-in create intents across additive profiles",
+          "started_at": "2026-12-15T19:03:17Z",
+          "completed_at": "2026-12-15T19:03:47Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Verify guideline and policy scheme standing",
+          "started_at": "2026-12-15T19:03:47Z",
+          "completed_at": "2026-12-15T19:03:48Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Verify serialized integration candidate and retries",
+          "started_at": "2026-12-15T19:03:48Z",
+          "completed_at": "2026-12-15T19:04:37Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Verify bounded schema revision and evaluation view",
+          "started_at": "2026-12-15T19:04:37Z",
+          "completed_at": "2026-12-15T19:04:38Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 38,
+          "name": "Post Checkout actual PR base",
+          "started_at": "2026-12-15T19:04:38Z",
+          "completed_at": "2026-12-15T19:04:39Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T19:04:39Z",
+          "completed_at": "2026-12-15T19:04:39Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T19:04:39Z",
+          "completed_at": "2026-12-15T19:04:39Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T19:04:39Z",
+          "completed_at": "2026-12-15T19:04:39Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 54,
+      "phase": "main",
+      "run_id": 49622893026,
+      "job_id": 152822719947,
+      "attempt": 1,
+      "head_sha": "db5485a04f33acfc808e6f9509e387fc8b27c5a0",
+      "created_at": "2026-12-15T19:05:29Z",
+      "started_at": "2026-12-15T19:05:31Z",
+      "completed_at": "2026-12-15T19:05:45Z",
+      "conclusion": "success",
+      "source_url": "https://api.github.com/repos/dmarx/simple-substrate/actions/runs/49622893026/jobs?per_page=100",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "started_at": "2026-12-15T19:05:32Z",
+          "completed_at": "2026-12-15T19:05:33Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T19:05:33Z",
+          "completed_at": "2026-12-15T19:05:34Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T19:05:34Z",
+          "completed_at": "2026-12-15T19:05:34Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Reuse verified native wheel from installed SDK run",
+          "started_at": "2026-12-15T19:05:34Z",
+          "completed_at": "2026-12-15T19:05:36Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Install SDK and exact binding in fresh environment",
+          "started_at": "2026-12-15T19:05:36Z",
+          "completed_at": "2026-12-15T19:05:41Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Review authoritative inbox",
+          "started_at": "2026-12-15T19:05:41Z",
+          "completed_at": "2026-12-15T19:05:42Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Run actions/upload-artifact@v4",
+          "started_at": "2026-12-15T19:05:42Z",
+          "completed_at": "2026-12-15T19:05:43Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 39,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T19:05:43Z",
+          "completed_at": "2026-12-15T19:05:43Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 40,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T19:05:43Z",
+          "completed_at": "2026-12-15T19:05:43Z",
+          "conclusion": "success"
+        },
+        {
+          "number": 41,
+          "name": "Complete job",
+          "started_at": "2026-12-15T19:05:43Z",
+          "completed_at": "2026-12-15T19:05:43Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
