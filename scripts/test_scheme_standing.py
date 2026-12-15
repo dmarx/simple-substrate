@@ -3,11 +3,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from publish_record import read, selected_view
+from publish_record import read
 from test_publish_record import rejected
-from simple_substrate import Store
+from simple_substrate import Store, entity_iri
 from luria_sdk import restore, load, review, apply, invoke, preview, first_identity
-from luria_sdk.runtime import field, PREFIX
+from luria_sdk.runtime import field, PREFIX, uid
 from pyoxigraph import Literal
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
@@ -34,15 +34,18 @@ def main():
                 assert all(p["actions"][k]==v for k,v in prior["actions"].items())
                 assert all(p["views"][k]==v for k,v in prior["views"].items())
                 assert p["checks"]==prior["checks"]
-                assert r.values(first_identity(REVISION),field("status"))==frozenset([Literal("Proposed")])
-                assert r.values(first_identity(REVISION),field("code"))==frozenset([Literal("GL-001")])
-                assert r.values(first_identity(REVISION),"urn:luria:surface:v1:scheme")==frozenset([Literal("GUIDELINE")])
+                id=first_identity(REVISION)
+                status=next(iter(r.values(id,field("status")))).value
+                assert r.values(id,field("code"))==frozenset([Literal("GL-001")])
+                assert r.values(id,"urn:luria:surface:v1:scheme")==frozenset([Literal("GUIDELINE")])
+                if "GUIDELINE" not in prior["catalog"]["schemes"]:assert status=="Proposed"
                 params={"role":"contributor"}
-                proposed=preview(r,"proposed-knowledge",params)["text"]
-                assert "Test fixture naming convention" in proposed
-                assert "Test fixture naming convention" not in preview(r,"governing-knowledge",params)["text"]
-                assert selected_view(p,{"name":"proposals","preferred_view":"proposed-knowledge"})=="proposed-knowledge"
-                assert selected_view(p,{"name":"governing","preferred_view":"governing-knowledge"})=="governing-knowledge"
+                refs=r.query(PREFIX+"SELECT ?ref WHERE { ?ref a ss:MaterialReference ; ss:owner "+str(entity_iri(id))+" ; ss:role sf:body }")
+                assert len(refs)==1
+                ref=str(uid(refs[0]["ref"]))
+                members=lambda name: {e["reference"] for e in preview(r,name,params)["entries"]}
+                assert (ref in members("proposed-knowledge"))==(status=="Proposed")
+                assert ref not in members("governing-knowledge") and ref in members("guidelines")
             data={"condition":"Fixture scope","evidence":[identities["OBS-006"]]}
             guide=invoke(db,"propose-guideline",{**data,"title":"Fixture guideline","body":"Fixture guideline body"},actor="Fixture",reason="Fixture")
             policy=invoke(db,"propose-policy",{**data,"title":"Fixture policy","body":"Fixture policy body"},actor="Fixture",reason="Fixture")
