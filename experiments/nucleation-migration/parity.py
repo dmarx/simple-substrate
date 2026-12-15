@@ -8,7 +8,7 @@ from collections import Counter,defaultdict
 from time import perf_counter
 from urllib.parse import unquote
 from luria_sdk.runtime import PREFIX,EX,uid
-from held import held_query,hop
+from held import held_query,hop,rows
 
 SPECS={
 "current_account_on_superseded_claim":("SYNTHESIS","Current","integrates","CLAIM","Superseded",False),
@@ -61,6 +61,25 @@ def queries(cfg,catalog):
 
 
 
+def support_set(supports):
+    return {(s,f,t,w["assertion"],w["orientation"])
+            for (s,f,t),ws in supports.items() for w in ws}
+
+def expected_supports(catalog,docs,edges):
+    # Independently enumerate declared supports from the source occurrence
+    # inventory (not from the native held query or legacy held output).
+    result=set()
+    for a in edges:
+        s,f,t=a["source"],a["field"],a["target"]
+        ss,ts=docs[s]["scheme"],docs[t]["scheme"]
+        spec=catalog["schemes"][ss]["fields"][f]
+        if spec["kind"]!="reference" or ts not in spec["targets"]:continue
+        result.add((s,f,t,a["id"],"written"))
+        for back,b in catalog["schemes"][ts]["fields"].items():
+            if b["kind"]=="reference" and ss in b["targets"] and b.get("converse")==f:
+                result.add((t,back,s,a["id"],"converse"))
+    return result
+
 def evaluate(r,catalog,code_by_id,compiled):
     start=perf_counter()
     supports=defaultdict(list)
@@ -69,8 +88,12 @@ def evaluate(r,catalog,code_by_id,compiled):
         supports[key].append({"assertion":str(uid(row["a"])),"orientation":row["orientation"].value})
     relation_s=perf_counter()-start
     start=perf_counter()
-    matches={n:{tuple(code_by_id[str(uid(row[v]))] for v in variables) for row in r.query(q)} for n,(variables,q) in compiled.items()}
-    return supports,matches,{"held_query":relation_s,"patterns":perf_counter()-start}
+    matches={};pattern_seconds={}
+    for n,(variables,q) in compiled.items():
+        tick=perf_counter()
+        matches[n]={tuple(code_by_id[str(uid(row[v]))] for v in variables) for row in r.query(q)}
+        pattern_seconds[n]=perf_counter()-tick
+    return supports,matches,{"held_query":relation_s,"patterns":perf_counter()-start,"per_pattern":pattern_seconds}
 
 def oracle(cfg,found,compiled):
     from luria import logic,pattern_rules

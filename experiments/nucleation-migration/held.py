@@ -27,7 +27,7 @@ def rows(catalog):
                     reverse.add((source,f,target,back))
     return sorted(direct),sorted(reverse)
 
-def held_query(catalog):
+def reference_held_query(catalog):
     """Return source, predicate, target, authored witness, orientation.
 
     Rows preserve distinct supports. DISTINCT projection of s,p,t is the
@@ -47,6 +47,30 @@ def held_query(catalog):
         BIND("converse" AS ?orientation)
       }
     }"""
+
+def held_query(catalog):
+    """Assertion-first join: deduplicate typed live edges before mapping.
+
+    Orient the small declaration table relative to the written assertion,
+    then project the requested direction. The subquery bounds its input
+    by actual assertion occurrences rather than all pairs of scheme members.
+    Same standard SPARQL result, no persisted derived triples.
+    """
+    direct,reverse=rows(catalog)
+    mappings={(s,f,t,f,"written") for s,f,t in direct}
+    mappings.update((t,back,s,f,"converse") for s,f,t,back in reverse)
+    values=" ".join(f"({term(s)} {iri(w)} {term(t)} {iri(p)} {term(o)})"
+                    for s,w,t,p,o in sorted(mappings))
+    return PREFIX+"""SELECT DISTINCT
+      (IF(?orientation = "written", ?x, ?y) AS ?s) ?p
+      (IF(?orientation = "written", ?y, ?x) AS ?t) ?a ?orientation
+      WHERE {
+        { SELECT DISTINCT ?a ?x ?written ?y ?xs ?ys WHERE {
+            ?a a ss:Assertion ; ss:source ?x ; ss:predicate ?written ; ss:target ?y .
+            ?x sf:scheme ?xs . ?y sf:scheme ?ys .
+        } }
+        VALUES (?xs ?written ?ys ?p ?orientation) { """+values+""" }
+      }"""
 
 def hop(catalog,i,s,source,f,t,target):
     """Fixed typed hop. Caller binds endpoint scheme constraints."""

@@ -82,3 +82,15 @@ reference; retained but not yet finely classified. M0 is partial, not
 complete. Next slice evaluates query-time native held relations with
 explicit assertion witnesses, and all 13 pinned patterns against clingo.
 Derived edges remain projections, never new authored assertions.
+
+## Assertion-first query investigation
+
+The first complete parity run (49493243310) matched all 45,389 held
+relations and all 13 pattern witness sets but took 1,149.55s for the
+held query, 38.16s for the patterns. The new formulation first projects
+live assertion occurrences with endpoint types, then joins a small
+orientation mapping table in SPARQL; the old formulation remains as a
+fixture oracle. Full-corpus comparison now includes exact independent
+source occurrence support IDs and orientations in addition to legacy
+held and pattern sets. Measure the new timing before claiming a speedup.
+No persisted derived state or new query engine is introduced.
