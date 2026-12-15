@@ -32,7 +32,15 @@ def review_inbox(repo,sha,out):
             reviewed=read(dest/"contributions"/id/"review.json")
             write(dest/"packet.json",{"state":"reviewed","packet":packet(raw,reviewed,sha)})
             states[id]={"state":"reviewed","result":result}
+        batch=None
+        if len(states)>=2:
+            from batch_publication import review_order
+            plan=review_order(record,sha,out/"batch")
+            if plan is not None:
+                batch={"state":"reviewed","order":[s["packet"]["id"] for s in plan["steps"]],
+                       "result":plan["steps"][-1]["result"],"packet":"batch/packet.json"}
         report={"authority":"refs/heads/main","git_head":sha,"native_head":desc,"submissions":states}
+        if batch is not None:report["batch"]=batch
         write(out/"inbox.json",report)
         return report
 
