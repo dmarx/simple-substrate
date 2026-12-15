@@ -45,6 +45,12 @@ arbitrary profile actions. Keep native uniqueness checks. No identity
 renaming, no rewrite of citations. Projects may omit labels entirely
 if their checks and projections permit it.
 
+For a possible alternative to serial label allocation, see [UUIDs as a local
+source of conditioned randomness](architecture.md#uuids-as-a-local-source-of-conditioned-randomness).
+Identity-derived suffixes can make arbitrary label choices reproducible;
+actual uniqueness and preservation of published labels remain policy.
+This convention does not change the allocator described above.
+
 ## Git boundary
 
 Use submitted/<UUID>.json, separate from publication artifacts. Blocked
