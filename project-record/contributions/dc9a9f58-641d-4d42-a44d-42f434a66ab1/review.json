@@ -1,0 +1,153 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The generation-14 project publication was independently restored and checked in CI 49434246064. PR #18 submitted PROP-003, obtained 9/9 native policy checks with 32 added and zero removed statements, and generated generation 15 from the actual inspected Git base. CI 49435071704 independently reproduced the committed candidate publication, including its receipt, and verified the earlier governing context and historical capture. PRs #17 and #18 were merged into their respective stacked bases. The accepted record is generation 15 on implementation/project-publication, with 10 entries (3 Active decisions, 4 observations, 3 Proposed decisions). PROP-003 remains Proposed. This demonstrates one real Git-mediated contribution cycle; it does not demonstrate concurrent merging, general schema migration, production deployment or all MVP requirements. Main had not yet incorporated the full stacked implementation at the time of observation.",
+      "code": "OBS-005",
+      "source": "https://github.com/dmarx/simple-substrate/pull/18 ; https://github.com/dmarx/simple-substrate/actions/runs/49435071704 ; https://github.com/dmarx/simple-substrate/pull/17",
+      "title": "First reviewed Git-mediated native contribution"
+    },
+    "name": "observe"
+  },
+  "actor": "Assistant (project-record observation)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 15,
+    "head": "6c189ec3-c923-44e6-ab39-0fad03616dcc",
+    "profile": "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e430b152c408c6199500aeecc4e7f65157a2d082047c23f6045d1f846626513c"
+  },
+  "candidate_generation": 16,
+  "candidate_profile": "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "dc136da4758bafdd00380ad70aab07f1091015773453ec5595729bdfd7bcfd68",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "70be8c1d7df0b8ada4cf6ba55487ee8736c85036b0bd9be45acc64f522f58676"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+  "reason": "Record verified Git-mediated collaboration as evidence for MVP evaluation"
+}
