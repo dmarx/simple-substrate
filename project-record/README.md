@@ -98,3 +98,9 @@ the actual target commit in addition to replaying the exact native delta.
 If main moves, request a new packet and authorization. CI has no Git
 write token. Required checks and protected-main rules are still needed
 to enforce the boundary.
+
+## Human browsing
+
+See the [human record publication guide](../docs/human-record.md) for the
+read-only Pages site and downloadable previews. Publication of HTML is a
+projection only; it does not authorize or integrate native changes.
