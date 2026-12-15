@@ -94,6 +94,10 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_integrate_submission.py
+      - name: Verify ordered batch publication and recovery
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_batch_publication.py
       - name: Verify bounded schema revision and evaluation view
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
