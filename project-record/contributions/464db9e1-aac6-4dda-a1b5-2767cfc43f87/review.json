@@ -1,0 +1,171 @@
+{
+  "action": {
+    "inputs": {
+      "source": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "target": "7d057f6a-1b63-5065-91b1-48ec2066399d"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+  },
+  "base": {
+    "format": 1,
+    "generation": 27,
+    "head": "4d06cbab-aad1-4424-abeb-03684c5c596c",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "49dcc05b6957e590d5b188c9628cf1f6562bd13e2f32c6da7c83d77d473f0c1d"
+  },
+  "candidate_generation": 28,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "463d2d8cc43ff349425b457388810845522f0934e2b0230cc82a0e9aa1b5a00b",
+  "delta": {
+    "added": 6,
+    "removed": 0,
+    "sha256": "5c467e438109084e49267c2e64fe285e75d033d3ebe0767f39778079e4fee9dc"
+  },
+  "depends_on": [
+    "4d06cbab-aad1-4424-abeb-03684c5c596c"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "aa7dfc71-e61c-5a1c-9124-31195d197dfa",
+  "reason": "Link the observed live result to the proposed decision as evaluation evidence; do not alter motivating evidence, acceptance criteria, or standing.",
+  "rebased": true,
+  "requires": [
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "equals": "Proposed",
+      "field": "status",
+      "scheme": "DECISION"
+    }
+  ]
+}
