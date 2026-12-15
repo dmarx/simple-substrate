@@ -1,0 +1,142 @@
+"""One checkout-local CLI for configured records and portable contributions."""
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import sys
+from uuid import UUID
+from simple_substrate import Store, Assertion, MaterialReference, SubstrateError, entity_iri
+from pyoxigraph import Store as NativeStore
+from . import (install, load, discover, invoke, preview, capture, review_amendment,
+               amend, snapshot, restore, contribution, review, apply)
+from .runtime import PREFIX, SCHEME, TITLE, BODY, field, uid
+
+
+def read(path):return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(value):print(json.dumps(value,indent=2,ensure_ascii=False,sort_keys=True,default=str))
+
+
+def query_result(value):
+    if type(value) is bool:return value
+    return [{k:None if v is None else str(v) for k,v in row.items()} if isinstance(row,dict)
+            else [str(row.subject),str(row.predicate),str(row.object)] for row in value]
+
+
+def inspect(view,id):
+    """Inspectable descriptors including retired references and meta-assertions."""
+    obj=view.entity(id)
+    result={"id":str(id),"kind":type(obj).__name__}
+    if isinstance(obj,Assertion):
+        result.update(source=str(obj.source),predicate=obj.predicate.value,target=str(obj.target),retired=obj.retired)
+    elif isinstance(obj,MaterialReference):
+        result.update(owner=str(obj.owner),role=obj.role.value,address=asdict(obj.address),
+                      intervals=None if obj.intervals is None else [asdict(i) for i in obj.intervals],
+                      retired=obj.retired,text=view.material(id).text)
+    else:
+        schemes=view.values(id,SCHEME)
+        result["scheme"]=[v.value for v in schemes]
+        result["title"]=[v.value for v in view.values(id,TITLE)]
+        if len(schemes)==1:
+            spec=load(view)["catalog"]["schemes"].get(next(iter(schemes)).value,{})
+            result["fields"]={k:sorted(str(v) for v in view.values(id,field(k))) for k,s in spec.get("fields",{}).items() if s["kind"]!="reference"}
+    return result
+
+
+def parser():
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest="command",required=True)
+    sub.add_parser("capabilities")
+    q=sub.add_parser("assemble",help="optional legacy Luria schema adapter")
+    q.add_argument("--root",type=Path,required=True);q.add_argument("--definitions",type=Path,required=True);q.add_argument("--project",required=True)
+    q=sub.add_parser("draft",help="author offline against an exported baseline")
+    q.add_argument("--base",required=True);q.add_argument("--actor",required=True);q.add_argument("--reason",required=True)
+    q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile")
+    for name in ("init","discover","profile","invoke","preview","capture","review-amendment","amend",
+                 "export","restore","review","apply","query","inspect","commit","check"):
+        q=sub.add_parser(name);q.add_argument("--db",type=Path,required=True)
+        if name in ("init","review-amendment","amend"):q.add_argument("--profile",type=Path,required=True)
+        if name in ("init","invoke","capture","amend"):q.add_argument("--actor",required=True)
+        if name in ("invoke","amend"):q.add_argument("--reason",required=True)
+        if name in ("invoke","preview","capture"):q.add_argument("name");q.add_argument("--inputs",type=Path,required=True)
+        if name in ("amend","apply"):q.add_argument("--review",type=Path,required=True)
+        if name in ("export","restore"):q.add_argument("--snapshot",type=Path,required=True)
+        if name=="restore":q.add_argument("--descriptor",required=True);q.add_argument("--trusted-sha256",required=True)
+        if name in ("review","apply"):q.add_argument("--contribution",required=True)
+        if name=="query":q.add_argument("--sparql",type=Path,required=True)
+        if name=="inspect":q.add_argument("identity",type=UUID)
+        if name=="commit":q.add_argument("generation",type=int)
+        if name in ("profile","inspect"):q.add_argument("--at",type=int)
+    return p
+
+
+def execute(a):
+    cmd=a.command
+    if cmd=="capabilities":
+        return {"checked_update":callable(getattr(NativeStore,"checked_update",None)),
+                "profile_format":1,"transport_format":1,"trusted_local_only":True}
+    if cmd=="assemble":
+        from .catalog import normalize
+        c=read(a.definitions)[a.project]
+        return {"format":1,"catalog":normalize(a.root),"actions":c["actions"],
+                "views":c["views"],"templates":c["templates"],"checks":c.get("checks",[])}
+    if cmd=="draft":
+        if (a.action is None)!=(a.inputs is None):raise ValueError("--action and --inputs must accompany each other")
+        return contribution(read(a.base),actor=a.actor,reason=a.reason,action=a.action,
+              inputs=read(a.inputs) if a.inputs else None,profile=read(a.profile) if a.profile else None)
+    if cmd=="restore":
+        restore(a.db,read(a.descriptor),a.snapshot.read_bytes(),trusted_sha256=a.trusted_sha256)
+        return {"restored":True}
+    if cmd=="init":
+        if a.db.exists():raise ValueError("init requires nonexistent database path")
+        # Reject before creating a database when capability is missing.
+        p=read(a.profile)
+        from .runtime import validate_profile
+        validate_profile(p)
+        if p.get("checks") and not callable(getattr(NativeStore,"checked_update",None)):
+            raise ValueError("profile requires patched checked_update binding")
+    elif not a.db.is_dir():raise ValueError("database not initialized")
+    with Store(a.db) as db:
+        if cmd=="init":install(db,p,actor=a.actor);return {"installed":True}
+        if cmd=="invoke":return {"identity":str(invoke(db,a.name,read(a.inputs),actor=a.actor,reason=a.reason))}
+        if cmd=="capture":
+            id,source,rendered=capture(db,a.name,read(a.inputs),actor=a.actor)
+            return {"identity":str(id),"sources":str(source),"rendered":str(rendered)}
+        if cmd=="amend":amend(db,read(a.profile),read(a.review),actor=a.actor,reason=a.reason);return {"amended":True}
+        if cmd=="review":return review(db,read(a.contribution))
+        if cmd=="apply":return apply(db,read(a.contribution),read(a.review))
+        with db.read(at=getattr(a,"at",None)) as r:
+            if cmd=="discover":return discover(r)
+            if cmd=="profile":return load(r)
+            if cmd=="preview":return preview(r,a.name,read(a.inputs))
+            if cmd=="review-amendment":return review_amendment(r,read(a.profile))
+            if cmd=="export":
+                d,data=snapshot(r)
+                with a.snapshot.open("xb") as f:f.write(data)
+                return d
+            if cmd=="query":return query_result(r.query(a.sparql.read_text(encoding="utf-8")))
+            if cmd=="inspect":return inspect(r,a.identity)
+            if cmd=="commit":
+                c=asdict(r.commit(a.generation));delta=r.changes(a.generation)
+                c["added"]=sorted(map(str,delta.added));c["removed"]=sorted(map(str,delta.removed));return c
+            if cmd=="check":
+                # Committed observation, not a guarantee about future candidates.
+                from .transport import satisfied
+                results=[]
+                for rule in load(r).get("checks",[]):
+                    value=r.query(rule["query"])
+                    normalized={"kind":"ask","value":value} if type(value) is bool else {"kind":"rows","rows":query_result(value)}
+                    results.append({"expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),"result":normalized})
+                return {"generation":r.generation,"checks":results,"eligible":all(x["satisfied"] for x in results)}
+    raise ValueError("unknown command")
+
+
+def main(argv=None):
+    args=parser().parse_args(argv)
+    try:
+        write(execute(args))
+    except (SubstrateError,ValueError,TypeError,KeyError,ImportError,OSError,SyntaxError) as e:
+        print(f"{type(e).__name__}: {e}",file=sys.stderr)
+        return 1
+    return 0

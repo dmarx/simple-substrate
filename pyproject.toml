@@ -12,5 +12,11 @@ dependencies = [
     "pyoxigraph==0.5.14",
 ]
 
+[project.optional-dependencies]
+sdk = ["Jinja2>=3.1,<4"]
+
+[project.scripts]
+luria-record = "luria_sdk.cli:main"
+
 [tool.setuptools.packages.find]
-include = ["simple_substrate*"]
+include = ["simple_substrate*", "luria_sdk*"]

@@ -1,0 +1,202 @@
+"""Exact-base, reviewed contributions, not an authoritative replay log.
+
+Trusted, small snapshot publication only. No merge, external arbitrary RDF
+import, signature/authentication or general synchronization.
+"""
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import UUID, uuid4, uuid5
+from pyoxigraph import Store as NativeStore, RdfFormat, NamedNode, Literal
+from simple_substrate import Store, Conflict, Rejected, CapabilityUnavailable, NS
+from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, load,
+                     plan_action, stage_action, review_amendment, checks)
+
+
+def hash_bytes(data):return sha256(data).hexdigest()
+
+
+def snapshot(view):
+    """Canonical sorted N-Quads for this named-node-only substrate subset.
+
+    Complete current and history graphs; no blank nodes or empty graphs
+    supported. This scans the entire dataset and is not a bulk export API.
+    """
+    lines=[]
+    for suffix,body in (("", "?s ?p ?o"),(" ?g","GRAPH ?g { ?s ?p ?o }")):
+        for row in view.query("SELECT ?s ?p ?o"+suffix+" WHERE { "+body+" }"):
+            terms=[row["s"],row["p"],row["o"]]+([row["g"]] if suffix else [])
+            if not isinstance(terms[0],NamedNode) or not isinstance(terms[1],NamedNode) or not isinstance(terms[2],(NamedNode,Literal)) or (suffix and not isinstance(terms[3],NamedNode)):
+                raise ValueError("snapshot contains unsupported RDF terms")
+            lines.append(" ".join(map(str,terms))+" .\n")
+    data="".join(sorted(lines)).encode("utf-8")
+    generation=view.generation
+    return {"format":1,"schema":NS,"generation":generation,
+            "head":str(view.commit(generation).id) if generation else None,
+            "profile":digest(load(view)),"sha256":hash_bytes(data)},data
+
+
+def restore(path,descriptor,data,*,trusted_sha256):
+    """Restore an already trusted published snapshot into a NEW database.
+
+    The expected hash is obtained out of band (e.g. reviewed Git tree).
+    A digest alone is not a signature or structural validity proof.
+    """
+    path=Path(path)
+    if path.exists():raise Conflict("restore target already exists")
+    if descriptor.get("format")!=1 or descriptor.get("schema")!=NS:
+        raise ValueError("unsupported snapshot")
+    if hash_bytes(data)!=trusted_sha256 or descriptor.get("sha256")!=trusted_sha256:
+        raise Conflict("snapshot digest mismatch")
+    with TemporaryDirectory(dir=path.parent,prefix=".restore-") as tmp:
+        staging=Path(tmp)/"db"
+        native=NativeStore(str(staging))
+        native.load(input=data,format=RdfFormat.N_QUADS)
+        native.flush()
+        del native
+        with Store(staging) as db,db.read() as r:
+            actual,roundtrip=snapshot(r)
+            if actual!=descriptor or roundtrip!=data:raise Conflict("snapshot roundtrip differs")
+        if path.exists():raise Conflict("restore target already exists")
+        staging.rename(path)
+
+
+def contribution(base,*,actor,reason,action=None,inputs=None,profile=None,id=None):
+    """An editable proposal, not a commit, which may be authored offline."""
+    if action is None and profile is None:raise ValueError("empty contribution")
+    return {"format":1,"id":str(uuid4() if id is None else UUID(str(id))),
+            "base":base,"actor":actor,"reason":reason,
+            "action":None if action is None else {"name":action,"inputs":inputs},
+            "profile":profile}
+
+
+def prepare(view,c):
+    if set(c)!={"format","id","base","actor","reason","action","profile"} or c["format"]!=1:
+        raise ValueError("unsupported contribution envelope")
+    id=UUID(c["id"])
+    if str(id)!=c["id"]:raise ValueError("noncanonical contribution UUID")
+    if not all(isinstance(c[k],str) and c[k].strip() for k in ("actor","reason")):
+        raise ValueError("actor and reason required")
+    actual,_=snapshot(view)
+    if actual!=c["base"]:raise Conflict("contribution base differs")
+    if view.find_commit(id) is not None:raise Conflict("contribution already committed")
+    old=load(view)
+    amendment=None
+    p=old
+    if c["profile"] is not None:
+        p=c["profile"]
+        amendment=review_amendment(view,p)
+        if amendment["candidate_digest"]==amendment["base_digest"]:raise ValueError("empty amendment")
+    action=c["action"]
+    if action is None:
+        if amendment is None:raise ValueError("empty contribution")
+        plan=None
+    else:
+        if set(action)!={"name","inputs"}:raise ValueError("invalid action envelope")
+        plan=plan_action(view,p,action["name"],action["inputs"])
+    return id,p,amendment,plan
+
+
+def stage(tx,c,p,amendment,plan):
+    if amendment:
+        tx.set_values(PROFILE,DEFINITION,[canonical(p)])
+        tx.set_values(PROFILE,DIGEST,[digest(p)])
+    if plan is None:return None
+    # Allocation order is stable, including plural reference occurrence order.
+    namespace=UUID(c["id"])
+    counter=0
+    def allocate():
+        nonlocal counter
+        counter+=1
+        return uuid5(namespace,"surface-operation/"+str(counter))
+    return stage_action(tx,p,plan,c["actor"],allocate)
+
+
+def graph_query(n,kind):
+    return f"CONSTRUCT {{ ?s ?p ?o }} WHERE {{ GRAPH <{NS}delta/{n}/{kind}> {{ ?s ?p ?o }} }}"
+
+
+def triple_rows(result):
+    return sorted([str(t.subject),str(t.predicate),str(t.object)] for t in result)
+
+
+def detach(result):
+    if type(result) is bool:return {"kind":"ask","value":result}
+    if isinstance(result,tuple):
+        variables,rows=result
+        values=[[None if v is None else str(v) for v in row] for row in rows]
+        # Policies are compared as bags; order is not a condition.
+        values.sort(key=lambda row:tuple((v is not None,v or "") for v in row))
+        return {"kind":"select","variables":variables,"rows":values}
+    return {"kind":"graph","rows":triple_rows(result)}
+
+
+def satisfied(expect,result):
+    if expect is None:return True
+    if result["kind"]=="ask":
+        if expect not in ("true","false"):raise ValueError("ASK expectation mismatch")
+        return result["value"]==(expect=="true")
+    if expect not in ("empty","nonempty"):raise ValueError("result expectation mismatch")
+    return bool(result["rows"])==(expect=="nonempty")
+
+
+def evaluate(db,c):
+    """Native candidate review, guaranteed veto. Never publish a preview."""
+    with db.read() as r:id,p,amendment,plan=prepare(r,c)
+    n=c["base"]["generation"]+1
+    try:
+        with db.transaction(id=id,actor=c["actor"],message=c["reason"],
+                            expected_generation=n-1) as tx:
+            identity=stage(tx,c,p,amendment,plan)
+            for check in p.get("checks",[]):tx.check(check["query"])
+            tx.check(graph_query(n,"add"));tx.check(graph_query(n,"remove"))
+            tx.check("ASK {}",expect="false")  # unconditional veto
+        raise AssertionError("review transaction unexpectedly published")
+    except Rejected as e:
+        result=e.results
+    if result[-1] is not True:raise Conflict("review veto did not evaluate")
+    policy=[]
+    for i,(rule,value) in enumerate(zip(p.get("checks",[]),result[:-3])):
+        normalized=detach(value)
+        policy.append({"index":i,"query_sha256":hash_bytes(rule["query"].encode()),
+                       "expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),
+                       "result":normalized})
+    delta={"added":triple_rows(result[-3]),"removed":triple_rows(result[-2])}
+    summary={"format":1,"contribution_sha256":digest(c),"base":c["base"],
+             "identity":str(identity) if identity else None,"amendment":amendment,
+             "action":c["action"],"actor":c["actor"],"reason":c["reason"],
+             "candidate_profile":digest(p),"candidate_generation":n,
+             "delta":{"sha256":digest(delta),"added":len(delta["added"]),"removed":len(delta["removed"])},
+             "checks":policy,"eligible":all(x["satisfied"] for x in policy)}
+    return summary,delta
+
+
+def review(db,c):
+    return evaluate(db,c)[0]
+
+
+def exact_delta_query(n,kind,rows):
+    # Terms originate only from the fresh native candidate, not a supplied
+    # review file. Native set equality, including removal and empty graphs.
+    graph=f"GRAPH <{NS}delta/{n}/{kind}> {{ ?s ?p ?o }}"
+    values="VALUES (?s ?p ?o) { "+" ".join("("+ " ".join(row)+")" for row in rows)+" }"
+    return "ASK { FILTER NOT EXISTS { "+graph+" MINUS { "+values+" } } FILTER NOT EXISTS { "+values+" MINUS { "+graph+" } } }"
+
+
+def apply(db,c,reviewed):
+    """Re-evaluate exact-base review, then publish only the reviewed delta.
+
+    An explicit call represents integration, not proof of human approval.
+    """
+    fresh,delta=evaluate(db,c)
+    if fresh!=reviewed:raise Conflict("review differs from current candidate")
+    if not fresh["eligible"]:raise Conflict("review has failed checks")
+    with db.read() as r:id,p,amendment,plan=prepare(r,c)
+    n=fresh["candidate_generation"]
+    with db.transaction(id=id,actor=c["actor"],message=c["reason"],
+                        expected_generation=n-1) as tx:
+        identity=stage(tx,c,p,amendment,plan)
+        checks(tx,p)
+        tx.check(exact_delta_query(n,"add",delta["added"]),expect="true")
+        tx.check(exact_delta_query(n,"remove",delta["removed"]),expect="true")
+    return {"commit":str(id),"generation":n,"identity":str(identity) if identity else None}
