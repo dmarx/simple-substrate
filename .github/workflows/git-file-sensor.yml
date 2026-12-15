@@ -1,0 +1,34 @@
+name: Git file sensor rehearsal
+on:
+  pull_request:
+    paths:
+      - 'experiments/git-file-sensor/**'
+      - '.github/workflows/git-file-sensor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reuse verified patched native wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - name: Install SDK and verified binding
+        run: |
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          python -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          python -m pip install '.[sdk]'
+          python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+      - name: Exercise metadata-only source pin and invalidation findings
+        run: python -I experiments/git-file-sensor/test_sensor.py
