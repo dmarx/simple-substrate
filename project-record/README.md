@@ -35,3 +35,14 @@ the record through reviewed contributions, not by editing seed/profile
 or rebuilding them. A new snapshot and derived context/index are
 published after review. The profile is a project example, not the
 canonical Luria ontology. Trusted local configuration only.
+
+## First integration candidate
+
+PROP-003 is filed as Proposed in the candidate generation-15 snapshot.
+Its exact contribution, native review and receipt are archived under
+contributions/PROP-003. The previous baseline remains in Git history.
+The candidate advances publication only when this PR is accepted; no
+promotion to Active or authenticated approval is asserted. The integration
+workflow verifies the committed bytes against the actual PR base, not a
+regenerated bootstrap. This initial integration script is project-specific;
+future contributions need a general publication wrapper.
