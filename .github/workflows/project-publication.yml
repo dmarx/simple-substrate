@@ -4,6 +4,7 @@ on:
     paths:
       - project-record/**
       - scripts/project_publication.py
+      - scripts/verify_project_publication.py
       - .github/workflows/project-publication.yml
   workflow_dispatch:
 permissions:
@@ -49,14 +50,21 @@ jobs:
         run: |
           python -m venv "${{ runner.temp }}/record-env"
           py="${{ runner.temp }}/record-env/bin/python"
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
           "$py" -m pip install verified-build/native-wheels/pyoxigraph*.whl
           "$py" -m pip install '.[sdk]'
           "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
           "$py" -m pip check
       - name: Generate candidate publication and actual pending proposal
+        if: hashFiles('project-record/baseline/base.nq') == ''
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/project_publication.py --output "${{ runner.temp }}/publication"
+      - name: Verify committed baseline and optional pending proposal
+        if: hashFiles('project-record/baseline/base.nq') != ''
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/verify_project_publication.py --record project-record
       - uses: actions/upload-artifact@v4
+        if: hashFiles('project-record/baseline/base.nq') == ''
         with:
           name: candidate-project-publication
           path: ${{ runner.temp }}/publication/
