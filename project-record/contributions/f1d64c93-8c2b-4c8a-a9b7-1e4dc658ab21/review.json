@@ -1,0 +1,158 @@
+{
+  "action": null,
+  "actor": "Assistant (project-record contribution)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [
+      "adopted-guidelines"
+    ],
+    "added_views": [
+      "adopted-guidelines"
+    ],
+    "base_digest": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+    "base_generation": 24,
+    "candidate_digest": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0"
+  },
+  "base": {
+    "format": 1,
+    "generation": 24,
+    "head": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
+    "profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f585f9b3796590cc39189bdf347c21c8e8326d2472a581940503cc09ffee44b1"
+  },
+  "candidate_generation": 25,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "e08a5751a3e283abb40171bdfc5b4f7291d35ce1057a58d40dde6fb953d96057",
+  "delta": {
+    "added": 2,
+    "removed": 2,
+    "sha256": "7fc11e65e194a6c630a7dc2b599aab18a68b210bdb19ef695c727fdcbf857988"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": null,
+  "reason": "Add an adopted-guidelines context view so readers and contributors can consult adopted recommendations without mixing them with proposed, withdrawn, or superseded guidance or governing obligations. This is an independent additive profile contribution and does not adopt any guideline. Publish before the sibling opted-in concept intent to exercise PROP-004 on the live record."
+}
