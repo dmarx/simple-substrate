@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "dc9a9f58-641d-4d42-a44d-42f434a66ab1",
+  "base": {
+    "format": 1,
+    "generation": 15,
+    "head": "6c189ec3-c923-44e6-ab39-0fad03616dcc",
+    "profile": "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e430b152c408c6199500aeecc4e7f65157a2d082047c23f6045d1f846626513c"
+  },
+  "actor": "Assistant (project-record observation)",
+  "reason": "Record verified Git-mediated collaboration as evidence for MVP evaluation",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-005",
+      "title": "First reviewed Git-mediated native contribution",
+      "body": "The generation-14 project publication was independently restored and checked in CI 49434246064. PR #18 submitted PROP-003, obtained 9/9 native policy checks with 32 added and zero removed statements, and generated generation 15 from the actual inspected Git base. CI 49435071704 independently reproduced the committed candidate publication, including its receipt, and verified the earlier governing context and historical capture. PRs #17 and #18 were merged into their respective stacked bases. The accepted record is generation 15 on implementation/project-publication, with 10 entries (3 Active decisions, 4 observations, 3 Proposed decisions). PROP-003 remains Proposed. This demonstrates one real Git-mediated contribution cycle; it does not demonstrate concurrent merging, general schema migration, production deployment or all MVP requirements. Main had not yet incorporated the full stacked implementation at the time of observation.",
+      "source": "https://github.com/dmarx/simple-substrate/pull/18 ; https://github.com/dmarx/simple-substrate/actions/runs/49435071704 ; https://github.com/dmarx/simple-substrate/pull/17"
+    }
+  },
+  "profile": null
+}
