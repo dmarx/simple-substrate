@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 21,
-    "head": "593aeb0f-2181-4885-a83a-fe94acacc1ab",
+    "generation": 22,
+    "head": "85152eaf-5fbc-4bbf-a687-20508bfb7dd6",
     "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "d0270c9803fa98fefeb069d90befb471075b84d0e704bfb669d833785e83a890"
+    "sha256": "b601653c4cb0656bce2a1e11fd9d92e5d5326d2b14b673b7cdd9ad2ca52adfe0"
   },
   "capture_status": {
     "governing_capture": {
@@ -44,6 +44,13 @@
       "scheme": "\"CONCEPT\"",
       "status": "\"Defined\"",
       "title": "\"Material\""
+    },
+    {
+      "code": "\"CON-002\"",
+      "id": "<urn:simple-substrate:v3:entity/c2dab2ae-917c-5b46-a5e5-d02e418df716>",
+      "scheme": "\"CONCEPT\"",
+      "status": "\"Defined\"",
+      "title": "\"UUID-conditioned randomness\""
     },
     {
       "code": "\"OBS-001\"",
@@ -126,6 +133,7 @@
     "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
+    "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
