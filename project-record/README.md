@@ -1,48 +1,40 @@
-# Simple Substrate project record — candidate publication
+# Simple Substrate project record
 
-This is the first intended Git collaboration exercise using the installed
-configurable SDK, not a new generic persistence mechanism. The project
-profile declares its own observation/decision schemes, standing, actions,
-three role-parameterized briefs and nine native checks. The earlier
-project seed is a one-time bootstrap input. The actual record will be the
-accepted N-Quads publication; local databases are replicas. Do not use
-the seed or profile input to regenerate a published baseline: commit and
-object identities would differ. No live database is committed to Git.
+The accepted `baseline/base.nq` is the published native record and history.
+Local databases are replicas. The original profile and seed are bootstrap
+inputs only; the current profile is inside the native snapshot. Never
+regenerate the baseline from those inputs. No RocksDB files are committed.
+The first contribution, PROP-003, was integrated in PR #18 as Proposed
+at generation 15; its exact artifacts are retained in contributions/PROP-003.
+The record is accepted on this branch, not necessarily present on main.
 
-The publication job generates a **candidate** baseline containing the
-nine previously transcribed entries (three owner directions, four
-observations, two proposals), the exact governing context capture and
-derived context/index. Owner review of the baseline is required before
-it becomes the published authority. The initial profile and seed remain
-bootstrap inputs, not competing mutable truth sources. Text describing
-owner decisions is attributed to the assistant recorder, not presented
-as a verbatim statement or authenticated owner signature.
+## Repeated collaboration
 
-The first real contribution files PROP-003, the MVP acceptance requirements,
-against that exact baseline as a proposal, with evidence and reliance
-references. The candidate native review is returned separately; a
-disposable restore/apply verifies the mechanics, but the publishable
-baseline is unchanged. A successful review is not approval. The actual
-contribution will be filed on a separate branch after the baseline is
-available; review and integration remain explicit.
+1. Orient using baseline/CONTEXT.md and index.json. Read the actual native
+   profile with luria-record profile/discover after restoring if necessary.
+2. Draft against baseline/base.json; put the JSON in pending/contribution.json
+   on a branch (optionally include pending/review.json). Do not change the
+   baseline. Open a PR against the accepted publication branch.
+3. The read-only workflow restores the actual PR base, runs native review,
+   applies in an isolated database and emits the candidate successor files.
+   Policy rejection, stale bases or mismatched reviews fail closed.
+4. Replace baseline with those exact generated artifacts, copy the new
+   contributions/<contribution UUID> directory, and remove pending files.
+   The workflow independently replays from the actual PR base and verifies
+   every resulting byte, including context/index and receipt. Existing
+   contribution archives must remain unchanged.
+5. An authorized reviewer may merge. Integrating a Proposed entry does
+   not endorse it. Standing changes are separate configured actions.
 
-The workflow has read-only repository permissions. It emits artifacts
-and bounded text chunks so a GitHub-only collaborator can retrieve and
-commit the candidate publication for review, without granting CI Git
-write access. No automatic merging, synchronization, external service,
-or authorized approval is implied. After initial publication, change
-the record through reviewed contributions, not by editing seed/profile
-or rebuilding them. A new snapshot and derived context/index are
-published after review. The profile is a project example, not the
-canonical Luria ontology. Trusted local configuration only.
-
-## First integration candidate
-
-PROP-003 is filed as Proposed in the candidate generation-15 snapshot.
-Its exact contribution, native review and receipt are archived under
-contributions/PROP-003. The previous baseline remains in Git history.
-The candidate advances publication only when this PR is accepted; no
-promotion to Active or authenticated approval is asserted. The integration
-workflow verifies the committed bytes against the actual PR base, not a
-regenerated bootstrap. This initial integration script is project-specific;
-future contributions need a general publication wrapper.
+Publication config (publication.json) defines the read-only index query,
+view selection and historical capture pointers. It is separate from the
+native profile's action and policy definitions. Changes to publication
+config must be separate from integration. Existing historical capture
+identities are retained; the index explicitly reports whether their
+selection, rendered text, profile and view still match the current view.
+The wrapper supports any currently supported portable action or additive
+profile amendment, one per PR. No automatic merge, signature, general
+schema migration, conflict resolution or service. The Git PR base is a
+trusted artifact; the workflow does not authorize a contributor.
+The original bootstrap and first-integration scripts remain historical
+fixtures, not alternate publication commands.
