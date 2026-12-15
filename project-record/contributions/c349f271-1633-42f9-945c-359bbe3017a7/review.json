@@ -1,0 +1,172 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Material\n\nIn Simple Substrate, **material is the content with which knowledge work is conducted, preserved in a form that can be independently identified, inspected, cited, selected, composed and revised with attribution and provenance intact.** It is the material of inquiry, not a proposition about that material or a judgment of its truth or authority.\n\nMaterial includes such things as passages of source documents, notes, definitions, quotations, and authored or generated syntheses. It can serve as evidence, the body of an entry, the object of interpretation, or context for a collaborator. These roles are supplied by the graph and project grammar; being material alone does not imply any of them.\n\n## Representation and consequences\n\n- Material has identity independent of its content equality, the graph entity or assertion that references it, and any particular document or rendering. Equal text need not be the same introduction or occurrence.\n- An immutable attributed fragment can stand alone. A selection denotes exact ranges, potentially discontinuous; a composition arranges occurrences of such ranges. Editing a composition makes a new revision, retaining untouched occurrences and recording the immediate origins of copied or split ranges. A pinned reference remains resolvable to the material originally cited.\n- Attribution of introduced material and structural provenance of its reuse are distinct from epistemic provenance, authenticated authorship, endorsement, and the truth of a claim. Quoting material does not adopt its content.\n- Assertions relate independently identified entities and can carry or refer to material. Graph, material and history share one transactional authority; material is neither merely a string-valued graph property nor a second authoritative document store.\n- The material inspected or selected for a brief is distinct from the text rendered from it. Retaining both makes prior context inspectable.\n\nThe current kernel realizes this interpretation for Unicode text with fragments, compositions, selections, material references and occurrence origins. The interpretation does not impose a particular document format or application ontology, promise general multimodal support, or require a standalone material service.\n\n## Basis\n\n- ADR-002 — Implement material natively.\n- [Native graph and material architecture](https://github.com/dmarx/simple-substrate/blob/1b50476201ef2995f588a460075980d65f23e8c6/docs/architecture.md).\n- [Product vision and requirements](https://github.com/dmarx/simple-substrate/blob/1b50476201ef2995f588a460075980d65f23e8c6/docs/requirements.md), especially M1, K2, K3, U2 and B1.\n\nThis is a project-local working interpretation, not a new governing decision or a claim that all intended material capabilities are implemented.",
+      "grounded_in": [
+        "cab3b5b0-a685-4405-abe9-387443bd049e"
+      ],
+      "title": "Material"
+    },
+    "name": "define-concept"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": {
+    "added_actions": [
+      "correct-concept",
+      "define-concept"
+    ],
+    "added_fields": {},
+    "added_schemes": [
+      "CONCEPT"
+    ],
+    "added_templates": [
+      "concepts"
+    ],
+    "added_views": [
+      "concepts"
+    ],
+    "base_digest": "e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9",
+    "base_generation": 17,
+    "candidate_digest": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1"
+  },
+  "base": {
+    "format": 1,
+    "generation": 17,
+    "head": "f9f024f7-4290-48cd-a913-3f64b37f6d72",
+    "profile": "e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "da3e75aa3abbb71e01431d04e5e3add2c5ae8c2368a55bcfcc76bac8553ca65f"
+  },
+  "candidate_generation": 18,
+  "candidate_profile": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "d1ff86a9714edabd47469d66306d09e0c0d7f1bce306d5b42a65b7e965c43ecc",
+  "delta": {
+    "added": 21,
+    "removed": 2,
+    "sha256": "5d574fd013d019e92b347e170a9b80dd9cafbed8b794db2c7dd967586265f637"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "082cd110-4d74-5107-9e9b-27243c9dbc90",
+  "reason": "At the owner's request, add a project-local CONCEPT scheme and its first entry, Material, in one additive amendment plus action. Make working definitions discoverable independently of governing decisions, retain material and concept identity, and ground this interpretation in ADR-002 and the inspected architecture/requirements. Preserve all existing actions, profile declarations, policy checks, labels and standing."
+}
