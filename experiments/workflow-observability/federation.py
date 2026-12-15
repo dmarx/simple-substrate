@@ -77,6 +77,46 @@ def strip_profile_digest(content):
             row["properties"].pop(DIGEST, None)
     return c
 
+def occurrence_fixture(root, profile, rows):
+    """Test transferable internal occurrences, selections and attribution."""
+    source = str(uuid5(NAMESPACE_URL, "fixture-interchange-source"))
+    dest = str(uuid5(NAMESPACE_URL, "fixture-interchange-destination"))
+    initialize(root/"occurrence-source", source, profile)
+    with Store(root/"occurrence-source") as db:
+        assert import_events(db, rows[:2]) == 2
+        with db.read() as r:
+            a,b = sorted(selection(r, SCHEME))
+        with db.transaction(actor=ACTOR, message="Fixture internal occurrences") as tx:
+            edge = tx.connect(a, META+"related-to", b)
+            tx.set_values(edge, META+"note", ["attributed occurrence"])
+            retired = tx.connect(b, META+"previously-related-to", a)
+            tx.retire(retired)
+            fragment = tx.introduce("0123456789", ["Original author"], source="fixture:source")
+            ref = tx.attach(a, META+"excerpt", Selection(fragment, (Interval(2,5), Interval(7,9))))
+            tx.set_values(ref, META+"note", ["selection metadata"])
+            obsolete = tx.attach(b, META+"old-excerpt", fragment)
+            tx.retire(obsolete)
+        with db.read() as r:
+            bundle = export_scheme(r, source, SCHEME)
+            expected = exact_slice(r, bundle["selection"])
+            assert len(bundle["selection"]["assertions"]) == 2
+            assert r.material(ref).text == "23478"
+        initialize(root/"occurrence-dest", dest, profile)
+        with Store(root/"occurrence-dest") as other:
+            with other.read() as r: base = snapshot(r)[0]
+            import_selection(other, dest, bundle, trusted_digest=digest(bundle), expected_base=base)
+            with other.read() as r:
+                assert describe(r, selection(r, SCHEME)) == bundle["selection"]
+                assert exact_slice(r, bundle["selection"]) == expected
+                assert r.material(ref).text == "23478"
+                assert r.entity(retired).retired and r.entity(obsolete).retired
+        with db.transaction(actor=ACTOR, message="Fixture unsupported composition") as tx:
+            address = tx.compose([fragment])
+            tx.attach(a, META+"composition", address)
+        with db.read() as r:
+            refused(lambda: export_scheme(r, source, SCHEME))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--combined", type=Path, required=True, help="Verified first rehearsal output")
@@ -118,6 +158,7 @@ def main():
                 assert len(boundary["selection"]["boundary_assertions"]) == 1
 
         profile = telemetry_profile(bundle["source_profile"])
+        occurrence_fixture(root, profile, rows)
         initialize(root/"telemetry", TELEMETRY, profile)
         with Store(root/"telemetry") as db:
             with db.read() as r: before = snapshot(r)
