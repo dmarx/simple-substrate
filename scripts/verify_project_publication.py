@@ -55,7 +55,7 @@ def main():
                 for key in ("evidence","depends_on"):
                     rows=r.query(PREFIX+"SELECT ?target WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(id))+" ; ss:predicate <"+predicate(key)+"> ; ss:target ?target ; sf:index ?n } ORDER BY ?n")
                     assert [str(uid(x["target"])) for x in rows]==[ids[c] for c in e.get(key,[])]
-        params=write(root,"params.json",{"role":"contributor"})
+        params=write(root/"params.json",{"role":"contributor"})
         sections=[]
         for name,count in (("governing",3),("observations",4),("proposals",2)):
             rendered=cli(root,"preview","--db",db,name,"--inputs",params)

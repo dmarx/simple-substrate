@@ -53,14 +53,14 @@ def main():
                 if "basis" in e:body["basis"]=e["basis"]
                 for k in ("evidence","depends_on"):
                     if e.get(k):body[k]=[ids[c] for c in e[k]]
-            id=cli(root,"invoke","--db",db,action,"--inputs",write(root,"input.json",body),
+            id=cli(root,"invoke","--db",db,action,"--inputs",write(root/"input.json",body),
                    "--actor",ACTOR,"--reason","Bootstrap "+e["code"])["identity"]
             ids[e["code"]]=id
             if e["status"]=="Active":
-                cli(root,"invoke","--db",db,"approve","--inputs",write(root,"input.json",{"entry":id}),
+                cli(root,"invoke","--db",db,"approve","--inputs",write(root/"input.json",{"entry":id}),
                     "--actor",ACTOR,"--reason","Transcribe previously given owner direction; not new approval")
         assert cli(root,"check","--db",db)["eligible"]
-        params=write(root,"params.json",{"role":"contributor"})
+        params=write(root/"params.json",{"role":"contributor"})
         sections=[]
         for name,count in (("governing",3),("observations",4),("proposals",2)):
             result=cli(root,"preview","--db",db,name,"--inputs",params)
@@ -79,7 +79,7 @@ def main():
         # the baseline, even when native review says eligible.
         body={"code":"PROP-003","title":req["title"],"body":req["body"],"condition":"Owner reviews MVP scope and retained technical requirements.",
               "evidence":[ids["OBS-002"],ids["OBS-003"]],"depends_on":[ids["ADR-003"]]}
-        c=cli(root,"draft","--base",published/"base.json","--actor",ACTOR,"--reason",req["reason"],"--action","propose","--inputs",write(root,"requirements.json",body))
+        c=cli(root,"draft","--base",published/"base.json","--actor",ACTOR,"--reason",req["reason"],"--action","propose","--inputs",write(root/"requirements.json",body))
         write(pending/"contribution.json",c)
         inspected=cli(root,"review","--db",db,"--contribution",pending/"contribution.json")
         assert inspected["eligible"];write(pending/"review.json",inspected)
