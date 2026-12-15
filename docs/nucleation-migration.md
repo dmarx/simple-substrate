@@ -67,3 +67,18 @@ standing, source provenance and backlinks. For a corpus of this size,
 measure index generation, search/filter, chain and brief rendering and
 preserve existing public citation URLs. The first rehearsal provides
 an index artifact, not a replacement for the live Nucleation site.
+
+## First rehearsal evidence
+
+[Run 49487617531](https://github.com/dmarx/simple-substrate/actions/runs/49487617531)
+verified 14,096 entries, 93,954,778 exact source bytes, 18,210 aliases,
+26,327 authored reference occurrences (26,326 distinct relationships),
+and 45,389 legacy held relationships. No authored-only differences;
+19,063 held-only relationships. Extraction/oracle 21.29s, load 201.80s,
+readback 32.10s; 456,469 current triples, 819,982,166 disk bytes including
+history. Stock Linux run, not a performance acceptance claim. 122,325
+raw field instances classified undeclared-or-structural and one nonlocal
+reference; retained but not yet finely classified. M0 is partial, not
+complete. Next slice evaluates query-time native held relations with
+explicit assertion witnesses, and all 13 pinned patterns against clingo.
+Derived edges remain projections, never new authored assertions.
