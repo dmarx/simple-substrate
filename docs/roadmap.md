@@ -59,6 +59,14 @@ and the [MVP proposal transcription](../experiments/luria_sdk/surface/mvp_requir
 remain useful cross-references. Do not silently drop I1–I5 or S1–S2 to
 declare an MVP.
 
+## Migration-driven development
+
+Use [Nucleation migration readiness](nucleation-migration.md) as the primary
+integration workload for the next phase. The staged read-only rehearsal,
+semantic parity, workflow parity, shadow operation and controlled cutover
+map to the existing requirement IDs. This is not permission to switch
+authority or abandon the original incremental/scale requirements.
+
 ## P0 — Finish and harden the collaboration loop
 
 The most important remaining task is a usable, enforced, repeatable path

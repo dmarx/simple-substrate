@@ -1,0 +1,42 @@
+name: Nucleation migration rehearsal
+on:
+  pull_request:
+    paths:
+      - experiments/nucleation-migration/**
+      - .github/workflows/nucleation-migration.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/luria
+          ref: a17bb9f9a5326259af617ea097cd259a18680b48
+          path: _luria
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: f6ce59917dfcd4b1c651207af65d335c2ca7c0ca
+          path: _nucleation
+          persist-credentials: false
+      - run: python -m pip install '.[sdk]' ./_luria
+      - name: Read-only migration and native readback
+        run: python experiments/nucleation-migration/rehearse.py --root _nucleation --legacy _luria --output results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nucleation-migration-report
+          path: |
+            results/*.json
+            results/*.yaml
+            results/index.html
