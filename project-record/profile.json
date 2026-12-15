@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "catalog": {
+    "schemes": {
+      "OBSERVATION": {
+        "title": "Observation",
+        "fields": {
+          "code": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "source": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "status": {
+            "kind": "vocabulary",
+            "many": false,
+            "closed": true,
+            "terms": {
+              "Observed": {}
+            }
+          }
+        }
+      },
+      "DECISION": {
+        "title": "Decision",
+        "fields": {
+          "code": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "status": {
+            "kind": "vocabulary",
+            "many": false,
+            "closed": true,
+            "terms": {
+              "Proposed": {},
+              "Active": {},
+              "Withdrawn": {},
+              "Superseded": {}
+            }
+          },
+          "basis": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "condition": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "evidence": {
+            "kind": "reference",
+            "many": true,
+            "targets": [
+              "OBSERVATION"
+            ]
+          },
+          "depends_on": {
+            "kind": "reference",
+            "many": true,
+            "targets": [
+              "DECISION"
+            ]
+          }
+        }
+      }
+    },
+    "views": {}
+  },
+  "actions": {
+    "observe": {
+      "label": "Record observation",
+      "operation": "create",
+      "scheme": "OBSERVATION",
+      "inputs": [
+        "code",
+        "source"
+      ],
+      "required": [
+        "code",
+        "source"
+      ],
+      "fixed": {
+        "status": "Observed"
+      }
+    },
+    "propose": {
+      "label": "Propose decision",
+      "operation": "create",
+      "scheme": "DECISION",
+      "inputs": [
+        "code",
+        "basis",
+        "condition",
+        "evidence",
+        "depends_on"
+      ],
+      "required": [
+        "code",
+        "condition",
+        "evidence"
+      ],
+      "fixed": {
+        "status": "Proposed"
+      }
+    },
+    "record-approval-basis": {
+      "label": "Record asserted approval basis",
+      "operation": "set-field",
+      "scheme": "DECISION",
+      "field": "basis"
+    },
+    "approve": {
+      "label": "Explicitly approve proposal",
+      "operation": "set-field",
+      "scheme": "DECISION",
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "to": "Active"
+    },
+    "withdraw": {
+      "label": "Withdraw proposal",
+      "operation": "set-field",
+      "scheme": "DECISION",
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "to": "Withdrawn"
+    },
+    "correct-decision": {
+      "label": "Correct decision body",
+      "operation": "revise-body",
+      "scheme": "DECISION"
+    },
+    "correct-observation": {
+      "label": "Correct observation body",
+      "operation": "revise-body",
+      "scheme": "OBSERVATION"
+    },
+    "correct-reliance": {
+      "label": "Correct reliance",
+      "operation": "replace-link",
+      "scheme": "DECISION",
+      "field": "depends_on"
+    },
+    "withdraw-reliance": {
+      "label": "Withdraw reliance",
+      "operation": "retire-link",
+      "scheme": "DECISION",
+      "field": "depends_on"
+    }
+  },
+  "views": {
+    "governing": {
+      "parameters": {
+        "role": [
+          "reader",
+          "contributor"
+        ]
+      },
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+      "template": "governing"
+    },
+    "observations": {
+      "parameters": {
+        "role": [
+          "reader",
+          "contributor"
+        ]
+      },
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"OBSERVATION\" ; <urn:luria:surface:v1:field/status> \"Observed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+      "template": "observations"
+    },
+    "proposals": {
+      "parameters": {
+        "role": [
+          "reader",
+          "contributor"
+        ]
+      },
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+      "template": "proposals"
+    }
+  },
+  "templates": {
+    "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Inspect only.{% else %}Submit portable contributions for review; do not change governing standing without explicit approval.{% endif %}\n",
+    "governing": "{% include 'standing' %}\n## Governing decisions\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+    "observations": "{% include 'standing' %}\n## Observations (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+    "proposals": "{% include 'standing' %}\n## Open proposals (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}"
+  },
+  "checks": [
+    {
+      "name": "missing-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }",
+      "expect": "empty"
+    },
+    {
+      "name": "duplicate-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }",
+      "expect": "empty"
+    },
+    {
+      "name": "missing-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }",
+      "expect": "empty"
+    },
+    {
+      "name": "ambiguous-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }",
+      "expect": "empty"
+    },
+    {
+      "name": "observation-source",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"OBSERVATION\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/source> ?s . FILTER(STRLEN(STR(?s))>0) } }",
+      "expect": "empty"
+    },
+    {
+      "name": "proposal-condition",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/condition> ?c . FILTER(STRLEN(STR(?c))>0) } }",
+      "expect": "empty"
+    },
+    {
+      "name": "active-basis",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/basis> ?b . FILTER(STRLEN(STR(?b))>0) } }",
+      "expect": "empty"
+    },
+    {
+      "name": "active-evidence",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?e . ?e sf:scheme \"OBSERVATION\" } }",
+      "expect": "empty"
+    },
+    {
+      "name": "active-reliance",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?p WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/depends_on> ; ss:target ?p . FILTER NOT EXISTS { ?p sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" } }",
+      "expect": "empty"
+    }
+  ]
+}
