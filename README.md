@@ -1,5 +1,20 @@
 # Simple Substrate
 
+Simple Substrate is the embedded graph and attributed-material foundation
+for a configurable Luria knowledge environment for people and agents.
+The intended system supports project-defined knowledge and collaboration,
+standard graph inquiry, sound incremental validation and reproducible
+history at collaborative scale. The present implementation is an early
+working substrate and SDK, not the complete end state.
+
+**Start here:** [Product vision and requirements](docs/requirements.md) describes
+what we are building and how to judge it. [Acceptance and implementation
+gaps](docs/acceptance.md) tracks evidence against each requirement.
+[Roadmap](docs/roadmap.md) orders the work; [developer handoff](docs/developer-handoff.md)
+explains the current implementation and how to operate it.
+
+## Current kernel
+
 Embedded graph and attributed material on [Oxigraph](https://github.com/oxigraph/oxigraph).
 Python 3.11+. Install with `pip install -e .`; test with
 `python -m unittest discover -s tests -v`. PyOxigraph is the sole runtime

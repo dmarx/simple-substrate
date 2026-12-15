@@ -35,6 +35,12 @@ Keep these boundaries:
 
 ## Where we are
 
+The [product vision and requirements](requirements.md) defines the end state
+and stable requirement IDs. The [acceptance ledger](acceptance.md) is the
+per-requirement evidence and gap assessment; the table below is only a
+high-level summary, not the acceptance decision. Roadmap priority does not
+change the importance of a requirement or authorize dropping it.
+
 | Gate | Evidence / state |
 | --- | --- |
 | K1–K3 / M1 / G1: identity, material, history and atomic checking | Implemented and exercised, including real native checked-update veto. No historical arbitrary SPARQL. |
@@ -177,7 +183,9 @@ architecture merely because they are possible.
 
 ## How to maintain this roadmap
 
-Use small PRs directly against main. State which requirement is addressed,
+Use small PRs directly against main. Follow the
+[PR evaluation checklist](acceptance.md#pr-and-release-evaluation-checklist).
+State which requirement is addressed,
 what changed, how it was tested, what is still unknown and which native
 proposal/evidence is relevant. Roadmap items are working priorities, not
 automatically approved decisions. When a decision needs to govern future
