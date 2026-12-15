@@ -1,0 +1,188 @@
+{
+  "actor": "dmarx (repository owner, authorization relayed from this conversation)",
+  "decision": "authorize-integration",
+  "format": 1,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "e27415f9d3e4fecb04c5d08d935dea7a20559fd5",
+    "id": "85152eaf-5fbc-4bbf-a687-20508bfb7dd6",
+    "integration_base": {
+      "format": 1,
+      "generation": 21,
+      "head": "593aeb0f-2181-4885-a83a-fe94acacc1ab",
+      "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "d0270c9803fa98fefeb069d90befb471075b84d0e704bfb669d833785e83a890"
+    },
+    "review": {
+      "action": {
+        "inputs": {
+          "aliases": [
+            "Identity-conditioned randomness",
+            "UUID-derived variation"
+          ],
+          "body": "# UUID-conditioned randomness\n\nA permanent UUID can anchor arbitrary but reproducible choices when a convention calls for random-like variation without coordination. Condition on the UUID, purpose, and any required stable context. Given identical inputs and a versioned derivation, independent collaborators can reproduce the same choice without drawing new randomness.\n\nUUIDv4, UUIDv5 and explicitly supplied UUIDs can all anchor a derivation. Stable identity is the property required; do not assume every UUID is uniformly random or independently sampled. Specify encoding, domain separation, algorithm version and mapping to the output domain. For an illustrative derivation, hash a versioned domain separator, the UUID's 16 canonical bytes, and a purpose encoded as UTF-8 using SHA-256.\n\nPossible applications include display-label collision suffixes, reproducible sampling, stable presentation variation and arbitrary tie-breaking. Preserve the full UUID as identity and check actual namespace occupancy; a truncated digest is not a unique identifier. Preserve already-published labels where the convention requires it. A UUID-conditioned candidate does not imply order-independent allocation when the occupied set changes.\n\nThis is deterministic conditioned variation, not new entropy, secret randomness, cryptographic unpredictability, proof of fair sampling, authority, or semantic conflict resolution. The convention is optional, and it does not itself change any allocator.\n\nBasis: [architecture convention introduced by PR #39](https://github.com/dmarx/simple-substrate/blob/191fac1563351947db1f05fa06081c4525cc8e21/docs/architecture.md#uuids-as-a-local-source-of-conditioned-randomness).",
+          "title": "UUID-conditioned randomness"
+        },
+        "name": "define-concept"
+      },
+      "actor": "Assistant (project-record contribution)",
+      "amendment": null,
+      "authored_base": {
+        "format": 1,
+        "generation": 19,
+        "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+      },
+      "base": {
+        "format": 1,
+        "generation": 21,
+        "head": "593aeb0f-2181-4885-a83a-fe94acacc1ab",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "d0270c9803fa98fefeb069d90befb471075b84d0e704bfb669d833785e83a890"
+      },
+      "candidate_generation": 22,
+      "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "47c0ff23adf15d5ebfa7443d94f165d309b26ce6886643eb8dc735802dd9919e",
+      "delta": {
+        "added": 14,
+        "removed": 0,
+        "sha256": "46100a9db0f17e55d91a26f5dd74354621d11d8afd5c1fcb95dc8f1403a09862"
+      },
+      "depends_on": [],
+      "eligible": true,
+      "format": 3,
+      "identity": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
+      "reason": "Record the documented project-local interpretation as a concept, not as a mandatory policy.",
+      "rebased": true,
+      "requires": []
+    },
+    "submission_sha256": "2d325f17244a74f3ce90093a30b589a6ac64e0defbf245c687ed0cc066222f68"
+  },
+  "packet_sha256": "cea42f349152b1a1e62645aa9bfad0676d6ffd7f737e0db9fe636bad98b1d2cc",
+  "reason": "I authorize integration of UUID-conditioned randomness concept 85152eaf-5fbc-4bbf-a687-20508bfb7dd6 against Git head e27415f9d3e4fecb04c5d08d935dea7a20559fd5 with reviewed delta SHA-256 46100a9db0f17e55d91a26f5dd74354621d11d8afd5c1fcb95dc8f1403a09862. Stage the integration PR."
+}
