@@ -3,8 +3,8 @@
 Project projection is configuration; all mutation uses the installed SDK.
 This wrapper does not authorize a merge, mutate a source checkout or sign
 a receipt. Any number of contributions may be submitted as
-submitted/<contribution id>.json; each publication integrates exactly one,
-against the exact current baseline.
+submitted/<contribution id>.json; each publication integrates one contribution or one explicitly authorized
+ordered batch, against the exact current baseline.
 """
 import argparse
 import json
@@ -236,6 +236,12 @@ def validate_pr(base,head,out,*,base_sha=None):
         return
     require((base/"publication.json").exists() and (base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"publication config changed with integration")
     ids={p.split("/")[0] for p in extra}
+    if len(ids)>1:
+        from batch_publication import replay_batch
+        replay_batch(base,head,out,base_sha=base_sha,config=config,extra=extra,
+                     changes=changes,base_subs=base_subs,new_archive=new_archive)
+        report(head/"baseline",config,head,changes.unchanged)
+        return
     require(len(ids)==1,"exactly one new contribution receipt required")
     id=ids.pop()
     require(id==str(UUID(id)),"new archive must be contribution UUID")
@@ -243,7 +249,9 @@ def validate_pr(base,head,out,*,base_sha=None):
     submissions.check_integration(id,changes,base_subs,new_archive[id+"/contribution.json"])
     require(id in base_subs,"integration requires submission on authoritative base")
     archived=head/"contributions"/id
-    authorized=verify_authorization(read(archived/"authorization.json"),(archived/"contribution.json").read_bytes(),read(archived/"review.json"))
+    auth=read(archived/"authorization.json")
+    require(auth.get("format")==1,"a batch authorization cannot publish a single member")
+    authorized=verify_authorization(auth,(archived/"contribution.json").read_bytes(),read(archived/"review.json"))
     if base_sha is not None:require(authorized["git_head"]==base_sha,"authorization Git head differs from actual target; request fresh review")
     result=generate(base/"baseline",config,archived/"contribution.json",out,review_file=archived/"review.json")
     (out/"contributions"/id/"authorization.json").write_bytes((archived/"authorization.json").read_bytes())
