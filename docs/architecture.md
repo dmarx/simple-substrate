@@ -132,3 +132,19 @@ or storage-format migration; experimental binding build/installation is
 a separate gate. Query text is trusted; no resource limits, interactive
 candidate queries, automatic invalidation, SHACL compiler or semantic
 enforcement policy. Do not use stock wheels as if checks had run.
+
+## Assertion and reference lifecycle (additive v3 extension)
+
+Retire a live Assertion or MaterialReference with tx.retire(id). Its immutable
+descriptor, UUID, application properties and assertions about it remain
+addressable. The structural RDF type changes to RetiredAssertion or
+RetiredMaterialReference; live queries must select ss:Assertion or
+ss:MaterialReference explicitly (untyped graph patterns include both).
+The structured descriptor's retired flag is false in previous generations,
+true after retirement; old material remains resolvable by exact reference.
+Retirement and replacement can be staged together with checks and history.
+There is no reactivation, cascade, arbitrary object deletion or pruning.
+Old clients that read retired types must upgrade (additive v3 extension;
+no rewrite of existing stores, older readers reject unknown retired kinds).
+No guarantee that retiring one statement invalidates other statements:
+that is project policy. Retire does not imply falsehood or revoked consent.
