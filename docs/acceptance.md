@@ -5,10 +5,13 @@ the intended end state?** Read [product vision and requirements](requirements.md
 first. The [roadmap](roadmap.md) orders work; this ledger is not the
 roadmap and does not confuse priority with completeness.
 
-Inspected main: [fd735307f97eb8f7189342b8505c1af4c365ab0c](https://github.com/dmarx/simple-substrate/tree/fd735307f97eb8f7189342b8505c1af4c365ab0c).
-The native published record is generation 17, with 11 entries; PROP-003
-remains Proposed. This is an engineering assessment for review, not
-a native approval or automated validation result.
+Inspected main (2026-12-15): [fcd5bf9009445db2158e9ce19912f915729b8d57](https://github.com/dmarx/simple-substrate/tree/fcd5bf9009445db2158e9ce19912f915729b8d57).
+The [native published record](../project-record/baseline/index.json) is generation 28,
+with 19 entries and four submitted envelopes at that Git head. PROP-003 and
+PROP-004 remain Proposed; OBS-007 and OBS-008 are published observations.
+This is an engineering assessment for review, not native approval or a new
+execution of the test suite. The earlier handoff's G17 status is historical;
+inspect the actual baseline and inbox before acting.
 
 ## Evaluation method
 
@@ -34,42 +37,47 @@ All broader behavior must be evaluated at the proposed milestone.
 
 | ID | Assessment | Evidence and remaining gap |
 | --- | --- | --- |
-| Q1 | Partial | Native SPARQL, profile-authored queries and checks; user authoring experience and SHACL choice still untested against broader representative constraints. |
-| Q2 | Partial | [E3] 13 exact witness patterns on real Nucleation; full traversal/negation/aggregation, multi-witness and evolving-schema inquiry suite still needed. |
-| Q3 | Met (scoped) | Native Oxigraph storage/query, no custom query evaluator; [E1, E3]. Retain as architecture evolves. |
-| I1 | Partial | [E2] bounded lookup and discovery benchmark; candidate checks, publication and rebase currently full evaluation/scans. Need end-to-end localized validation/realization with measured locality. |
-| I2 | Partial | [E3] scoped mutation/fresh clingo comparison and earlier probes; no general maintained incremental results or adversarial differential suite. |
-| I3 | Open | No generic automatic sound dependency/invalidation mechanism. Full native checks are safe fallback, not evidence for locality without author-maintained invalidation. |
-| I4 | Partial | [E1, E3] native advisory/veto/repair and coherent candidate witnesses. No maintained advisory finding store with explicit freshness through subsequent changes. |
-| I5 | Open | History and captures exist; no general reconstructible derived-state contract, skipped-event detection or rebuild parity. |
-| S1 | Partial | [E2] 100K synthetic one-writer arm passed; 1M and 10M not established, mixed candidate workload unmeasured. |
-| S2 | Partial | [E2, E3] history/storage, material and imports measured in bounded runs; skewed degree, concurrent access, contention and comparative overhead missing. |
-| M1 | Met (scoped) | Kernel material/selection/composition/occurrence provenance tests [E1, E4]; SDK real whole-body correction does not preserve character-level unchanged provenance. |
+| Q1 | Partial | Native SPARQL and profile-authored queries/checks; real-corpus assertion-first formulation [E11], project-local telemetry inquiry [E15]. Broader authoring burden and SHACL choice remain untested. |
+| Q2 | Partial | [E3, E11] all 45,389 held relations, 46,887 occurrence/orientation supports and 13 pattern witness sets matched on pinned Nucleation; held-query bottleneck substantially addressed. Remaining chains, lint classes, broader aggregation, remote/effective semantics and changed-state parity. |
+| Q3 | Met (scoped) | Native Oxigraph storage/query, no custom query evaluator [E1, E3, E11]; assertion-first join achieved substantial speedup without a persisted derived graph. Retain as architecture evolves. |
+| I1 | Partial | [E2] bounded query and affected-root discovery benchmark; [E11] optimized full query; [E16] reverse-reliance closure scoped to changed external source. No measured end-to-end locality for arbitrary configured checks/views; publication/rebase still full scans/evaluation. |
+| I2 | Partial | [E3, E11] independent corpus witness comparisons and scoped mutation checks; [E16] changed/ambiguous/missing source, cycles and retired edges tested for explicit reliance findings. No general differential maintained-result suite including negative facts, aggregates and changing domains. |
+| I3 | Open | [E16] working invalidation over explicitly declared live reliance, with conservative refusal on unknown/ambiguous source coverage. This is a bounded dependency mechanism, not automatic discovery for arbitrary queries. Full native evaluation remains fallback; author-independent dependency handling not established. |
+| I4 | Partial | [E1, E3] native advisory/veto/repair and coherent candidate witnesses; [E16] persisted source observations and advisory findings tied to ref/head and evaluated generation, unknown when mismatched. General maintained findings freshness across arbitrary changes remains open. |
+| I5 | Partial | [E12] exact native rebuild/readback and replay; [E15] cadence inquiry reconstructed from separate migrated and independently ingested records; [E16] missing or mismatched observations fail closed. Bounded reconstruction/freshness evidence, not general derived-state rebuilding or skipped-event/crash recovery. |
+| S1 | Partial | [E2] 100K synthetic logical graph elements passed; [E11, E12] real corpus with 456,469 current triples and 913,602 total quads. RDF counts are not logical graph-element counts. 1M/10M mixed workloads unverified; no manual scale dispatch found at inspection. |
+| S2 | Partial | [E11, E12] measured real corpus query, import, exact storage rebuild and flush cadence, including 200 revisions; footprint amplification characterized. Representative skew, contention, concurrent access, strict candidate workload and long-running history remain unmeasured. |
+| M1 | Met (scoped) | Kernel material/selection/composition/occurrence provenance [E1, E4]; [E16] external pinned slices and conservative correspondence demonstrated without copying source bytes. SDK whole-body correction still lacks character-level unchanged provenance; external addresses are adapter-specific. |
 | G1 | Met (scoped) | Independent/parallel/meta assertions and retirement tests [E1, E4]. |
 | B1 | Met (scoped) | Kernel only PyOxigraph, optional SDK, separate Git adapter; no inherited custom journal or separate material authority. Preserve during future work. |
 | K1 | Met (scoped) | Kernel stable identity, committed SPARQL, exact net deltas and subject-local history [E1, E4]. Historical arbitrary SPARQL not supported. |
-| K2 | Partial | Kernel provenance and native context captures tested [E4, E5]; real project correction using composition-level provenance still needed. |
+| K2 | Partial | [E4, E5] kernel provenance and context captures; [E15] migrated fragment-backed selections; [E16] external pins and exact code-to-rationale selections. Real project correction using composition-level provenance remains needed. |
 | K3 | Partial | Native candidate checks and fail-closed capability verified [E1, E3]; broader crash/ambiguous native acknowledgement recovery evidence needed. |
 | K4 | Partial | Configured retire/replace/body/field transitions tested [E4]; integrated real correction/challenge lifecycle exercise incomplete. |
-| C1 | Partial | Three real config projections and synthetic actions/views [E5], actual additive change [E6]; action-local subset, not full configurable legacy validation, policy evolution or coordination. |
-| C2 | Partial | Briefs, source capture, discoverable CLI and actual native project record [E5, E6]; unfamiliar collaborator end-to-end usability exercise outstanding. |
-| C3 | Partial | Actual additive evaluation-evidence distinction and use integrated, bounded term rename tested [E6, E7]; broader migration and dependent view/check handling remain open. |
-| C4 | Partial | Actual serial Git publications [E6], parallel/dependency/retry fixture tests [E8]; independent real concurrent-authoring lifecycle with guarded publication not completed. |
+| C1 | Partial | [E5, E6, E13, E14] real config projections, native additive amendments, scheme/standing and view evolution; [E15, E16] separate telemetry, sensor and attribution profiles exercised with existing runtime. Broader legacy validation, usable profile authoring and work coordination remain open. |
+| C2 | Partial | [E5, E6, E13, E14] briefs, source capture, discoverable CLI and actual project contribution cycles. [E16] exact external source/rationale inspection through adapter. Unfamiliar independent collaborator exercise outstanding. |
+| C3 | Partial | [E6, E7, E13, E14] live additive amendments/use, disjoint reconciliation and opt-in create across additive profile; [E17] deterministic label migration tested. General nonadditive migration, dependent checks/views and real migration acceptance remain open. |
+| C4 | Partial | [E6, E8, E13, E14] actual serialized publications and independently authored intents surviving intervening changes; local retry/dependency fixtures. Actual two-independent-collaborator protected workflow with correction/conflict and third replica still needed. |
 | P1 | Partial | Identified pinned fork and verified installed Linux wheel [E1, E9]; supported distribution/upgrade/recovery and selected platform matrix not settled. |
 | P2 | Partial | One installed SDK without legacy runtime [E9]; older experiment wrappers/docs and complete migration scope need review. |
-| U1 | Partial | [E5, E6] local profiles and actual grammar amendment; work-coordination/role/policy evolution exercised only in limited forms. |
-| U2 | Partial | [E5, E6] exact captured output/sources and historical profile; current capture comparison exists, general derived view freshness and task selection not established. |
-| U3 | Partial | [E3, E5] scoped read-only corpus import/config normalization; lossless semantics, external references, aliases/history, migration strategy not established. Do not replace source repos. |
-| A1 | Partial | Stable predicted IDs and label allocation tested [E8]. Real project amendment submitted and reviewed [E10], not published; real concurrent code-free collaboration pending. |
-| A2 | Partial | [E8] single-action same-profile opt-in rebase, explicit guards/dependencies and review differences; broader semantic compatibility, batch intents and actual collaboration missing. |
-| A3 | Partial | [E8, E10] exact target/review and guarded staging, caller attestation. Main unprotected; authenticated authorization and bypass/remote serialization enforcement not verified. |
-| A4 | Partial | [E8] local Git retry and receipt recovery, transition replay. Intrinsic continuity/checkpoint validation (#25 unmerged), crash/remote retry and competing fork tests needed. |
+| U1 | Partial | [E5, E6, E13, E14] live grammar and scheme/standing evolution; [E15, E16] project-local temporal/federated and sensor inquiry without kernel changes. Broader role/work coordination and cross-project maintainer use remain open. |
+| U2 | Partial | [E5, E6] exact captured output/sources and historical profile; current capture comparison exists. [E16] immutable external selections and conservative freshness, [E15] reproducible telemetry view. General maintained view freshness and task selection remain open. |
+| U3 | Partial | [E3, E5, E11, E12] pinned authored migration, exact source digests and held/pattern/support parity, storage reconstruction; [E15] bounded selective interchange and pinned remotes. Full effective semantics, remote/alias/history migration, legacy workflows and controlled cutover remain open. Do not replace source repos. |
+| A1 | Partial | [E8, E13, E14] stable predicted IDs, live publication of observe-auto/propose-auto and stable Standing intent identity; [E17] bounded relabeling tested. Full two-author code-free exercise including future-identity references remains open. |
+| A2 | Partial | [E8, E13, E14] dependency/guard and stale review fixtures, live additive reconciliation and opt-in unchanged create across additive profile preserving original bytes and authored/integration descriptors. Broader semantic compatibility, multi-operation intents and independent collaborator conflict exercise remain open. |
+| A3 | Partial | [E8, E10, E13, E14] exact target/review, fresh content-bound attestation and live replay. Main unprotected and no repository rulesets at inspection; authenticated authorization and bypass/remote serialization enforcement not established. |
+| A4 | Partial | [E8, E13, E14] local retry/receipt recovery, live exact transition replay; [E12] trusted full native rebuild, not intrinsic archive continuity. Independent checkpoint/history auditing (#25 unmerged), crash/remote retry and competing fork tests needed. |
 
-The largest missing pieces are not missing convenience commands.
-They are the intended sound incremental computation model (I1–I5),
-proof of collaborative scale (S1–S2), and enforceable authority plus
-a real concurrent workflow (C4/A1–A4). We should not infer readiness
-from the large number of merged implementation PRs.
+The principal gaps are now narrower than absence of mechanisms. Native query
+performance, exact storage reconstruction, bounded profile reconciliation,
+external material and explicit dependency invalidation, and pinned cross-record
+interchange have positive evidence. General declarative incrementality (I1–I5),
+representative collaborative scale (S1–S2), and enforceable authority plus
+an independent small-team workflow (C4/A1–A4) are still acceptance gaps.
+Do not conflate a demonstrated adapter capability with an installed SDK contract,
+or turn a missing generalized interface into a claim that the mechanism does
+not exist. I3 remains Open for automatic author-independent dependency handling;
+I5 is Partial because bounded reconstruction and freshness now have evidence.
 
 ## Evidence index
 
@@ -88,9 +96,19 @@ tests when implementation changes.
 | E7 | [#22](https://github.com/dmarx/simple-substrate/pull/22), [schema revision](schema-revision.md) | Tested bounded vocabulary rename and actual evaluation view; not general schema migration. |
 | E8 | [#28 CI](https://github.com/dmarx/simple-substrate/actions/runs/49474876935), [#29 CI](https://github.com/dmarx/simple-substrate/actions/runs/49476582984) | Concurrent-intent fixture, stable ID/labels, explicit dependency, stale guard and actual local Git ref transactions/recovery on disposable repos. |
 | E9 | [Installed SDK CI](https://github.com/dmarx/simple-substrate/actions/runs/49430898424), [SDK](sdk.md) | Fresh installed CLI, stock and patched Linux arms, no legacy runtime required. |
-| E10 | [#30 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477321378), [#31 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477485318), [main inbox](https://github.com/dmarx/simple-substrate/actions/runs/49478292373) | Actual submitted/reviewed label allocation amendment, candidate G18 only, main authoritative review artifacts and exact Git target checking. |
+| E10 | [#30 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477321378), [#31 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477485318), [main inbox](https://github.com/dmarx/simple-substrate/actions/runs/49478292373) | Actual submitted/reviewed label allocation amendment, candidate G18 only at that historical run, main authoritative review artifacts and exact Git target checking. Later publication at G19 is E13. |
+| E11 | [Nucleation migration plan](nucleation-migration.md), [full parity run 49493243310](https://github.com/dmarx/simple-substrate/actions/runs/49493243310), [assertion-first run 49498331526](https://github.com/dmarx/simple-substrate/actions/runs/49498331526) | Pinned real corpus: 14,096 entries, 93,954,778 exact source bytes, 18,210 aliases, 26,327 authored occurrences. Job 152382048328 reports 45,389 held relationships, 46,887 supports and 13/13 pattern sets with zero missing/extra held or support results. Held-query time 1,149.55s to 1.974s (~582x across two CI runs); patterns 36.29s in later run. No persisted derived graph. Not full lint/chain/effective-field parity, a controlled performance distribution, or incremental validation. |
+| E12 | [Storage report](../experiments/nucleation-storage/README.md), [49496897916](https://github.com/dmarx/simple-substrate/actions/runs/49496897916), [maintenance and import cadence 49498724018](https://github.com/dmarx/simple-substrate/actions/runs/49498724018) | Full 913,602 quads preserved; ~820 MB original (89.6% WAL), ~344 MB optimized copy, ~207 MB verified full bulk rebuild (~74.7% reduction). Native G111, commit descriptors/deltas, sampled material, exact membership, 200 deterministic revisions and reopen verified. Replaying 111 original updates with flush every five commits reduced sampled pre-terminal peak from ~820 MB to ~471 MB, 19.84s vs 20.41s arm elapsed in job 152383394036 (not end-to-end import or crash recovery). No record/history format change, automatic maintenance policy or authority transfer. |
+| E13 | [#40](https://github.com/dmarx/simple-substrate/pull/40), [#41](https://github.com/dmarx/simple-substrate/pull/41), [#42](https://github.com/dmarx/simple-substrate/pull/42), [OBS-007](../project-record/baseline/CONTEXT.md), [reconciliation contract](profile-reconciliation.md) | Live G17-authored independent profile amendments published G18 and G19; original label amendment bytes preserved, intervening CONCEPT scheme retained, nine checks and +2/-2 reviewed triples for G19; fresh authorization and [post-merge CI](https://github.com/dmarx/simple-substrate/actions/runs/49592124599). Not arbitrary semantic merge or authenticated parallel authorship. |
+| E14 | [#52](https://github.com/dmarx/simple-substrate/pull/52), [#53](https://github.com/dmarx/simple-substrate/pull/53), [#54](https://github.com/dmarx/simple-substrate/pull/54), [G25 review](https://github.com/dmarx/simple-substrate/actions/runs/49620487158), [G26 verification](https://github.com/dmarx/simple-substrate/actions/runs/49622893026), [#64](https://github.com/dmarx/simple-substrate/pull/64) | Live G24–G26 opted-in create across unrelated additive view/template; Standing UUID and label retained, original blob unchanged, nine native checks, +20/-0, changed exact delta freshly authorized. OBS-008 published G27 and evaluation-evidence linked G28. PROP-004 remains Proposed. One author with serialized owner authorization; refusal fixtures distinct from live evidence. |
+| E15 | [Temporal observability](../experiments/workflow-observability/README.md), [federation](../experiments/workflow-observability/FEDERATION.md), [#57](https://github.com/dmarx/simple-substrate/pull/57), [#58](https://github.com/dmarx/simple-substrate/pull/58), [run 49646762823](https://github.com/dmarx/simple-substrate/actions/runs/49646762823) | Job 152908242690 reports WORKFLOW_OBSERVABILITY_OK and TELEMETRY_PARTITION_OK: 98 events, 1,610s cadence reproduced through selective export/import and independent ingestion. Exact selected triples/identity/fragment material, source provenance, idempotent retry and offline pinned remote with wrong record/content/snapshot refusal. Crossing assertions and unsupported material fail rather than silently truncate; no general cross-record queries, authority transfer, live collector or automatic admission. |
+| E16 | [Git sensor](../experiments/git-file-sensor/README.md), [attribution](../experiments/git-file-sensor/ATTRIBUTION.md), [#61](https://github.com/dmarx/simple-substrate/pull/61)–[#63](https://github.com/dmarx/simple-substrate/pull/63), [run 49664236418](https://github.com/dmarx/simple-substrate/actions/runs/49664236418) | Job 152970820812 reports GIT_FILE_SENSOR_OK, GIT_SELECTION_CORRESPONDENCE_OK and CODE_RATIONALE_ATTRIBUTION_OK (six selections, two rationale links, nine checks on disposable record). Metadata-only exact historical Git pin, scoped endpoint correspondence, reverse transitive live reliance witnesses, conservative changed/missing/divergent/ambiguous/stale findings, cycle and retired-edge handling. Historical motivation distinct from current reliance. No automatic collector, intermediate-event coverage, arbitrary query dependency inference, generic material datatype or primary-record write authority. Attribution rehearsal is not publication; rationale submissions still pending at G28. |
+| E17 | [#56](https://github.com/dmarx/simple-substrate/pull/56), [scheme and standing](scheme-standing.md), [schema revision](schema-revision.md), [label regression](../scripts/test_label_reallocation.py) | Bounded deterministic reallocation of display labels using native creation generation and UUID; explicit retirement of legacy actions supported, historical labels recoverable. Implementation and disposable tests, not a published relabel migration at G28. |
 
 ## Next acceptance exercises (not feature checklists)
+
+Build on the demonstrated slices rather than repeat them as if absent.
+Keep the requirement IDs and end-state acceptance conditions unchanged.
 
 ### E2E-1: actual small-team workflow (K/C/U/A/P)
 
@@ -105,11 +123,16 @@ authorization and retry. Restore a third replica and compare exact
 snapshot, history and prior captured sources/output. Preserve
 authorship state and prior labels; no raw RDF repair or SDK edit for
 ordinary project-specific work. Record what required maintainer
-intervention. A fixture is preparation, not this acceptance run.
+intervention. The G17–G19 and G24–G26 live reconciliations [E13, E14] are positive
+partial evidence; extend them to independent collaborators and remaining
+failure and recovery cases rather than repeat only the successful serial path.
 
 ### E2E-2: sound, declarative incremental inquiry (Q/I)
 
-Select representative project-defined queries/constraints: positive
+Use the existing Git sensor's explicit-reliance witnesses and native full
+candidate evaluation as bounded starting points; distinguish recomputation
+of a closure from general incremental maintenance. Select representative
+project-defined queries/constraints: positive
 and negative dependencies, reachability, joins, aggregates, multiple
 witnesses, domain membership, view material and profile changes.
 Specify independently evaluated expected results and mutation sequences.
@@ -124,7 +147,9 @@ does not excuse an incorrect witness.
 
 ### E2E-3: growth and deployment (S/I/P)
 
-Run existing 1M benchmark arm, then matched workloads at 100K and 1M
+Build on real-corpus query and storage measurements [E11, E12], preserving
+logical-element versus RDF-count distinctions. Run existing 1M benchmark
+arm, then matched workloads at 100K and 1M
 with real/skewed degrees, material, history, representative constraint
 sets, concurrent readers/writer and publication/rebase cost. 10M is
 an exploratory run after resource measurements. Specify hardware,
@@ -138,6 +163,8 @@ unbounded global dependency need not meet a local-edit budget.
 
 ### E2E-4: record integrity and authority (K/A)
 
+Extend existing exact transition and local retry checks [E8, E13, E14];
+verified storage reconstruction [E12] is not an intrinsic history audit.
 Verify intrinsic native/archive/checkpoint continuity independently of
 Git transport and verify each authorized successor from actual
 authoritative head. Tamper with archive, change review or submission,
