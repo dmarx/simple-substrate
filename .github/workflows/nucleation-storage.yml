@@ -31,10 +31,13 @@ jobs:
           persist-credentials: false
       - run: python -m pip install '.[sdk]' ./_luria
       - run: python experiments/nucleation-storage/test_footprint.py
+      - run: python experiments/nucleation-storage/test_maintenance.py
       - name: Reproduce full authored corpus
         run: python experiments/nucleation-migration/rehearse.py --root _nucleation --legacy _luria --output results
       - name: Measure compacted and rebuilt datasets
         run: python experiments/nucleation-storage/footprint.py --replica results/replica --output results/storage.json
+      - name: Verify full native rebuild and measure revision flush cadence
+        run: python experiments/nucleation-storage/maintenance.py --replica results/replica experiment --output results/maintenance.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,3 +45,4 @@ jobs:
           path: |
             results/report.json
             results/storage.json
+            results/maintenance.json

@@ -126,3 +126,26 @@ format redesign is justified by this result alone.
    slow query is not established to be caused by WAL or disk footprint.
    Test a bounded typed-join plan or edge-first query with exact support
    and pattern witness equality, including candidate state and removals.
+
+## Follow-up: flush cadence and verified offline rebuild
+
+The follow-up separates flush-only from optimize on copies of the original.
+`maintenance.py` also rebuilds the entire trusted closed native dataset to
+a new path, requiring its expected native generation/commit UUID. It
+verifies exact quad membership, opens the rebuilt native store and reads
+all commit descriptors/deltas, resolves sampled material and rechecks raw
+membership. This is a trusted local recovery/inspection utility, not a
+validator of arbitrary RDF, automatic authority transfer, or crash-atomic
+publication. Never run against an active source or substitute its output
+for an authoritative record without independent verification.
+
+    python experiments/nucleation-storage/maintenance.py --replica results/replica experiment --output results/maintenance.json
+    python experiments/nucleation-storage/maintenance.py --replica results/replica rebuild --output new-replica --expected-generation N --expected-head UUID
+
+On identical full rebuilt copies, perform 200 deterministic material
+revisions through the public native API, with no explicit flush, flush
+per 10 revisions or per 50. Compare all resulting quads, preserve old
+material and verify history after reopen. Measure sampled disk peak,
+close footprint, write/flush/reopen timings. This is a controlled
+revision workload, not peak memory, initial-import cadence or crash
+recovery testing. No automatic flush policy is adopted before evidence.

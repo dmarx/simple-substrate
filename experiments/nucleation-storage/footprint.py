@@ -108,6 +108,11 @@ def run(replica,output):
         report["compacted_original"]["quads"]=check(source,copy,lambda q:True)
         del copy;gc.collect();shutil.rmtree(target)
         report["logical"]=logical(source)
+        target=root/"flushed";shutil.copytree(replica,target)
+        tick=perf_counter();db=Store(target);close(db);del db;gc.collect()
+        report["flushed_original"]={"disk":disk(target),"seconds":perf_counter()-tick}
+        copy=Store.read_only(str(target));report["flushed_original"]["quads"]=check(source,copy,lambda q:True)
+        del copy;gc.collect();shutil.rmtree(target)
         arms={
             "full":lambda q:True,
             "current_only":lambda q:isinstance(q.graph_name,DefaultGraph),
