@@ -84,3 +84,22 @@ def check_integration(id:str,changes:Changes,base:dict[str,bytes],archived:bytes
     if id in base:
         if id not in changes.withdrawn:raise SubmissionError(f"integrated contribution {id} is still in {SUBMITTED}/")
         if base[id]!=archived:raise SubmissionError(f"archived contribution {id} differs from its submission")
+
+def validate_dependencies(submissions:dict[str,bytes])->None:
+    """Reject cycles among present intents, allow missing dependencies."""
+    edges={}
+    for id,data in submissions.items():
+        c=json.loads(data)
+        if c.get("format")==3:
+            from luria_sdk.concurrent import validate
+            validate(c)
+            edges[id]=c["depends_on"]
+        else:edges[id]=[]
+    visited=set();active=set()
+    def visit(id):
+        if id in active:raise SubmissionError("contribution dependency cycle: "+id)
+        if id in visited:return
+        active.add(id)
+        for d in edges.get(id,[]):visit(d)
+        active.remove(id);visited.add(id)
+    for id in edges:visit(id)

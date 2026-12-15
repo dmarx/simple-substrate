@@ -17,6 +17,7 @@ from simple_substrate import Store, Conflict
 from luria_sdk import load, preview, snapshot, restore, review, apply
 from luria_sdk.runtime import uid, GENERATION, SELECTION, VIEW, PARAMETERS, DIGEST
 from luria_sdk.transport import satisfied
+from luria_sdk.concurrent import Blocked, validate as validate_intent
 
 import sys
 # -I does not add this script's directory to sys.path.
@@ -128,7 +129,7 @@ def generate(base,config,contribution,out,review_file=None):
     with TemporaryDirectory() as tmp:
         path=Path(tmp);db=path/"db"
         desc,index=open_base(base,db)
-        require(c["base"]==desc,"contribution is not based on the current baseline")
+        if c.get("format")!=3:require(c["base"]==desc,"contribution is not based on the current baseline")
         with Store(db) as store:
             with store.read() as r:
                 committed_checks(r)
@@ -195,6 +196,7 @@ def validate_pr(base,head,out):
     verify_baseline(base/"baseline",config)
     base_subs=submissions.load(base);head_subs=submissions.load(head)
     changes=submissions.compare(base_subs,head_subs)
+    submissions.validate_dependencies(head_subs)
     for id in changes.withdrawn:print("SUBMISSION_WITHDRAWN "+id,flush=True)
     if old==new:
         require(not extra,"archive cannot advance without baseline")
@@ -203,7 +205,14 @@ def validate_pr(base,head,out):
         # Every added or changed submission must be eligible on the current
         # baseline; each gets its own candidate publication.
         for id in changes.touched:
-            result=generate(base/"baseline",config,head/SUBMITTED/(id+".json"),out/id)
+            try:
+                result=generate(base/"baseline",config,head/SUBMITTED/(id+".json"),out/id)
+            except Blocked as e:
+                c=read(head/SUBMITTED/(id+".json"))
+                if c.get("format")!=3:raise
+                # Submission is not publication. Dependencies may arrive later.
+                print("SUBMISSION_BLOCKED "+id+": "+str(e),flush=True)
+                continue
             print("PUBLICATION_CANDIDATE_OK "+id+" "+json.dumps(result,sort_keys=True),flush=True)
         report(base/"baseline",config,head,changes.unchanged)
         if changes.touched:print_chunks(out)
