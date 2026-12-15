@@ -8,6 +8,12 @@ before acting. See [roadmap](roadmap.md) for proposed priorities.
 
 ## Start here
 
+First read the [product vision and requirements](requirements.md), then the
+[acceptance ledger](acceptance.md). They distinguish the intended end state
+from the current implementation, and give the requirement IDs, tests and
+remaining gaps that should guide implementation. The roadmap is sequencing,
+not the requirements specification.
+
 Simple Substrate is an embedded Python 3.11+ graph and attributed-material
 kernel backed by Oxigraph 0.5.14. Luria SDK is the optional configurable
 interaction layer in this repo; the existing
