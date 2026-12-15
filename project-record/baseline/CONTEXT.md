@@ -1,6 +1,6 @@
 # Project context
 
-Generation 26. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 27. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions and policies
@@ -58,6 +58,19 @@ The authoritative G19 descriptor at [79bf5f0](https://github.com/dmarx/simple-su
 
 No manual authored-base rewrite, label renaming, or lost intervening knowledge was needed. A fixture regression in the first G19 PR check was repaired separately before merge. This is evidence for bounded additive reconciliation and the owner-mediated Git publication path, not general semantic merge, independently authenticated authority, branch protection, multi-user adoption, or incremental computation.
 Reference: eaf950b7-de4b-584f-beae-05d5f188da04
+
+# Live explicitly opted-in create reconciliation across additive profiles
+
+Two independent contributions authored against native G24 entered the inbox in [PR #52](https://github.com/dmarx/simple-substrate/pull/52): a format-1 additive adopted-guidelines view/template and a format-3 Standing concept with explicit rebase and allow_profile_extension opt-in. The concept references ADR-003, declares dependency on the G24 ontology commit, and guards ADR-003 status Active. It does not declare the intervening view as a semantic dependency. [G24 review 49618409800](https://github.com/dmarx/simple-substrate/actions/runs/49618409800) found both eligible; the concept had identity b164c7c3-3bdf-54c9-a72d-a4b50432f5f9, candidate label CON-003, +20/-0 statements and nine satisfied native checks.
+
+[PR #53](https://github.com/dmarx/simple-substrate/pull/53) published only the view/template at G25 after separate exact-head authorization and replay. The profile digest changed from fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645 to e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0; all 17 existing entries and their standings were preserved.
+
+The [G25 authoritative review 49620487158](https://github.com/dmarx/simple-substrate/actions/runs/49620487158) recovered the historical G24 descriptor, accepted the same original concept bytes, and recorded unchanged define-concept action and CONCEPT/DECISION schemes; intervening paths were templates/adopted-guidelines and views/adopted-guidelines. Dependency and field guard checks succeeded, all nine native checks remained satisfied, identity and label were unchanged, and the delta remained +20/-0. The exact delta SHA-256 changed from ee8576efec270816692eaa0b9dd34fbe0878187df5ef54f16ec9bfa2e55ce241 to c077a5370fa5761f5effcda0068135c24dc82bccb66bbbd875fad66802f628f4. Fresh authorization was obtained for that actual Git head and reviewed delta, rather than carrying forward authority from the earlier review.
+
+[PR #54](https://github.com/dmarx/simple-substrate/pull/54) replayed and published G26. [PR verification 49622028788](https://github.com/dmarx/simple-substrate/actions/runs/49622028788), [post-merge verification 49622893026](https://github.com/dmarx/simple-substrate/actions/runs/49622893026), and [post-merge Pages 49622893159](https://github.com/dmarx/simple-substrate/actions/runs/49622893159) succeeded. At [authoritative main db5485a](https://github.com/dmarx/simple-substrate/commit/db5485a04f33acfc808e6f9509e387fc8b27c5a0) the original [contribution](https://github.com/dmarx/simple-substrate/blob/db5485a04f33acfc808e6f9509e387fc8b27c5a0/project-record/contributions/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/contribution.json) retains Git blob 40488b16cb329142e70ce3a0906138b42e4fd50d, identical to its submission at G24 and G25. The [review](https://github.com/dmarx/simple-substrate/blob/db5485a04f33acfc808e6f9509e387fc8b27c5a0/project-record/contributions/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/review.json) and [receipt](https://github.com/dmarx/simple-substrate/blob/db5485a04f33acfc808e6f9509e387fc8b27c5a0/project-record/contributions/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/receipt.json) retain authored G24, integration G25, result G26, and profile reconciliation SHA-256 df7305af9dc01eba5a598ce88e538d20ed77aa984026603e54274cd1f9f5d59b. CON-003 is Defined; 18 indexed entries and empty inbox at this head. No earlier entry was replaced.
+
+This is live positive evidence for PROP-004's bounded opted-in create contract in the owner-mediated Git publication path. Separate disposable-replica tests in [scripts/test_profile_extension_intents.py](https://github.com/dmarx/simple-substrate/blob/db5485a04f33acfc808e6f9509e387fc8b27c5a0/scripts/test_profile_extension_intents.py) cover refusal cases including absent opt-in, noncreate actions, forged snapshot hash, changed source/target/guard scheme, and stale review. Those refusal cases were not separately exercised against live main. The live sequence uses one author and serialized owner authorization; it does not demonstrate independently authenticated contributors, enforced branch protection, general semantic merge, nonadditive migration, sound incrementality, scale, or full MVP acceptance. Recording evaluation evidence is not adoption of PROP-004.
+Reference: d258173c-d965-58b2-a19c-53334014d571
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
