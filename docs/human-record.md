@@ -54,3 +54,21 @@ the projected accepted material as public; no private data should be
 introduced into it. The workflow does not authenticate viewers, publish
 unmerged submissions, approve contributions, or advance the native head.
 If deployment fails, the downloadable artifact still permits human review.
+
+## Scheme, standing and view
+
+Scheme is the kind of entry; standing is a field such as Proposed or
+Active. The Browse page includes every installed scheme, even empty ones.
+The Schema page lists scheme fields, vocabulary terms, reference targets,
+actions and views separately. The Views navigation identifies query
+projections rather than suggesting new object types.
+
+A publication view slot can specify a label and an explicitly named
+`preferred_view`. The publisher uses that native view if installed,
+otherwise the original slot name. No native view definition is changed.
+Both CONTEXT and Pages resolve the same slot. The original name remains
+available to historical captures; their freshness compares the actual
+selected view name and parameters. The proposed-knowledge slot switches
+from the decision-only legacy view to a standing-based cross-scheme view
+when the grammar extension is published. The governing-knowledge slot
+will select active decisions and policies, not advisory guidelines.

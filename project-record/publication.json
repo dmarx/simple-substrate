@@ -10,19 +10,24 @@
       "name": "governing",
       "parameters": {
         "role": "contributor"
-      }
+      },
+      "preferred_view": "governing-knowledge",
+      "label": "Governing knowledge"
     },
     {
       "name": "observations",
       "parameters": {
         "role": "contributor"
-      }
+      },
+      "label": "Observations"
     },
     {
       "name": "proposals",
       "parameters": {
         "role": "contributor"
-      }
+      },
+      "preferred_view": "proposed-knowledge",
+      "label": "Open proposals"
     }
   ],
   "captures": {

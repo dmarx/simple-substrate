@@ -7,9 +7,9 @@ import unittest
 from uuid import UUID
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from record_site import build,verify_site,prose,safe_url,ROOT,filename,anchor
-from publish_record import files,read,open_base
+from publish_record import files,read,open_base,selected_view
 from simple_substrate import Store
-from luria_sdk.runtime import preview,PREFIX,uid
+from luria_sdk.runtime import preview,PREFIX,uid,load
 
 class SiteTests(unittest.TestCase):
     def test_accepted_record(self):
@@ -24,8 +24,15 @@ class SiteTests(unittest.TestCase):
             config=read(record/"publication.json");db=root/"db";open_base(record/"baseline",db)
             with Store(db) as store,store.read() as r:
                 for i,v in enumerate(config["views"]):
-                    view=preview(r,v["name"],v["parameters"])
+                    view=preview(r,selected_view(load(r),v),v["parameters"])
+                    self.assertEqual(m["views"][f"view-{i}.html"]["name"],view["view"])
                     self.assertEqual(m["views"][f"view-{i}.html"]["references"],[x["reference"] for x in view["entries"]])
+                schema=(a/"schema.html").read_text()
+                browse=(a/"browse.html").read_text()
+                self.assertIn("Configured views (queries, not schemes)",schema)
+                self.assertIn('aria-label="Configured views"',schema)
+                for scheme in load(r)["catalog"]["schemes"]:
+                    self.assertIn('id="scheme-'+scheme+'"',browse)
                 for id,name in m["entries"].items():
                     html=(a/name).read_text()
                     self.assertIn(id,html)
@@ -42,6 +49,12 @@ class SiteTests(unittest.TestCase):
             (a/"index.html").write_text("tampered")
             with self.assertRaises(ValueError):verify_site(a)
         self.assertEqual(before,files(record))
+
+    def test_preferred_view(self):
+        spec={"name":"legacy","preferred_view":"replacement","label":"Open proposals"}
+        self.assertEqual(selected_view({"views":{"legacy":{}}},spec),"legacy")
+        self.assertEqual(selected_view({"views":{"legacy":{},"replacement":{}}},spec),"replacement")
+        self.assertEqual(selected_view({"views":{"legacy":{},"replacement":{}}},{"name":"legacy"}),"legacy")
 
     def test_safe_markup(self):
         h=prose('<script>alert(1)</script>\n\n[bad](javascript:alert(1))\n\n[good](https://example.com)\n\n```html\n<img src=x onerror=alert(1)>\n```')

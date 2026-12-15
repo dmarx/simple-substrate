@@ -19,3 +19,5 @@ code {font-size:.88em;overflow-wrap:anywhere}
 summary {cursor:pointer;color:var(--accent)}
 footer {border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 @media(max-width:520px){dl {display:block}dd {margin-bottom:.7rem}main,footer {padding:1.2rem 1rem}}
+
+.nav-label {font-size:.85rem;color:var(--muted);font-weight:650;align-self:center}

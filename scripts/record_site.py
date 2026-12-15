@@ -18,7 +18,7 @@ from urllib.parse import urlsplit, unquote
 from uuid import UUID
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from publish_record import read, open_base, verify_baseline, require
+from publish_record import selected_view, read, open_base, verify_baseline, require
 from simple_substrate import Store
 from luria_sdk.runtime import PREFIX, uid, load, preview, field, EX
 
@@ -138,9 +138,8 @@ def build(record,out,source_sha,*,preview_build=False):
     pages={};entries={};views={};references={};outgoing=defaultdict(list);incoming=defaultdict(list)
     root_url=REPO+"/blob/"+source_sha+"/"
     source_kind="PR preview — not an authoritative publication" if preview_build else "Read-only snapshot of the accepted record"
-    nav=[("index.html","Overview"),("browse.html","Browse"),("history.html","Changes"),("schema.html","Schema")]
-    nav.extend(("view-"+str(i)+".html",v["name"]) for i,v in enumerate(config["views"]))
-    nav.append(("captures.html","Captures"))
+    nav=[("index.html","Overview"),("browse.html","Browse by scheme"),("history.html","Changes"),("schema.html","Schema"),("captures.html","Captures")]
+    view_nav=[("view-"+str(i)+".html",v.get("label",v["name"])) for i,v in enumerate(config["views"])]
     def page(name,title,body):
         require(name not in pages,"duplicate page")
         pages[name]=('<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -148,7 +147,8 @@ def build(record,out,source_sha,*,preview_build=False):
                      '<title>'+e(title)+' · Simple Substrate</title>'
                      '<link rel="stylesheet" href="style.css"></head><body>'
                      '<header><div class="brand">Simple Substrate <span>Record</span></div>'
-                     '<nav aria-label="Record navigation">'+"".join(link(h,l) for h,l in nav)+'</nav></header>'
+                     '<nav aria-label="Record navigation">'+"".join(link(h,l) for h,l in nav)+'</nav>'
+                     '<nav aria-label="Configured views"><span class="nav-label">Views</span>'+"".join(link(h,l) for h,l in view_nav)+'</nav></header>'
                      '<main><p class="stamp">'+e(source_kind)+' · Generation '+str(desc["generation"])+' · '
                      +link(REPO+"/tree/"+source_sha,"source "+source_sha[:12])+'</p>'
                      '<h1>'+e(title)+'</h1>'+body+'</main><footer>'
@@ -217,17 +217,18 @@ def build(record,out,source_sha,*,preview_build=False):
                 page(filename(id),v["title"],body)
             groups=defaultdict(list)
             for id in ordered:groups[entries[id]["scheme"]].append(id)
-            page("browse.html","Browse the record","<p>Entries are grouped by their configured scheme. Each detail page is keyed by its permanent UUID.</p>"+
-                 "".join("<h2>"+e(k)+"</h2>"+card_list(ids) for k,ids in sorted(groups.items())))
+            page("browse.html","Browse by scheme","<p>A scheme describes what an entry is. Standing describes how it should be regarded; it is not a scheme. All installed schemes are shown, including empty ones. Each detail page is keyed by its permanent UUID.</p>"+
+                  "".join('<h2 id="scheme-'+e(k)+'">'+e(k)+"</h2>"+card_list(groups[k]) for k in sorted(profile["catalog"]["schemes"])))
             for i,v in enumerate(config["views"]):
-                realized=preview(r,v["name"],v["parameters"]);members=[]
+                actual_view=selected_view(profile,v)
+                realized=preview(r,actual_view,v["parameters"]);members=[]
                 for item in realized["entries"]:
                     ref=item["reference"]
                     require(ref in references,"configured view references unindexed material")
                     members.append(ref)
                 name="view-"+str(i)+".html"
-                views[name]={"name":v["name"],"parameters":v["parameters"],"references":members}
-                page(name,v["name"],"<p>Configured view evaluated at this snapshot. Parameters: <code>"+e(json.dumps(v["parameters"],sort_keys=True))+
+                views[name]={"name":actual_view,"parameters":v["parameters"],"references":members}
+                page(name,v.get("label",v["name"]),"<p>Configured view, not a scheme. Native view: <code>"+e(actual_view)+"</code>. Evaluated at this snapshot. Parameters: <code>"+e(json.dumps(v["parameters"],sort_keys=True))+
                      "</code></p>"+prose(realized["text"])+"<h2>Selected source references (in view order)</h2>"+
                      listing(link(filename(references[ref]["owner"])+"#"+anchor(ref),label(references[ref]["owner"],entries)+" · "+ref) for ref in members))
             captures=""
@@ -249,17 +250,23 @@ def build(record,out,source_sha,*,preview_build=False):
                                f'<p class="meta">Asserted actor: {e(c.actor or "Not recorded")} · +{c.additions} / −{c.removals} triples</p>'
                                f'<p class="identity">Commit {e(c.id)} · {more}</p></section>')
             page("history.html","Changes","<p>Native commit order, not Git commit order. Actor and message are recorded assertions.</p>"+"".join(history))
-            schema=""
+            schema="<p>Schemes classify entries. Vocabulary fields such as status describe standing. Configured views are queries over entries, not additional object types.</p><h2>Installed schemes</h2>"
             for name,s in sorted(profile["catalog"]["schemes"].items()):
-                schema+="<h2>"+e(s.get("title") or name)+"</h2>"+listing(
+                schema+="<h3>"+e(s.get("title") or name)+" · <code>"+e(name)+"</code></h3>"
+                schema+="<p>"+e(s.get("blurb",""))+" "+link("browse.html#scheme-"+name,"Browse entries")+"</p>"
+                schema+=listing(
                     "<strong>"+e(f.get("label") or key)+"</strong> · "+e(f["kind"])+(" · many" if f.get("many") else "")+
+                    (" · terms: "+", ".join(e(term) for term in sorted(f.get("terms",{}))) if f["kind"]=="vocabulary" else "")+
+                    (" · targets: "+", ".join(e(target) for target in f.get("targets",[])) if f["kind"]=="reference" else "")+
                     (" · "+e(f["blurb"]) if f.get("blurb") else "") for key,f in sorted(s["fields"].items()))
-            schema+="<h2>Configured actions</h2>"+listing("<strong>"+e(a.get("label") or name)+"</strong> · "+e(name)+" · "+e(a["operation"]) for name,a in sorted(profile["actions"].items()))
-            schema+="<h2>Configured views</h2>"+listing(e(name) for name in sorted(profile["views"]))
+            schema+="<h2>Configured actions</h2>"+listing("<strong>"+e(a.get("label") or name)+"</strong> · "+e(name)+" · "+e(a["operation"])+" · "+e(a["scheme"]) for name,a in sorted(profile["actions"].items()))
+            published={v["name"]:path for path,v in views.items()}
+            schema+="<h2>Configured views (queries, not schemes)</h2>"+listing(
+                link(published[name],name) if name in published else e(name)+" · not selected for this publication" for name in sorted(profile["views"]))
             page("schema.html","Current interaction grammar",schema)
             summary='<p class="lead">Browse the accepted project record: decisions, observations, evidence and the grammar that organizes them.</p>'
             summary+=f'<div class="stat"><strong>{len(entries)}</strong> indexed entries · <strong>{desc["generation"]}</strong> native generations</div>'
-            summary+="<h2>Configured context</h2>"+listing(link(name,v["name"]) for name,v in views.items())
+            summary+="<h2>Configured views</h2>"+listing(link("view-"+str(i)+".html",v.get("label",v["name"])) for i,v in enumerate(config["views"]))
             summary+="<h2>Browse by standing</h2>"
             standings=defaultdict(list)
             for id in ordered:standings[entries[id]["status"]].append(id)
