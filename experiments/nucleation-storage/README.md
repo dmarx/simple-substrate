@@ -149,3 +149,18 @@ material and verify history after reopen. Measure sampled disk peak,
 close footprint, write/flush/reopen timings. This is a controlled
 revision workload, not peak memory, initial-import cadence or crash
 recovery testing. No automatic flush policy is adopted before evidence.
+
+### Initial-import flush cadence
+
+Keep all 111 original atomic commit boundaries (including profile
+installation), exact commit UUIDs and native deltas. Reconstruct the
+same SPARQL updates from the trusted closed source, and replay them
+against fresh independent stores with no periodic flush, or an explicit
+flush every 1, 5 or 10 commits. All arms then perform a final flush and
+reopen, comparing exact quad membership with the source. Record sampled
+peak disk/WAL, pre-final and post-final footprint, native update and
+periodic/final flush time separately. Update reconstruction and file
+reads are timed separately; the experiment isolates native storage and
+does not claim end-to-end importer timings. It does not change logical
+transaction batch sizes or history. A crash/recovery workload and
+adaptive WAL-budget policy remain separate future tests.
