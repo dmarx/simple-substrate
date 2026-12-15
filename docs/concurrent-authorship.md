@@ -11,12 +11,15 @@ repeatable `--depends-on UUID` names prior contributions; `--requires FILE`
 contains a list of {entry, scheme, field, equals} exact effective-value
 preconditions. `luria-record identity UUID` returns the permanent first
 allocated identity, including the entry of a create action. It is not a
-result prediction for actions that allocate nothing. Existing formats
-1 and 2 remain exact-base, byte-for-byte review compatible.
+result prediction for actions that allocate nothing. Existing exact-base reviews remain byte-for-byte compatible. Ordinary
+format 1 actions and format 2 migrations remain exact-base; see
+[bounded additive profile reconciliation](profile-reconciliation.md)
+for the separately reviewed stale-amendment path.
 
 Rebase is opt-in. The inspected head must be an ancestor and its exact
 snapshot hash must match reconstructed historical native deltas. The
-profile digest must remain identical. Schema changes are still exact-base.
+profile digest must remain identical for format 3. Nonadditive
+schema changes are still exact-base.
 Dependencies must be committed before evaluation; cycles among submitted
 intents are rejected. Body and relation corrections already require
 their inspected reference/assertion. Rebasing set-field requires an

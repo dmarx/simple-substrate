@@ -78,6 +78,10 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_concurrent_intents.py
+      - name: Verify additive profile reconciliation against actual G17 submissions
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_profile_reconciliation.py
       - name: Verify serialized integration candidate and retries
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |

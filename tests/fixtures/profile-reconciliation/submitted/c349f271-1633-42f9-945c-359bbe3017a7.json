@@ -1,0 +1,365 @@
+{
+  "format": 1,
+  "id": "c349f271-1633-42f9-945c-359bbe3017a7",
+  "base": {
+    "format": 1,
+    "generation": 17,
+    "head": "f9f024f7-4290-48cd-a913-3f64b37f6d72",
+    "profile": "e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "da3e75aa3abbb71e01431d04e5e3add2c5ae8c2368a55bcfcc76bac8553ca65f"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "At the owner's request, add a project-local CONCEPT scheme and its first entry, Material, in one additive amendment plus action. Make working definitions discoverable independently of governing decisions, retain material and concept identity, and ground this interpretation in ADR-002 and the inspected architecture/requirements. Preserve all existing actions, profile declarations, policy checks, labels and standing.",
+  "action": {
+    "name": "define-concept",
+    "inputs": {
+      "title": "Material",
+      "body": "# Material\n\nIn Simple Substrate, **material is the content with which knowledge work is conducted, preserved in a form that can be independently identified, inspected, cited, selected, composed and revised with attribution and provenance intact.** It is the material of inquiry, not a proposition about that material or a judgment of its truth or authority.\n\nMaterial includes such things as passages of source documents, notes, definitions, quotations, and authored or generated syntheses. It can serve as evidence, the body of an entry, the object of interpretation, or context for a collaborator. These roles are supplied by the graph and project grammar; being material alone does not imply any of them.\n\n## Representation and consequences\n\n- Material has identity independent of its content equality, the graph entity or assertion that references it, and any particular document or rendering. Equal text need not be the same introduction or occurrence.\n- An immutable attributed fragment can stand alone. A selection denotes exact ranges, potentially discontinuous; a composition arranges occurrences of such ranges. Editing a composition makes a new revision, retaining untouched occurrences and recording the immediate origins of copied or split ranges. A pinned reference remains resolvable to the material originally cited.\n- Attribution of introduced material and structural provenance of its reuse are distinct from epistemic provenance, authenticated authorship, endorsement, and the truth of a claim. Quoting material does not adopt its content.\n- Assertions relate independently identified entities and can carry or refer to material. Graph, material and history share one transactional authority; material is neither merely a string-valued graph property nor a second authoritative document store.\n- The material inspected or selected for a brief is distinct from the text rendered from it. Retaining both makes prior context inspectable.\n\nThe current kernel realizes this interpretation for Unicode text with fragments, compositions, selections, material references and occurrence origins. The interpretation does not impose a particular document format or application ontology, promise general multimodal support, or require a standalone material service.\n\n## Basis\n\n- ADR-002 — Implement material natively.\n- [Native graph and material architecture](https://github.com/dmarx/simple-substrate/blob/1b50476201ef2995f588a460075980d65f23e8c6/docs/architecture.md).\n- [Product vision and requirements](https://github.com/dmarx/simple-substrate/blob/1b50476201ef2995f588a460075980d65f23e8c6/docs/requirements.md), especially M1, K2, K3, U2 and B1.\n\nThis is a project-local working interpretation, not a new governing decision or a claim that all intended material capabilities are implemented.",
+      "grounded_in": [
+        "cab3b5b0-a685-4405-abe9-387443bd049e"
+      ]
+    }
+  },
+  "profile": {
+    "format": 1,
+    "catalog": {
+      "schemes": {
+        "OBSERVATION": {
+          "title": "Observation",
+          "fields": {
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "source": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "status": {
+              "kind": "vocabulary",
+              "many": false,
+              "closed": true,
+              "terms": {
+                "Observed": {}
+              }
+            }
+          }
+        },
+        "DECISION": {
+          "title": "Decision",
+          "fields": {
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "status": {
+              "kind": "vocabulary",
+              "many": false,
+              "closed": true,
+              "terms": {
+                "Proposed": {},
+                "Active": {},
+                "Withdrawn": {},
+                "Superseded": {}
+              }
+            },
+            "basis": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "evidence": {
+              "kind": "reference",
+              "many": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "depends_on": {
+              "kind": "reference",
+              "many": true,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "evaluation_evidence": {
+              "kind": "reference",
+              "label": "Evaluation evidence",
+              "blurb": "Observations bearing on whether a proposed or adopted decision's acceptance criteria have been met. Distinct from evidence motivating the decision and from reliance on another decision. Does not itself establish satisfaction, endorsement or promotion.",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            }
+          }
+        },
+        "CONCEPT": {
+          "title": "Concept",
+          "fields": {
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "status": {
+              "kind": "vocabulary",
+              "many": false,
+              "closed": true,
+              "terms": {
+                "Defined": {}
+              }
+            },
+            "aliases": {
+              "kind": "text",
+              "many": true,
+              "required": false
+            },
+            "grounded_in": {
+              "kind": "reference",
+              "label": "Grounded in",
+              "blurb": "Decisions that inform this project's interpretation of the concept; not an assertion of approval or reliance.",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            }
+          }
+        }
+      },
+      "views": {}
+    },
+    "actions": {
+      "observe": {
+        "label": "Record observation",
+        "operation": "create",
+        "scheme": "OBSERVATION",
+        "inputs": [
+          "code",
+          "source"
+        ],
+        "required": [
+          "code",
+          "source"
+        ],
+        "fixed": {
+          "status": "Observed"
+        }
+      },
+      "propose": {
+        "label": "Propose decision",
+        "operation": "create",
+        "scheme": "DECISION",
+        "inputs": [
+          "code",
+          "basis",
+          "condition",
+          "evidence",
+          "depends_on"
+        ],
+        "required": [
+          "code",
+          "condition",
+          "evidence"
+        ],
+        "fixed": {
+          "status": "Proposed"
+        }
+      },
+      "record-approval-basis": {
+        "label": "Record asserted approval basis",
+        "operation": "set-field",
+        "scheme": "DECISION",
+        "field": "basis"
+      },
+      "approve": {
+        "label": "Explicitly approve proposal",
+        "operation": "set-field",
+        "scheme": "DECISION",
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "to": "Active"
+      },
+      "withdraw": {
+        "label": "Withdraw proposal",
+        "operation": "set-field",
+        "scheme": "DECISION",
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "to": "Withdrawn"
+      },
+      "correct-decision": {
+        "label": "Correct decision body",
+        "operation": "revise-body",
+        "scheme": "DECISION"
+      },
+      "correct-observation": {
+        "label": "Correct observation body",
+        "operation": "revise-body",
+        "scheme": "OBSERVATION"
+      },
+      "correct-reliance": {
+        "label": "Correct reliance",
+        "operation": "replace-link",
+        "scheme": "DECISION",
+        "field": "depends_on"
+      },
+      "withdraw-reliance": {
+        "label": "Withdraw reliance",
+        "operation": "retire-link",
+        "scheme": "DECISION",
+        "field": "depends_on"
+      },
+      "record-evaluation-evidence": {
+        "label": "Record evidence bearing on evaluation",
+        "operation": "link",
+        "scheme": "DECISION",
+        "field": "evaluation_evidence"
+      },
+      "define-concept": {
+        "label": "Define a project concept",
+        "operation": "create",
+        "scheme": "CONCEPT",
+        "inputs": [
+          "aliases",
+          "grounded_in"
+        ],
+        "required": [],
+        "fixed": {
+          "status": "Defined"
+        },
+        "allocate_label": {
+          "field": "code",
+          "prefix": "CON-",
+          "width": 3
+        }
+      },
+      "correct-concept": {
+        "label": "Revise a concept definition",
+        "operation": "revise-body",
+        "scheme": "CONCEPT"
+      }
+    },
+    "views": {
+      "governing": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "governing"
+      },
+      "observations": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"OBSERVATION\" ; <urn:luria:surface:v1:field/status> \"Observed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "observations"
+      },
+      "proposals": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "proposals"
+      },
+      "evaluation-evidence": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT DISTINCT ?ref WHERE { #PARAMETERS ?a a ss:Assertion ; ss:source ?decision ; ss:predicate <urn:luria:surface:v1:relation/evaluation_evidence> ; ss:target ?observation . ?decision sf:scheme \"DECISION\" . ?observation sf:scheme \"OBSERVATION\" . ?ref a ss:MaterialReference ; ss:owner ?observation ; ss:role sf:body . } ORDER BY ?ref",
+        "template": "evaluation-evidence"
+      },
+      "concepts": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"CONCEPT\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "concepts"
+      }
+    },
+    "templates": {
+      "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Inspect only.{% else %}Submit portable contributions for review; do not change governing standing without explicit approval.{% endif %}\n",
+      "governing": "{% include 'standing' %}\n## Governing decisions\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "observations": "{% include 'standing' %}\n## Observations (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "proposals": "{% include 'standing' %}\n## Open proposals (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "evaluation-evidence": "{% include 'standing' %}\n## Observations bearing on evaluation (not endorsements or acceptance judgments)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "concepts": "{% include 'standing' %}\n## Project concepts (working interpretations, not governing decisions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}"
+    },
+    "checks": [
+      {
+        "name": "missing-code",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }",
+        "expect": "empty"
+      },
+      {
+        "name": "duplicate-code",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }",
+        "expect": "empty"
+      },
+      {
+        "name": "missing-body",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }",
+        "expect": "empty"
+      },
+      {
+        "name": "ambiguous-body",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }",
+        "expect": "empty"
+      },
+      {
+        "name": "observation-source",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"OBSERVATION\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/source> ?s . FILTER(STRLEN(STR(?s))>0) } }",
+        "expect": "empty"
+      },
+      {
+        "name": "proposal-condition",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/condition> ?c . FILTER(STRLEN(STR(?c))>0) } }",
+        "expect": "empty"
+      },
+      {
+        "name": "active-basis",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/basis> ?b . FILTER(STRLEN(STR(?b))>0) } }",
+        "expect": "empty"
+      },
+      {
+        "name": "active-evidence",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?e . ?e sf:scheme \"OBSERVATION\" } }",
+        "expect": "empty"
+      },
+      {
+        "name": "active-reliance",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?p WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/depends_on> ; ss:target ?p . FILTER NOT EXISTS { ?p sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" } }",
+        "expect": "empty"
+      }
+    ]
+  }
+}

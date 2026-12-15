@@ -1,0 +1,122 @@
+# Project context
+
+Generation 17. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+
+Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
+## Governing decisions
+
+Use Oxigraph as the authoritative embedded graph store. The owner selected Oxigraph after the standalone comparison. This records the owner's direction, not a claim that all performance or concurrency requirements are already met.
+
+Reference: 49dc4aa6-4fe1-4cd7-b4f2-16b178010369
+
+Set aside the standalone FancyDoc experiment. Implement immediate attributed material needs inside Simple Substrate; consider extraction later when useful. Do not depend on the experimental FancyDoc package.
+
+Reference: e95e30e1-9e6b-4bb3-b6e4-493f7b37cc8e
+
+Develop the initial opt-in Luria SDK pilot in Simple Substrate, informed by how the earlier native record was used. Do not change the shipping Markdown record or bring the old experimental engine back as a dependency.
+
+Reference: 44f82a12-747c-458a-b47f-8f424c622937
+
+Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
+## Observations (not instructions)
+
+The standalone Oxigraph experiment completed the 100K graph workload with zero mismatches. The set-oriented SPARQL MINUS formulation avoided the correlated negation timeout. These are synthetic workload results, not a general database ranking.
+
+Reference: a0d96c40-5079-4010-8933-09720c662459
+
+The public API benchmark loaded 100,000 graph elements in 11.23 seconds, with zero mismatches. Median full query 461.33 ms, bounded local query 0.45 ms, affected-subject discovery 91.07 ms, committed mutation 0.94 ms. Physical size 172 MB including history. Single writer, synthetic topology, stock wheel.
+
+Reference: 984da414-d3f9-476f-9521-4368748ef93e
+
+The patched Oxigraph wheel passed 3 new tests, 41 existing store tests and 17 substrate tests on Linux Python 3.13. One stock-only test was skipped. Native persistent and memory transaction probes agreed with the nine reference query results. This does not establish cross-platform distribution or production concurrency.
+
+Reference: d59c6c20-fd93-4ad2-92bf-6253a4a986bf
+
+The earlier experimental native record was used to file proposals, inspect evidence and reliance, select governing context, capture material and explicitly review changes. Treat this as usage evidence, not an inherited architecture or governing commitment.
+
+Reference: d203babe-980c-4575-923d-7da3bce8adc4
+
+The generation-14 project publication was independently restored and checked in CI 49434246064. PR #18 submitted PROP-003, obtained 9/9 native policy checks with 32 added and zero removed statements, and generated generation 15 from the actual inspected Git base. CI 49435071704 independently reproduced the committed candidate publication, including its receipt, and verified the earlier governing context and historical capture. PRs #17 and #18 were merged into their respective stacked bases. The accepted record is generation 15 on implementation/project-publication, with 10 entries (3 Active decisions, 4 observations, 3 Proposed decisions). PROP-003 remains Proposed. This demonstrates one real Git-mediated contribution cycle; it does not demonstrate concurrent merging, general schema migration, production deployment or all MVP requirements. Main had not yet incorporated the full stacked implementation at the time of observation.
+Reference: 37530ed8-cc96-53af-b6ba-eea1993757a4
+
+Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
+## Open proposals (not instructions)
+
+Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
+
+Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
+
+Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
+
+Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
+
+# MVP acceptance and requirements
+
+Standing: proposed scope and acceptance criteria, for owner review. Direction
+to consolidate and dogfood was given by the owner; the detailed gates below
+are proposed, not a claim of completed validation.
+
+## Immediate MVP gates
+
+- K1: Stable object and independently addressable assertion identity; parallel
+  and meta-assertions; coherent current native SPARQL and exact history.
+- K2: Attributed fragments, native composition and exact pinned selections;
+  revision/correction retains earlier material and captures.
+- K3: Coherent graph/material/history commits, candidate SPARQL, advisory
+  findings and explicit veto; missing capability fails closed.
+- K4: Correct/withdraw existing relations, revise current body, and change
+  project-defined standing without destroying earlier assertions.
+- C1: A project defines schemes, fields, vocabularies, actions, views and
+  checks; no hardcoded knowledge ontology in the shared runtime.
+- C2: An agent can discover actions, orient using a role/task brief, inspect
+  sources and contribute without raw RDF writes.
+- C3: A reviewed portable contribution can amend the grammar and use the new
+  distinction atomically; stale or invalid candidates cannot publish.
+- C4: Two independent checkouts can exchange a contribution via Git, review,
+  integrate and recover prior material and profile. Actual human/agent Git
+  exercise still outstanding.
+- P1: A reproducibly identified, installable checked-update binding and
+  supported SDK entry point. Linux CI build verified; cross-platform
+  packaging and installation still open.
+- P2: Consolidate pilots into one supported API/CLI, with source migration
+  scope explicit. Current profiles are experiments, not production defaults.
+
+## Retained technical requirements
+
+Q1–Q3: Standard query/constraint authoring, actual inquiry patterns,
+reuse established execution infrastructure. SPARQL is adopted; SHACL
+remains an investigation. No bespoke query DSL.
+
+I1–I5: Localized validation, equivalence to fresh evaluation including
+negative/deleted/domain-changing facts, no manual invalidation contract
+for authors, coherent advisory/enforced findings, reconstructible and
+explicitly fresh derived state. Full native candidate checks are a
+proposed small-team MVP fallback, not satisfaction of I1–I3 or I5.
+
+S1–S2: 100K floor, 1M collaborative and 10M exploratory workload,
+degree distribution, concurrent contention, history and memory/storage
+costs. 100K synthetic single-writer benchmark completed; larger scale and
+multi-process evidence remain open.
+
+B1: Separate storage, query, material, computation and domain semantics.
+No resurrected custom journal, general query engine or standalone
+FancyDoc dependency.
+
+## End-to-end acceptance
+
+Two collaborators orient using a project brief, investigate, contribute,
+correct existing knowledge, introduce and review a needed schema
+distinction, integrate through Git, then restore a consistent replica
+and recover old captured context. Repeat without editing SDK code for
+ordinary project-specific operations. Explicitly review nonadditive
+schema change, packaging and missing lifecycle operations before calling
+the SDK a general MVP.
+
+Evidence: https://github.com/dmarx/simple-substrate/blob/experiment/graph-validation/docs/direction.md
+https://github.com/dmarx/simple-substrate/actions/runs/49415210707
+https://github.com/dmarx/simple-substrate/actions/runs/49416443519
+https://github.com/dmarx/simple-substrate/actions/runs/49421404834
+https://github.com/dmarx/simple-substrate/actions/runs/49422596445
+
+
+Reference: 4852c4d5-15e7-505f-9022-9d5a7094b48e
