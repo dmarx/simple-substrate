@@ -50,6 +50,17 @@ def committed_checks(r):
         require(satisfied(rule["expect"],result),"committed policy failure: "+rule.get("name","unnamed"))
 
 
+def selected_view(profile,spec):
+    """Resolve an explicit publication slot without rewriting a native view."""
+    name=spec["name"]
+    preferred=spec.get("preferred_view")
+    if preferred is not None:
+        require(isinstance(preferred,str) and bool(preferred),"invalid preferred view")
+        if preferred in profile["views"]:name=preferred
+    require(name in profile["views"],"publication view is not installed: "+name)
+    return name
+
+
 def projections(r,descriptor,config,previous_index):
     require(config["format"]==1,"unsupported publication config")
     spec=config["index"]
@@ -64,10 +75,11 @@ def projections(r,descriptor,config,previous_index):
     entries=[{k:None if v is None else str(v) for k,v in row.items()} for row in rows]
     index={"base":descriptor,"entries":entries,"identities":identities}
     sections={}
+    profile=load(r)
     for v in config["views"]:
         name=v["name"]
         require(name not in sections,"duplicate publication view")
-        sections[name]=preview(r,name,v["parameters"])
+        sections[name]=preview(r,selected_view(profile,v),v["parameters"])
     capture_status={}
     for key,name in config.get("captures",{}).items():
         capture=previous_index[key]
@@ -85,7 +97,7 @@ def projections(r,descriptor,config,previous_index):
             "matches_current_selection":refs==[e["reference"] for e in current["entries"]],
             "matches_current_text":rendered==current["text"],
             "matches_current_profile":one(DIGEST)==descriptor["profile"],
-            "matches_current_view":one(VIEW)==name and json.loads(one(PARAMETERS))==current["parameters"]}
+            "matches_current_view":one(VIEW)==current["view"] and json.loads(one(PARAMETERS))==current["parameters"]}
     index["capture_status"]=capture_status
     text="# Project context\n\nGeneration "+str(descriptor["generation"])+". Derived views, not an independent authority. Historical captures are listed separately in index.json.\n\n"+"\n".join(v["text"] for v in sections.values())
     return index,text
