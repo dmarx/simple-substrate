@@ -1,4 +1,4 @@
-"""Bounded nonadditive schema evolution: one explicit closed scalar term rename.
+"""Bounded schema evolution: closed scalar term rename or label reallocation.
 
 This is not general schema migration. Existing meaning is not inferred.
 The reviewer asserts that the new name is the intended replacement.

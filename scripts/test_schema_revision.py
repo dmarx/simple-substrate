@@ -85,7 +85,9 @@ def project_view(root):
             rows=r.query(PREFIX+"SELECT ?ref WHERE { ?ref a ss:MaterialReference ; ss:owner "+str(entity_iri(id))+" ; ss:role sf:body }")
             assert len(rows)==1 and str(uid(rows[0]["ref"])) in [e["reference"] for e in result["entries"]]
             assert "The generation-14 project publication" in result["text"]
-            assert r.values(UUID(idx["identities"]["PROP-003"]),field("status"))==frozenset([Literal("Proposed")])
+            mvp="bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+            assert mvp in idx["identities"].values()
+            assert r.values(UUID(mvp),field("status"))==frozenset([Literal("Proposed")])
         with db.read(at=16) as r:assert "record-evaluation-evidence" not in load(r)["actions"]
     print("EVALUATION_VIEW_OK",flush=True)
 

@@ -43,8 +43,11 @@ def main():
                 return intent(base,actor="Test",reason=title,action=name,inputs={"title":title,"body":"Fixture only","source":"CI"},rebase=True)
             a=obs("Concurrent A");b=obs("Concurrent B")
             ids=read(record/"baseline/index.json")["identities"]
+            # Stable identity, not the mutable historical PROP-003 label.
+            mvp="bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+            assert mvp in ids.values()
             # Dependency is explicit; permanent target is knowable before A exists.
-            d=intent(base,actor="Test",reason="Evaluate",action="record-evaluation-evidence",inputs={"source":ids["PROP-003"],"target":str(first_identity(a["id"]))},depends_on=[a["id"]],rebase=True)
+            d=intent(base,actor="Test",reason="Evaluate",action="record-evaluation-evidence",inputs={"source":mvp,"target":str(first_identity(a["id"]))},depends_on=[a["id"]],rebase=True)
             try:review(db,d)
             except Blocked:pass
             else:raise AssertionError("dependency not blocked")
@@ -67,7 +70,7 @@ def main():
             forged=obs("Forged");forged["base"]={**base,"sha256":"0"*64}
             rejected(lambda:review(db,forged),"inspected snapshot")
             rejected(lambda:review(db,a),"already committed")
-            entry=ids["PROP-003"]
+            entry=mvp
             guard={"entry":entry,"scheme":"DECISION","field":"basis","equals":None}
             edit=intent(current,actor="Test",reason="Basis",action="record-approval-basis",inputs={"entry":entry,"value":"Test only"},requires=[guard],rebase=True)
             other=intent(current,actor="Test",reason="Basis other",action="record-approval-basis",inputs={"entry":entry,"value":"Other"},requires=[guard],rebase=True)
@@ -78,7 +81,7 @@ def main():
         # Exercise Git publication with stale v3 draft, no profile changes.
         x=intent(desc,actor="Test",reason="X",action="observe",inputs={"code":"TEST-X","title":"X","body":"X","source":"CI"},rebase=True)
         y=intent(desc,actor="Test",reason="Y",action="observe",inputs={"code":"TEST-Y","title":"Y","body":"Y","source":"CI"},rebase=True)
-        dep=intent(desc,actor="Test",reason="D",action="record-evaluation-evidence",inputs={"source":ids["PROP-003"],"target":str(first_identity(x["id"]))},depends_on=[x["id"]],rebase=True)
+        dep=intent(desc,actor="Test",reason="D",action="record-evaluation-evidence",inputs={"source":mvp,"target":str(first_identity(x["id"]))},depends_on=[x["id"]],rebase=True)
         submitted=root/"submitted";shutil.copytree(record,submitted)
         for c in (x,y,dep):submit(submitted,c)
         log=quiet(lambda:validate_pr(record,submitted,root/"candidates"))

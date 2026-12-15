@@ -98,6 +98,10 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py
+      - name: Verify deterministic label reallocation
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_label_reallocation.py
       - name: Review authoritative inbox
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         env:
