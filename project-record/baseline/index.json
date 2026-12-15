@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 19,
-    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "generation": 20,
+    "head": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
     "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+    "sha256": "fa4674445d38b4e8fa134763c0d471450c42c5e231833dc92fabd9887a602f62"
   },
   "capture_status": {
     "governing_capture": {
@@ -81,6 +81,13 @@
       "title": "\"First reviewed Git-mediated native contribution\""
     },
     {
+      "code": "\"OBS-006\"",
+      "id": "<urn:simple-substrate:v3:entity/f4cb0ce2-4786-5133-88c3-070c6f069c7b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"A live profile addition collided with a test fixture action name\""
+    },
+    {
       "code": "\"PROP-001\"",
       "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
       "scheme": "\"DECISION\"",
@@ -117,6 +124,7 @@
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
     "OBS-004": "e79ee7aa-9245-405f-a060-08b616d08f70",
     "OBS-005": "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+    "OBS-006": "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"

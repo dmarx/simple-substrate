@@ -1,0 +1,185 @@
+{
+  "actor": "dmarx (repository owner, authorization relayed from this conversation)",
+  "decision": "authorize-integration",
+  "format": 1,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "a8433e7be60a43fdf383d6980e7f059cbf100032",
+    "id": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
+    "integration_base": {
+      "format": 1,
+      "generation": 19,
+      "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+      "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+    },
+    "review": {
+      "action": {
+        "inputs": {
+          "body": "# Fixture declaration collision during G19 publication\n\nThe initial [PR #42 publication check](https://github.com/dmarx/simple-substrate/actions/runs/49591079915) successfully replayed the native transition and passed reusable publication tests. The concurrent-intent regression then failed in scripts/test_concurrent_intents.py:31 when review_amendment rejected `ValueError: existing actions changed`.\n\nThe fixture had copied the actual checked-out profile and unconditionally installed a test action named observe-auto. G19 legitimately introduced a production action under that name; the fixture's declaration differed (including its missing label). The fixture accidentally attempted to replace an existing declaration. Native rejection was correct; the failure was not evidence of a bad reconciliation.\n\n[Repair 8126117](https://github.com/dmarx/simple-substrate/commit/812611783326b6ec10e40ce00592a4a997d256d4) modified only the test: start with test-fixture-observe-auto, append -fixture while occupied, use the allocated name in intents, and assert every pre-existing action is unchanged. The exact reviewed native snapshot, archive, receipt and authorization were unaffected. [Rerun 49591755108](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) passed all publication regressions and #42 merged.\n\nThe evidence distinguishes the failure mechanism (a fixture assumed a free name in a changing grammar) from the resulting convention (separately documented and linked). No random suffix was used in this actual fix. Tests against the live profile are useful but incidental fixture declarations must not overwrite it.",
+          "source": "PR #42; failed publication run 49591079915; repair 812611783326b6ec10e40ce00592a4a997d256d4; successful run 49591755108",
+          "title": "A live profile addition collided with a test fixture action name"
+        },
+        "name": "observe-auto"
+      },
+      "actor": "Assistant (project-record contribution)",
+      "amendment": null,
+      "authored_base": {
+        "format": 1,
+        "generation": 19,
+        "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+      },
+      "base": {
+        "format": 1,
+        "generation": 19,
+        "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+      },
+      "candidate_generation": 20,
+      "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "6829725fd95a9c6337ff30972cddc467802061c9077f720ce49a128e346c40c9",
+      "delta": {
+        "added": 14,
+        "removed": 0,
+        "sha256": "24c684ee8a6eb012f1983ae55053827719504607eddf295ab0029f6b19d15a3f"
+      },
+      "depends_on": [],
+      "eligible": true,
+      "format": 3,
+      "identity": "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
+      "reason": "Preserve the CI failure, diagnosis, repair and outcome separately from the naming convention.",
+      "rebased": false,
+      "requires": []
+    },
+    "submission_sha256": "152f13b663d0a7527012f65f7885f7a7c41dbef82e03bc4f6238a65f63fb45a1"
+  },
+  "packet_sha256": "8ab0ec5465f475f1d6ef50256cf2a9e2a5aa21400ae750c11c7b8484d23ba420",
+  "reason": "I authorize integration of fixture collision observation d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2 against Git head a8433e7be60a43fdf383d6980e7f059cbf100032 with reviewed delta SHA-256 24c684ee8a6eb012f1983ae55053827719504607eddf295ab0029f6b19d15a3f. Stage the integration PR."
+}
