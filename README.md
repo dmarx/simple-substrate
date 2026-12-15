@@ -13,6 +13,9 @@ gaps](docs/acceptance.md) tracks evidence against each requirement.
 [Roadmap](docs/roadmap.md) orders the work; [developer handoff](docs/developer-handoff.md)
 explains the current implementation and how to operate it.
 
+For a human-readable view of the accepted record, see the
+[record publication guide](docs/human-record.md) (GitHub Pages / offline preview).
+
 ## Current kernel
 
 Embedded graph and attributed material on [Oxigraph](https://github.com/oxigraph/oxigraph).

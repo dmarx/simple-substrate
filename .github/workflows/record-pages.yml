@@ -1,0 +1,76 @@
+name: Human record Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: human-record-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install '.[sdk]'
+      - name: Test read-only publication
+        run: python -I scripts/test_record_site.py
+      - name: Generate verified human record
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          preview=()
+          if [[ "$SOURCE_REF" != refs/heads/main || "$EVENT" == pull_request ]]; then preview=(--preview); fi
+          python -I scripts/record_site.py --source-ref "$SOURCE_SHA" --output _site "${preview[@]}"
+      - uses: actions/upload-artifact@v4
+        id: preview
+        with:
+          name: human-record
+          path: _site/
+      - name: Link preview
+        env:
+          ARTIFACT: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          echo "[Download the static human record]($ARTIFACT). Unzip and open index.html, or serve with python -m http.server." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check source is still main
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          actual=$(git ls-remote "https://github.com/$REPOSITORY.git" refs/heads/main | cut -f1)
+          test "$actual" = "$SOURCE_SHA"
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Link published record
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          echo "Published source $SOURCE_SHA: [Open human record]($PAGE_URL)" >> "$GITHUB_STEP_SUMMARY"
