@@ -1,0 +1,200 @@
+"""Review and publish a single contribution against a trusted Git base.
+
+Project projection is configuration; all mutation uses the installed SDK.
+This wrapper does not authorize a merge, mutate a source checkout or sign
+a receipt. It supports one exact-base contribution per publication.
+"""
+import argparse
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import UUID
+
+from pyoxigraph import Literal
+from simple_substrate import Store, Conflict
+from luria_sdk import load, preview, snapshot, restore, review, apply
+from luria_sdk.runtime import uid, GENERATION, SELECTION, VIEW, PARAMETERS, DIGEST
+from luria_sdk.transport import satisfied
+
+
+def read(path):return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+
+def files(path):
+    return {p.relative_to(path).as_posix():p.read_bytes() for p in path.rglob("*") if p.is_file()}
+
+
+def require(condition,message):
+    if not condition:raise Conflict(message)
+
+
+def committed_checks(r):
+    for rule in load(r).get("checks",[]):
+        value=r.query(rule["query"])
+        result={"kind":"ask","value":value} if type(value) is bool else {"kind":"rows","rows":value}
+        require(satisfied(rule["expect"],result),"committed policy failure: "+rule.get("name","unnamed"))
+
+
+def projections(r,descriptor,config,previous_index):
+    require(config["format"]==1,"unsupported publication config")
+    spec=config["index"]
+    rows=r.query(spec["query"])
+    identities={}
+    for row in rows:
+        key=row[spec["key"]]
+        require(isinstance(key,Literal),"index key must be literal")
+        require(key.value not in identities,"duplicate publication index key")
+        identities[key.value]=str(uid(row[spec["identity"]]))
+    require(len(set(identities.values()))==len(identities),"duplicate indexed identity")
+    entries=[{k:None if v is None else str(v) for k,v in row.items()} for row in rows]
+    index={"base":descriptor,"entries":entries,"identities":identities}
+    sections={}
+    for v in config["views"]:
+        name=v["name"]
+        require(name not in sections,"duplicate publication view")
+        sections[name]=preview(r,name,v["parameters"])
+    capture_status={}
+    for key,name in config.get("captures",{}).items():
+        capture=previous_index[key]
+        id=UUID(capture["identity"])
+        rendered=r.material(UUID(capture["rendered"])).text
+        r.material(UUID(capture["sources"]))
+        def one(predicate):
+            values=r.values(id,predicate)
+            require(len(values)==1,"ambiguous capture descriptor")
+            return next(iter(values)).value
+        generation=int(one(GENERATION));refs=json.loads(one(SELECTION))
+        current=sections[name]
+        index[key]=capture
+        capture_status[key]={"inspected_generation":generation,
+            "matches_current_selection":refs==[e["reference"] for e in current["entries"]],
+            "matches_current_text":rendered==current["text"],
+            "matches_current_profile":one(DIGEST)==descriptor["profile"],
+            "matches_current_view":one(VIEW)==name and json.loads(one(PARAMETERS))==current["parameters"]}
+    index["capture_status"]=capture_status
+    text="# Project context\n\nGeneration "+str(descriptor["generation"])+". Derived views, not an independent authority. Historical captures are listed separately in index.json.\n\n"+"\n".join(v["text"] for v in sections.values())
+    return index,text
+
+
+def open_base(path,db):
+    desc=read(path/"base.json")
+    index=read(path/"index.json")
+    require(index["base"]==desc,"base index descriptor differs")
+    restore(db,desc,(path/"base.nq").read_bytes(),trusted_sha256=desc["sha256"])
+    return desc,index
+
+
+def verify_baseline(path,config):
+    with TemporaryDirectory() as tmp:
+        db=Path(tmp)/"db"
+        desc,index=open_base(path,db)
+        with Store(db) as store,store.read() as r:
+            committed_checks(r)
+            derived,text=projections(r,desc,config,index)
+            for k in ("base","entries","identities"):
+                require(derived[k]==index[k],"baseline index differs: "+k)
+            # Earlier bootstrap projections predate the reusable format.
+            if "capture_status" in index:
+                require(derived==index,"derived index differs")
+                require(text==(path/"CONTEXT.md").read_text(encoding="utf-8"),"derived context differs")
+            require(snapshot(r)==(desc,(path/"base.nq").read_bytes()),"baseline roundtrip differs")
+        return desc
+
+
+def generate(base,config,pending,out):
+    """Generate a candidate, even when the draft has no supplied review yet."""
+    c=read(pending/"contribution.json")
+    id=str(UUID(c["id"]))
+    require(id==c["id"],"noncanonical contribution id")
+    out.mkdir(parents=True,exist_ok=False)
+    dest=out/"baseline";dest.mkdir()
+    archive=out/"contributions"/id;archive.mkdir(parents=True)
+    with TemporaryDirectory() as tmp:
+        path=Path(tmp);db=path/"db"
+        desc,index=open_base(base,db)
+        require(c["base"]==desc,"draft is not based on actual Git base")
+        with Store(db) as store:
+            with store.read() as r:
+                committed_checks(r)
+                original,_=projections(r,desc,config,index)
+                require(original["identities"]==index["identities"],"base identities differ")
+            reviewed=review(store,c)
+            supplied=pending/"review.json"
+            if supplied.exists():require(read(supplied)==reviewed,"supplied review differs")
+            require(reviewed["eligible"],"native candidate has failed checks")
+            with store.read() as r:
+                require(snapshot(r)==(desc,(base/"base.nq").read_bytes()),"review changed baseline")
+            receipt=apply(store,c,reviewed)
+            with store.read() as r:
+                committed_checks(r)
+                new,data=snapshot(r)
+                require(new["generation"]==desc["generation"]+1 and new["head"]==id,"wrong successor")
+                next_index,context=projections(r,new,config,index)
+        (dest/"base.nq").write_bytes(data)
+        write(dest/"base.json",new);write(dest/"index.json",next_index)
+        (dest/"CONTEXT.md").write_text(context,encoding="utf-8")
+        # Preserve the exact submitted draft. Review and receipt use our
+        # stable JSON serialization; review equality is semantic.
+        (archive/"contribution.json").write_bytes((pending/"contribution.json").read_bytes())
+        write(archive/"review.json",reviewed)
+        write(archive/"receipt.json",{"base":desc,"result":new,"native_receipt":receipt})
+        replica=path/"replica"
+        restore(replica,new,data,trusted_sha256=new["sha256"])
+        with Store(replica) as store,store.read() as r:
+            require(snapshot(r)==(new,data),"successor roundtrip differs")
+        verify_baseline(dest,config)
+    return new
+
+
+def validate_pr(base,head,out):
+    """Base and head directories must come from actual Git trees."""
+    config=read(head/"publication.json")
+    old=files(base/"baseline");new=files(head/"baseline")
+    old_archive=files(base/"contributions");new_archive=files(head/"contributions")
+    require(all(new_archive.get(k)==v for k,v in old_archive.items()),"existing receipt archive changed")
+    extra=set(new_archive)-set(old_archive)
+    require(bool(old),"bootstrap uses the separate original verification path")
+    verify_baseline(base/"baseline",config)
+    pending=head/"pending"
+    if old==new:
+        require(not extra,"archive cannot advance without baseline")
+        if not pending.exists():
+            print("BASELINE_UNCHANGED",flush=True)
+            return
+        require(not (base/"pending").exists(),"base contains unintegrated pending artifacts")
+        require(set(files(pending)) in ({"contribution.json"},{"contribution.json","review.json"}),"unexpected pending files")
+        if (base/"publication.json").exists():
+            require((base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"separate publication config edits")
+        result=generate(base/"baseline",config,pending,out)
+        print("PUBLICATION_CANDIDATE_OK "+json.dumps(result,sort_keys=True),flush=True)
+        for p,data in sorted(files(out).items()):
+            text=data.decode("utf-8")
+            for i in range(0,len(text),2400):
+                print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
+        return
+    require(not pending.exists(),"integrated tree contains pending files")
+    require((base/"publication.json").exists() and (base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"publication config changed with integration")
+    ids={p.split("/")[0] for p in extra}
+    require(len(ids)==1,"exactly one new contribution receipt required")
+    id=ids.pop()
+    require(id==str(UUID(id)),"new archive must be contribution UUID")
+    require(extra=={id+"/"+name for name in ("contribution.json","review.json","receipt.json")},"incomplete or extra archive files")
+    result=generate(base/"baseline",config,head/"contributions"/id,out)
+    require(files(out/"baseline")==new,"candidate snapshot or projections differ from replay")
+    require(files(out/"contributions")=={k:new_archive[k] for k in extra},"candidate receipt differs from replay")
+    print("PUBLICATION_REPLAY_VERIFIED "+json.dumps(result,sort_keys=True),flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--base",type=Path,required=True)
+    p.add_argument("--record",type=Path,required=True)
+    p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args();validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve())
+
+if __name__=="__main__":main()

@@ -1,4 +1,4 @@
-name: Candidate project publication
+name: Verify project publication
 on:
   pull_request:
     paths:
@@ -6,8 +6,12 @@ on:
       - scripts/project_publication.py
       - scripts/verify_project_publication.py
       - scripts/integrate_project_contribution.py
+      - scripts/publish_record.py
+      - scripts/test_publish_record.py
+      - luria_sdk/**
+      - simple_substrate/**
+      - pyproject.toml
       - .github/workflows/project-publication.yml
-  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -56,36 +60,20 @@ jobs:
           "$py" -m pip install '.[sdk]'
           "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
           "$py" -m pip check
-      - name: Generate candidate publication and actual pending proposal
-        if: hashFiles('project-record/baseline/base.nq') == ''
-        run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/project_publication.py --output "${{ runner.temp }}/publication"
-      - name: Verify committed baseline and optional pending proposal
-        if: hashFiles('project-record/baseline/base.nq') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
-        run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/verify_project_publication.py --record project-record
-      - uses: actions/upload-artifact@v4
-        if: hashFiles('project-record/baseline/base.nq') == ''
-        with:
-          name: candidate-project-publication
-          path: ${{ runner.temp }}/publication/
-      - name: Checkout actual PR base for exact-base integration
-        if: hashFiles('project-record/pending/contribution.json', 'project-record/contributions/PROP-003/receipt.json') != ''
+      - name: Checkout actual PR base
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || 'c00068bfe452fad340f3fd6099568fbf67cab0b6' }}
+          ref: ${{ github.event.pull_request.base.sha }}
           path: review-base
           persist-credentials: false
-      - name: Generate candidate next publication
-        if: hashFiles('project-record/pending/contribution.json') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
+      - name: Verify publication or generate candidate
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/integrate_project_contribution.py --base review-base/project-record/baseline --contribution project-record/pending --output "${{ runner.temp }}/integration"
-      - name: Verify committed next publication against actual PR base
-        if: hashFiles('project-record/contributions/PROP-003/receipt.json') != ''
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration"
+      - name: Exercise reusable publication
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/integrate_project_contribution.py --base review-base/project-record/baseline --contribution project-record/contributions/PROP-003 --output "${{ runner.temp }}/integration" --verify project-record
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_publish_record.py
       - uses: actions/upload-artifact@v4
-        if: hashFiles('project-record/pending/contribution.json') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
+        if: hashFiles('project-record/pending/contribution.json') != ''
         with:
           name: candidate-integration
           path: ${{ runner.temp }}/integration/
