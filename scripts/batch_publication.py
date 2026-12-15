@@ -141,6 +141,66 @@ def replay_batch(base, head, out, *, base_sha, config, extra, changes, base_subs
     return result
 
 
+def stage_batch(repo, auth):
+    """Stage or recover exactly the authorized chain, never mutate main."""
+    import os
+    from integrate_submission import (git, ref, checkout_record, published,
+                                      optional_ref, transact_ref)
+    from publish_record import files, read, write, require, validate_pr
+    from authorization import digest, canonical
+    steps = verify_batch(auth)
+    order = [s["packet"]["id"] for s in steps]
+    sha = ref(repo)
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp); record = root/"record"
+        checkout_record(repo, sha, record)
+        statuses = [published(record,id) for id in order]
+        if any(statuses):
+            require(all(statuses),"batch has only partially published members")
+            require(all(s["authorization"]==auth and s["receipt"]["result"]==step["result"]
+                        for s,step in zip(statuses,steps)), "published batch differs from authorization")
+            require(ref(repo)==sha,"fetched main changed during recovery")
+            return {"state":"published","order":order,"receipts":[s["receipt"] for s in statuses],
+                    "authority_head":read(record/"baseline/base.json")}
+        require(sha==auth["packet"]["git_head"],"fetched authoritative Git head changed; request fresh review")
+        candidate = root/"candidate"
+        fresh = review_order(record,sha,candidate,order)
+        require(fresh==auth["packet"],"fresh batch review differs from authorization")
+        head = root/"head"; shutil.copytree(record,head)
+        shutil.copytree(candidate/"baseline",head/"baseline",dirs_exist_ok=True)
+        shutil.copytree(candidate/"contributions",head/"contributions",dirs_exist_ok=True)
+        for id in order:
+            write(head/"contributions"/id/"authorization.json",auth)
+            (head/"submitted"/(id+".json")).unlink()
+        validate_pr(record,head,root/"verify",base_sha=sha)
+        require(ref(repo)==sha,"fetched main changed during staging")
+        old,new=files(record),files(head)
+        env={**os.environ,"GIT_INDEX_FILE":str(root/"index")}
+        git(repo,"read-tree",sha,env=env)
+        for path in sorted(set(old)|set(new)):
+            if old.get(path)==new.get(path):continue
+            name="project-record/"+path
+            if path not in new:
+                git(repo,"update-index","--force-remove","--",name,env=env)
+            else:
+                oid=git(repo,"hash-object","-w","--stdin",data=new[path]).decode().strip()
+                git(repo,"update-index","--add","--cacheinfo","100644,"+oid+","+name,env=env)
+        tree=git(repo,"write-tree",env=env).decode().strip()
+        name="refs/heads/integrate-batch/"+digest(canonical(auth["packet"]))[:24]+"/"+sha[:12]
+        existing=optional_ref(repo,name)
+        if existing:
+            require(git(repo,"rev-list","--parents","-n","1",existing).decode().split()==[existing,sha],
+                    "candidate branch has unexpected parent")
+            require(git(repo,"rev-parse",existing+"^{tree}").decode().strip()==tree,
+                    "candidate branch has different content")
+            oid=existing
+        else:
+            oid=git(repo,"commit-tree",tree,"-p",sha,"-m","Integrate ordered batch "+", ".join(order)).decode().strip()
+        transact_ref(repo,sha,name,oid,existing)
+        return {"state":"candidate","order":order,"branch":name.removeprefix("refs/heads/"),
+                "commit":oid,"git_base":sha,"result":read(head/"baseline/base.json"),"reused":bool(existing)}
+
+
 def main():
     from integrate_submission import checkout_record, ref
     from publish_record import print_chunks, require
