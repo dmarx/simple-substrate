@@ -1,0 +1,168 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Next bounded reconciliation slice\n\nReal G17–G19 reconciliation establishes additive amendment composition but format-3 action intents still reject every changed profile digest. A harmless unrelated schema addition can stale an otherwise independent authored create. Extend the contract for explicitly opted-in creates only: verify the exact historical descriptor and profile, ensure the intervening profile is additive, ensure the authored action and complete source and referenced target schemes are identical, retain dependency and guard checks, and re-evaluate against the current integration base. Preserve the immutable authored envelope and stable allocation namespace. Record the grammar compatibility account and bind fresh authorization.\n\nKeep original opt-in same-profile semantics unchanged for older intents. Do not infer compatibility for nonadditive migrations, changed checks, existing-entry edits or arbitrary semantic equivalence. Use a disposable real-input fixture to exercise both success and refusal, and an actual reviewed contribution sequence before claiming collaborative acceptance.\n\nThis is a Proposed scope and acceptance gate, not endorsement of PROP-003 or permission to bypass policy.",
+      "condition": "Verify original ancestor and snapshot hash; accept only explicit opt-in, unchanged authored create action and source/target scheme declarations, additive intervening grammar, unchanged checks; preserve identities and dependency guards; reject changed declarations, forged ancestry and stale review; run native candidate policy and exercise integration with original bytes.",
+      "evidence": [
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d"
+      ],
+      "title": "Extend reconciliation to explicitly opted-in create intents across additive profiles"
+    },
+    "name": "propose-auto"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "base": {
+    "format": 1,
+    "generation": 22,
+    "head": "85152eaf-5fbc-4bbf-a687-20508bfb7dd6",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b601653c4cb0656bce2a1e11fd9d92e5d5326d2b14b673b7cdd9ad2ca52adfe0"
+  },
+  "candidate_generation": 23,
+  "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "7131bf95669548e65e8699f50feb8820798ea8fb7e540114f38546eb3c38d20a",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "6d3198e6bc19b19019ff45a116ce62d388ae88f1664119eccd1afac8f68a742c"
+  },
+  "depends_on": [
+    "593aeb0f-2181-4885-a83a-fe94acacc1ab"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+  "reason": "Record the next bounded reconciliation acceptance case, grounded in the live observation.",
+  "rebased": true,
+  "requires": []
+}
