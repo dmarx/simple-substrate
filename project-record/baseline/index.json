@@ -1,0 +1,91 @@
+{
+  "base": {
+    "format": 1,
+    "generation": 14,
+    "head": "4b98a39b-82d6-40af-aee5-0038eaabcd38",
+    "profile": "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "33fb67a8469181c01c9fc26c0c02d67b94d0854663e73325b51fb93b82f7a393"
+  },
+  "entries": [
+    {
+      "code": "\"ADR-001\"",
+      "id": "<urn:simple-substrate:v3:entity/9671270e-61f1-41af-8de3-57064aa8d288>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Use Oxigraph for Simple Substrate\""
+    },
+    {
+      "code": "\"ADR-002\"",
+      "id": "<urn:simple-substrate:v3:entity/cab3b5b0-a685-4405-abe9-387443bd049e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Implement material natively\""
+    },
+    {
+      "code": "\"ADR-003\"",
+      "id": "<urn:simple-substrate:v3:entity/7ed613b1-57d7-4a2b-ac37-e37b14e29ab7>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Pilot the Luria SDK here\""
+    },
+    {
+      "code": "\"OBS-001\"",
+      "id": "<urn:simple-substrate:v3:entity/840f695a-b6db-46e0-a737-ff9a68a8e58d>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Native database comparison\""
+    },
+    {
+      "code": "\"OBS-002\"",
+      "id": "<urn:simple-substrate:v3:entity/826824bf-c846-4156-8e22-439be10d7703>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Native substrate benchmark\""
+    },
+    {
+      "code": "\"OBS-003\"",
+      "id": "<urn:simple-substrate:v3:entity/56e7a5e2-c6c2-4bde-9439-7df2186f3c13>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Checked-update verification\""
+    },
+    {
+      "code": "\"OBS-004\"",
+      "id": "<urn:simple-substrate:v3:entity/e79ee7aa-9245-405f-a060-08b616d08f70>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Legacy collaboration workflows\""
+    },
+    {
+      "code": "\"PROP-001\"",
+      "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Benchmark affected-subject lookup\""
+    },
+    {
+      "code": "\"PROP-002\"",
+      "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Distribute a reproducible checked-update binding\""
+    }
+  ],
+  "governing_capture": {
+    "identity": "a743b090-e026-4983-84ad-3bdbcb0b6dd4",
+    "rendered": "326cdb49-b620-4238-a994-4c8a4734265d",
+    "sources": "e5121080-554d-448c-ad6a-a777cafa4586"
+  },
+  "identities": {
+    "ADR-001": "9671270e-61f1-41af-8de3-57064aa8d288",
+    "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
+    "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+    "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
+    "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
+    "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
+    "OBS-004": "e79ee7aa-9245-405f-a060-08b616d08f70",
+    "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
+    "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161"
+  }
+}
