@@ -9,9 +9,12 @@ from uuid import UUID
 from pyoxigraph import Literal
 from simple_substrate import Conflict
 from .runtime import (load, validate_profile, digest, field, uid, PREFIX, scalar)
+from .relabel import label_profile, plan_relabel, stage_relabel
 
 
 def expected_profile(old,migration):
+    if migration.get("kind")=="reallocate-labels":
+        return label_profile(old,migration)
     if set(migration)!={"scheme","field","from","to"}:raise ValueError("invalid migration descriptor")
     scheme,key,source,target=(migration[k] for k in ("scheme","field","from","to"))
     if not all(isinstance(v,str) and v.strip() for v in (scheme,key,source,target)):
@@ -52,6 +55,8 @@ def expected_profile(old,migration):
 
 
 def plan_revision(view,new,migration):
+    if migration.get("kind")=="reallocate-labels":
+        return plan_relabel(view,new,migration)
     old=load(view)
     expected,changed=expected_profile(old,migration)
     if new!=expected:raise ValueError("candidate profile differs from bounded migration")
@@ -76,6 +81,8 @@ def plan_revision(view,new,migration):
 
 
 def stage_revision(tx,plan):
+    if plan["kind"]=="reallocate-labels":
+        return stage_relabel(tx,plan)
     m=plan["migration"]
     for id in plan["affected_entries"]:
         tx.set_values(UUID(id),field(m["field"]),[m["to"]])

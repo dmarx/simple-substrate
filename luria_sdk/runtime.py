@@ -182,16 +182,20 @@ def check_conditions(fields,raw):
         if condition_holds(spec,"required_when",raw) and k not in raw:raise ValueError("conditional field required: "+k)
 
 
-def allocate_label(r,spec):
-    """Project-selected human label, assigned against current serialized base."""
+def next_label(spec,occupied):
+    """Shared allocator over the occupied label namespace."""
     prefix=spec["prefix"]
-    rows=r.query(PREFIX+"SELECT ?label WHERE { ?id <"+field(spec["field"])+"> ?label }")
     numbers=[]
-    for row in rows:
-        v=row["label"].value
+    for v in occupied:
         suffix=v[len(prefix):]
         if v.startswith(prefix) and suffix.isascii() and suffix.isdigit():numbers.append(int(suffix))
     return prefix+str(max(numbers,default=0)+1).zfill(spec["width"])
+
+
+def allocate_label(r,spec):
+    """Project-selected human label, assigned against current serialized base."""
+    rows=r.query(PREFIX+"SELECT ?label WHERE { ?id <"+field(spec["field"])+"> ?label }")
+    return next_label(spec,(row["label"].value for row in rows))
 
 
 def plan_action(r,p,name,inputs):
