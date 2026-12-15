@@ -74,5 +74,6 @@ the transition, and rejects record changes targeting branches other
 than main. Configure main protection requiring the publication check,
 up-to-date branches or a merge queue, and appropriate reviewers; the
 integrator has no authority to enforce GitHub repository settings.
-The merge-group check supports one integration transition per group.
+The publication workflow runs on every PR so it can be a required check;
+the merge-group check supports one integration transition per group.
 No background publisher or privileged CI token is necessary.

@@ -15,7 +15,7 @@ import shutil
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publish_record import generate,validate_pr,verify_baseline,open_base,read,write,files,require
-from authorization import packet,authorize,verify
+from authorization import packet,authorize,verify,digest
 from luria_sdk.concurrent import historical_hash
 from luria_sdk.transport import snapshot
 from simple_substrate import Store, Conflict
@@ -71,7 +71,7 @@ def published(record,id):
             auth=archive/"authorization.json"
             if auth.exists():verify(read(auth),(archive/"contribution.json").read_bytes(),read(archive/"review.json"))
             return {"state":"published","id":id,"authority_head":desc,"receipt":receipt,
-                    "submission_sha256":__import__("hashlib").sha256((archive/"contribution.json").read_bytes()).hexdigest(),
+                    "submission_sha256":digest((archive/"contribution.json").read_bytes()),
                     "authorization":read(auth) if auth.exists() else None}
 
 def review_packet(repo,id,expected):
@@ -80,7 +80,9 @@ def review_packet(repo,id,expected):
     with TemporaryDirectory() as tmp:
         root=Path(tmp);record=root/"record";checkout_record(repo,sha,record)
         status=published(record,id)
-        if status:return status
+        if status:
+            require(ref(repo)==sha,"fetched authoritative Git head changed during recovery")
+            return status
         config=read(record/"publication.json");source=record/"submitted"/(id+".json")
         require(source.is_file(),"contribution not submitted on main")
         verify_baseline(record/"baseline",config)
@@ -119,6 +121,9 @@ def stage(repo,auth):
         (head/"submitted"/(id+".json")).unlink()
         # Verify the exact same transition the PR check will verify.
         validate_pr(record,head,root/"verify")
+        # Re-check the fetched head before preparing Git objects as well as
+        # atomically in the ref transaction below.
+        require(ref(repo)==sha,"fetched authoritative Git head changed during staging")
         old,new=files(record),files(head)
         env={**os.environ,"GIT_INDEX_FILE":str(root/"index")}
         git(repo,"read-tree",sha,env=env)

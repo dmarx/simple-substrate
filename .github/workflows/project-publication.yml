@@ -2,24 +2,6 @@ name: Verify project publication
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, edited]
-    paths:
-      - project-record/**
-      - scripts/project_publication.py
-      - scripts/verify_project_publication.py
-      - scripts/integrate_project_contribution.py
-      - scripts/publish_record.py
-      - scripts/submissions.py
-      - scripts/authorization.py
-      - scripts/integrate_submission.py
-      - scripts/test_integrate_submission.py
-      - tests/test_submissions.py
-      - scripts/test_publish_record.py
-      - scripts/test_schema_revision.py
-      - scripts/test_concurrent_intents.py
-      - luria_sdk/**
-      - simple_substrate/**
-      - pyproject.toml
-      - .github/workflows/project-publication.yml
   merge_group:
     types: [checks_requested]
 permissions:
