@@ -1,0 +1,75 @@
+name: MVP lifecycle and requirements
+on:
+  pull_request:
+    paths:
+      - simple_substrate/**
+      - tests/test_lifecycle.py
+      - experiments/luria_sdk/surface/**
+      - .github/workflows/mvp-lifecycle.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        binding: [stock, patched]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/luria
+          ref: 6a9d836918445dae08bdeeaad90b2daa9b8c6bb8
+          path: _luria
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 09e09f9ec8296e8e714388e2cd042505d6a5990a
+          path: _nucleation
+          persist-credentials: false
+      - run: pip install -e . ./_luria
+      - uses: actions/checkout@v4
+        if: matrix.binding == 'patched'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.binding == 'patched'
+      - name: Build pinned binding
+        if: matrix.binding == 'patched'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out wheels --locked --features abi3
+          pip install --force-reinstall wheels/*.whl
+          python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+      - name: Kernel regression
+        run: python -m unittest discover -s tests -v
+      - name: Lifecycle and portable regression
+        env:
+          LURIA_FIXTURE: ${{ github.workspace }}/_luria
+          NUCLEATION_FIXTURE: ${{ github.workspace }}/_nucleation
+        run: python -m unittest discover -s experiments/luria_sdk/surface -p 'test_*.py' -v
+      - name: Produce reviewable MVP requirements contribution
+        if: matrix.binding == 'patched'
+        env:
+          LURIA_FIXTURE: ${{ github.workspace }}/_luria
+          MVP_ARTIFACTS: ${{ runner.temp }}/mvp-review
+        run: python experiments/luria_sdk/surface/requirements_probe.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.binding == 'patched'
+        with:
+          name: mvp-requirements-review
+          path: ${{ runner.temp }}/mvp-review/
