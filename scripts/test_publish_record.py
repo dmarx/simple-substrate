@@ -12,6 +12,7 @@ from copy import deepcopy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publish_record import generate, validate_pr, read, write
 from luria_sdk import contribution, restore, load
+from authorization import packet,authorize
 from simple_substrate import Store, Conflict
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
@@ -41,6 +42,8 @@ def integrate(path,before,id,name):
     generate(before/"baseline",read(before/"publication.json"),before/"submitted"/(id+".json"),out)
     shutil.copytree(out/"baseline",after/"baseline",dirs_exist_ok=True)
     shutil.copytree(out/"contributions",after/"contributions",dirs_exist_ok=True)
+    archive=after/"contributions"/id
+    write(archive/"authorization.json",authorize(packet((archive/"contribution.json").read_bytes(),read(archive/"review.json"),"0"*40),actor="Fixture reviewer",reason="Test only"))
     (after/"submitted"/(id+".json")).unlink()
     return after
 

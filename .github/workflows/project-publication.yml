@@ -1,6 +1,7 @@
 name: Verify project publication
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
     paths:
       - project-record/**
       - scripts/project_publication.py
@@ -8,6 +9,9 @@ on:
       - scripts/integrate_project_contribution.py
       - scripts/publish_record.py
       - scripts/submissions.py
+      - scripts/authorization.py
+      - scripts/integrate_submission.py
+      - scripts/test_integrate_submission.py
       - tests/test_submissions.py
       - scripts/test_publish_record.py
       - scripts/test_schema_revision.py
@@ -16,6 +20,8 @@ on:
       - simple_substrate/**
       - pyproject.toml
       - .github/workflows/project-publication.yml
+  merge_group:
+    types: [checks_requested]
 permissions:
   contents: read
   actions: read
@@ -67,18 +73,23 @@ jobs:
       - name: Checkout actual PR base
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           path: review-base
           persist-credentials: false
       - name: Verify publication or generate candidate
+        env:
+          TARGET_BRANCH: ${{ github.base_ref || github.event.merge_group.base_ref }}
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration"
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}"
       - name: Exercise reusable publication
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_publish_record.py
       - name: Verify concurrent authoring and semantic rebase
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_concurrent_intents.py
+      - name: Verify serialized integration candidate and retries
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_integrate_submission.py
       - name: Verify bounded schema revision and evaluation view
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py

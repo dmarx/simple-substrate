@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import submissions
 from submissions import SUBMITTED
+from authorization import verify as verify_authorization
 
 
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
@@ -223,10 +224,13 @@ def validate_pr(base,head,out):
     require(len(ids)==1,"exactly one new contribution receipt required")
     id=ids.pop()
     require(id==str(UUID(id)),"new archive must be contribution UUID")
-    require(extra=={id+"/"+name for name in ("contribution.json","review.json","receipt.json")},"incomplete or extra archive files")
+    require(extra=={id+"/"+name for name in ("contribution.json","review.json","receipt.json","authorization.json")},"incomplete or extra archive files")
     submissions.check_integration(id,changes,base_subs,new_archive[id+"/contribution.json"])
+    require(id in base_subs,"integration requires submission on authoritative base")
     archived=head/"contributions"/id
+    verify_authorization(read(archived/"authorization.json"),(archived/"contribution.json").read_bytes(),read(archived/"review.json"))
     result=generate(base/"baseline",config,archived/"contribution.json",out,review_file=archived/"review.json")
+    (out/"contributions"/id/"authorization.json").write_bytes((archived/"authorization.json").read_bytes())
     require(files(out/"baseline")==new,"candidate snapshot or projections differ from replay")
     require(files(out/"contributions")=={k:new_archive[k] for k in extra},"candidate receipt differs from replay")
     print("PUBLICATION_REPLAY_VERIFIED "+json.dumps(result,sort_keys=True),flush=True)
@@ -238,6 +242,9 @@ def main():
     p.add_argument("--base",type=Path,required=True)
     p.add_argument("--record",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args();validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve())
+    p.add_argument("--target-branch",default="main")
+    a=p.parse_args()
+    require(a.target_branch=="main" or files(a.base)==files(a.record),"record changes must target authoritative main")
+    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve())
 
 if __name__=="__main__":main()
