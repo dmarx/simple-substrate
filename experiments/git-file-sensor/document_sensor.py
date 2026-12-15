@@ -188,7 +188,9 @@ def source_state(repo, manifest, observed, prior, current, source):
             "pinned": old, "observed": new}
 
 
-def scan(repo, manifest, observed, ref, event, out, sensor_db=None):
+def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_record_id=None):
+    require((sensor_db is None) == (sensor_record_id is None),
+            "sensor DB and explicit record identity must be supplied together")
     observed = commit_id(repo, observed)
     docs, clauses = checked_manifest(repo, manifest)
     anchor = manifest["anchor_commit"]
@@ -225,7 +227,7 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None):
                                "justifications": clause["justifications"], "sources_needing_review": changed,
                                "review_required": obs["review_required"] or bool(changed) or not ancestry})
     profile_changed = old_base["profile"] != new_base["profile"]
-    record = {"format": 1, "repository_id": REPOSITORY_ID, "event": event,
+    record = {"format": 1, "repository_id": REPOSITORY_ID, "sensor_id": SENSOR_ID, "event": event,
               "observed_ref": ref, "observed_head": observed, "anchor": anchor,
               "anchor_is_ancestor": ancestry, "manifest_sha256": digest(manifest),
               "pinned_native_base": old_base, "observed_native_base": new_base,
@@ -239,15 +241,15 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None):
     out.mkdir(parents=True, exist_ok=True)
     if sensor_db is not None:
         if not sensor_db.exists():
-            init_sensor(sensor_db, SENSOR_ID)
+            init_sensor(sensor_db, sensor_record_id)
         with Store(sensor_db) as db:
             for item, observation in zip(document_results + clause_results, observations, strict=True):
-                item["sensor_entry"] = str(persist(db, SENSOR_ID, observation))
+                item["sensor_entry"] = str(persist(db, sensor_record_id, observation))
             with db.read() as r:
                 base, data = snapshot(r)
             (out/"sensor-base.nq").write_bytes(data)
             (out/"sensor-base.json").write_text(json.dumps(base, indent=2)+"\n", encoding="utf-8")
-            record["sensor_record"] = {"id": SENSOR_ID, "base": base}
+            record["sensor_record"] = {"id": sensor_record_id, "base": base}
     (out/"report.json").write_text(json.dumps(record, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     return record
 
@@ -285,9 +287,10 @@ def main():
     parser.add_argument("--event", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--sensor-db", type=Path, help="separate local sensor store, never primary record")
+    parser.add_argument("--sensor-record-id", help="explicit identity of the separate record (unique per fresh CI batch)")
     args = parser.parse_args()
     report = scan(args.repo, json.loads(args.manifest.read_text(encoding="utf-8")),
-                  args.head, args.ref, args.event, args.output, args.sensor_db)
+                  args.head, args.ref, args.event, args.output, args.sensor_db, args.sensor_record_id)
     text = summary(report)
     (args.output/"summary.md").write_text(text, encoding="utf-8")
     print(text)
