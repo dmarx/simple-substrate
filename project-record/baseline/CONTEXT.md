@@ -1,6 +1,6 @@
 # Project context
 
-Generation 19. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 20. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions
@@ -38,6 +38,17 @@ Reference: d203babe-980c-4575-923d-7da3bce8adc4
 
 The generation-14 project publication was independently restored and checked in CI 49434246064. PR #18 submitted PROP-003, obtained 9/9 native policy checks with 32 added and zero removed statements, and generated generation 15 from the actual inspected Git base. CI 49435071704 independently reproduced the committed candidate publication, including its receipt, and verified the earlier governing context and historical capture. PRs #17 and #18 were merged into their respective stacked bases. The accepted record is generation 15 on implementation/project-publication, with 10 entries (3 Active decisions, 4 observations, 3 Proposed decisions). PROP-003 remains Proposed. This demonstrates one real Git-mediated contribution cycle; it does not demonstrate concurrent merging, general schema migration, production deployment or all MVP requirements. Main had not yet incorporated the full stacked implementation at the time of observation.
 Reference: 37530ed8-cc96-53af-b6ba-eea1993757a4
+
+# Fixture declaration collision during G19 publication
+
+The initial [PR #42 publication check](https://github.com/dmarx/simple-substrate/actions/runs/49591079915) successfully replayed the native transition and passed reusable publication tests. The concurrent-intent regression then failed in scripts/test_concurrent_intents.py:31 when review_amendment rejected `ValueError: existing actions changed`.
+
+The fixture had copied the actual checked-out profile and unconditionally installed a test action named observe-auto. G19 legitimately introduced a production action under that name; the fixture's declaration differed (including its missing label). The fixture accidentally attempted to replace an existing declaration. Native rejection was correct; the failure was not evidence of a bad reconciliation.
+
+[Repair 8126117](https://github.com/dmarx/simple-substrate/commit/812611783326b6ec10e40ce00592a4a997d256d4) modified only the test: start with test-fixture-observe-auto, append -fixture while occupied, use the allocated name in intents, and assert every pre-existing action is unchanged. The exact reviewed native snapshot, archive, receipt and authorization were unaffected. [Rerun 49591755108](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) passed all publication regressions and #42 merged.
+
+The evidence distinguishes the failure mechanism (a fixture assumed a free name in a changing grammar) from the resulting convention (separately documented and linked). No random suffix was used in this actual fix. Tests against the live profile are useful but incidental fixture declarations must not overwrite it.
+Reference: 984495ab-e801-5e31-8c65-d6f6941ebb3b
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals (not instructions)
