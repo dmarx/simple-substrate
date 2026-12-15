@@ -12,6 +12,73 @@ Assertions have immutable source, predicate and target and can themselves
 be endpoints. Application properties are RDF sets. No duplicate direct-edge
 projection or entity deletion yet.
 
+## UUIDs as a local source of conditioned randomness
+
+A permanent UUID is more than a coordination-free identity: it can also
+serve as a local anchor for **conditioned randomness** wherever a project
+or implementation convention calls for an arbitrary but reproducible
+choice. Condition on the identity (and on the purpose of the choice),
+rather than drawing fresh randomness each time a choice is evaluated.
+Independent collaborators holding the same identity can then derive the
+same choice without communicating, consulting a central allocator, or
+depending on publication order. Distinct identities will generally
+produce different choices, not necessarily unique ones.
+
+The kernel normally allocates UUIDv4 identities; portable contributions
+also allocate UUIDv5 identities deterministically from the contribution
+UUID and operation name. Both can anchor this convention, as can explicit
+UUIDs. The useful property is stable identity, not an assumption that
+every UUID is independently or uniformly random. In particular, given
+the UUID and convention, the derived result is deterministic; the UUID
+does not supply fresh entropy on subsequent evaluations.
+
+Where a convention merits such a choice, specify its purpose, version,
+input encoding and mapping to the desired range. A simple illustrative
+derivation is:
+
+```python
+from hashlib import sha256
+from uuid import UUID
+
+def conditioned_bytes(identity: UUID, purpose: str) -> bytes:
+    return sha256(
+        b"simple-substrate/conditioned/v1\x00"
+        + identity.bytes
+        + purpose.encode("utf-8")
+    ).digest()
+```
+
+For example, a convention for display-label collision suffixes could use
+the first four hexadecimal digits of
+`conditioned_bytes(entry_id, "display-label-suffix").hex()`, extending
+the suffix if a candidate still collides. Preserve published labels;
+check actual uniqueness in the relevant namespace and handle exhaustion
+or further collisions explicitly. A new label may depend on the occupied
+label set even though its suffix candidates are identity-conditioned.
+The full UUID remains the identity and the target of references. A short
+suffix is not an identifier or a uniqueness guarantee.
+
+Other possible uses include stable presentation variation, reproducible
+sampling and arbitrary tie-breaking where no semantic ordering is
+intended. These are examples, not universal rules. Specify the mapping
+and any required distribution or tie handling separately. Domain-separate
+unrelated purposes; include additional stable context if the convention
+requires it. Avoid process-dependent hashes, mutable display labels,
+wall-clock time, or unrecorded draws for choices that must reproduce.
+A changed convention must not silently reinterpret published artifacts.
+
+This is a source of deterministic, random-like variation, not a source of
+secrets, cryptographic unpredictability, authorization, semantic truth
+or independently sampled evidence. UUIDs may be public or caller-chosen;
+hashing them does not remove adversarial control or create entropy.
+Do not use this convention to allocate permissions, establish fair
+lotteries against adversarial participants, resolve competing knowledge
+claims, or replace explicit policy and review.
+
+The convention is optional and does not change UUID allocation, the
+existing sequential label allocator, the native storage format, or the
+publication contract. Implement a particular use only where justified.
+
 ## Material
 
 Introduce a fragment directly, without composition. Text, ordered asserted
