@@ -26,7 +26,6 @@ PIN = META + "pin"
 RELIANCE = META + "relies-on"
 RECORD = META + "sensor-record"
 HEX = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
-HASH = re.compile(r"[0-9a-f]{64}\Z")
 
 
 def git(repo, *args, allow_failure=False):
@@ -146,7 +145,8 @@ def observe(repo, repository_id, pin, ref, head=None):
     resolve_slice(repo, repository_id, pin)
     at = datetime.now(timezone.utc).isoformat(timespec="microseconds").replace("+00:00","Z")
     result = {"format":1, "repository_id":repository_id, "pin_sha256":digest(pin),
-              "ref":ref, "head":head, "observed_at":at, "path":pin["path"],
+              "ref":ref, "head":head, "head_basis":"resolved-local-ref" if head is None else "caller-supplied-commit",
+              "observed_at":at, "path":pin["path"],
               "pinned_blob":pin["blob"], "scope":pin["scope"],
               "observed_blob":None, "same_slice_at_original_offsets":None,
               "ancestry":"unknown"}
@@ -277,7 +277,8 @@ def findings(view, pin_id, observation, expected_head, expected_ref):
     pin = json.loads(next(iter(raw)).value)
     usable = (observation is not None and observation.get("pin_sha256")==digest(pin)
               and observation.get("repository_id")==pin["repository_id"]
-              and observation.get("ref")==expected_ref and expected_head is not None
+              and observation.get("ref")==expected_ref and observation.get("head_basis")=="resolved-local-ref"
+              and expected_head is not None
               and observation.get("head")==expected_head)
     state = observation["state"] if usable else "unknown"
     needs_review = not usable or observation["review_required"]

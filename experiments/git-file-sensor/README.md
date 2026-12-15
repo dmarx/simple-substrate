@@ -29,7 +29,13 @@ the collector, pin digest and branch ref, not source contents. It never
 rewrites the pin. Separate exact observation payload retries are
 idempotent. Same head observations at different times are distinct
 occurrences. A scan does not fetch or write the upstream repository.
-No wall-clock semantics are added to the substrate.
+No wall-clock semantics are added to the substrate. Scans compare endpoint
+states, not every intervening commit; a transient edit reverted before the
+next scan is not discovered by this slice. A locally resolved ref describes
+the mirror's state, not necessarily the upstream network state. Explicit
+caller-supplied commits can be compared diagnostically but do not establish
+ref freshness in the findings API. Missing historical pin objects cause a
+resolution refusal, not a fresh result.
 
 | Comparison | Advisory state |
 | --- | --- |
