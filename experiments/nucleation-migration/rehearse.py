@@ -25,6 +25,7 @@ from luria_sdk.runtime import (EX, PREFIX, SCHEME, TITLE, BODY, DIGEST, INDEX,
 from simple_substrate import Store, entity_iri
 from pyoxigraph import Literal
 import yaml
+from parity import queries, oracle, evaluate, compare, support_set, expected_supports
 
 SOURCE="https://github.com/dmarx/nucleation"
 PIN="f6ce59917dfcd4b1c651207af65d335c2ca7c0ca"
@@ -122,7 +123,8 @@ def run(root,legacy,out):
             d["fields"]["code"]=code
             if "status" not in d["fields"]:d["fields"]["status"]=d["status"]
         found=facts(cfg,families={"schema","documents","values","graph"})
-        held={(s,f,t) for _,f,s,t in logic.derive("relations",found=found).get("held",())}
+        compiled=queries(cfg,catalog)
+        held,expected_patterns=oracle(cfg,found,compiled)
     extract_s=perf_counter()-start
     start=perf_counter()
     with Store(out/"replica") as db:
@@ -145,7 +147,7 @@ def run(root,legacy,out):
                 for a in batch:
                     id=tx.connect(ident("entry",a["source"]),predicate(a["field"]),ident("entry",a["target"]),
                                   id=ident("assertion",a["source"],a["field"],a["index"],a["target"]))
-                    tx.set_values(id,INDEX,[a["index"]]);tx.set_values(id,DIGEST,[digest(p)])
+                    tx.set_values(id,INDEX,[a["index"]]);tx.set_values(id,DIGEST,[profile_digest])
                     tx.set_values(id,MIG+"written", [canonical(a["written"])])
         load_s=perf_counter()-start;start=perf_counter()
         with db.read() as r:
@@ -167,6 +169,11 @@ def run(root,legacy,out):
                 assert r.values(id,MIG+"rawFrontmatter")==frozenset([Literal(canonical(d["raw"]))])
                 for k,v in d["fields"].items():
                     assert r.values(id,field(k))==frozenset([Literal(canonical(v) if isinstance(v,list) else v)])
+            code_by_id={d["id"]:c for c,d in docs.items()}
+            supports,actual_patterns,timings=evaluate(r,catalog,code_by_id,compiled)
+            semantic=compare(supports,actual_patterns,held,expected_patterns,timings)
+            native_supports=support_set(supports);expected=expected_supports(catalog,docs,edges)
+            semantic['supports']={'native':len(native_supports),'expected':len(expected),'missing':sorted(expected-native_supports),'extra':sorted(native_supports-expected)}
             generation=r.generation
             triple_count=int(r.query("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }")[0]["n"].value)
         verify_s=perf_counter()-start
@@ -185,6 +192,11 @@ def run(root,legacy,out):
     for key,value in raw_sections.items():
         items=value.keys() if isinstance(value,dict) else ["$"]
         inventory[key]={str(k):("partial-normalized-metadata" if key=="schemes" else "preserved-not-executable") for k in items}
+    write(out/"semantic-parity.json",semantic)
+    write(out/"held-supports.json",[{"relation":k,"supports":sorted(v,key=lambda x:(x["assertion"],x["orientation"]))} for k,v in sorted(supports.items())])
+    report["semantic_parity"]={"held_native":semantic["held"]["native"],"held_missing":len(semantic["held"]["missing"]),"held_extra":len(semantic["held"]["extra"]),
+        "supports_native":semantic["supports"]["native"],"supports_missing":len(semantic["supports"]["missing"]),"supports_extra":len(semantic["supports"]["extra"]),
+        "patterns_matched":sum(not v["missing"] and not v["extra"] for v in semantic["patterns"].values()),"patterns_total":len(compiled),"seconds":timings}
     write(out/"coverage.json",inventory);write(out/"report.json",report);write(out/"profile.json",p)
     write(out/"aliases.json",aliases);write(out/"unprojected.json",unprojected)
     write(out/"relation-differences.json",{"held_only":sorted(held-authored),"authored_only":sorted(authored-held)})
@@ -200,6 +212,9 @@ def run(root,legacy,out):
     (out/"index.html").write_text("\n".join(html),encoding="utf-8")
     clean(root,PIN);clean(legacy,LEGACY)
     print("MIGRATION_REHEARSAL_OK",json.dumps(report,sort_keys=True),flush=True)
+    assert not semantic["supports"]["missing"] and not semantic["supports"]["extra"],"authored support parity gap; inspect semantic-parity.json"
+    assert not semantic["held"]["missing"] and not semantic["held"]["extra"],"held relation parity gap; inspect semantic-parity.json"
+    assert all(not v["missing"] and not v["extra"] for v in semantic["patterns"].values()),"pattern parity gap; inspect semantic-parity.json"
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,required=True);ap.add_argument("--legacy",type=Path,required=True);ap.add_argument("--output",type=Path,required=True)

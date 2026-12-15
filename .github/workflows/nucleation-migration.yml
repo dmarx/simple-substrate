@@ -30,6 +30,7 @@ jobs:
           path: _nucleation
           persist-credentials: false
       - run: python -m pip install '.[sdk]' ./_luria
+      - run: python experiments/nucleation-migration/test_held.py
       - name: Read-only migration and native readback
         run: python experiments/nucleation-migration/rehearse.py --root _nucleation --legacy _luria --output results
       - uses: actions/upload-artifact@v4
