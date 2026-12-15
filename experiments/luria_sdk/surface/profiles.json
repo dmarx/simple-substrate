@@ -28,6 +28,11 @@
         "fixed": {
           "status": "Active"
         }
+      },
+      "correct-decision-text": {
+        "label": "Correct decision text",
+        "operation": "revise-body",
+        "scheme": "ADR"
       }
     },
     "views": {
@@ -85,6 +90,18 @@
         "fixed": {
           "status": "Active"
         }
+      },
+      "correct-evidence": {
+        "label": "Correct evidence reference",
+        "operation": "replace-link",
+        "scheme": "SOTA",
+        "field": "source"
+      },
+      "assess-consensus": {
+        "label": "Assess consensus",
+        "operation": "set-field",
+        "scheme": "SOTA",
+        "field": "consensus"
       }
     },
     "views": {
@@ -136,6 +153,29 @@
         "operation": "link",
         "scheme": "CLAIM",
         "field": "rests_on"
+      },
+      "withdraw-premise": {
+        "label": "Withdraw premise",
+        "operation": "retire-link",
+        "scheme": "CLAIM",
+        "field": "rests_on"
+      },
+      "correct-premise": {
+        "label": "Correct premise",
+        "operation": "replace-link",
+        "scheme": "CLAIM",
+        "field": "rests_on"
+      },
+      "revise-claim": {
+        "label": "Revise claim",
+        "operation": "revise-body",
+        "scheme": "CLAIM"
+      },
+      "reassess-claim": {
+        "label": "Reassess claim",
+        "operation": "set-field",
+        "scheme": "CLAIM",
+        "field": "status"
       }
     },
     "views": {
