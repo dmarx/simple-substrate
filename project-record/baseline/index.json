@@ -1,19 +1,19 @@
 {
   "base": {
     "format": 1,
-    "generation": 23,
-    "head": "473d868c-ce76-48c7-9533-5acd14556734",
-    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "generation": 24,
+    "head": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
+    "profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "1bb552132e0991a713031c5cc823a7435f22b2faa49477161798277561f620b1"
+    "sha256": "f585f9b3796590cc39189bdf347c21c8e8326d2472a581940503cc09ffee44b1"
   },
   "capture_status": {
     "governing_capture": {
       "inspected_generation": 13,
       "matches_current_profile": false,
       "matches_current_selection": true,
-      "matches_current_text": true,
-      "matches_current_view": true
+      "matches_current_text": false,
+      "matches_current_view": false
     }
   },
   "entries": [
@@ -51,6 +51,13 @@
       "scheme": "\"CONCEPT\"",
       "status": "\"Defined\"",
       "title": "\"UUID-conditioned randomness\""
+    },
+    {
+      "code": "\"GL-001\"",
+      "id": "<urn:simple-substrate:v3:entity/fd884767-da53-55fc-b37a-642042dba745>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Convention: allocate collision-free names for test-only declarations\""
     },
     {
       "code": "\"OBS-001\"",
@@ -141,6 +148,7 @@
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
+    "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
