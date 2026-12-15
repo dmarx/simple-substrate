@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 24,
-    "head": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
-    "profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+    "generation": 25,
+    "head": "f1d64c93-8c2b-4c8a-a9b7-1e4dc658ab21",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "f585f9b3796590cc39189bdf347c21c8e8326d2472a581940503cc09ffee44b1"
+    "sha256": "0ff736f56e622d48e0e5b6f472aa62125ecf469755e2c306fa0785f9035a8379"
   },
   "capture_status": {
     "governing_capture": {
