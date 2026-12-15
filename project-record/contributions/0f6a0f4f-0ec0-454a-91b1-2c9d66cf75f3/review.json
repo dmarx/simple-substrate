@@ -1,0 +1,165 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Separate telemetry record, selective migration and remote references\n\n## Owner's design insight (2026-12-15 collaboration)\n\nThe owner proposed a second journal/record to persist and reference telemetry without bloating or weakening the protected project knowledge store. The owner identified three related capabilities: records should reference other records as remotes (already first-class in dmarx/luria); migration/export/import should support initializing another record, including extraction of telemetry already persisted locally; combining those capabilities enables partitioning a disproportionately large scheme into its own independently governed journal.\n\nThe existing Luria model keeps external authority external, distinguishes identity from content pin and latest observation from endorsement, and resolves committed remote information offline: [legacy remote concepts](https://github.com/dmarx/luria/blob/a17bb9f9a5326259af617ea097cd259a18680b48/docs/concepts/remotes.md). For the native SDK, record UUID is a routing/authority context; permanent entity UUID survives display label changes and, within demonstrated scope, selective migration. Record alias, storage locator, identity, ownership, provenance and the version being relied upon are distinct.\n\n## Verified experiment\n\n[PR #58](https://github.com/dmarx/simple-substrate/pull/58), [CI 49646762823](https://github.com/dmarx/simple-substrate/actions/runs/49646762823), job 152908242690 recorded WORKFLOW_OBSERVABILITY_OK at 2026-12-15T21:03:46.1160144Z and TELEMETRY_PARTITION_OK entries=98 cadence_s=1610 at 2026-12-15T21:04:18.3421127Z. The merged [contract](https://github.com/dmarx/simple-substrate/blob/24cb154c7836341c55a206e764be2f6a3a892f50/experiments/workflow-observability/FEDERATION.md) and [runner](https://github.com/dmarx/simple-substrate/blob/24cb154c7836341c55a206e764be2f6a3a892f50/experiments/workflow-observability/federation.py) establish a bounded rehearsal using separate stores, independent profiles, record UUIDs and histories. Its checked acceptance compares all selected native triples and identity/material data, reproduces cadence from migrated and independently initialized direct-ingestion telemetry, preserves original authoring-profile digest in the import, and records the source record/snapshot/profile and export digest in native import provenance. Synthetic fixtures additionally cover direct internal assertion UUIDs, retired occurrences, fragment selections, authorship and source locators. Source commits are not fabricated in the destination history. Import retry checks stable event identity and payload rather than assuming source creation commit is present.\n\nThe project-side observation has a local assertion to a remote-address object with foreign record UUID, entry UUID, exact snapshot and content digest, not a locally owned copy of the foreign entry. Offline resolution checks wrong record, target, content digest and changed snapshot. An independent remote can therefore be cited without merging its data or implicitly endorsing later changes.\n\n## Boundaries and design consequences\n\nReplication reproduces a whole record/history; export selects material and dependency closure; import integrates it under destination checks; initialization establishes a new history; transfer explicitly relocates authority. These operations are not synonyms. Crossing assertions are inventoried and block the current import. Compositions, meta-assertions, nested material, named-node properties, arbitrary history migration, generic schema slicing, cross-record query execution and authority transfer remain outside the demonstrated scope. No hidden remote fetch or distributed transaction. Actual telemetry persistence and automatic admission authority are not established yet. The smaller project simulation restores the pre-telemetry baseline; no physical compaction or deletion of old source history was demonstrated. Serialized snapshot sizes and timings are available as experiment artifacts; no performance acceptance claim is made here.\n\nSeparate records may distinguish storage placement, authority, historical boundary, configuration, inquiry participation and retention. These boundaries need not coincide. A high-volume telemetry record can have its own ontology, append policy and cadence, with reviewed knowledge findings pinned as evidence from the protected project record. A record can participate in more than one inquiry. General partitioning requires explicit boundary-reference dispositions, dependency closure, controlled cutover and rollback, and archival history. Physical footprint reduction in an append-only system may require a smaller successor record, not just retiring exported current objects. Ingest telemetry automatically into its own attributed record under a separately reviewed source-admission/correction/retention policy; this observation grants no such authority.\n\nThe experiment used project-adapter code and public native/SDK operations, without adding a federation primitive to the substrate. It provides a workload for first-class remote references and selective interchange, rather than a proof that all federation requires no SDK work.",
+      "source": "Owner collaboration 2026-12-15; PRs #57–58; verified rehearsal 49646762823; main 24cb154c7836341c55a206e764be2f6a3a892f50",
+      "title": "Bounded selective migration and pinned remotes reproduce telemetry inquiry results"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Assistant (project-record contribution; owner insight attributed in material)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+  },
+  "base": {
+    "format": 1,
+    "generation": 29,
+    "head": "671f2e40-46e8-46c6-bbf5-bb362123ae74",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f099349c88b30dea583de2cf25804a57c554fc3f8802f9b83a646e5513cd83a5"
+  },
+  "candidate_generation": 30,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "0441f08d0acfc72e0ea32ac05601ad22fd345ba94a7b5a7d0bf54ef2dad61bb4",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "bfedd6852f044aff0ae9c969d2ed9c853270034b301535d835bfd17adfdccc17"
+  },
+  "depends_on": [
+    "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
+  "reason": "Preserve empirical federation results, the owner's partitioning proposal, and limits of the demonstrated experiment.",
+  "rebased": true,
+  "requires": []
+}
