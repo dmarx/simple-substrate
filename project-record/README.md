@@ -36,13 +36,46 @@ or rebuilding them. A new snapshot and derived context/index are
 published after review. The profile is a project example, not the
 canonical Luria ontology. Trusted local configuration only.
 
-## First integration candidate
+## Layout and verification
 
-PROP-003 is filed as Proposed in the candidate generation-15 snapshot.
-Its exact contribution, native review and receipt are archived under
-contributions/PROP-003. The previous baseline remains in Git history.
-The candidate advances publication only when this PR is accepted; no
-promotion to Active or authenticated approval is asserted. The integration
-workflow verifies the committed bytes against the actual PR base, not a
-regenerated bootstrap. This initial integration script is project-specific;
-future contributions need a general publication wrapper.
+```
+genesis/base.nq            first published baseline (generation 14); never changes
+contributions/<name>/      one archived, integrated contribution:
+  contribution.json          the exact contribution
+  review.json                its native review
+  receipt.json               base and result descriptors, native receipt
+baseline/                  current publication
+  base.nq                    the record (authoritative)
+  base.json, index.json,     derived from base.nq; regenerated and compared
+  CONTEXT.md
+pending/                   at most one contribution under review (optional)
+  contribution.json, review.json
+```
+
+`<name>` is the proposal's code, or the contribution id when the action
+has no code. The receipts, not the directory names or Git history, give
+the order: each receipt's base is the previous receipt's result.
+
+`scripts/record_publication.py` verifies a record from these files
+alone:
+
+1. Starting from `genesis/base.nq`, every archived contribution is
+   reviewed and applied again, in chain order. Fresh reviews and
+   receipts must equal the archived ones.
+2. The replayed head must equal `baseline/base.nq` byte-for-byte, and
+   `base.json`, `index.json` and `CONTEXT.md` must equal what the record
+   derives.
+3. On a PR, the baseline on the target branch must be a state of this
+   chain. A PR built on an older or different record fails until the
+   target branch is merged in and the contribution is reviewed again.
+4. A pending contribution must be based on the current baseline, and a PR
+   that carries one must not also change the baseline. CI writes the
+   candidate next publication as the `candidate-integration` artifact
+   (and as `INTEGRATION_CHUNK` log lines).
+
+Contributing: file `pending/contribution.json` and `pending/review.json`
+drafted against `baseline/base.json`. After CI, replace `baseline/` with
+the candidate's `baseline/`, add its `contributions/<name>/`, delete
+`pending/`, and push. The PR merges the integrated publication; merging
+is the owner's acceptance. Only one contribution can be pending at a
+time, and archived contributions are replayed in full on every run.

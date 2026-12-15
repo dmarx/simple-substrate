@@ -4,8 +4,10 @@ on:
     paths:
       - project-record/**
       - scripts/project_publication.py
-      - scripts/verify_project_publication.py
-      - scripts/integrate_project_contribution.py
+      - scripts/record_chain.py
+      - scripts/record_publication.py
+      - tests/test_record_chain.py
+      - tests/test_record_publication.py
       - .github/workflows/project-publication.yml
   workflow_dispatch:
 permissions:
@@ -60,32 +62,30 @@ jobs:
         if: hashFiles('project-record/baseline/base.nq') == ''
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/project_publication.py --output "${{ runner.temp }}/publication"
-      - name: Verify committed baseline and optional pending proposal
-        if: hashFiles('project-record/baseline/base.nq') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
-        run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/verify_project_publication.py --record project-record
       - uses: actions/upload-artifact@v4
         if: hashFiles('project-record/baseline/base.nq') == ''
         with:
           name: candidate-project-publication
           path: ${{ runner.temp }}/publication/
-      - name: Checkout actual PR base for exact-base integration
-        if: hashFiles('project-record/pending/contribution.json', 'project-record/contributions/PROP-003/receipt.json') != ''
+      - name: Check out the record on the PR's target branch
+        if: github.event_name == 'pull_request' && hashFiles('project-record/baseline/base.nq') != ''
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || 'c00068bfe452fad340f3fd6099568fbf67cab0b6' }}
+          ref: ${{ github.event.pull_request.base.sha }}
           path: review-base
           persist-credentials: false
-      - name: Generate candidate next publication
-        if: hashFiles('project-record/pending/contribution.json') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
+      - name: Verify record chain and any pending contribution
+        if: hashFiles('project-record/baseline/base.nq') != ''
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/integrate_project_contribution.py --base review-base/project-record/baseline --contribution project-record/pending --output "${{ runner.temp }}/integration"
-      - name: Verify committed next publication against actual PR base
-        if: hashFiles('project-record/contributions/PROP-003/receipt.json') != ''
+          args="--record project-record"
+          if [ -d review-base ]; then args="$args --target review-base/project-record"; fi
+          if [ -d project-record/pending ]; then args="$args --output ${{ runner.temp }}/integration"; fi
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/record_publication.py $args
+      - name: Record verification tests
         run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/integrate_project_contribution.py --base review-base/project-record/baseline --contribution project-record/contributions/PROP-003 --output "${{ runner.temp }}/integration" --verify project-record
+          "${{ runner.temp }}/record-env/bin/python" -m unittest tests.test_record_chain tests.test_record_publication -v
       - uses: actions/upload-artifact@v4
-        if: hashFiles('project-record/pending/contribution.json') != '' && hashFiles('project-record/contributions/PROP-003/receipt.json') == ''
+        if: hashFiles('project-record/pending/contribution.json') != ''
         with:
           name: candidate-integration
           path: ${{ runner.temp }}/integration/
