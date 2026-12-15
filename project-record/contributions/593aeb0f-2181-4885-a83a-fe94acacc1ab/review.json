@@ -1,0 +1,163 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Live additive profile reconciliation\n\nThe label amendment and CONCEPT/Material amendment were authored independently against native G17. [PR #40](https://github.com/dmarx/simple-substrate/pull/40) added bounded additive reconciliation; [CI 49504372596](https://github.com/dmarx/simple-substrate/actions/runs/49504372596) passed the two-order real-input rehearsal. [PR #41](https://github.com/dmarx/simple-substrate/pull/41) published Material at G18. The [authoritative inbox review](https://github.com/dmarx/simple-substrate/actions/runs/49590138271) recovered the original profile, retained the intervening CONCEPT scheme, actions, view and template, and added only observe-auto and propose-auto. All nine policy checks passed; reviewed net delta +2/-2 triples. [PR #42](https://github.com/dmarx/simple-substrate/pull/42) archived the exact original label submission blob b6f3288729eadfc1892c55ffe6b9aff47de7f8b0 and published G19 after fresh authorization and replay.\n\nThe authoritative G19 descriptor at [79bf5f0](https://github.com/dmarx/simple-substrate/commit/79bf5f05bccd83af9dcd2175290ae2f1aa99415e) has profile digest 2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e and snapshot SHA-256 bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2. Material remains 082cd110-4d74-5107-9e9b-27243c9dbc90 (CON-001), 12 indexed entries, empty inbox at that head. [Receipt](https://github.com/dmarx/simple-substrate/blob/79bf5f05bccd83af9dcd2175290ae2f1aa99415e/project-record/contributions/5ba28774-cdb0-4cf9-b6bd-f88d7a84df41/receipt.json) retains authored G17, integration G18, result G19 and reconciliation-account digest. [Final PR CI](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) and [post-merge CI](https://github.com/dmarx/simple-substrate/actions/runs/49592124599) passed.\n\nNo manual authored-base rewrite, label renaming, or lost intervening knowledge was needed. A fixture regression in the first G19 PR check was repaired separately before merge. This is evidence for bounded additive reconciliation and the owner-mediated Git publication path, not general semantic merge, independently authenticated authority, branch protection, multi-user adoption, or incremental computation.",
+      "source": "PRs #40, #41, #42; publication CI 49504372596, 49590138271, 49591755108, 49592124599",
+      "title": "Live additive profile reconciliation preserved both G17 contributions"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "base": {
+    "format": 1,
+    "generation": 20,
+    "head": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fa4674445d38b4e8fa134763c0d471450c42c5e231833dc92fabd9887a602f62"
+  },
+  "candidate_generation": 21,
+  "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "8b02afa7a768195302697414f8ec576e36c31f938840ed986dbbcad8ba96cef0",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "6dba53db4fe840058a15808addadf39430a61b1c4c61b5f8a8a223de8b255aa1"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+  "reason": "Retain measured live reconciliation outcome and limitations.",
+  "rebased": true,
+  "requires": []
+}

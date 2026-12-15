@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 20,
-    "head": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
+    "generation": 21,
+    "head": "593aeb0f-2181-4885-a83a-fe94acacc1ab",
     "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "fa4674445d38b4e8fa134763c0d471450c42c5e231833dc92fabd9887a602f62"
+    "sha256": "d0270c9803fa98fefeb069d90befb471075b84d0e704bfb669d833785e83a890"
   },
   "capture_status": {
     "governing_capture": {
@@ -88,6 +88,13 @@
       "title": "\"A live profile addition collided with a test fixture action name\""
     },
     {
+      "code": "\"OBS-007\"",
+      "id": "<urn:simple-substrate:v3:entity/074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Live additive profile reconciliation preserved both G17 contributions\""
+    },
+    {
       "code": "\"PROP-001\"",
       "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
       "scheme": "\"DECISION\"",
@@ -125,6 +132,7 @@
     "OBS-004": "e79ee7aa-9245-405f-a060-08b616d08f70",
     "OBS-005": "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
     "OBS-006": "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
+    "OBS-007": "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
