@@ -52,3 +52,77 @@ removal of redundant migration projections with exact reconstructibility,
 and finally an explicit checkpoint/history format investigation. Don't
 discard history, independent assertions or exact source material to win a
 benchmark. No storage-format change in this experiment.
+
+## Measured results
+
+[Full corpus CI 49496897916](https://github.com/dmarx/simple-substrate/actions/runs/49496897916)
+passed the fixture and all exact-membership rebuild checks. The
+[report artifact](https://github.com/dmarx/simple-substrate/actions/runs/49496897916/artifacts/16858537495)
+contains storage.json and the reproduction report. All quantities below
+are decimal MB (1 MB = 1,000,000 bytes).
+
+| Arm | Quads | Apparent bytes | Allocated bytes |
+| --- | ---: | ---: | ---: |
+| Original transaction-built | 913,602 | 819,982,175 | 820,015,104 |
+| Copied original, optimized | 913,602 | 343,672,831 | 343,732,224 |
+| Fresh full bulk load, optimized | 913,602 | 207,159,240 | 207,200,256 |
+| Current only | 456,469 | 124,251,250 | 124,276,736 |
+| Current without raw-frontmatter JSON | 442,373 | 102,742,362 | 102,772,736 |
+| Current without raw-frontmatter JSON or text | 428,277 | 42,051,854 | 42,082,304 |
+
+Original files: 734,764,184 WAL bytes (89.6%), 85,012,724 SST bytes,
+205,267 other bytes. WAL is required recovery data until safely flushed;
+never remove it manually. Optimization eliminated WAL on the copied
+replica. The full rebuild reduced apparent size by 74.7% relative to the
+original, without removing a single quad. The extra difference between
+optimized copy and full rebuild is layout-dependent; individual column
+families and compression were not isolated.
+
+The full bulk load took 9.42s, optimization 0.018s and membership check
+4.82s, excluding original extraction/import, source verification, disk
+copy and other experiment work. These are not end-to-end bootstrap times.
+Optimizing the copied original took 10.57s. Do not run maintenance on
+an active native handle or substitute this experiment for a crash-safe
+restore procedure.
+
+Logical accounting: 456,469 current triples, 456,466 addition quads,
+667 commit metadata quads, no removal graphs, 4,112,205 estimated index
+keys (not measured physical key count). Material text is 93,954,778
+unique lexical bytes; raw-frontmatter JSON is 27,760,747 unique lexical
+bytes; other literals 6,273,953 unique lexical bytes (distinct within
+each group, not dictionary-wide allocation). Each material and JSON
+value occurs in both current and history, but physical storage must not
+be estimated by simply doubling its lexical size.
+
+Conditional marginals in the fresh bulk rebuild controls:
+- Full minus current-only: 82,907,990 bytes (history and associated
+  layout overhead, not an argument to drop history).
+- Current-only minus current without raw JSON: 21,508,888 bytes.
+- Current without raw JSON minus current without raw JSON or text:
+  60,690,508 bytes.
+
+The reduced arms are deliberately invalid as native records. The raw
+JSON may eventually be replaced by a verified reconstructible projection,
+but it is not the dominant cost of the original footprint. Preserve exact
+material and historical semantics; no external material store or history
+format redesign is justified by this result alone.
+
+## Recommended follow-up
+
+1. Measure flush alone and controlled periodic flush versus optimize,
+   recording peak/on-disk bytes, write throughput and query latency;
+   validate durability/reopen recovery. Do not flush every transaction
+   without measuring the cost.
+2. Investigate a supported verified bulk-bootstrap or offline rebuild of
+   the full native dataset, with a new output path, exact descriptors,
+   historical readback, independent restore and explicit authority guard.
+   Retain all native history and immutable identities. No automatic
+   replacement of authoritative data by a diagnostic tool.
+3. Benchmark steady-state revisions and history depth; the initial import
+   is append-only and is not a long-running workload. Measure physical
+   storage separately from portable snapshot/export/artifact size.
+4. Independently investigate the reported 1,149.55s held-relation query in
+   #36 (exact 45,389 held relationships and all 13 patterns matched). The
+   slow query is not established to be caused by WAL or disk footprint.
+   Test a bounded typed-join plan or edge-first query with exact support
+   and pattern witness equality, including candidate state and removals.
