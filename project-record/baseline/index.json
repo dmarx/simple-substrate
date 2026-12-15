@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 14,
-    "head": "4b98a39b-82d6-40af-aee5-0038eaabcd38",
+    "generation": 15,
+    "head": "6c189ec3-c923-44e6-ab39-0fad03616dcc",
     "profile": "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "33fb67a8469181c01c9fc26c0c02d67b94d0854663e73325b51fb93b82f7a393"
+    "sha256": "e430b152c408c6199500aeecc4e7f65157a2d082047c23f6045d1f846626513c"
   },
   "entries": [
     {
@@ -70,6 +70,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"Distribute a reproducible checked-update binding\""
+    },
+    {
+      "code": "\"PROP-003\"",
+      "id": "<urn:simple-substrate:v3:entity/bbe766ab-85d4-548f-be0f-361e0e1e4bc3>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"MVP acceptance and requirements\""
     }
   ],
   "governing_capture": {
@@ -86,6 +93,7 @@
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
     "OBS-004": "e79ee7aa-9245-405f-a060-08b616d08f70",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
-    "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161"
+    "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
+    "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
   }
 }
