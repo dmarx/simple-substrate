@@ -1,0 +1,165 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Workflow cadence reconstruction and the need for temporal observability\n\n## Motivating problem (owner, 2026-12-15 collaboration)\n\nThe owner identified the two-PR publication protocol as an attention and latency bottleneck: submit a change, wait for pre-merge CI, merge, wait for authoritative review, authorize a candidate, open the integration PR, wait for CI again, merge and wait for post-merge review. Even uninterrupted refresh polling incurs minutes of elapsed latency; attention can move to other tasks during waits. The owner proposed persistent timestamps to make bottlenecks observable and assess improvement. Distinguish native substrate mechanisms (probably not a mandatory timestamp), reusable SDK mechanisms (if warranted), project-specific temporal semantics (definitely), and adapter capture.\n\n## Historical measurement\n\nRetained source [fixture](https://github.com/dmarx/simple-substrate/blob/24cb154c7836341c55a206e764be2f6a3a892f50/experiments/workflow-observability/github-sample.json) contains three PRs, six publication jobs and 86 executed steps, from PRs [#52](https://github.com/dmarx/simple-substrate/pull/52), [#53](https://github.com/dmarx/simple-substrate/pull/53), [#54](https://github.com/dmarx/simple-substrate/pull/54). The following timestamps are GitHub provider-reported UTC seconds on 2026-12-15, not chat time. Completed jobs, not aggregate merge eligibility, define the measured verification endpoints.\n\n| PR | Opened | PR publication job completed | Merged | Authoritative publication job completed |\n| --- | --- | --- | --- | --- |\n| 52 | 18:38:55Z | 18:41:00Z | 18:43:35Z | 18:43:56Z |\n| 53 | 18:47:59Z | 18:51:24Z | 18:53:45Z | 18:54:15Z |\n| 54 | 19:01:14Z | 19:04:42Z | 19:05:26Z | 19:05:45Z |\n\nTotal 1610 seconds (26m50s): PR open to pre-merge publication job completion 538s; verification to merge 340s; merge to authoritative job completion 70s; authoritative review completion to next PR 662s. The CI-related endpoint intervals total 608s (37.8%); remaining handoff intervals total 1002s (62.2%). These are not attributions to either collaborator. The candidate verification/generation steps consumed 15s total; the other identified regression groups consumed 431s (including standing/revision steps). The same regression groups ran at noticeably different speeds on different runners. This motivates measuring queue/start/finish, not assuming fixed execution cost.\n\nBroader exploratory sample PRs 48–54: median PR-open to publication verification completion 198s, median verification-to-merge 66s, median merge-to-authoritative-review 29s. PR #50 had a 971s (16m11s) gap between publication verification and merge. The convenience API omitted some job/step timestamps; reconstruction required many separate PR/run/job queries and joins. Exact chat authorization, notification and observation times are unavailable. No inference of actual idle behavior, blame, or aggregate merge eligibility. Pages workflows are not part of the critical-path endpoint arithmetic.\n\n## Verified ontology-first rehearsal\n\n[PR #57](https://github.com/dmarx/simple-substrate/pull/57), [CI 49640569730](https://github.com/dmarx/simple-substrate/actions/runs/49640569730): WORKFLOW_OBSERVABILITY_OK with totals 1610/538/340/70/662 seconds. The disposable native record used an additive WORKFLOW_EVENT scheme, 98 independently identified events, existing scalar text and integer fields (UTC source text plus validated epoch seconds), a configured chronological material view, and project-local structured queries. It retained provider occurrence, completion, record-creation and optional observation timestamps distinctly, with source URL, content digest, exact Git context and correlation. Attempts retain their own identities. No core SDK or substrate changes. Unknown historical observation time was left absent. This is not a live telemetry collector.\n\n## Interpretation and opportunities (proposals, not adopted decisions)\n\nNative generation is deterministic logical publication order; it suffices for label allocation, with UUID tie-breaks within a generation. Wall-clock time is useful for observability but must not silently be substituted for logical time. Preserve original timestamp values and provenance on replay. Distinguish event time, observation time, execution boundaries and ingestion/publication order. Where knowledge objects need time (observed phenomenon, policy effective period, decision applicability, material publication), define the semantics separately. Optional reusable SDK temporal types or structured view projections may emerge from workload; no universal wall-clock primitive is required by this experiment.\n\nCandidate interventions: exact-candidate fast path for record-only changes; cache regressions by relevant implementation/input digests or parallelize independent suites; notifications rather than polling; reduce required human handoffs and avoid unnecessary Pages redeployment; collect automatic event provenance and actual authorization/observation timestamps without requiring one knowledge-publication PR per event. Maintain exact-delta authorization and native checks; measure correctness, latency distributions, attention cost and changes in the inquiry's measurement regime. Distinguish successful workflow run from adoption or correctness of an interpretation.",
+      "source": "Owner collaboration 2026-12-15; GitHub PRs #48–54; pinned fixture 24cb154c7836341c55a206e764be2f6a3a892f50; rehearsal 49640569730",
+      "title": "Measured publication cadence motivates temporal observability"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Assistant (project-record contribution; owner insight attributed in material)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+  },
+  "base": {
+    "format": 1,
+    "generation": 28,
+    "head": "464db9e1-aac6-4dda-a1b5-2767cfc43f87",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "814e227fe9b831554c69e7c9ce398d4c5bca176a7c6af16b6d2c4895b980a001"
+  },
+  "candidate_generation": 29,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "aeb12eee41359776f9ea92907f6a145ddca10094ca663358b29a24da114cb5df",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "eefda1ba30786ebde3e9f57e166443d791a1308ecac9cd5cd551346b2c3faef3"
+  },
+  "depends_on": [
+    "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "0e597808-3332-5fef-912b-1ee30dabf73b",
+  "reason": "Preserve measured cadence, provenance, limitations and owner-motivated temporal observability workload.",
+  "rebased": true,
+  "requires": []
+}
