@@ -1,0 +1,336 @@
+{
+  "source_run": 49415210707,
+  "source_commit": "2b1f3cb639e60f54bbd6b13f6b475eba31fc230c",
+  "results": [
+    {
+      "assertions": 500,
+      "batch": 100,
+      "before_edits_generation": 30,
+      "current_triples": 16303,
+      "disk_bytes": 8509315,
+      "edits": [
+        {
+          "affected": 5,
+          "discovery_s": 0.0007449459999975261,
+          "edit": 0,
+          "findings": 3,
+          "full_s": 0.003325500999999065,
+          "historical_read_s": 0.00010619100000042181,
+          "local_s": 0.00019680500000163192,
+          "mutation_s": 0.0004942699999972433
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.0008247949999997672,
+          "edit": 1,
+          "findings": 0,
+          "full_s": 0.00332282499999792,
+          "historical_read_s": 0.00011278600000252936,
+          "local_s": 0.0001804609999993545,
+          "mutation_s": 0.00035542799999888075
+        }
+      ],
+      "flush_s": 0.0638727930000016,
+      "generation": 32,
+      "graph_objects": 500,
+      "load": {
+        "assertions": {
+          "max_batch_s": 0.009937986000004173,
+          "median_batch_s": 0.009607480999996199,
+          "seconds": 0.04832498599999724,
+          "transactions": 5
+        },
+        "claim": {
+          "max_batch_s": 0.006684386999999958,
+          "median_batch_s": 0.006337512999998296,
+          "seconds": 0.025299232999998367,
+          "transactions": 4
+        },
+        "evidence": {
+          "max_batch_s": 0.006319206000000577,
+          "median_batch_s": 0.006319206000000577,
+          "seconds": 0.006323188000003199,
+          "transactions": 1
+        }
+      },
+      "logical_graph_elements": 1000,
+      "material": {
+        "current_verify_s": 0.6110468669999989,
+        "documents": 100,
+        "edit_s": 0.3416633499999975,
+        "historical_verify_s": 0.3797805729999979,
+        "initial_fragments": 1000,
+        "load_s": 0.26921485099999387,
+        "new_fragments": 100
+      },
+      "median": {
+        "discovery_s": 0.0007848704999986467,
+        "full_s": 0.0033241629999984923,
+        "historical_read_s": 0.00010948850000147559,
+        "local_s": 0.0001886330000004932,
+        "mutation_s": 0.000424848999998062
+      },
+      "mismatches": 0,
+      "named_quads": 16896,
+      "nonempty_named_graphs": 45,
+      "peak_python_rss_kib": 77260,
+      "reopen_and_verify_s": 0.020959329000000082,
+      "status": "completed"
+    },
+    {
+      "assertions": 50000,
+      "batch": 1000,
+      "before_edits_generation": 120,
+      "current_triples": 362803,
+      "disk_bytes": 172072876,
+      "edits": [
+        {
+          "affected": 5,
+          "discovery_s": 0.09284960400000841,
+          "edit": 0,
+          "findings": 3,
+          "full_s": 0.4600609339999977,
+          "historical_read_s": 0.00017488799998943705,
+          "local_s": 0.00042870999999422565,
+          "mutation_s": 0.0009898429999992686
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09133557099998768,
+          "edit": 1,
+          "findings": 0,
+          "full_s": 0.47615190599999835,
+          "historical_read_s": 0.00019579799999291936,
+          "local_s": 0.0005398889999952416,
+          "mutation_s": 0.0009321100000079241
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.0923752179999866,
+          "edit": 2,
+          "findings": 3,
+          "full_s": 0.47724744100000294,
+          "historical_read_s": 0.0001959559999988869,
+          "local_s": 0.000390193999990629,
+          "mutation_s": 0.0009524759999948174
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09305868700000985,
+          "edit": 3,
+          "findings": 0,
+          "full_s": 0.465162866,
+          "historical_read_s": 0.0001826029999989487,
+          "local_s": 0.0005215289999966899,
+          "mutation_s": 0.0010022630000037225
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09108476899999118,
+          "edit": 4,
+          "findings": 3,
+          "full_s": 0.4684759590000027,
+          "historical_read_s": 0.00018282899999633173,
+          "local_s": 0.00036598600000559145,
+          "mutation_s": 0.0009499830000123666
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09271693700000583,
+          "edit": 5,
+          "findings": 0,
+          "full_s": 0.4623814440000018,
+          "historical_read_s": 0.00020912200000111625,
+          "local_s": 0.00048701800000117146,
+          "mutation_s": 0.0009988209999960418
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.0865799729999992,
+          "edit": 6,
+          "findings": 3,
+          "full_s": 0.4452914489999955,
+          "historical_read_s": 0.00018347600000367947,
+          "local_s": 0.00034889800001280946,
+          "mutation_s": 0.0008995430000027227
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.08486565100000121,
+          "edit": 7,
+          "findings": 0,
+          "full_s": 0.45304555500000276,
+          "historical_read_s": 0.00021327900000756017,
+          "local_s": 0.0005079870000059827,
+          "mutation_s": 0.0008951259999889771
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09106036900000447,
+          "edit": 8,
+          "findings": 3,
+          "full_s": 0.47394859999999994,
+          "historical_read_s": 0.00018189799999390743,
+          "local_s": 0.00039169000000072174,
+          "mutation_s": 0.0009474539999985154
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09190601999999615,
+          "edit": 9,
+          "findings": 0,
+          "full_s": 0.47315272400000197,
+          "historical_read_s": 0.00019796499999813477,
+          "local_s": 0.0005218350000006922,
+          "mutation_s": 0.0009389410000011367
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.0925515300000086,
+          "edit": 10,
+          "findings": 3,
+          "full_s": 0.4631050290000047,
+          "historical_read_s": 0.0001779140000053303,
+          "local_s": 0.0004049719999983381,
+          "mutation_s": 0.0009382880000003979
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.086309454000002,
+          "edit": 11,
+          "findings": 0,
+          "full_s": 0.4459068900000034,
+          "historical_read_s": 0.00018958100000077138,
+          "local_s": 0.0005077719999917463,
+          "mutation_s": 0.0009044729999914125
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.08649973900000418,
+          "edit": 12,
+          "findings": 3,
+          "full_s": 0.4460747320000138,
+          "historical_read_s": 0.00017166899999665475,
+          "local_s": 0.00033913400000074034,
+          "mutation_s": 0.0009042540000052668
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.08410732100000473,
+          "edit": 13,
+          "findings": 0,
+          "full_s": 0.4345335370000072,
+          "historical_read_s": 0.00020098899999254627,
+          "local_s": 0.0005142419999941694,
+          "mutation_s": 0.000856247000001531
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.08720603000000438,
+          "edit": 14,
+          "findings": 3,
+          "full_s": 0.4590522259999972,
+          "historical_read_s": 0.0001826980000032563,
+          "local_s": 0.0003839369999951714,
+          "mutation_s": 0.000941756999992549
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09174792999999681,
+          "edit": 15,
+          "findings": 0,
+          "full_s": 0.4681628769999975,
+          "historical_read_s": 0.00018628899999839632,
+          "local_s": 0.0005365550000107078,
+          "mutation_s": 0.0009780470000038122
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09070491500000344,
+          "edit": 16,
+          "findings": 3,
+          "full_s": 0.4611940710000084,
+          "historical_read_s": 0.00018866499999603548,
+          "local_s": 0.00038814500000228236,
+          "mutation_s": 0.0009615949999925988
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09018778299999042,
+          "edit": 17,
+          "findings": 0,
+          "full_s": 0.46146895199998994,
+          "historical_read_s": 0.00019132500000296204,
+          "local_s": 0.000526230000005512,
+          "mutation_s": 0.0009118019999903026
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.09132851200000403,
+          "edit": 18,
+          "findings": 3,
+          "full_s": 0.4536824690000003,
+          "historical_read_s": 0.00017075799999588526,
+          "local_s": 0.0003975690000004306,
+          "mutation_s": 0.0009441719999898623
+        },
+        {
+          "affected": 5,
+          "discovery_s": 0.08655755399999521,
+          "edit": 19,
+          "findings": 0,
+          "full_s": 0.43519710900000064,
+          "historical_read_s": 0.0001812170000050628,
+          "local_s": 0.00047013500000048225,
+          "mutation_s": 0.0009523809999905097
+        }
+      ],
+      "flush_s": 1.2550802049999987,
+      "generation": 140,
+      "graph_objects": 50000,
+      "load": {
+        "assertions": {
+          "max_batch_s": 0.1609766910000019,
+          "median_batch_s": 0.146330030000005,
+          "seconds": 7.235722555000002,
+          "transactions": 50
+        },
+        "claim": {
+          "max_batch_s": 0.08963044100000417,
+          "median_batch_s": 0.07924789349999983,
+          "seconds": 3.141902770999998,
+          "transactions": 40
+        },
+        "evidence": {
+          "max_batch_s": 0.08722719099999665,
+          "median_batch_s": 0.08457337699999812,
+          "seconds": 0.8484591859999995,
+          "transactions": 10
+        }
+      },
+      "logical_graph_elements": 100000,
+      "material": {
+        "current_verify_s": 0.6764990089999969,
+        "documents": 100,
+        "edit_s": 0.3903046789999962,
+        "historical_verify_s": 0.42416216100001236,
+        "initial_fragments": 1000,
+        "load_s": 0.3204092440000039,
+        "new_fragments": 100
+      },
+      "median": {
+        "discovery_s": 0.09107256899999783,
+        "full_s": 0.4613315114999992,
+        "historical_read_s": 0.0001848825000010379,
+        "local_s": 0.00044942249999735395,
+        "mutation_s": 0.0009429644999912057
+      },
+      "mismatches": 0,
+      "named_quads": 364080,
+      "nonempty_named_graphs": 171,
+      "peak_python_rss_kib": 605092,
+      "reopen_and_verify_s": 0.6343731559999952,
+      "status": "completed"
+    }
+  ]
+}

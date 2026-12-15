@@ -1,0 +1,35 @@
+name: Native candidate transaction boundary
+on:
+  pull_request:
+    paths:
+      - experiments/candidate-transactions/**
+      - .github/workflows/candidate-transactions.yml
+      - simple_substrate/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pip install -e .
+      - run: python experiments/candidate-transactions/fixture.py "${{ runner.temp }}/candidate"
+      - run: cargo run --manifest-path experiments/candidate-transactions/rust/Cargo.toml -- "${{ runner.temp }}/candidate"
+  disk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pip install -e .
+      - run: python experiments/candidate-transactions/fixture.py "${{ runner.temp }}/candidate"
+      - run: cargo run --manifest-path experiments/candidate-transactions/rust/Cargo.toml --features disk -- "${{ runner.temp }}/candidate" disk
