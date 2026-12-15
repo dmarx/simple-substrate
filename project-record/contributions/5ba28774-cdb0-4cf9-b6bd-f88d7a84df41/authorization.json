@@ -1,0 +1,235 @@
+{
+  "actor": "dmarx (repository owner, authorization relayed from this conversation)",
+  "decision": "authorize-integration",
+  "format": 1,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "e1a30cee0ebcce769f862af2692068e7ac151939",
+    "id": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "integration_base": {
+      "format": 1,
+      "generation": 18,
+      "head": "c349f271-1633-42f9-945c-359bbe3017a7",
+      "profile": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "69015aa9e895a7e08e82d613ae676dcd82ca7650a0b8f9c63e305f205ba19d83"
+    },
+    "review": {
+      "action": null,
+      "actor": "Assistant (project-record contribution)",
+      "amendment": {
+        "added_actions": [
+          "observe-auto",
+          "propose-auto"
+        ],
+        "added_fields": {},
+        "added_schemes": [],
+        "added_templates": [],
+        "added_views": [],
+        "base_digest": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1",
+        "base_generation": 18,
+        "candidate_digest": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "reconciliation": {
+          "authored_profile": "e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9",
+          "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+          "format": 1,
+          "incoming": [
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "observe-auto"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "propose-auto"
+              ]
+            }
+          ],
+          "incoming_profile": "7b09040b1a65e419acd88dca35c3b3313844f961f9349a567c01705958b38f99",
+          "integration_profile": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1",
+          "intervening": [
+            [
+              "actions",
+              "correct-concept"
+            ],
+            [
+              "actions",
+              "define-concept"
+            ],
+            [
+              "catalog",
+              "schemes",
+              "CONCEPT"
+            ],
+            [
+              "templates",
+              "concepts"
+            ],
+            [
+              "views",
+              "concepts"
+            ]
+          ]
+        }
+      },
+      "authored_base": {
+        "format": 1,
+        "generation": 17,
+        "head": "f9f024f7-4290-48cd-a913-3f64b37f6d72",
+        "profile": "e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "da3e75aa3abbb71e01431d04e5e3add2c5ae8c2368a55bcfcc76bac8553ca65f"
+      },
+      "base": {
+        "format": 1,
+        "generation": 18,
+        "head": "c349f271-1633-42f9-945c-359bbe3017a7",
+        "profile": "f3b9f5e0fc8fb0b31caba4caff2ad4406235cc180f029d38d531665456f1e0e1",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "69015aa9e895a7e08e82d613ae676dcd82ca7650a0b8f9c63e305f205ba19d83"
+      },
+      "candidate_generation": 19,
+      "candidate_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "dd3b09d0b56330e9cc509b7428b3205237fb9e9a1b0db2bea889c53ce781b380",
+      "delta": {
+        "added": 2,
+        "removed": 2,
+        "sha256": "ae42e707cd322629ab5c666195ad393c322ffad111af759920fa2fcdca2ae5ac"
+      },
+      "eligible": true,
+      "format": 1,
+      "identity": null,
+      "reason": "Adopt publication-time display labels for new observations and proposals. Permanent UUIDs and native references are allocated independently of labels; authors need not compete for sequential numbers. Existing code-bearing actions, labels, citations, policies and standing remain unchanged. The new actions allocate OBS-/PROP- labels within the reviewed transaction; no rewrite of history, no endorsement of PROP-003.",
+      "rebased": true,
+      "reconciled": true
+    },
+    "submission_sha256": "4bb264ed2bc9da30369f91a5fd20d634f04635b7b7d7658749119dbc3b440d2a"
+  },
+  "packet_sha256": "d46fd50ba5e5295098da8a042ce05819c49bb3724abf52f6d0d769d8a06d3812",
+  "reason": "I authorize integration of reconciled contribution 5ba28774-cdb0-4cf9-b6bd-f88d7a84df41 against Git head e1a30cee0ebcce769f862af2692068e7ac151939 with reviewed delta SHA-256 ae42e707cd322629ab5c666195ad393c322ffad111af759920fa2fcdca2ae5ac. Stage the integration PR."
+}
