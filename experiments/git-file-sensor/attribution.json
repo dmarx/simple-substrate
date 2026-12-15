@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "attribution_id": "40a3bc48-5f26-4bbd-aff4-c282b24057dd",
+  "repository": {
+    "provider": "github",
+    "provider_id": 1496691016,
+    "full_name": "dmarx/simple-substrate",
+    "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+    "identity_derivation": "UUIDv5(NAMESPACE_URL, https://api.github.com/repositories/1496691016)"
+  },
+  "source_commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+  "source_pr": 61,
+  "attribution_kind": "motivated-by",
+  "rationale": [
+    {
+      "contribution": "a03222e1-3ec8-472d-be40-d7c01f51e053",
+      "entry": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
+      "scheme": "HYPOTHESIS",
+      "role": "Theoretical motivation: neighboring perspectives can act as sensors; directed, scoped coupling and epistemic independence."
+    },
+    {
+      "contribution": "af51d223-bc87-4cd2-93f1-a06a5b3d2cc3",
+      "entry": "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+      "scheme": "OBSERVATION",
+      "role": "Owner's specific request: Git file monitoring, external slices without ingestion, dependency invalidation."
+    }
+  ],
+  "selections": [
+    {
+      "title": "Exact external addressing and transient material resolution",
+      "role": "External material without ingestion; distinguish historical identity from current location.",
+      "lines": [
+        1,
+        136
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/sensor.py",
+        "blob": "1f8ebaa51e20fd2454cc451e13f3c35a4e3ab80f",
+        "intervals": [
+          [
+            0,
+            5350
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "076bb5b1e099d264b064ab05a82d289a36c748a157fa93414c6ce8d92f60297d"
+        ]
+      }
+    },
+    {
+      "title": "Source change observation",
+      "role": "Sensor attends to Git changes; separate observation from endorsement; conservative uncertainty.",
+      "lines": [
+        137,
+        186
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/sensor.py",
+        "blob": "1f8ebaa51e20fd2454cc451e13f3c35a4e3ab80f",
+        "intervals": [
+          [
+            5350,
+            7865
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "2ed876dde52cb4002be00061ea3518777a75aab7afd0e61418171f083da86bc3"
+        ]
+      }
+    },
+    {
+      "title": "Independent native sensor record",
+      "role": "Persist sensor observations and own history without primary knowledge write authority.",
+      "lines": [
+        187,
+        252
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/sensor.py",
+        "blob": "1f8ebaa51e20fd2454cc451e13f3c35a4e3ab80f",
+        "intervals": [
+          [
+            7865,
+            11683
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "006364ca47bb73a15f22844f57653e0eafe24a151b26ac608055260a25ef8380"
+        ]
+      }
+    },
+    {
+      "title": "Explicit reliance and advisory invalidation",
+      "role": "Make sensory findings consequential for dependent knowledge, without changing standing.",
+      "lines": [
+        253,
+        304
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/sensor.py",
+        "blob": "1f8ebaa51e20fd2454cc451e13f3c35a4e3ab80f",
+        "intervals": [
+          [
+            11683,
+            14223
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "46188caab0fb3ab5e8823b92f7a4af4f32b7098659ecfe7457675b83ca0794ff"
+        ]
+      }
+    },
+    {
+      "title": "One-shot scanner interface",
+      "role": "Expose a controlled observation operation; no deployed background authority.",
+      "lines": [
+        305,
+        339
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/sensor.py",
+        "blob": "1f8ebaa51e20fd2454cc451e13f3c35a4e3ab80f",
+        "intervals": [
+          [
+            14223,
+            15847
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "c2abefd48f1727373516eb4402c9097435bffecf68c8494028a963bbbefdadb7"
+        ]
+      }
+    },
+    {
+      "title": "Acceptance test",
+      "role": "Operational evidence for the bounded sensor behavior; not proof of the general perspectival hypothesis.",
+      "lines": [
+        1,
+        128
+      ],
+      "pin": {
+        "format": 1,
+        "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
+        "commit": "8a1b2ce29756e0a13c8d0e7e39fb3ce20bfe1a66",
+        "path": "experiments/git-file-sensor/test_sensor.py",
+        "blob": "bc7502cf2ee99dcf2467610829e38b65197365bc",
+        "intervals": [
+          [
+            0,
+            6974
+          ]
+        ],
+        "encoding": "utf-8",
+        "offset_unit": "unicode-codepoint",
+        "scope": "file",
+        "slice_sha256": [
+          "215f88d2de09c141a629f032d6ff49c550fa36d9a564acbc26d12327c352d9c0"
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "run_id": 49657908172,
+    "job_id": 152948299517,
+    "marker": "GIT_FILE_SENSOR_OK metadata_only=true exact_historical_slice=true transitive_findings=true",
+    "scope": "Verified bounded Git sensor fixture; does not establish the general hypothesis, source truth, automatic deployment or arbitrary incremental invalidation."
+  },
+  "provenance": "Owner's rationale attributed to dmarx in the two original contribution materials; code authored through the assistant-mediated repository workflow. Motivated-by is design provenance, not copyright authorship, proof, endorsement, or a semantic reliance edge."
+}
