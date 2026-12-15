@@ -130,7 +130,10 @@ def generate(base,config,contribution,out,review_file=None):
     with TemporaryDirectory() as tmp:
         path=Path(tmp);db=path/"db"
         desc,index=open_base(base,db)
-        if c.get("format")!=3:require(c["base"]==desc,"contribution is not based on the current baseline")
+        # Historically anchored additive v1 amendments have a bounded reconciliation
+        # path in native review; ordinary v1 actions and migrations stay exact-base.
+        if c.get("format")!=3 and not (c.get("format")==1 and c.get("profile") is not None):
+            require(c["base"]==desc,"contribution is not based on the current baseline")
         with Store(db) as store:
             with store.read() as r:
                 committed_checks(r)

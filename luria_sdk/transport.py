@@ -13,6 +13,7 @@ from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, lo
                      plan_action, stage_action, review_amendment, checks)
 from .revision import plan_revision, stage_revision
 from .concurrent import verify_intent
+from .reconciliation import reconcile_amendment
 
 
 def hash_bytes(data):return sha256(data).hexdigest()
@@ -91,8 +92,9 @@ def prepare(view,c):
     if not all(isinstance(c[k],str) and c[k].strip() for k in ("actor","reason")):
         raise ValueError("actor and reason required")
     actual,_=snapshot(view)
+    stale_amendment=(c["format"]==1 and c["profile"] is not None and actual!=c["base"])
     if c["format"]==3:verify_intent(view,c,actual)
-    elif actual!=c["base"]:raise Conflict("contribution base differs")
+    elif actual!=c["base"] and not stale_amendment:raise Conflict("contribution base differs")
     if view.find_commit(id) is not None:raise Conflict("contribution already committed")
     old=load(view)
     amendment=None
@@ -103,9 +105,14 @@ def prepare(view,c):
         amendment=plan_revision(view,p,c["migration"])
         return id,p,amendment,None
     if c["profile"] is not None:
-        p=c["profile"]
-        amendment=review_amendment(view,p)
-        if amendment["candidate_digest"]==amendment["base_digest"]:raise ValueError("empty amendment")
+        if stale_amendment:
+            p,account=reconcile_amendment(view,c,actual,old)
+            amendment=review_amendment(view,p)
+            amendment["reconciliation"]=account
+        else:
+            p=c["profile"]
+            amendment=review_amendment(view,p)
+            if amendment["candidate_digest"]==amendment["base_digest"]:raise ValueError("empty amendment")
     action=c["action"]
     if action is None:
         if amendment is None:raise ValueError("empty contribution")
@@ -165,7 +172,8 @@ def evaluate(db,c):
     """Native candidate review, guaranteed veto. Never publish a preview."""
     with db.read() as r:
         id,p,amendment,plan=prepare(r,c)
-        integration_base=snapshot(r)[0] if c["format"]==3 else c["base"]
+        reconciled=amendment is not None and "reconciliation" in amendment
+        integration_base=snapshot(r)[0] if c["format"]==3 or reconciled else c["base"]
     n=integration_base["generation"]+1
     try:
         with db.transaction(id=id,actor=c["actor"],message=c["reason"],
@@ -193,6 +201,8 @@ def evaluate(db,c):
              "checks":policy,"eligible":all(x["satisfied"] for x in policy)}
     if c["format"]==3:
         summary.update(authored_base=c["base"],depends_on=c["depends_on"],requires=c["requires"],rebased=integration_base!=c["base"])
+    if reconciled:
+        summary.update(authored_base=c["base"],reconciled=True,rebased=True)
     return summary,delta
 
 
@@ -226,4 +236,8 @@ def apply(db,c,reviewed):
         tx.check(exact_delta_query(n,"remove",delta["removed"]),expect="true")
     receipt={"commit":str(id),"generation":n,"identity":str(identity) if identity else None}
     if c["format"]==3:receipt.update(authored_base=c["base"],integration_base=fresh["base"],intent_sha256=digest(c))
+    if fresh.get("reconciled"):
+        receipt.update(authored_base=c["base"],integration_base=fresh["base"],
+                       intent_sha256=digest(c),
+                       reconciliation_sha256=digest(fresh["amendment"]["reconciliation"]))
     return receipt
