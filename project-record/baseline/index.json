@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 25,
-    "head": "f1d64c93-8c2b-4c8a-a9b7-1e4dc658ab21",
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
     "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "0ff736f56e622d48e0e5b6f472aa62125ecf469755e2c306fa0785f9035a8379"
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
   },
   "capture_status": {
     "governing_capture": {
@@ -51,6 +51,13 @@
       "scheme": "\"CONCEPT\"",
       "status": "\"Defined\"",
       "title": "\"UUID-conditioned randomness\""
+    },
+    {
+      "code": "\"CON-003\"",
+      "id": "<urn:simple-substrate:v3:entity/b164c7c3-3bdf-54c9-a72d-a4b50432f5f9>",
+      "scheme": "\"CONCEPT\"",
+      "status": "\"Defined\"",
+      "title": "\"Standing\""
     },
     {
       "code": "\"GL-001\"",
@@ -148,6 +155,7 @@
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
+    "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
     "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",

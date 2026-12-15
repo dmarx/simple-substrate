@@ -1,0 +1,220 @@
+{
+  "actor": "dmarx (repository owner, authorization relayed from this conversation)",
+  "decision": "authorize-integration",
+  "format": 1,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "bc46456bc648e4e9e41d6b11e52dba01b57aaeb7",
+    "id": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "integration_base": {
+      "format": 1,
+      "generation": 25,
+      "head": "f1d64c93-8c2b-4c8a-a9b7-1e4dc658ab21",
+      "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "0ff736f56e622d48e0e5b6f472aa62125ecf469755e2c306fa0785f9035a8379"
+    },
+    "review": {
+      "action": {
+        "inputs": {
+          "aliases": [
+            "Knowledge standing",
+            "Project-defined standing"
+          ],
+          "body": "# Standing\n\nStanding is a project-defined characterization of how an independently addressable item of knowledge is currently regarded or may be relied upon. It is distinct from the item's scheme (what kind of knowledge it is), permanent identity, display label, material, and membership in a configured view.\n\nThe current project grammar uses Proposed, Active, Withdrawn and Superseded for decisions, guidelines and policies; Observed for observations; and Defined for concepts. These are local vocabularies, not universal substrate types. The same term can have scheme-dependent normative implications: Active POLICY denotes an adopted rule or obligation, whereas Active GUIDELINE denotes adopted advice. Observed does not establish truth and Defined does not establish authority.\n\nA proposed item can already be published and independently referenced. Publication is acceptance of a particular record transition, not adoption of the item's content. Adoption changes standing by a separately authorized action, with evidence and basis according to the configured grammar. Views are inquiries over scheme, standing, relations and other fields; they are not a second authority and do not confer standing merely by selecting an item. Standing is not itself an approval signature, proof of truth, or permission to bypass native checks.\n\nThis interpretation follows the project owner's distinction between proposal as standing and guideline/policy as schemes, realized in [G24's ontology amendment](https://github.com/dmarx/simple-substrate/blob/6959e13bd698f137700988ceefe36bff5e44409d/project-record/contributions/621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6/contribution.json) and [scheme-standing documentation](https://github.com/dmarx/simple-substrate/blob/6959e13bd698f137700988ceefe36bff5e44409d/docs/scheme-standing.md). ADR-003 grounds the SDK's project-configured grammar, not a claim that the owner has already adopted every interpretation in this definition.",
+          "grounded_in": [
+            "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7"
+          ],
+          "title": "Standing"
+        },
+        "name": "define-concept"
+      },
+      "actor": "Assistant (project-record contribution)",
+      "amendment": null,
+      "authored_base": {
+        "format": 1,
+        "generation": 24,
+        "head": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
+        "profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "f585f9b3796590cc39189bdf347c21c8e8326d2472a581940503cc09ffee44b1"
+      },
+      "base": {
+        "format": 1,
+        "generation": 25,
+        "head": "f1d64c93-8c2b-4c8a-a9b7-1e4dc658ab21",
+        "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "0ff736f56e622d48e0e5b6f472aa62125ecf469755e2c306fa0785f9035a8379"
+      },
+      "candidate_generation": 26,
+      "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "42dac7003e28353c470610eaf7007fdf59b13d0d0389d7bff77835496a7613a5",
+      "delta": {
+        "added": 20,
+        "removed": 0,
+        "sha256": "c077a5370fa5761f5effcda0068135c24dc82bccb66bbbd875fad66802f628f4"
+      },
+      "depends_on": [
+        "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6"
+      ],
+      "eligible": true,
+      "format": 3,
+      "identity": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+      "profile_reconciliation": {
+        "action": "define-concept",
+        "authored_profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+        "format": 1,
+        "integration_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+        "intervening": [
+          [
+            "templates",
+            "adopted-guidelines"
+          ],
+          [
+            "views",
+            "adopted-guidelines"
+          ]
+        ],
+        "unchanged_schemes": [
+          "CONCEPT",
+          "DECISION"
+        ]
+      },
+      "reason": "Define the project-local concept of standing, based on the accepted G24 ontology distinction. Explicitly permit compatible additive profile extension; retain the exact inspected descriptor, action, reference, dependency and guard. This independent authored create is the live PROP-004 acceptance exercise.",
+      "rebased": true,
+      "requires": [
+        {
+          "entry": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+          "equals": "Active",
+          "field": "status",
+          "scheme": "DECISION"
+        }
+      ]
+    },
+    "submission_sha256": "0df2588258a8a7140e718b26dbbbcc5a293728caecb6f88d650e50be94d7928a"
+  },
+  "packet_sha256": "76af1009abd956b15a011a565993078d540f8379ac4421187518dfe8415aa7c8",
+  "reason": "I authorize integration of reconciled Standing concept e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17 against Git head bc46456bc648e4e9e41d6b11e52dba01b57aaeb7 with reviewed delta SHA-256 c077a5370fa5761f5effcda0068135c24dc82bccb66bbbd875fad66802f628f4. Stage the integration PR."
+}
