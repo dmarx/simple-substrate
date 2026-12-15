@@ -1,7 +1,8 @@
 # Developer handoff
 
-**Inspected state:** 2026-12-14 Pacific / 2026-12-15 UTC, main
-[`9df3b8e6143764211de50823dcfdb70116543085`](https://github.com/dmarx/simple-substrate/tree/9df3b8e6143764211de50823dcfdb70116543085).
+**Inspected state:** 2026-12-15, main
+[`ea82008b0ca8564171982b99e995d8c47aa0ab1f`](https://github.com/dmarx/simple-substrate/tree/ea82008b0ca8564171982b99e995d8c47aa0ab1f),
+following the G28 evidence reconciliation in [#65](https://github.com/dmarx/simple-substrate/pull/65).
 This is an orientation/runbook, not a competing knowledge record or
 authorization to change standing. Recheck the actual main and inbox
 before acting. See [roadmap](roadmap.md) for proposed priorities.
@@ -23,63 +24,77 @@ experimental [luria-substrate](https://github.com/dmarx/luria-substrate)
 journal or use [FancyDoc](https://github.com/dmarx/fancydoc) as a second
 material authority. The project profile is an example, not a canonical
 ontology. The native record has three Active decisions: ADR-001 Oxigraph,
-ADR-002 native material, ADR-003 pilot SDK here. PROP-001, PROP-002 and
-PROP-003 remain Proposed.
+ADR-002 native material, ADR-003 pilot SDK here. PROP-001 through PROP-004 remain Proposed. Scheme and standing are
+separate: GL-001 is a Proposed guideline, not governing policy.
 
 | Path | Responsibility |
 | --- | --- |
 | `simple_substrate/store.py`, `material.py` | Generic graph/material/history kernel; one owning handle and atomic native update |
 | `luria_sdk/runtime.py` | Profile validation, action plan/stage, views, captures, additive amendments |
-| `luria_sdk/revision.py` | Bounded explicit nonadditive vocabulary-term migration |
+| `luria_sdk/revision.py`, `relabel.py` | Bounded explicit vocabulary-term and display-label migration |
+| `luria_sdk/reconciliation.py` | Historical profile recovery, additive reconciliation and opt-in create compatibility |
 | `luria_sdk/transport.py` | Trusted canonical snapshot/restore, native review veto, exact-delta apply |
 | `luria_sdk/concurrent.py` | Format 3 intents, immutable inspected base, stable identities, guards/dependencies and review differences |
 | `luria_sdk/cli.py`, `catalog.py` | Installable CLI; optional legacy catalog normalization |
 | `scripts/publish_record.py`, `submissions.py` | Configured projections, UUID inbox, candidate generation and exact transition verification |
 | `scripts/authorization.py`, `integrate_submission.py`, `review_inbox.py` | Content-bound attestation, local guarded Git staging/recovery and read-only authoritative inbox |
 | `project-record/` | Actual native publication, immutable integrated archives, submissions, configured projections |
-| `experiments/` | Historical probes, fixtures, legacy corpus comparison and benchmarks; not parallel production SDKs |
+| `experiments/nucleation-migration/`, `nucleation-storage/` | Pinned corpus projection, exact held/support parity, storage reconstruction and cadence measurements |
+| `experiments/workflow-observability/`, `git-file-sensor/` | Separate telemetry records, pinned remotes, external source observations and advisory reliance findings; experimental adapters, not installed SDK contracts |
+| `experiments/` | Other historical probes, fixtures, legacy corpus comparison and benchmarks; not parallel production SDKs |
 | `tests/`, `scripts/test_*.py`, `.github/workflows/` | Kernel, installed SDK, publication, concurrent authoring, migration and integration regression coverage |
 
 Read [architecture](architecture.md), [SDK](sdk.md),
 [concurrent authorship](concurrent-authorship.md),
-[schema revision](schema-revision.md), and the
+[profile reconciliation](profile-reconciliation.md), [schema revision](schema-revision.md),
+[scheme and standing](scheme-standing.md), and the
 [project record runbook](../project-record/README.md).
 Some experimental READMEs describe their original PR-era scope; use the
 current code and native profile for the actual interface.
 
 ## Current record and work in flight
 
-At the inspected commit, all PRs through #31 were closed; #25 was closed
-unmerged, not adopted. #23/#24 reconciled the earlier stacked merge
-incident; #19–#22, #27–#31 are on main. Issue
-[#26](https://github.com/dmarx/simple-substrate/issues/26) tracks concurrent
-authorship and serialized publication.
+The G17 developer handoff is historical. The label-allocation amendment
+was published at G19, additive and opted-in create reconciliation were
+exercised against live main, and the corresponding evidence is in OBS-007
+and OBS-008. Closed unmerged [#25](https://github.com/dmarx/simple-substrate/pull/25)
+is not adopted; intrinsic history audit remains a gap.
+[#26](https://github.com/dmarx/simple-substrate/issues/26) is the historical
+concurrent-authorship design discussion.
 
-| Item | Current value |
+| Item | Value at inspected Git head |
 | --- | --- |
-| Authority | `refs/heads/main` (unprotected at inspection) |
-| Native generation | 17 |
-| Native head | `f9f024f7-4290-48cd-a913-3f64b37f6d72` |
-| Snapshot SHA-256 | `da3e75aa3abbb71e01431d04e5e3add2c5ae8c2368a55bcfcc76bac8553ca65f` |
-| Profile SHA-256 | `e14bf3ec54c92aa73462e9f850de4f1bf0c1b04580f971a0dddb4481676699a9` |
-| Entries | 11: 3 Active decisions, 5 observations, 3 Proposed decisions |
-| Open submission | `5ba28774-cdb0-4cf9-b6bd-f88d7a84df41` — additive observe-auto/propose-auto actions |
-| Candidate | Generation 18, reviewed, **not published** |
+| Authority | `refs/heads/main` (unprotected; no repository rulesets at inspection) |
+| Native generation | 28 |
+| Native head | `464db9e1-aac6-4dda-a1b5-2767cfc43f87` |
+| Snapshot SHA-256 | `814e227fe9b831554c69e7c9ce398d4c5bca176a7c6af16b6d2c4895b980a001` |
+| Profile SHA-256 | `e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0` |
+| Entries | 19: 3 Active decisions, 3 Defined concepts, 1 Proposed guideline, 8 observations, 4 Proposed decisions |
+| Submitted envelopes | 4; inspect current inbox for eligibility, not merely file presence |
 
-The latest [authoritative inbox run](https://github.com/dmarx/simple-substrate/actions/runs/49478292373)
-passed and reported that submission as reviewed. Candidate digest:
-`ff67424f09f59099a6331d800cad3d28e9c2ed7d29b726efb03656070cfbf266`.
-Do not use this old packet after main changes, including a docs-only
-merge. Re-fetch and obtain a fresh packet and authorization. Existing
-explicit-code actions remain; no-code actions become available only
-after the native amendment is published. No other standing change is implied.
+The [G28 inbox run after #65](https://github.com/dmarx/simple-substrate/actions/runs/49670960252)
+completed successfully. The four submitted envelopes at the inspected
+head concern workflow cadence (`671f2e40-46e8-46c6-bbf5-bb362123ae74`),
+telemetry partitioning (`0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3`),
+perspectival inquiry grammar and hypothesis
+(`a03222e1-3ec8-472d-be40-d7c01f51e053`), and Git file sensor rationale
+(`af51d223-bc87-4cd2-93f1-a06a5b3d2cc3`). These are not published or
+approved by the existence of this handoff. Inspect a fresh exact-head
+review packet before any authorization; a docs-only merge invalidates
+an old Git-head-bound packet even if the native descriptor is unchanged.
 
 The published [index](../project-record/baseline/index.json) resolves
-display labels to UUIDs. [Context](../project-record/baseline/CONTEXT.md)
-is a generated brief. The generation-13 governing capture matches current
-selected material, rendered text and configured view/parameters, but
-not the current profile digest. This is a useful freshness signal, not
-a reason to rewrite history.
+display labels to UUIDs; [context](../project-record/baseline/CONTEXT.md)
+is a generated brief. At G28 the G13 governing capture matches current
+selected material, but not current text, view or profile. Keep the
+capture intact and use freshness metadata rather than rewriting history.
+
+Discover current actions from the native profile. `observe-auto` and
+`propose-auto` are installed; for new decisions prefer
+`propose-decision`, with separate `propose-guideline` and `propose-policy`
+where their semantics apply. Existing labels and legacy creators remain
+until an explicit reviewed migration publishes; [#56](https://github.com/dmarx/simple-substrate/pull/56)
+implemented bounded label reallocation, not a live renumbering at G28.
 
 ## Install and test
 
@@ -125,8 +140,12 @@ python -m pip check
 python -m unittest discover -s tests -v
 python -I scripts/test_publish_record.py
 python -I scripts/test_concurrent_intents.py
+python -I scripts/test_profile_reconciliation.py
+python -I scripts/test_profile_extension_intents.py
 python -I scripts/test_integrate_submission.py
 python -I scripts/test_schema_revision.py
+python -I scripts/test_scheme_standing.py
+python -I scripts/test_label_reallocation.py
 ```
 
 The scripts create disposable databases/Git repositories. Do not replace
@@ -149,7 +168,7 @@ luria-record restore --db "$work/record" \
 luria-record discover --db "$work/record"
 luria-record profile --db "$work/record"
 printf '%s\n' '{"role":"contributor"}' > "$work/params.json"
-luria-record preview --db "$work/record" governing --inputs "$work/params.json"
+luria-record preview --db "$work/record" governing-knowledge --inputs "$work/params.json"
 luria-record preview --db "$work/record" evaluation-evidence --inputs "$work/params.json"
 luria-record check --db "$work/record"
 ```
@@ -167,6 +186,11 @@ SPARQL is intentionally unsupported.
 draft against the exact descriptor. Use format 1 for exact-base action
 or additive profile amendment, format 2 for bounded migration, format 3
 (`draft --concurrent --allow-rebase`) for single-action concurrent intents.
+A format-1 additive amendment may receive bounded reconciliation against a
+new head. Format-3 creates can explicitly opt in to unchanged action and
+scheme compatibility across additive profiles with
+`--allow-profile-extension`; this does not cover arbitrary edits or schema
+migration. See [profile reconciliation](profile-reconciliation.md).
 Use `--depends-on UUID` for unpublished contribution dependencies and
 `--requires FILE` for exact effective-field preconditions (required when
 rebasing set-field). `identity UUID` predicts the first allocated identity
@@ -194,7 +218,7 @@ the same packet and stage an integration branch. Follow the
 
 ```sh
 git fetch origin main
-id=5ba28774-cdb0-4cf9-b6bd-f88d7a84df41  # example: check inbox before use
+id=SUBMISSION_UUID  # replace with actual eligible ID from fresh inbox
 python scripts/integrate_submission.py review "$id" \
   --expected-git-head "$(git rev-parse refs/remotes/origin/main)" > packet.json
 # Inspect exact review. Only an authorized reviewer performs this next step.
@@ -252,46 +276,58 @@ Even docs-only changes to main invalidate an old Git-head-bound packet.
   policy pass means eligible, not authorized. Old contribution formats
   and receipts must remain readable and replayable.
 - Format 3 rebase currently reconstructs the inspected snapshot by
-  reversing deltas, requires the same profile digest, checks dependency
-  commits and explicit guards; changed review needs renewed authorization.
-  Not automatic semantic equivalence or dependency inference. Current
-  snapshot export and rebase are full-scan small-record mechanisms.
+  reversing deltas, checks dependency commits and explicit guards, and
+  requires the same profile by default. Opted-in create intents may cross
+  verified additive changes when the action, source/target/guard schemes
+  and checks remain unchanged. Format-1 additive amendments have a separate
+  bounded reconciliation contract. Changed review needs renewed authorization;
+  this is not automatic semantic equivalence or dependency inference.
+  Current snapshot export and rebase are full-scan small-record mechanisms.
+- External material pins, sensor findings, selective migration and pinned
+  remotes are demonstrated adapter capabilities. A source observation is
+  not endorsement or write authority; historical attribution is not current
+  epistemic reliance. Unknown coverage is not freshness. No generic SDK
+  external material datatype or automatic dependency engine is implied.
 - Profiles and SPARQL/templates are trusted project configuration;
   not a secure untrusted query service. No cross-process write contract,
   distributed convergence, full legacy lint parity or general migration.
 
-## Evidence ledger (implementation, not standing)
+## Evidence and experimental runbooks (implementation, not standing)
 
-| Evidence | What it establishes / limits |
+The [acceptance ledger](acceptance.md#evidence-index) is the maintained
+per-requirement evidence index. At the inspected head it contains E1–E17,
+including the following newer verified slices:
+
+| Evidence | What to reuse / limits |
 | --- | --- |
-| [Oxigraph build 49411438785](https://github.com/dmarx/oxigraph/actions/runs/49411438785), [#9](https://github.com/dmarx/simple-substrate/pull/9) | Actual checked update native binding, candidate veto and regression tests |
-| [Scale run 49415210707](https://github.com/dmarx/simple-substrate/actions/runs/49415210707), [report](../reports/implementation-scale.md) | 100K synthetic floor; not 1M/10M or concurrent candidate workload |
-| [Corpus run 49416443519](https://github.com/dmarx/simple-substrate/actions/runs/49416443519) | 14,096 Nucleation documents, 45,389 semantic held edges, exact source digests, 13 scoped clingo witnesses matched; not lossless migration/full lint parity |
-| [Installed SDK 49430898424](https://github.com/dmarx/simple-substrate/actions/runs/49430898424), [bounded revision #22](https://github.com/dmarx/simple-substrate/pull/22) | Clean wheel/CLI installation, bounded migration, not production distribution |
-| [#18](https://github.com/dmarx/simple-substrate/pull/18), [#20](https://github.com/dmarx/simple-substrate/pull/20), [#21](https://github.com/dmarx/simple-substrate/pull/21) | Actual generation 15–17 integration, observation, native grammar extension and first use |
-| [#28 CI](https://github.com/dmarx/simple-substrate/actions/runs/49474876935), [#29 CI](https://github.com/dmarx/simple-substrate/actions/runs/49476582984) | Disposable concurrent intents, label allocation, stale guards, actual Git staging and retry recovery |
-| [#30 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477321378), [#31 CI](https://github.com/dmarx/simple-substrate/actions/runs/49477485318), [main inbox](https://github.com/dmarx/simple-substrate/actions/runs/49478292373) | Proposed real no-code actions and working read-only review packets; pending integration and real parallel-author exercise |
+| [Nucleation migration](nucleation-migration.md), [49498331526](https://github.com/dmarx/simple-substrate/actions/runs/49498331526) | Exact held/support and 13 pattern witness sets on 14,096 entries; assertion-first query 1.974s versus prior 1,149.55s. No persisted derived graph or general incrementality. |
+| [Storage and maintenance](../experiments/nucleation-storage/README.md), [49498724018](https://github.com/dmarx/simple-substrate/actions/runs/49498724018) | 913,602 quads, verified full reconstruction (~207 MB versus ~820 MB original), historical readback, 200 revisions and flush cadence. Trusted closed-replica maintenance, not crash-safe authority transfer. |
+| [Profile reconciliation](profile-reconciliation.md), [OBS-007/008](../project-record/baseline/CONTEXT.md) | Live G17–G19 additive and G24–G26 opt-in create reconciliation, unchanged original envelopes, fresh authorization. Not independent multi-user acceptance. |
+| [Temporal observability](../experiments/workflow-observability/README.md), [federation](../experiments/workflow-observability/FEDERATION.md), [49646762823](https://github.com/dmarx/simple-substrate/actions/runs/49646762823) | 98-event cadence, selective migration and pinned offline remotes. Disposable records; no production collector, cross-record transaction or authority transfer. |
+| [Git file sensor](../experiments/git-file-sensor/README.md), [attribution](../experiments/git-file-sensor/ATTRIBUTION.md), [49664236418](https://github.com/dmarx/simple-substrate/actions/runs/49664236418) | Exact metadata-only historical source selections, conservative endpoint correspondence, transitive explicit-reliance findings, typed code-rationale attribution rehearsal. No general dependency inference or automatic sensor admission. |
 
-For the corpus experiment use read-only pinned fixtures:
-Luria `6a9d836918445dae08bdeeaad90b2daa9b8c6bb8`,
-Nucleation `09e09f9ec8296e8e714388e2cd042505d6a5990a`,
-Anthology of the SOTA `ec878ed7440fb38b1531f49c792b44f284bf6502`.
-See the [pilot README](../experiments/luria_sdk/README.md) and workflow.
-Do not alter their authoritative source records. The benchmark workflow
-has a manual 1m option, not yet verified here; inspect its output status
-for timeout rather than treating CI success alone as a performance result.
+For the newer corpus rehearsal use the pinned Nucleation and legacy Luria
+versions in [nucleation-migration.md](nucleation-migration.md), not the earlier
+pilot's pins. The [original pilot](../experiments/luria_sdk/README.md) retains
+its own read-only Luria/Nucleation/Anthology fixture pins. Do not alter
+authoritative source records. The scale workflow has a manual 1m option,
+not yet verified here; inspect output status for timeout rather than
+treating CI success alone as performance evidence.
 
 ## First tasks for the next developer
 
 1. Re-fetch main; inspect inbox, current settings and CI. Confirm with
    owner how main protection and authenticated approval should work.
-2. Get separate authorized integration of the display-label amendment;
-   perform the real independent code-free contribution exercise in the
-   roadmap. Record observed evidence and gaps, not unsupported claims.
-3. Reconcile intrinsic history auditing (#25) with the current adapter,
-   then prioritize measured incrementality and 1M workload before broad
-   architectural expansion. Coordinate multi-operation and migration
-   work with the actual needs revealed by the exercise.
+2. The no-code action amendment is published. Build on live reconciliation
+   evidence with the independent collaborator/dependency/conflict and
+   recovery exercise in the roadmap; do not repeat the old G17 prerequisite.
+   Any pending rationale or telemetry contribution needs a fresh review and
+   explicit authorization. Keep sensor observations separate from adoption.
+3. Reconcile intrinsic history auditing (#25) with the current adapter.
+   Use measured native query/storage results and explicit-reliance sensor
+   findings as starting points for general incrementality; run the 1M
+   workload before broad architectural expansion. Generalize interfaces
+   only as actual workloads justify them.
 
 Use small direct-to-main PRs. Keep code-only work separate from native
 knowledge integrations. Include tests for changed behavior and failure
