@@ -25,13 +25,22 @@ def main():
         restore(native,desc,(record/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
         with Store(native) as db:
             with db.read() as r:p=load(r)
+            # Exercise label allocation using a disposable action, never
+            # overwrite a live declaration. The actual published profile can
+            # already contain observe-auto (as of G19).
+            name="test-fixture-observe-auto"
+            while name in p["actions"]:name+="-fixture"
             new=deepcopy(p)
-            new["actions"]["observe-auto"]={"operation":"create","scheme":"OBSERVATION","inputs":["source"],"required":["source"],"fixed":{"status":"Observed"},"allocate_label":{"field":"code","prefix":"OBS-","width":3}}
-            amendment=contribution(desc,actor="Test",reason="Opt in to label allocation",profile=new)
+            new["actions"][name]={"operation":"create","scheme":"OBSERVATION","inputs":["source"],"required":["source"],"fixed":{"status":"Observed"},"allocate_label":{"field":"code","prefix":"OBS-","width":3}}
+            amendment=contribution(desc,actor="Test",reason="Opt in to fixture label allocation",profile=new)
             apply(db,amendment,review(db,amendment))
-            with db.read() as r:base,data=snapshot(r)
+            with db.read() as r:
+                base,data=snapshot(r)
+                installed=load(r)
+                assert all(installed["actions"][k]==v for k,v in p["actions"].items())
+                assert installed["actions"][name]==new["actions"][name]
             def obs(title):
-                return intent(base,actor="Test",reason=title,action="observe-auto",inputs={"title":title,"body":"Fixture only","source":"CI"},rebase=True)
+                return intent(base,actor="Test",reason=title,action=name,inputs={"title":title,"body":"Fixture only","source":"CI"},rebase=True)
             a=obs("Concurrent A");b=obs("Concurrent B")
             ids=read(record/"baseline/index.json")["identities"]
             # Dependency is explicit; permanent target is knowable before A exists.
