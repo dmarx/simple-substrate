@@ -1,0 +1,32 @@
+{
+  "format": 3,
+  "id": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
+  "base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Record the fixture convention as its own evidence-linked object, separate from the empirical observation.",
+  "action": {
+    "name": "propose-auto",
+    "inputs": {
+      "title": "Convention: allocate collision-free names for test-only declarations",
+      "condition": "Fixtures that add declarations to a copy of the installed profile choose a test-specific unused name, use that name consistently, and assert that pre-existing declarations are unchanged. Exercise the same fixture on a baseline where the production action already exists.",
+      "evidence": [
+        "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+      ],
+      "body": "# Test fixture naming convention\n\nWhen a test exercises a project-grammar extension on a disposable replica of the installed profile, **allocate a fixture-local declaration name that is absent from the inspected profile**. Use a recognizable test-only namespace/prefix and check occupancy; deterministically extend or disambiguate the candidate if occupied. Pass the chosen name through fixture setup and invocation. Assert that existing declarations are unchanged. Never overwrite a live action merely to obtain a convenient test fixture.\n\nThis convention applies to test-only definitions (actions, schemes, views, templates and other named declarations) when their names are incidental to the behavior under test. A fixture that specifically tests a named production declaration should inspect and exercise that actual declaration instead. Tests intentionally demonstrating a conflict must keep the colliding name and assert rejection. Pin a historical baseline when the purpose is to reproduce a particular historical transition; use the live baseline when testing compatibility with evolving project grammar.\n\nThe observed fix in PR #42 uses `test-fixture-observe-auto` and appends `-fixture` while the name is occupied. That deterministic probing convention is sufficient here. A UUID-conditioned suffix is another possible convention, not what the fix actually implemented or a mandatory replacement. Check uniqueness even with derived suffixes.\n\nThis is the separately addressable codification of the practice adopted in the fixture repair, grounded by the native observation linked as evidence. Its Proposed standing means formal governing adoption is a separate action, not implied by publication.",
+      "basis": "Working convention requested by the project owner; grounded in observed G19 CI failure and repair."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2"
+  ],
+  "requires": [],
+  "rebase": true
+}

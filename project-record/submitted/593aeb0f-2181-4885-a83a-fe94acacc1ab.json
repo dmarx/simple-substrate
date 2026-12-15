@@ -1,0 +1,26 @@
+{
+  "format": 3,
+  "id": "593aeb0f-2181-4885-a83a-fe94acacc1ab",
+  "base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Retain measured live reconciliation outcome and limitations.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "Live additive profile reconciliation preserved both G17 contributions",
+      "source": "PRs #40, #41, #42; publication CI 49504372596, 49590138271, 49591755108, 49592124599",
+      "body": "# Live additive profile reconciliation\n\nThe label amendment and CONCEPT/Material amendment were authored independently against native G17. [PR #40](https://github.com/dmarx/simple-substrate/pull/40) added bounded additive reconciliation; [CI 49504372596](https://github.com/dmarx/simple-substrate/actions/runs/49504372596) passed the two-order real-input rehearsal. [PR #41](https://github.com/dmarx/simple-substrate/pull/41) published Material at G18. The [authoritative inbox review](https://github.com/dmarx/simple-substrate/actions/runs/49590138271) recovered the original profile, retained the intervening CONCEPT scheme, actions, view and template, and added only observe-auto and propose-auto. All nine policy checks passed; reviewed net delta +2/-2 triples. [PR #42](https://github.com/dmarx/simple-substrate/pull/42) archived the exact original label submission blob b6f3288729eadfc1892c55ffe6b9aff47de7f8b0 and published G19 after fresh authorization and replay.\n\nThe authoritative G19 descriptor at [79bf5f0](https://github.com/dmarx/simple-substrate/commit/79bf5f05bccd83af9dcd2175290ae2f1aa99415e) has profile digest 2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e and snapshot SHA-256 bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2. Material remains 082cd110-4d74-5107-9e9b-27243c9dbc90 (CON-001), 12 indexed entries, empty inbox at that head. [Receipt](https://github.com/dmarx/simple-substrate/blob/79bf5f05bccd83af9dcd2175290ae2f1aa99415e/project-record/contributions/5ba28774-cdb0-4cf9-b6bd-f88d7a84df41/receipt.json) retains authored G17, integration G18, result G19 and reconciliation-account digest. [Final PR CI](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) and [post-merge CI](https://github.com/dmarx/simple-substrate/actions/runs/49592124599) passed.\n\nNo manual authored-base rewrite, label renaming, or lost intervening knowledge was needed. A fixture regression in the first G19 PR check was repaired separately before merge. This is evidence for bounded additive reconciliation and the owner-mediated Git publication path, not general semantic merge, independently authenticated authority, branch protection, multi-user adoption, or incremental computation."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true
+}
