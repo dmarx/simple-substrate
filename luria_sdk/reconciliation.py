@@ -139,3 +139,34 @@ def reconcile_amendment(view, c, actual, current):
     elif digest(combined) == digest(current):
         raise Conflict("amendment already satisfied; no new native transition")
     return combined, account
+
+
+
+def reconcile_create_intent(authored, current, c):
+    """Prove bounded grammar compatibility, not semantic equivalence.
+
+    Check the entire action source scheme, its allowed reference target
+    schemes and any guarded schemes, not just individual supplied fields.
+    Intervening declarations may be added only; policy remains unchanged.
+    """
+    intervening = additive_paths(authored, current)
+    name = c["action"]["name"]
+    a = authored["actions"].get(name)
+    if a is None or a["operation"] != "create":
+        raise Conflict("profile extension requires an authored create action")
+    if canonical(a) != canonical(current["actions"].get(name)):
+        raise Conflict("authored action declaration changed")
+    before = authored["catalog"]["schemes"]
+    after = current["catalog"]["schemes"]
+    scheme = a["scheme"]
+    scope = {scheme} | {g["scheme"] for g in c["requires"]}
+    for spec in before[scheme]["fields"].values():
+        if spec["kind"] == "reference":
+            scope.update(spec["targets"])
+    for name_ in sorted(scope):
+        if name_ not in before or canonical(before[name_]) != canonical(after.get(name_)):
+            raise Conflict("action or guard scheme changed: " + name_)
+    return {"format": 1, "authored_profile": digest(authored),
+            "integration_profile": digest(current), "action": name,
+            "unchanged_schemes": sorted(scope),
+            "intervening": [list(path) for path in sorted(intervening)]}

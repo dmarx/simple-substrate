@@ -32,6 +32,8 @@ Format 2 and ordinary format 1 actions are exact-base. A format 1 additive
 profile amendment can receive a fresh [bounded reconciliation review](../docs/profile-reconciliation.md)
 without rewriting its authored descriptor. Format 3 supports opt-in bounded
 semantic rebase with immutable authorship, explicit guards and dependencies.
+An additional explicit create-only opt-in permits
+[unchanged action grammar across additive profile extensions](../docs/profile-reconciliation.md#opt-in-create-intents-across-additive-profiles).
 A blocked dependency may be submitted, but cannot publish. Every changed
 review requires fresh explicit authorization. See [concurrent authorship](../docs/concurrent-authorship.md). To withdraw a submission, delete
 its file. The retired pending/ slot is rejected.

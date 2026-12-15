@@ -18,8 +18,12 @@ for the separately reviewed stale-amendment path.
 
 Rebase is opt-in. The inspected head must be an ancestor and its exact
 snapshot hash must match reconstructed historical native deltas. The
-profile digest must remain identical for format 3. Nonadditive
-schema changes are still exact-base.
+profile digest must remain identical for format 3 by default. A create
+intent may additionally opt in via `--allow-profile-extension` (requires
+`--concurrent --allow-rebase`): verified additive intervening profiles,
+unchanged action, source/allowed target schemes and guarded schemes,
+and unchanged checks. See [bounded profile reconciliation](profile-reconciliation.md).
+Nonadditive schema changes are still exact-base.
 Dependencies must be committed before evaluation; cycles among submitted
 intents are rejected. Body and relation corrections already require
 their inspected reference/assertion. Rebasing set-field requires an
@@ -67,8 +71,8 @@ submission is not authorization to publish; only a receipt reachable
 from main proves publication in this project. Domain standing is separate.
 
 Known limits: this slice is single-action, uses full historical snapshot
-reconstruction and full native candidate checks, blocks all profile
-changes during rebase, does not implement an authenticated authorization
+reconstruction and full native candidate checks, permits only explicitly
+opted-in unchanged create grammar across additive profiles, does not implement an authenticated authorization
 service or automated merge queue, and does not switch the live project
 profile to allocated labels. A dedicated integration command, intrinsic
 receipt-chain auditing/checkpoints, safe retry recovery and multi-action

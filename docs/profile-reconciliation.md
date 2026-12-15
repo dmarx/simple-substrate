@@ -33,8 +33,39 @@ reconciliation account.
 
 Full candidate checks still execute; this is not arbitrary semantic
 equivalence. Ordinary format-1 actions, nonadditive migrations and
-format-3 cross-profile action rebases remain conservative. No automatic
-integration, storage-format change or changes to old receipts.
+format-3 cross-profile action rebases remain conservative by default.
+No automatic integration, storage-format change or changes to old receipts.
+
+## Opt-in create intents across additive profiles
+
+A format-3 author may set `allow_profile_extension: true` with
+`rebase: true` (CLI: `--concurrent --allow-rebase --allow-profile-extension`).
+This optional key is absent from all old envelopes; old reviews and
+receipts remain unchanged. Verify the exact historical snapshot and
+recover its profile. The current profile must extend the authored profile
+additively (the same declaration-level rules above). The action must
+have existed at authorship, be a create action, and remain identical.
+The whole source scheme, all its allowed reference target schemes, and
+schemes named by field guards must be identical; optional field additions
+to any of these schemes still block this narrow slice. The current
+candidate is planned against actual state, including current display
+labels, dependencies, field guards and all native policy checks.
+
+The review records the authored and integration digests, unchanged
+grammar scope and intervening declaration paths in
+`profile_reconciliation`; the receipt binds its digest. New review,
+authorization and target-head checks remain mandatory. This is not a
+guarantee that all contextual or epistemic meaning is unchanged.
+No opt-in for existing-entry edits, migrations, action introductions
+after authorship, changed checks or arbitrary cross-profile equivalence.
+
+The G17 real-input fixture exercises an old same-profile intent refusing
+a changed profile and an explicitly opted-in create crossing both actual
+G17 amendments; the latter retains stable identity, immutable submission
+bytes, dependency checks and fresh review requirements. Further fixtures
+reject source and target scheme changes, guard scheme changes, forged
+ancestry, and non-create actions. The test is not owner-authorized live
+publication evidence.
 
 ## Acceptance exercise
 
