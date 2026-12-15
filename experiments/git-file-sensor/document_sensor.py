@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REPOSITORY_ID = "04e5b554-66a8-5334-a1b8-67cbcd559298"
 SENSOR_ID = str(uuid5(UUID(REPOSITORY_ID), "document-justification-sensor"))
-RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by"}
+RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by"}
 
 
 def require(ok, message):
@@ -106,6 +106,9 @@ def checked_manifest(repo, manifest):
             if relation == "proposed-scope":
                 require(source["kind"] == "native-entry" and source["standing"] == "Proposed",
                         "proposed scope must remain distinct from governance")
+            if relation == "interpreted-by":
+                require(source["kind"] == "native-entry" and source["scheme"] == "CONCEPT",
+                        "interpretation must cite a native concept")
             if relation == "executed-by":
                 require(source["kind"] == "executed-action", "not an executed action")
         clauses.append((clause, pin))
