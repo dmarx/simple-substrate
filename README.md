@@ -37,9 +37,12 @@ A fragment is independently addressable; compositions are optional.
 preserving untouched occurrences and generating exact immediate origins
 for split or copied ranges. Pinned references remain unchanged.
 Graph and material writes commit together. Native SPARQL reads committed
-state; structured reads see staged state. No candidate SPARQL yet.
+state; structured reads see staged state. No interactive candidate SPARQL;
+final-state native checks are described below.
 
-See [architecture](docs/architecture.md). API and storage format are
+See [architecture](docs/architecture.md), the [roadmap](docs/roadmap.md),
+and the [developer handoff](docs/developer-handoff.md) for current priorities,
+setup, verification and collaboration instructions. API and storage format are
 provisional. Prior unmerged draft database formats are not supported by v3. No code from the independent experimental
 branches is required.
 
