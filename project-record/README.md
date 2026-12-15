@@ -21,15 +21,11 @@ at generation 15; its exact artifacts are retained in contributions/PROP-003.
    publication (artifact and PUBLICATION_NEXT_CHUNK log lines, under
    <contribution id>/). Submissions a PR does not touch are reported as
    SUBMISSION_ELIGIBLE or SUBMISSION_NOT_READY but never fail it.
-4. To integrate one submission: replace baseline with its candidate's
-   files, copy its contributions/<contribution id> directory, and delete
-   submitted/<contribution id>.json, all in one PR. The workflow replays it
-   from the actual PR base and verifies every resulting byte, including
-   context/index, receipt, and that the archived contribution is exactly
-   what was submitted. An integration PR integrates one contribution and
-   cannot add, change or withdraw other submissions. Existing contribution
-   archives must remain unchanged.
-5. An authorized reviewer may merge. Integrating a Proposed entry does
+4. An integrator fetches main, obtains a fresh review packet, records an
+   explicit authorization attestation and stages a local integration commit
+   using the commands below. The exact submitted bytes, review, receipt and
+   authorization are archived together; other submissions are unchanged.
+5. An authorized reviewer may merge the integration PR into main. Integrating a Proposed entry does
    not endorse it. Standing changes are separate configured actions.
 
 Formats 1/2 are exact-base. Format 3 supports opt-in bounded semantic
@@ -50,3 +46,34 @@ schema migration, conflict resolution or service. The Git PR base is a
 trusted artifact; the workflow does not authorize a contributor.
 The original bootstrap and first-integration scripts remain historical
 fixtures, not alternate publication commands.
+
+## Serialized integration (trusted local integrator)
+
+Run from a checkout of the trusted implementation with the SDK extra and
+checked-update wheel installed. Fetch the actual authoritative branch first:
+
+    git fetch origin main
+    python scripts/integrate_submission.py review UUID --expected-git-head "$(git rev-parse refs/remotes/origin/main)" > packet.json
+    # Inspect the full packet before authorizing; this is a separate decision.
+    python scripts/integrate_submission.py authorize --packet packet.json --actor "reviewer" --reason "Reviewed exact effects" > authorization.json
+    python scripts/integrate_submission.py stage --authorization authorization.json
+
+The last command returns a local integration branch and commit. Push that
+branch and open a PR **to main**. No worktree edits, push or merge occur in
+the tool. The receipt only becomes published after the actual main
+contains it. A retry reuses the same candidate commit if the tree and
+parent match, or reports the already published receipt after checking
+native history. If fetched main changed, request a fresh review. Re-fetch
+before retrying; a local remote-tracking ref is not a live remote lock.
+
+The packet binds the original submitted bytes, exact native review,
+integration descriptor and inspected Git commit. The attestation is
+caller-asserted, not a signature or authenticated identity. CI checks
+its content, requires a preexisting submission, independently replays
+the transition, and rejects record changes targeting branches other
+than main. Configure main protection requiring the publication check,
+up-to-date branches or a merge queue, and appropriate reviewers; the
+integrator has no authority to enforce GitHub repository settings.
+The publication workflow runs on every PR so it can be a required check;
+the merge-group check supports one integration transition per group.
+No background publisher or privileged CI token is necessary.
