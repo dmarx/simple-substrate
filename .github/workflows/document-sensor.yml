@@ -1,0 +1,51 @@
+name: Git document sensor
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reuse verified patched native wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - name: Install SDK and verify capability
+        run: |
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          python -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          python -m pip install '.[sdk]'
+          python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+      - name: Observe exact event commit (read-only)
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          record_id=$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://github.com/dmarx/simple-substrate/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/attempts/"+os.environ["GITHUB_RUN_ATTEMPT"]))')
+          python -I experiments/git-file-sensor/document_sensor.py \
+            --head "$GITHUB_SHA" --ref "$GITHUB_REF" --event "$GITHUB_EVENT_NAME" \
+            --output results/document-sensor --sensor-db "$RUNNER_TEMP/document-sensor-db" \
+            --sensor-record-id "$record_id"
+          cat results/document-sensor/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive advisory report and separate observation batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-sensor-${{ github.run_attempt }}
+          path: results/document-sensor/
+          retention-days: 90
+          if-no-files-found: error

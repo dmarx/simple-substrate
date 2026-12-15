@@ -36,3 +36,6 @@ jobs:
         run: python -I experiments/git-file-sensor/test_sensor.py
       - name: Exercise exact code-to-rationale attribution on disposable record
         run: python -I experiments/git-file-sensor/attribution.py rehearse
+
+      - name: Exercise document clause and native justification invalidation
+        run: python -I experiments/git-file-sensor/test_document_sensor.py
