@@ -1,0 +1,26 @@
+{
+  "format": 3,
+  "id": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
+  "base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Preserve the CI failure, diagnosis, repair and outcome separately from the naming convention.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "A live profile addition collided with a test fixture action name",
+      "source": "PR #42; failed publication run 49591079915; repair 812611783326b6ec10e40ce00592a4a997d256d4; successful run 49591755108",
+      "body": "# Fixture declaration collision during G19 publication\n\nThe initial [PR #42 publication check](https://github.com/dmarx/simple-substrate/actions/runs/49591079915) successfully replayed the native transition and passed reusable publication tests. The concurrent-intent regression then failed in scripts/test_concurrent_intents.py:31 when review_amendment rejected `ValueError: existing actions changed`.\n\nThe fixture had copied the actual checked-out profile and unconditionally installed a test action named observe-auto. G19 legitimately introduced a production action under that name; the fixture's declaration differed (including its missing label). The fixture accidentally attempted to replace an existing declaration. Native rejection was correct; the failure was not evidence of a bad reconciliation.\n\n[Repair 8126117](https://github.com/dmarx/simple-substrate/commit/812611783326b6ec10e40ce00592a4a997d256d4) modified only the test: start with test-fixture-observe-auto, append -fixture while occupied, use the allocated name in intents, and assert every pre-existing action is unchanged. The exact reviewed native snapshot, archive, receipt and authorization were unaffected. [Rerun 49591755108](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) passed all publication regressions and #42 merged.\n\nThe evidence distinguishes the failure mechanism (a fixture assumed a free name in a changing grammar) from the resulting convention (separately documented and linked). No random suffix was used in this actual fix. Tests against the live profile are useful but incidental fixture declarations must not overwrite it."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true
+}

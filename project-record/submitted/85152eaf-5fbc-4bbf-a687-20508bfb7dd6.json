@@ -1,0 +1,29 @@
+{
+  "format": 3,
+  "id": "85152eaf-5fbc-4bbf-a687-20508bfb7dd6",
+  "base": {
+    "format": 1,
+    "generation": 19,
+    "head": "5ba28774-cdb0-4cf9-b6bd-f88d7a84df41",
+    "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bb0ddb409a54eb5c9b7d7709b7c6dda1146e69c27e33a8a9ae8717b777d4eeb2"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Record the documented project-local interpretation as a concept, not as a mandatory policy.",
+  "action": {
+    "name": "define-concept",
+    "inputs": {
+      "title": "UUID-conditioned randomness",
+      "aliases": [
+        "Identity-conditioned randomness",
+        "UUID-derived variation"
+      ],
+      "body": "# UUID-conditioned randomness\n\nA permanent UUID can anchor arbitrary but reproducible choices when a convention calls for random-like variation without coordination. Condition on the UUID, purpose, and any required stable context. Given identical inputs and a versioned derivation, independent collaborators can reproduce the same choice without drawing new randomness.\n\nUUIDv4, UUIDv5 and explicitly supplied UUIDs can all anchor a derivation. Stable identity is the property required; do not assume every UUID is uniformly random or independently sampled. Specify encoding, domain separation, algorithm version and mapping to the output domain. For an illustrative derivation, hash a versioned domain separator, the UUID's 16 canonical bytes, and a purpose encoded as UTF-8 using SHA-256.\n\nPossible applications include display-label collision suffixes, reproducible sampling, stable presentation variation and arbitrary tie-breaking. Preserve the full UUID as identity and check actual namespace occupancy; a truncated digest is not a unique identifier. Preserve already-published labels where the convention requires it. A UUID-conditioned candidate does not imply order-independent allocation when the occupied set changes.\n\nThis is deterministic conditioned variation, not new entropy, secret randomness, cryptographic unpredictability, proof of fair sampling, authority, or semantic conflict resolution. The convention is optional, and it does not itself change any allocator.\n\nBasis: [architecture convention introduced by PR #39](https://github.com/dmarx/simple-substrate/blob/191fac1563351947db1f05fa06081c4525cc8e21/docs/architecture.md#uuids-as-a-local-source-of-conditioned-randomness)."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true
+}
