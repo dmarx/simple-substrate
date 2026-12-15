@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from uuid import UUID
+from uuid import UUID, uuid5
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from document_sensor import (HERE, ROOT, checked_manifest, scan, restore_at,
@@ -41,11 +41,12 @@ def main():
         git(repo, "config", "user.name", "Disposable document sensor fixture")
         git(repo, "config", "user.email", "fixture@example.invalid")
         before = (repo/"project-record/baseline/base.nq").read_bytes()
-        initial = scan(repo, m, anchor, ref, "fixture", work/"initial", work/"sensor")
+        record_id = str(uuid5(UUID(SENSOR_ID), "disposable-fixture"))
+        initial = scan(repo, m, anchor, ref, "fixture", work/"initial", work/"sensor", record_id)
         assert not initial["review_required"]
         assert len(initial["clauses"]) == len(m["clauses"])
         assert all(x["observation"]["state"] == "unchanged" for x in initial["clauses"])
-        assert initial["sensor_record"]["id"] == SENSOR_ID
+        assert initial["sensor_record"]["id"] == record_id and initial["sensor_id"] == SENSOR_ID
         assert len({x["sensor_entry"] for x in initial["documents"]+initial["clauses"]}) == len(m["clauses"])+len(m["documents"])
 
         # Check that a legitimate but unselected edit is not silently accepted
