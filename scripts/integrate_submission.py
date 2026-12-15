@@ -98,6 +98,9 @@ def transact_ref(repo,sha,name,oid,existing):
     git(repo,"update-ref","--stdin",data=data)
 
 def stage(repo,auth):
+    if auth.get("format")==2:
+        from batch_publication import stage_batch
+        return stage_batch(repo,auth)
     p=auth["packet"];id=canonical_id(p["id"]);sha=ref(repo)
     with TemporaryDirectory() as tmp:
         root=Path(tmp);record=root/"record";checkout_record(repo,sha,record)
