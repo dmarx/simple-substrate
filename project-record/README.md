@@ -45,7 +45,8 @@ config must be separate from integration. Existing historical capture
 identities are retained; the index explicitly reports whether their
 selection, rendered text, profile and view still match the current view.
 The wrapper supports any currently supported portable action or additive
-profile amendment, one integration per PR. No automatic merge, signature, general
+profile amendment, with either a single contribution or a bounded explicitly
+reviewed ordered batch per integration PR. No automatic merge, signature, general
 schema migration, conflict resolution or service. The Git PR base is a
 trusted artifact; the workflow does not authorize a contributor.
 The original bootstrap and first-integration scripts remain historical
@@ -79,8 +80,63 @@ than main. Configure main protection requiring the publication check,
 up-to-date branches or a merge queue, and appropriate reviewers; the
 integrator has no authority to enforce GitHub repository settings.
 The publication workflow runs on every PR so it can be a required check;
-the merge-group check supports one integration transition per group.
+the merge-group check supports one integration publication (single or batch)
+per group. Do not queue competing integrations against the same head.
 No background publisher or privileged CI token is necessary.
+
+## Ordered batch integration (2–8 contributions)
+
+For several already submitted intents, review and authorize **one ordered
+chain** instead of repeating the Git publication cycle for each native
+commit. The main inbox workflow proposes a deterministic eligible batch
+(ordinary intents before profile amendments, UUID tie break, retry
+blocked dependencies after each successful step). This is a suggested
+order, not authorization. It may leave incompatible or blocked members
+in the inbox. For an explicitly chosen order, run:
+
+    git fetch origin main
+    python scripts/batch_publication.py --git-head "$(git rev-parse refs/remotes/origin/main)" \
+      --id FIRST_UUID --id SECOND_UUID --output /tmp/batch-review
+
+Inspect /tmp/batch-review/packet.json and summary.json, including **every**
+intermediate review and result. An explicit order fails if a member cannot
+be applied. The batch packet binds the starting Git head, the ordered
+original submission digests, complete native reviews and exact successor
+descriptors. Each step has its own native generation, identity, checks
+and receipt, and is reviewed against the preceding candidate, not the
+starting snapshot alone. Rebase and additive reconciliation remain
+subject to their existing constraints.
+
+    python scripts/integrate_submission.py authorize --packet /tmp/batch-review/packet.json \
+      --actor "reviewer" --reason "Reviewed entire ordered chain" > /tmp/batch-authorization.json
+    python scripts/integrate_submission.py stage --authorization /tmp/batch-authorization.json
+
+One explicit authorization covers all and only that ordered chain.
+The format-2 batch authorization is archived identically with every
+member; existing format-1 single-contribution authorizations are unchanged.
+Stage produces one guarded Git candidate branch or recovers the complete
+already-published batch. Push the candidate branch and open one PR to
+main. A GitHub-only integrator can instead use the main artifact's
+batch/baseline and batch/contributions, archive the same explicit
+authorization in every selected archive, and remove exactly those
+submissions. Never commit the review packet or summary outside the
+authorization archive. Do not use a batch authorization for a prefix.
+
+The verifier checks immutable archives and submitted bytes, the actual
+target Git head, the entire authorized order and every intermediate
+native review, check and result, then verifies the exact final baseline
+and projections. No subset, reorder, extra withdrawal, changed intent,
+or stale target may publish under that authorization. A failed step
+discards the disposable candidate, not a partially advanced primary
+record. A different ordered chain or moved main requires a new packet
+and explicit authorization. Multiple native transactions become reachable
+together in one Git publication; this is not a new native atomic
+multi-operation transaction or a relaxed authority contract.
+
+This is a bounded workflow improvement, not automatic publication,
+authenticated approval, or a grant of standing. The owner must still
+review the proposed order and exact effects, and main protection remains
+a deployment prerequisite.
 
 ## GitHub-only review
 
@@ -88,7 +144,9 @@ On pushes to main (or a manual workflow run on main), the read-only
 publication workflow reviews the authoritative inbox. The
 `authoritative-review` artifact contains inbox.json and, for each eligible
 submission UUID, packet.json plus the candidate baseline and archive.
-The same text files are emitted as bounded PUBLICATION_NEXT_CHUNK log
+When two or more can be sequenced, inbox.json also identifies a suggested
+batch, with batch/packet.json, batch/summary.json, one final baseline and
+each exact intermediate review/receipt in batch/contributions. The same text files are emitted as bounded PUBLICATION_NEXT_CHUNK log
 lines. A blocked or stale submission is reported rather than published.
 The packet identifies the exact main Git commit, not the submitting PR.
 These artifacts are **reviews**, not authorization or publication.
