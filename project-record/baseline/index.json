@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 26,
-    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "generation": 27,
+    "head": "4d06cbab-aad1-4424-abeb-03684c5c596c",
     "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+    "sha256": "49dcc05b6957e590d5b188c9628cf1f6562bd13e2f32c6da7c83d77d473f0c1d"
   },
   "capture_status": {
     "governing_capture": {
@@ -116,6 +116,13 @@
       "title": "\"Live additive profile reconciliation preserved both G17 contributions\""
     },
     {
+      "code": "\"OBS-008\"",
+      "id": "<urn:simple-substrate:v3:entity/7d057f6a-1b63-5065-91b1-48ec2066399d>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Live opted-in create reconciliation preserved the original Standing intent\""
+    },
+    {
       "code": "\"PROP-001\"",
       "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
       "scheme": "\"DECISION\"",
@@ -164,6 +171,7 @@
     "OBS-005": "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
     "OBS-006": "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
     "OBS-007": "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+    "OBS-008": "7d057f6a-1b63-5065-91b1-48ec2066399d",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
