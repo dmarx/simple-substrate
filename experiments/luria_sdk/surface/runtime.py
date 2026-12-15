@@ -6,7 +6,7 @@ from urllib.parse import quote
 from jinja2 import DictLoader, StrictUndefined
 from jinja2.sandbox import SandboxedEnvironment
 from pyoxigraph import Literal
-from simple_substrate import NS, entity_iri, Conflict
+from simple_substrate import NS, entity_iri, Conflict, Assertion, MaterialReference
 
 EX="urn:luria:surface:v1:"
 PREFIX=f"PREFIX ss: <{NS}> PREFIX sf: <{EX}> "
@@ -43,9 +43,20 @@ def validate_profile(p):
             if set(a["inputs"])&set(a.get("fixed",{})):raise ValueError("input/fixed overlap")
             if not set(a.get("required",[]))<=set(a["inputs"]):raise ValueError("unknown required input")
             selected=set(a["inputs"])|set(a.get("fixed",{}))
-        elif a["operation"]=="link":
+        elif a["operation"] in ("link","retire-link","replace-link"):
             selected={a["field"]}
-            if fields[a["field"]]["kind"]!="reference":raise ValueError("link needs reference")
+            if fields[a["field"]]["kind"]!="reference":raise ValueError("link action needs reference")
+        elif a["operation"]=="set-field":
+            selected={a["field"]}
+            spec=fields[a["field"]]
+            if spec["kind"]=="reference":raise ValueError("use link lifecycle for references")
+            if "from" in a:
+                if spec["many"] or not isinstance(a["from"],list) or not a["from"]:
+                    raise ValueError("from requires nonempty scalar transition list")
+                for old in a["from"]:scalar(spec,old)
+            if "to" in a:values(spec,a["to"])
+        elif a["operation"]=="revise-body":
+            selected=set()
         else:raise ValueError("unknown operation")
         for f in selected:
             if fields[f].get("derived") or fields[f].get("source"):
@@ -125,6 +136,45 @@ def condition_holds(spec,key,provided):
     return any(v in c["values"] for v in (value if isinstance(value,list) else [value]))
 
 
+def entry_scheme(r,id,scheme):
+    if r.values(id,SCHEME)!=frozenset([Literal(scheme)]):raise ValueError("source scheme mismatch")
+
+
+def live_links(r,source,name):
+    return r.query(PREFIX+"SELECT ?a ?t ?n WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(source))+" ; ss:predicate <"+predicate(name)+"> ; ss:target ?t ; sf:index ?n }")
+
+
+def effective_fields(r,id,fields):
+    """Action-local effective values, not a complete legacy evaluator."""
+    raw={}
+    for name,spec in fields.items():
+        if spec.get("derived") or spec.get("source"):continue
+        if spec["kind"]=="reference":
+            rows=live_links(r,id,name)
+            v=[str(uid(row["t"])) for row in sorted(rows,key=lambda row:int(row["n"].value))]
+            if not v:continue
+            if not spec["many"] and len(v)!=1:raise Conflict("ambiguous scalar reference")
+            raw[name]=v if spec["many"] else v[0]
+        else:
+            v=r.values(id,field(name))
+            if len(v)>1:raise Conflict("ambiguous field")
+            if not v:
+                default=spec.get("default")
+                if default is not None:
+                    raw[name]=default if spec["many"] or not isinstance(default,list) else default[0]
+                continue
+            v=next(iter(v)).value
+            raw[name]=json.loads(v) if spec["many"] else int(v) if spec["kind"]=="integer" else v
+    return raw
+
+
+def check_conditions(fields,raw):
+    for k,spec in fields.items():
+        if spec.get("derived") or spec.get("source"):continue
+        if k in raw and condition_holds(spec,"forbidden_when",raw):raise ValueError("forbidden field: "+k)
+        if condition_holds(spec,"required_when",raw) and k not in raw:raise ValueError("conditional field required: "+k)
+
+
 def plan_action(r,p,name,inputs):
     """Validate an invocation against a coherent base and chosen profile."""
     if name not in p["actions"]:raise ValueError("unknown action: "+name)
@@ -138,41 +188,85 @@ def plan_action(r,p,name,inputs):
             raise ValueError("title/body required")
         raw={**a.get("fixed",{}),**{k:v for k,v in inputs.items() if k not in ("title","body")}}
         prepared={k:values(fields[k],v) for k,v in raw.items()}
-        for k,spec in fields.items():
-            if spec.get("derived") or spec.get("source"):continue
-            if k in raw and condition_holds(spec,"forbidden_when",raw):raise ValueError("forbidden field: "+k)
-            if condition_holds(spec,"required_when",raw) and k not in raw:
-                raise ValueError("conditional field required: "+k)
+        check_conditions(fields,raw)
         for k,vs in prepared.items():
             if fields[k]["kind"]=="reference":
                 for target in vs:check_target(r,fields[k],target)
-    else:
+    elif a["operation"]=="link":
         if set(inputs)!={"source","target"}:raise ValueError("link requires source and target")
         source,target=UUID(inputs["source"]),UUID(inputs["target"])
-        if r.values(source,SCHEME)!=frozenset([Literal(scheme)]):raise ValueError("source scheme mismatch")
+        entry_scheme(r,source,scheme)
         spec=fields[a["field"]];check_target(r,spec,str(target))
-        # Existing cardinality and order, protected by expected generation.
-        q=PREFIX+"SELECT ?a ?t ?n WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(source))+" ; ss:predicate <"+predicate(a["field"])+"> ; ss:target ?t ; sf:index ?n }"
-        rows=r.query(q)
+        rows=live_links(r,source,a["field"])
         if (rows and not spec["many"]) or any(row["t"]==entity_iri(target) for row in rows):
             raise Conflict("reference cardinality or duplicate target")
         index=max((int(row["n"].value) for row in rows),default=-1)+1
-    return {"action":a,"scheme":scheme,"fields":fields,"inputs":inputs,
-            **({"prepared":prepared} if a["operation"]=="create" else
-               {"source":source,"target":target,"index":index})}
+        raw=effective_fields(r,source,fields)
+        raw[a["field"]]=[str(uid(row["t"])) for row in rows]+[str(target)] if spec["many"] else str(target)
+        check_conditions(fields,raw)
+    elif a["operation"] in ("retire-link","replace-link"):
+        replace=a["operation"]=="replace-link"
+        if set(inputs)!=({"assertion","target"} if replace else {"assertion"}):raise ValueError("invalid relation correction inputs")
+        previous=UUID(inputs["assertion"]);old=r.entity(previous)
+        if not isinstance(old,Assertion) or old.retired or old.predicate.value!=predicate(a["field"]):
+            raise Conflict("expected matching live assertion")
+        source=old.source;entry_scheme(r,source,scheme)
+        rows=live_links(r,source,a["field"])
+        indexes=[int(row["n"].value) for row in rows if row["a"]==entity_iri(previous)]
+        if len(indexes)!=1:raise Conflict("missing or ambiguous occurrence index")
+        index=indexes[0]
+        spec=fields[a["field"]]
+        if replace:
+            target=UUID(inputs["target"]);check_target(r,spec,str(target))
+            if any(row["t"]==entity_iri(target) for row in rows):raise Conflict("duplicate or unchanged target")
+        raw=effective_fields(r,source,fields)
+        remaining=[str(target) if row["a"]==entity_iri(previous) else str(uid(row["t"])) for row in sorted(rows,key=lambda row:int(row["n"].value)) if replace or row["a"]!=entity_iri(previous)]
+        if remaining:raw[a["field"]]=remaining if spec["many"] else remaining[0]
+        else:
+            raw.pop(a["field"],None)
+            if spec.get("required"):raise ValueError("required relation cannot be withdrawn")
+        check_conditions(fields,raw)
+    elif a["operation"]=="set-field":
+        if set(inputs)!=({"entry"} if "to" in a else {"entry","value"}):raise ValueError("invalid field edit inputs")
+        id=UUID(inputs["entry"]);entry_scheme(r,id,scheme)
+        key=a["field"];spec=fields[key];raw=effective_fields(r,id,fields)
+        if "from" in a and raw.get(key) not in a["from"]:raise Conflict("transition source not allowed")
+        value=a["to"] if "to" in a else inputs["value"]
+        prepared=values(spec,value)
+        if raw.get(key)==value:raise Conflict("unchanged field")
+        raw[key]=value;check_conditions(fields,raw)
+    elif a["operation"]=="revise-body":
+        if set(inputs)!={"entry","reference","body"}:raise ValueError("revision requires entry, current reference and body")
+        id=UUID(inputs["entry"]);entry_scheme(r,id,scheme)
+        previous=UUID(inputs["reference"]);ref=r.entity(previous)
+        if not isinstance(ref,MaterialReference) or ref.retired or ref.owner!=id or ref.role.value!=BODY:
+            raise Conflict("expected current body reference")
+        rows=r.query(PREFIX+"SELECT ?ref WHERE { ?ref a ss:MaterialReference ; ss:owner "+str(entity_iri(id))+" ; ss:role sf:body }")
+        if len(rows)!=1 or uid(rows[0]["ref"])!=previous:raise Conflict("body is missing or ambiguous")
+        if not isinstance(inputs["body"],str) or not inputs["body"].strip():raise ValueError("nonempty body required")
+        if r.material(previous).text==inputs["body"]:raise Conflict("unchanged body")
+    else:raise ValueError("unsupported action")
+    plan={"action":a,"scheme":scheme,"fields":fields,"inputs":inputs}
+    op=a["operation"]
+    if op=="create":plan["prepared"]=prepared
+    elif op=="link":plan.update(source=source,target=target,index=index)
+    elif op=="replace-link":plan.update(source=source,target=target,index=index,previous=previous)
+    elif op=="retire-link":plan["previous"]=previous
+    elif op=="set-field":plan.update(id=id,prepared=prepared)
+    else:plan.update(id=id,previous=previous)
+    return plan
 
 
 def stage_action(tx,p,plan,actor,allocate=uuid4):
     """Stage one planned action; caller owns policy and transaction."""
     a=plan["action"];scheme=plan["scheme"];fields=plan["fields"];inputs=plan["inputs"]
-    if a["operation"]=="create":prepared=plan["prepared"]
-    else:source,target,index=plan["source"],plan["target"],plan["index"]
-    if a["operation"]=="create":
+    op=a["operation"]
+    if op=="create":
         id=tx.create(id=allocate())
         tx.set_values(id,SCHEME,[scheme]);tx.set_values(id,TITLE,[inputs["title"]])
         tx.set_values(id,DIGEST,[digest(p)])
         tx.attach(id,BODY,tx.introduce(inputs["body"],actor,id=allocate()),id=allocate())
-        for k,vs in sorted(prepared.items()):
+        for k,vs in sorted(plan["prepared"].items()):
             spec=fields[k]
             if spec["kind"]=="reference":
                 for i,v in enumerate(vs):
@@ -181,9 +275,21 @@ def stage_action(tx,p,plan,actor,allocate=uuid4):
                     tx.set_values(edge,DIGEST,[digest(p)])
             else:
                 tx.set_values(id,field(k),[canonical(vs) if spec["many"] else vs[0]])
+    elif op in ("link","replace-link"):
+        if op=="replace-link":tx.retire(plan["previous"])
+        id=tx.connect(plan["source"],predicate(a["field"]),plan["target"],id=allocate())
+        tx.set_values(id,INDEX,[plan["index"]]);tx.set_values(id,DIGEST,[digest(p)])
+        if op=="replace-link":tx.connect(id,EX+"replaces",plan["previous"],id=allocate())
+    elif op=="retire-link":
+        id=plan["previous"];tx.retire(id)
+    elif op=="set-field":
+        id=plan["id"];vs=plan["prepared"]
+        tx.set_values(id,field(a["field"]),[canonical(vs) if fields[a["field"]]["many"] else vs[0]])
     else:
-        id=tx.connect(source,predicate(a["field"]),target,id=allocate())
-        tx.set_values(id,INDEX,[index]);tx.set_values(id,DIGEST,[digest(p)])
+        tx.retire(plan["previous"])
+        id=tx.attach(plan["id"],BODY,tx.introduce(inputs["body"],actor,id=allocate()),id=allocate())
+        tx.set_values(id,DIGEST,[digest(p)])
+        tx.connect(id,EX+"replaces",plan["previous"],id=allocate())
     return id
 
 
