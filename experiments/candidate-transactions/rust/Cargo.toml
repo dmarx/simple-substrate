@@ -1,0 +1,13 @@
+[package]
+name = "native-candidate-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = []
+disk = ["oxigraph/rocksdb"]
+
+[dependencies]
+oxigraph = { version = "=0.5.14", default-features = false }
+serde_json = "1"
