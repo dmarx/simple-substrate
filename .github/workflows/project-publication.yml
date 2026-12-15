@@ -8,6 +8,7 @@ on:
       - scripts/integrate_project_contribution.py
       - scripts/publish_record.py
       - scripts/test_publish_record.py
+      - scripts/test_schema_revision.py
       - luria_sdk/**
       - simple_substrate/**
       - pyproject.toml
@@ -72,6 +73,9 @@ jobs:
       - name: Exercise reusable publication
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_publish_record.py
+      - name: Verify bounded schema revision and evaluation view
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py
       - uses: actions/upload-artifact@v4
         if: hashFiles('project-record/pending/contribution.json') != ''
         with:
