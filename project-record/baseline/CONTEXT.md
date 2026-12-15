@@ -1,6 +1,6 @@
 # Project context
 
-Generation 15. Proposed entries are not governing instructions. This publication becomes authoritative only upon reviewed integration.
+Generation 16. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions
@@ -35,6 +35,9 @@ Reference: d59c6c20-fd93-4ad2-92bf-6253a4a986bf
 The earlier experimental native record was used to file proposals, inspect evidence and reliance, select governing context, capture material and explicitly review changes. Treat this as usage evidence, not an inherited architecture or governing commitment.
 
 Reference: d203babe-980c-4575-923d-7da3bce8adc4
+
+The generation-14 project publication was independently restored and checked in CI 49434246064. PR #18 submitted PROP-003, obtained 9/9 native policy checks with 32 added and zero removed statements, and generated generation 15 from the actual inspected Git base. CI 49435071704 independently reproduced the committed candidate publication, including its receipt, and verified the earlier governing context and historical capture. PRs #17 and #18 were merged into their respective stacked bases. The accepted record is generation 15 on implementation/project-publication, with 10 entries (3 Active decisions, 4 observations, 3 Proposed decisions). PROP-003 remains Proposed. This demonstrates one real Git-mediated contribution cycle; it does not demonstrate concurrent merging, general schema migration, production deployment or all MVP requirements. Main had not yet incorporated the full stacked implementation at the time of observation.
+Reference: 37530ed8-cc96-53af-b6ba-eea1993757a4
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals (not instructions)
