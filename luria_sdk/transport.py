@@ -95,8 +95,8 @@ def prepare(view,c):
         raise ValueError("actor and reason required")
     actual,_=snapshot(view)
     stale_amendment=(c["format"]==1 and c["profile"] is not None and actual!=c["base"])
-    account=None
-    if c["format"]==3:account=verify_intent(view,c,actual)
+    intent_account=None
+    if c["format"]==3:intent_account=verify_intent(view,c,actual)
     elif actual!=c["base"] and not stale_amendment:raise Conflict("contribution base differs")
     if view.find_commit(id) is not None:raise Conflict("contribution already committed")
     old=load(view)
@@ -123,7 +123,7 @@ def prepare(view,c):
     else:
         if set(action)!={"name","inputs"}:raise ValueError("invalid action envelope")
         plan=plan_action(view,p,action["name"],action["inputs"])
-        if account is not None:plan["profile_reconciliation"]=account
+        if intent_account is not None:plan["profile_reconciliation"]=intent_account
     return id,p,amendment,plan
 
 
