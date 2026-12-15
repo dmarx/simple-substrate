@@ -40,22 +40,43 @@ resolution refusal, not a fresh result.
 | Comparison | Advisory state |
 | --- | --- |
 | Same blob, ancestry established | unchanged |
-| Different blob, identical content at original offsets, file scope | context-changed; review |
-| Different blob, identical content at original offsets, explicit slice scope | slice-content-unchanged |
-| Different selected bytes at original offsets | slice-changed; review |
-| Range no longer valid, unsupported encoding | slice-unresolved; review |
+| Different blob, uniquely aligned equal slice, file scope | context-changed; review |
+| Different blob, uniquely aligned equal slice, slice scope | slice-content-unchanged or slice-relocated |
+| Exact selected content absent at new endpoint | slice-changed; review (edit versus deletion not established) |
+| Repeated content at either endpoint | slice-ambiguous; review |
+| Alignment not established, resource limit, unsupported encoding | slice-unresolved; review |
 | File absent | source-missing; review |
 | Non-descendant or unestablished ancestry | history-diverged; review |
 | Ref/object unavailable or other read error | unknown; review |
 
-File scope is the default because interpretation may depend on context
-outside the selected text. Slice scope promises only equal selected bytes
-at the original positions; it cannot establish semantic correspondence,
-even if text repeats elsewhere. Insertions/deletions and renames may
-require explicit reconciliation. No fuzzy matching or automatic repin.
-Historical material remains the same even when current reliance needs
-review; source change is evidence for re-evaluation, not a finding that a
-claim is false. No change of standing or endorsement occurs.
+## Selection correspondence across external revisions
+
+Format-2 observations extend the original endpoint-only comparison. For
+changed blobs, compare the retained original and current UTF-8 text
+transiently. Every selected interval must occur exactly once in each
+endpoint and be wholly covered by a matching unchanged-line block from
+a deterministic bounded Python standard-library diff. The entire ordered
+selection must map without overlap and with independently verified
+substring hashes. Record old/new intervals and equal-block boundaries
+as metadata-only witnesses. An identical blob uses the stronger exact
+blob identity shortcut. Do not treat a duplicate at the old offsets as
+fresh merely because its text matches. Ambiguity or inability to align
+fails closed; no fuzzy search, renames, syntax equivalence, or partial
+selection acceptance. Bound input text to one million codepoints, the
+line-count product to four million and intervals to 256 for the
+comparison. The diff is on Git blob endpoints, not Git's own hunk
+algorithm or an account of intermediate commits.
+
+File scope remains the default because a changed context can affect
+meaning even when a selected snippet moves intact. Explicit slice scope
+accepts only the proven bounded textual correspondence; equal text is
+not semantic equivalence or causal lineage. A deletion followed by
+reinsertion between sampled endpoints may be invisible. Historical
+pins and design attribution are never rewritten. Re-endorsement or a
+new attribution still needs an explicit decision; the observation is
+evidence, not that decision. Older format-1 observations remain
+historical data but require a fresh scan to establish current freshness
+under this stronger contract.
 
 ## Two records and explicit dependence
 
@@ -83,7 +104,7 @@ explicit identity/semantic scope of reliance; source admission and
 provenance policy, durable observation and notification freshness;
 commit graph/ref updates and missed-event recovery; general dependency
 discovery with conservative fallback; controlled re-endorsement and
-reconciliation of shifted selections. Capture exact observations before
+reconciliation of modified or ambiguous selections and cross-file moves. Capture exact observations before
 using them in protected reviews. A sensor's epistemic independence
 must not imply it can modify the primary record.
 
@@ -108,7 +129,8 @@ project record. Pin metadata may be reviewed separately.
 
 The test uses actual local Git commits, Unicode selection, unrelated file
 change, contextual change, selected-content change, shifted offsets,
-deletion, missing ref and diverged history; exact historical resolution
+deletion, missing ref and diverged history; unique relocated slices,
+ambiguous repeated content, disjoint interval alignment, bounded work; exact historical resolution
 and forged metadata refusal; independent append and retry; no external
 source bytes in either serialized native snapshot; matching and mismatched
 observation heads, transitive reliance, cycles, retired edges and unrelated
