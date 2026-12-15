@@ -1,8 +1,7 @@
 """Import recorded GitHub events on a disposable replica and query cadence."""
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
-from hashlib import sha256
+from datetime import datetime
 import json
 from pathlib import Path
 import sys
@@ -116,7 +115,8 @@ def import_events(db, rows):
             return uuid5(commit, "surface-operation/" + str(counter))
         with db.transaction(id=commit, actor=ACTOR, message="Record " + row["event_key"],
                             expected_generation=generation) as tx:
-            assert stage_action(tx, p, plan, ACTOR, allocate) == identity
+            actual = stage_action(tx, p, plan, ACTOR, allocate)
+            assert actual == identity
             checks(tx, p)
         imported += 1
     return imported
