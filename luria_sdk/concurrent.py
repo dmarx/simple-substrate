@@ -29,16 +29,23 @@ def first_identity(id):
     return uuid5(UUID(str(id)),"surface-operation/1")
 
 
-def intent(base,*,actor,reason,action,inputs,depends_on=(),requires=(),rebase=False,id=None):
+def intent(base,*,actor,reason,action,inputs,depends_on=(),requires=(),rebase=False,allow_profile_extension=False,id=None):
     c={"format":3,"id":str(uuid4() if id is None else UUID(str(id))),
        "base":base,"actor":actor,"reason":reason,"action":{"name":action,"inputs":inputs},
        "profile":None,"depends_on":list(depends_on),"requires":list(requires),"rebase":rebase}
+    if type(allow_profile_extension) is not bool:raise ValueError("invalid profile extension opt-in")
+    if allow_profile_extension:c["allow_profile_extension"]=True
     validate(c)
     return c
 
 
 def validate(c):
-    if set(c)!={"format","id","base","actor","reason","action","profile","depends_on","requires","rebase"} or c["format"]!=3:
+    keys={"format","id","base","actor","reason","action","profile","depends_on","requires","rebase"}
+    if "allow_profile_extension" in c:
+        keys.add("allow_profile_extension")
+        if c["allow_profile_extension"] is not True or c.get("rebase") is not True:
+            raise ValueError("profile extension requires explicit rebase opt-in")
+    if set(c)!=keys or c["format"]!=3:
         raise ValueError("unsupported concurrent intent")
     id=canonical_uuid(c["id"])
     if c["profile"] is not None:raise ValueError("schema changes require exact-base contribution")
@@ -102,16 +109,27 @@ def historical_hash(view,number):
 def verify_intent(view,c,actual):
     validate(c)
     base=c["base"]
+    account=None
+    extension=c.get("allow_profile_extension",False)
+    changed_profile=base["profile"]!=actual["profile"]
     if base!=actual:
         if not c["rebase"]:raise Conflict("contribution base differs; rebase not permitted")
-        n=base["generation"]
-        if n>=actual["generation"] or str(view.commit(n).id)!=base["head"]:raise Conflict("inspected head is not an ancestor")
-        h,profiles=historical_hash(view,n)
-        if h!=base["sha256"] or profiles!={str(Literal(base["profile"]))}:raise Conflict("inspected snapshot does not match native history")
-    if base["profile"]!=actual["profile"]:raise Conflict("inspected profile differs; explicit new authorship required")
+        if extension and changed_profile:
+            # The historical-profile proof includes the exact snapshot hash.
+            # Import locally: reconciliation uses historical_hash above.
+            from .reconciliation import historical_profile, reconcile_create_intent
+            authored=historical_profile(view,base,actual)
+            account=reconcile_create_intent(authored,load(view),c)
+        else:
+            n=base["generation"]
+            if n>=actual["generation"] or str(view.commit(n).id)!=base["head"]:raise Conflict("inspected head is not an ancestor")
+            h,profiles=historical_hash(view,n)
+            if h!=base["sha256"] or profiles!={str(Literal(base["profile"]))}:raise Conflict("inspected snapshot does not match native history")
+    if changed_profile and not extension:raise Conflict("inspected profile differs; explicit new authorship required")
     p=load(view)
     name=c["action"]["name"];a=p["actions"].get(name)
     if not a:raise ValueError("unknown action: "+name)
+    if extension and a["operation"]!="create":raise Conflict("profile extension opt-in supports create actions only")
     inputs=c["action"]["inputs"]
     # A scalar/list write is never last-writer-wins across heads. Require
     # the inspected field value even on the original base when opted in.
@@ -128,12 +146,13 @@ def verify_intent(view,c,actual):
         id=UUID(g["entry"]);entry_scheme(view,id,g["scheme"])
         fields=p["catalog"]["schemes"][g["scheme"]]["fields"]
         if effective_fields(view,id,fields).get(g["field"])!=g["equals"]:raise Conflict("field precondition failed: "+g["entry"]+" "+g["field"])
+    return account
 
 
 def review_difference(previous,current):
     """Conservative comparison; no implied authorization of a new review."""
     if previous.get("contribution_sha256")!=current.get("contribution_sha256"):raise Conflict("reviews describe different intentions")
-    keys=("identity","amendment","action","candidate_profile","delta","checks","eligible")
+    keys=("identity","amendment","action","candidate_profile","delta","checks","eligible","profile_reconciliation")
     changed=[k for k in keys if previous.get(k)!=current.get(k)]
     return {"previous_base":previous["base"],"current_base":current["base"],
             "changed":changed,"materially_changed":bool(changed),

@@ -84,7 +84,9 @@ def revision_contribution(base,*,actor,reason,profile,migration,id=None):
 def prepare(view,c):
     keys={"format","id","base","actor","reason","action","profile"}
     if c.get("format")==2:keys.add("migration")
-    if c.get("format")==3:keys.update(("depends_on","requires","rebase"))
+    if c.get("format")==3:
+        keys.update(("depends_on","requires","rebase"))
+        if "allow_profile_extension" in c:keys.add("allow_profile_extension")
     if c.get("format") not in (1,2,3) or set(c)!=keys:
         raise ValueError("unsupported contribution envelope")
     id=UUID(c["id"])
@@ -93,7 +95,8 @@ def prepare(view,c):
         raise ValueError("actor and reason required")
     actual,_=snapshot(view)
     stale_amendment=(c["format"]==1 and c["profile"] is not None and actual!=c["base"])
-    if c["format"]==3:verify_intent(view,c,actual)
+    account=None
+    if c["format"]==3:account=verify_intent(view,c,actual)
     elif actual!=c["base"] and not stale_amendment:raise Conflict("contribution base differs")
     if view.find_commit(id) is not None:raise Conflict("contribution already committed")
     old=load(view)
@@ -120,6 +123,7 @@ def prepare(view,c):
     else:
         if set(action)!={"name","inputs"}:raise ValueError("invalid action envelope")
         plan=plan_action(view,p,action["name"],action["inputs"])
+        if account is not None:plan["profile_reconciliation"]=account
     return id,p,amendment,plan
 
 
@@ -203,6 +207,8 @@ def evaluate(db,c):
         summary.update(authored_base=c["base"],depends_on=c["depends_on"],requires=c["requires"],rebased=integration_base!=c["base"])
     if reconciled:
         summary.update(authored_base=c["base"],reconciled=True,rebased=True)
+    if plan is not None and "profile_reconciliation" in plan:
+        summary["profile_reconciliation"]=plan["profile_reconciliation"]
     return summary,delta
 
 
@@ -240,4 +246,6 @@ def apply(db,c,reviewed):
         receipt.update(authored_base=c["base"],integration_base=fresh["base"],
                        intent_sha256=digest(c),
                        reconciliation_sha256=digest(fresh["amendment"]["reconciliation"]))
+    if "profile_reconciliation" in fresh:
+        receipt["profile_reconciliation_sha256"]=digest(fresh["profile_reconciliation"])
     return receipt

@@ -57,7 +57,7 @@ def parser():
     q=sub.add_parser("draft",help="author offline against an exported baseline")
     q.add_argument("--base",required=True);q.add_argument("--actor",required=True);q.add_argument("--reason",required=True)
     q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile");q.add_argument("--migration",help="explicit bounded vocabulary rename (requires --profile, no action)")
-    q.add_argument("--concurrent",action="store_true");q.add_argument("--allow-rebase",action="store_true");q.add_argument("--depends-on",action="append",default=[]);q.add_argument("--requires",help="JSON list of exact field guards");q.add_argument("--id",type=UUID)
+    q.add_argument("--concurrent",action="store_true");q.add_argument("--allow-rebase",action="store_true");q.add_argument("--allow-profile-extension",action="store_true",help="opt in to unchanged create grammar across additive profile extensions");q.add_argument("--depends-on",action="append",default=[]);q.add_argument("--requires",help="JSON list of exact field guards");q.add_argument("--id",type=UUID)
     for name in ("init","discover","profile","invoke","preview","capture","review-amendment","amend",
                  "export","restore","review","apply","query","inspect","commit","check"):
         q=sub.add_parser(name);q.add_argument("--db",type=Path,required=True)
@@ -91,8 +91,8 @@ def execute(a):
     if cmd=="draft":
         if a.concurrent:
             if a.profile or a.migration or not a.action or not a.inputs:raise ValueError("concurrent intent requires one action, no profile/migration")
-            return intent(read(a.base),actor=a.actor,reason=a.reason,action=a.action,inputs=read(a.inputs),depends_on=a.depends_on,requires=read(a.requires) if a.requires else [],rebase=a.allow_rebase,id=a.id)
-        if a.allow_rebase or a.depends_on or a.requires:raise ValueError("concurrent options require --concurrent")
+            return intent(read(a.base),actor=a.actor,reason=a.reason,action=a.action,inputs=read(a.inputs),depends_on=a.depends_on,requires=read(a.requires) if a.requires else [],rebase=a.allow_rebase,allow_profile_extension=a.allow_profile_extension,id=a.id)
+        if a.allow_rebase or a.allow_profile_extension or a.depends_on or a.requires:raise ValueError("concurrent options require --concurrent")
         if a.migration:
             if not a.profile or a.action or a.inputs:raise ValueError("migration requires profile, no action")
             return revision_contribution(read(a.base),actor=a.actor,reason=a.reason,profile=read(a.profile),migration=read(a.migration),id=a.id)

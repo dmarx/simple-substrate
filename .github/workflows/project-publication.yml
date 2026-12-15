@@ -82,6 +82,10 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_profile_reconciliation.py
+      - name: Verify opted-in create intents across additive profiles
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_profile_extension_intents.py
       - name: Verify serialized integration candidate and retries
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
