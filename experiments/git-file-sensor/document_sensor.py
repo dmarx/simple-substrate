@@ -234,10 +234,11 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
               "observed_ref": ref, "observed_head": observed, "anchor": anchor,
               "anchor_is_ancestor": ancestry, "manifest_sha256": digest(manifest),
               "pinned_native_base": old_base, "observed_native_base": new_base,
+              "native_base_changed": old_base != new_base,
               "profile_changed": profile_changed,
               "documents": document_results, "clauses": clause_results,
               "sources": {k: {**manifest["sources"][k], **v} for k,v in states.items()},
-              "review_required": profile_changed or not ancestry or
+              "review_required": old_base != new_base or not ancestry or
                   any(x["review_required"] for x in document_results + clause_results),
               "scope": "Selected-clause and whole-document endpoint observations; not semantic validity, "
                        "complete coverage, current CI verification or a primary record authorization."}
@@ -263,6 +264,7 @@ def summary(report):
               "- Event: "+report["event"]+"; ref: `"+report["observed_ref"]+"`",
               "- Native generation: "+str(report["observed_native_base"]["generation"]),
               "- Review required: "+str(report["review_required"]).lower(),
+              "- Native descriptor changed: "+str(report["native_base_changed"]).lower(),
               "- Profile changed: "+str(report["profile_changed"]).lower(),
               "", "| Document | Endpoint state | Selected clauses |",
               "| --- | --- | ---: |"]
@@ -277,6 +279,7 @@ def summary(report):
     if not any(c["review_required"] for c in report["clauses"]):
         result.append("No selected clause flagged by this endpoint scan.")
     result += ["", "Whole-document changes include unselected text; review context and coverage separately. "
+               "A changed native descriptor calls for review of the current-state overview even if linked entries are unchanged. "
                "Unchanged selections are not a verdict of truth, semantic freshness or approval."]
     return "\n".join(result)+"\n"
 
