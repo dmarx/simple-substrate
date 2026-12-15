@@ -1,9 +1,9 @@
 # Project context
 
-Generation 23. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 24. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
-## Governing decisions
+## Governing decisions and policies
 
 Use Oxigraph as the authoritative embedded graph store. The owner selected Oxigraph after the standalone comparison. This records the owner's direction, not a claim that all performance or concurrency requirements are already met.
 
@@ -60,7 +60,18 @@ No manual authored-base rewrite, label renaming, or lost intervening knowledge w
 Reference: eaf950b7-de4b-584f-beae-05d5f188da04
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
-## Open proposals (not instructions)
+## Open proposals across schemes (not instructions)
+
+# Test fixture naming convention
+
+When a test exercises a project-grammar extension on a disposable replica of the installed profile, **allocate a fixture-local declaration name that is absent from the inspected profile**. Use a recognizable test-only namespace/prefix and check occupancy; deterministically extend or disambiguate the candidate if occupied. Pass the chosen name through fixture setup and invocation. Assert that existing declarations are unchanged. Never overwrite a live action merely to obtain a convenient test fixture.
+
+This convention applies to test-only definitions (actions, schemes, views, templates and other named declarations) when their names are incidental to the behavior under test. A fixture that specifically tests a named production declaration should inspect and exercise that actual declaration instead. Tests intentionally demonstrating a conflict must keep the colliding name and assert rejection. Pin a historical baseline when the purpose is to reproduce a particular historical transition; use the live baseline when testing compatibility with evolving project grammar.
+
+The observed fix in PR #42 uses `test-fixture-observe-auto` and appends `-fixture` while the name is occupied. That deterministic probing convention is sufficient here. A UUID-conditioned suffix is another possible convention, not what the fix actually implemented or a mandatory replacement. Check uniqueness even with derived suffixes.
+
+This is the separately addressable GUIDELINE codifying the practice adopted in the fixture repair, grounded by the native observation linked as evidence. Proposed is its standing, not its scheme. Adoption as project guidance is a separate action, not implied by publication. It is a recommended practice rather than a governing POLICY. The original unintegrated DECISION draft was explicitly revised at the project owner's request; the allocated convention identity is retained.
+Reference: 8f8f2f82-2ef8-5554-926b-e40a6210a351
 
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 

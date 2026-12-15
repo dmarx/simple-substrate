@@ -1,0 +1,397 @@
+{
+  "actor": "dmarx (repository owner, authorization relayed from this conversation)",
+  "decision": "authorize-integration",
+  "format": 1,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "11fe01153bfa0c155a69192d499aed2d621d0058",
+    "id": "621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6",
+    "integration_base": {
+      "format": 1,
+      "generation": 23,
+      "head": "473d868c-ce76-48c7-9533-5acd14556734",
+      "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "1bb552132e0991a713031c5cc823a7435f22b2faa49477161798277561f620b1"
+    },
+    "review": {
+      "action": {
+        "inputs": {
+          "basis": "Working convention requested by the project owner; grounded in observed G19 CI failure and repair.",
+          "body": "# Test fixture naming convention\n\nWhen a test exercises a project-grammar extension on a disposable replica of the installed profile, **allocate a fixture-local declaration name that is absent from the inspected profile**. Use a recognizable test-only namespace/prefix and check occupancy; deterministically extend or disambiguate the candidate if occupied. Pass the chosen name through fixture setup and invocation. Assert that existing declarations are unchanged. Never overwrite a live action merely to obtain a convenient test fixture.\n\nThis convention applies to test-only definitions (actions, schemes, views, templates and other named declarations) when their names are incidental to the behavior under test. A fixture that specifically tests a named production declaration should inspect and exercise that actual declaration instead. Tests intentionally demonstrating a conflict must keep the colliding name and assert rejection. Pin a historical baseline when the purpose is to reproduce a particular historical transition; use the live baseline when testing compatibility with evolving project grammar.\n\nThe observed fix in PR #42 uses `test-fixture-observe-auto` and appends `-fixture` while the name is occupied. That deterministic probing convention is sufficient here. A UUID-conditioned suffix is another possible convention, not what the fix actually implemented or a mandatory replacement. Check uniqueness even with derived suffixes.\n\nThis is the separately addressable GUIDELINE codifying the practice adopted in the fixture repair, grounded by the native observation linked as evidence. Proposed is its standing, not its scheme. Adoption as project guidance is a separate action, not implied by publication. It is a recommended practice rather than a governing POLICY. The original unintegrated DECISION draft was explicitly revised at the project owner's request; the allocated convention identity is retained.",
+          "condition": "Fixtures that add declarations to a copy of the installed profile choose a test-specific unused name, use that name consistently, and assert that pre-existing declarations are unchanged. Exercise the same fixture on a baseline where the production action already exists.",
+          "evidence": [
+            "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+          ],
+          "title": "Convention: allocate collision-free names for test-only declarations"
+        },
+        "name": "propose-guideline"
+      },
+      "actor": "Assistant (project-record contribution)",
+      "amendment": {
+        "added_actions": [
+          "adopt-guideline",
+          "adopt-policy",
+          "correct-guideline",
+          "correct-policy",
+          "propose-decision",
+          "propose-guideline",
+          "propose-policy",
+          "record-guideline-basis",
+          "record-policy-basis",
+          "supersede-guideline",
+          "supersede-policy",
+          "withdraw-guideline",
+          "withdraw-policy"
+        ],
+        "added_fields": {},
+        "added_schemes": [
+          "GUIDELINE",
+          "POLICY"
+        ],
+        "added_templates": [
+          "governing-knowledge",
+          "guidelines",
+          "policies",
+          "proposed-knowledge"
+        ],
+        "added_views": [
+          "governing-knowledge",
+          "guidelines",
+          "policies",
+          "proposed-knowledge"
+        ],
+        "base_digest": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "base_generation": 23,
+        "candidate_digest": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+        "reconciliation": {
+          "authored_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+          "candidate_profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+          "format": 1,
+          "incoming": [
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "adopt-guideline"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "adopt-policy"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "correct-guideline"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "correct-policy"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "propose-decision"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "propose-guideline"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "propose-policy"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "record-guideline-basis"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "record-policy-basis"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "supersede-guideline"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "supersede-policy"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "withdraw-guideline"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "actions",
+                "withdraw-policy"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "catalog",
+                "schemes",
+                "GUIDELINE"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "catalog",
+                "schemes",
+                "POLICY"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "templates",
+                "governing-knowledge"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "templates",
+                "guidelines"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "templates",
+                "policies"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "templates",
+                "proposed-knowledge"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "views",
+                "governing-knowledge"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "views",
+                "guidelines"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "views",
+                "policies"
+              ]
+            },
+            {
+              "disposition": "add",
+              "path": [
+                "views",
+                "proposed-knowledge"
+              ]
+            }
+          ],
+          "incoming_profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+          "integration_profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+          "intervening": []
+        }
+      },
+      "authored_base": {
+        "format": 1,
+        "generation": 20,
+        "head": "d7838bcf-3ab5-4a89-bd9e-43a245e9b2e2",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "fa4674445d38b4e8fa134763c0d471450c42c5e231833dc92fabd9887a602f62"
+      },
+      "base": {
+        "format": 1,
+        "generation": 23,
+        "head": "473d868c-ce76-48c7-9533-5acd14556734",
+        "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "1bb552132e0991a713031c5cc823a7435f22b2faa49477161798277561f620b1"
+      },
+      "candidate_generation": 24,
+      "candidate_profile": "fa401df1da19e676d03c57d7b4dc44484d6363e400826e951ac972fa37311645",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "7863469e327afbfec2a370cc9abea5dd55187feda5335ce1fc07a434f0b17680",
+      "delta": {
+        "added": 23,
+        "removed": 2,
+        "sha256": "07d243b8711d688cec76170b8d1e275b4c914ec29e63e595c738488c2116be35"
+      },
+      "eligible": true,
+      "format": 1,
+      "identity": "fd884767-da53-55fc-b37a-642042dba745",
+      "reason": "Owner-requested explicit revision of the unintegrated G19 DECISION draft (https://github.com/dmarx/simple-substrate/blob/cf5c2d8a3d0a5e9b6403c463f708d234dba263a6/project-record/submitted/621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6.json) to a GUIDELINE at G20. Preserve its contribution UUID and first allocated entry UUID, title, evidence, condition and substantive convention. Its declared observation dependency is now published (OBS-006, native G20); the exact original draft remains in Git history. Add GUIDELINE/POLICY, scheme-based labels and cross-scheme standing-based views in the same additive amendment and first use. Existing declarations, policy checks, labels and captures are retained. No standing promotion.",
+      "rebased": true,
+      "reconciled": true
+    },
+    "submission_sha256": "f90aaffd532cc23ee04d6c3d15aca14d8e078ab22889fa570836e950fd45d3eb"
+  },
+  "packet_sha256": "3a288b947ae33594e29e0952f760515e6f75cbec86ad9480c8b4072358b87b90",
+  "reason": "I authorize integration of the GUIDELINE/POLICY ontology extension and GL-001, contribution 621d6f1f-7adb-47a7-a6fe-7ef510e9a2b6, against Git head 11fe01153bfa0c155a69192d499aed2d621d0058 with reviewed delta SHA-256 07d243b8711d688cec76170b8d1e275b4c914ec29e63e595c738488c2116be35. Stage the integration PR."
+}
