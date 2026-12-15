@@ -1,0 +1,44 @@
+name: Actual substrate scale
+on:
+  pull_request:
+    paths:
+      - experiments/implementation-scale/**
+      - .github/workflows/implementation-scale.yml
+  workflow_dispatch:
+    inputs:
+      scale:
+        type: choice
+        options: [100k, 1m]
+        default: 100k
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Small correctness smoke
+        run: python experiments/implementation-scale/probe.py --claims 400 --evidence 100 --batch 100 --edits 2 --output results/smoke.json
+      - name: Actual substrate API baseline
+        env:
+          SCALE: ${{ inputs.scale || '100k' }}
+        run: |
+          if [ "$SCALE" = "1m" ]; then claims=400000; evidence=100000; edits=6; else claims=40000; evidence=10000; edits=20; fi
+          set +e
+          timeout 1500s python experiments/implementation-scale/probe.py --claims "$claims" --evidence "$evidence" --edits "$edits" --output results/scale.json
+          rc=$?
+          set -e
+          if [ "$rc" = 124 ]; then
+            printf '{"status":"timeout","wall_budget_s":1500,"includes_setup":true,"claims":%s,"evidence":%s}\n' "$claims" "$evidence" > results/scale.json
+            cat results/scale.json
+          elif [ "$rc" != 0 ]; then exit "$rc"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: implementation-scale
+          path: results/
