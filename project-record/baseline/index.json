@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 22,
-    "head": "85152eaf-5fbc-4bbf-a687-20508bfb7dd6",
+    "generation": 23,
+    "head": "473d868c-ce76-48c7-9533-5acd14556734",
     "profile": "2cc679bbf8a9075d7e36c661b5d82f46292a7d4f00621f67f1d911109b7e029e",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "b601653c4cb0656bce2a1e11fd9d92e5d5326d2b14b673b7cdd9ad2ca52adfe0"
+    "sha256": "1bb552132e0991a713031c5cc823a7435f22b2faa49477161798277561f620b1"
   },
   "capture_status": {
     "governing_capture": {
@@ -121,6 +121,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"MVP acceptance and requirements\""
+    },
+    {
+      "code": "\"PROP-004\"",
+      "id": "<urn:simple-substrate:v3:entity/95acacc8-1fae-5293-9346-7dd7a151b0b7>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Extend reconciliation to explicitly opted-in create intents across additive profiles\""
     }
   ],
   "governing_capture": {
@@ -143,6 +150,7 @@
     "OBS-007": "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
-    "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+    "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+    "PROP-004": "95acacc8-1fae-5293-9346-7dd7a151b0b7"
   }
 }

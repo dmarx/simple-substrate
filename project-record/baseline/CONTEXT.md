@@ -1,6 +1,6 @@
 # Project context
 
-Generation 22. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 23. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions
@@ -140,3 +140,12 @@ https://github.com/dmarx/simple-substrate/actions/runs/49422596445
 
 
 Reference: 4852c4d5-15e7-505f-9022-9d5a7094b48e
+
+# Next bounded reconciliation slice
+
+Real G17–G19 reconciliation establishes additive amendment composition but format-3 action intents still reject every changed profile digest. A harmless unrelated schema addition can stale an otherwise independent authored create. Extend the contract for explicitly opted-in creates only: verify the exact historical descriptor and profile, ensure the intervening profile is additive, ensure the authored action and complete source and referenced target schemes are identical, retain dependency and guard checks, and re-evaluate against the current integration base. Preserve the immutable authored envelope and stable allocation namespace. Record the grammar compatibility account and bind fresh authorization.
+
+Keep original opt-in same-profile semantics unchanged for older intents. Do not infer compatibility for nonadditive migrations, changed checks, existing-entry edits or arbitrary semantic equivalence. Use a disposable real-input fixture to exercise both success and refusal, and an actual reviewed contribution sequence before claiming collaborative acceptance.
+
+This is a Proposed scope and acceptance gate, not endorsement of PROP-003 or permission to bypass policy.
+Reference: dd4f813c-311c-5a37-837d-3c50d94dbd03
