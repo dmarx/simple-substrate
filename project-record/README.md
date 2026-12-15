@@ -32,9 +32,10 @@ at generation 15; its exact artifacts are retained in contributions/PROP-003.
 5. An authorized reviewer may merge. Integrating a Proposed entry does
    not endorse it. Standing changes are separate configured actions.
 
-Review is exact-base: once any contribution is integrated, every other
-open submission is stale and must be redrafted against the new baseline
-(see issue #26 for semantic rebasing). To withdraw a submission, delete
+Formats 1/2 are exact-base. Format 3 supports opt-in bounded semantic
+rebase with immutable authorship, explicit guards and dependencies.
+A blocked dependency may be submitted, but cannot publish. Every changed
+review requires fresh explicit authorization. See [concurrent authorship](../docs/concurrent-authorship.md). To withdraw a submission, delete
 its file. The retired pending/ slot is rejected.
 
 Publication config (publication.json) defines the read-only index query,

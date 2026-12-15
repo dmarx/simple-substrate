@@ -43,6 +43,12 @@ def validate_profile(p):
             if set(a["inputs"])&set(a.get("fixed",{})):raise ValueError("input/fixed overlap")
             if not set(a.get("required",[]))<=set(a["inputs"]):raise ValueError("unknown required input")
             selected=set(a["inputs"])|set(a.get("fixed",{}))
+            if "allocate_label" in a:
+                spec=a["allocate_label"]
+                if set(spec)!={"field","prefix","width"} or spec["field"] in selected or not isinstance(spec["prefix"],str) or not spec["prefix"] or type(spec["width"]) is not int or not 1<=spec["width"]<=12:raise ValueError("invalid label allocation")
+                f=fields[spec["field"]]
+                if f["kind"]!="text" or f["many"]:raise ValueError("label must be a scalar text field")
+                selected.add(spec["field"])
         elif a["operation"] in ("link","retire-link","replace-link"):
             selected={a["field"]}
             if fields[a["field"]]["kind"]!="reference":raise ValueError("link action needs reference")
@@ -58,6 +64,7 @@ def validate_profile(p):
         elif a["operation"]=="revise-body":
             selected=set()
         else:raise ValueError("unknown operation")
+        if "allocate_label" in a and a["operation"]!="create":raise ValueError("label allocation requires create")
         for f in selected:
             if fields[f].get("derived") or fields[f].get("source"):
                 raise ValueError("derived or sourced field not writable: "+f)
@@ -175,6 +182,18 @@ def check_conditions(fields,raw):
         if condition_holds(spec,"required_when",raw) and k not in raw:raise ValueError("conditional field required: "+k)
 
 
+def allocate_label(r,spec):
+    """Project-selected human label, assigned against current serialized base."""
+    prefix=spec["prefix"]
+    rows=r.query(PREFIX+"SELECT ?label WHERE { ?id <"+field(spec["field"])+"> ?label }")
+    numbers=[]
+    for row in rows:
+        v=row["label"].value
+        suffix=v[len(prefix):]
+        if v.startswith(prefix) and suffix.isascii() and suffix.isdigit():numbers.append(int(suffix))
+    return prefix+str(max(numbers,default=0)+1).zfill(spec["width"])
+
+
 def plan_action(r,p,name,inputs):
     """Validate an invocation against a coherent base and chosen profile."""
     if name not in p["actions"]:raise ValueError("unknown action: "+name)
@@ -187,6 +206,8 @@ def plan_action(r,p,name,inputs):
         if not all(isinstance(inputs[k],str) and inputs[k].strip() for k in ("title","body")):
             raise ValueError("title/body required")
         raw={**a.get("fixed",{}),**{k:v for k,v in inputs.items() if k not in ("title","body")}}
+        if "allocate_label" in a:
+            spec=a["allocate_label"];raw[spec["field"]]=allocate_label(r,spec)
         prepared={k:values(fields[k],v) for k,v in raw.items()}
         check_conditions(fields,raw)
         for k,vs in prepared.items():

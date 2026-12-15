@@ -1,0 +1,67 @@
+# Concurrent authorship and serialized publication
+
+Identity is allocated locally; knowledge is authored concurrently;
+integration is authorized and serialized; ordering is assigned at publication.
+
+## Intent format 3
+
+`luria-record draft --concurrent --allow-rebase --base base.json --actor ... --reason ... --action ... --inputs input.json`
+creates an immutable authored descriptor, UUID, action and inputs. Optional
+repeatable `--depends-on UUID` names prior contributions; `--requires FILE`
+contains a list of {entry, scheme, field, equals} exact effective-value
+preconditions. `luria-record identity UUID` returns the permanent first
+allocated identity, including the entry of a create action. It is not a
+result prediction for actions that allocate nothing. Existing formats
+1 and 2 remain exact-base, byte-for-byte review compatible.
+
+Rebase is opt-in. The inspected head must be an ancestor and its exact
+snapshot hash must match reconstructed historical native deltas. The
+profile digest must remain identical. Schema changes are still exact-base.
+Dependencies must be committed before evaluation; cycles among submitted
+intents are rejected. Body and relation corrections already require
+their inspected reference/assertion. Rebasing set-field requires an
+explicit guard on the edited field; additional guards may be declared.
+These are bounded action-local preconditions, not automatic dependency
+tracking or proof of unchanged epistemic meaning.
+
+Native review always uses the actual current head and full candidate
+policy. The review records both authored and integration descriptors.
+`luria-record review-difference --previous old.json --current new.json`
+reports changed effects/checks; any different review requires fresh
+explicit authorization. Apply accepts only the exact fresh review,
+with expected-generation and exact native delta guards. The submitted
+intent is never rewritten to pretend it was authored later.
+
+## Optional human-readable labels
+
+A project's create action can declare
+`"allocate_label":{"field":"code","prefix":"ADR-","width":3}`.
+The label is not an input, and the planner assigns the next number in
+the same reviewed transaction. Every stored label for the field and
+prefix counts; a project must forbid later reuse/edits if it wants
+permanent serial labels. The allocator scans existing labels; it is
+not an efficient global counter or a guarantee of uniqueness across
+arbitrary profile actions. Keep native uniqueness checks. No identity
+renaming, no rewrite of citations. Projects may omit labels entirely
+if their checks and projections permit it.
+
+## Git boundary
+
+Use submitted/<UUID>.json, separate from publication artifacts. Blocked
+dependencies may be submitted, but cannot publish. An independently
+reviewed successor contains the unchanged authored envelope and actual
+integration receipt. The existing protected-main/explicit owner merge
+process remains the serialization boundary: verify against actual target,
+require up-to-date required checks or merge queue, never merge candidate
+snapshots by hand. No CI write permission is introduced here. Merging a
+submission is not authorization to publish; only a receipt reachable
+from main proves publication in this project. Domain standing is separate.
+
+Known limits: this slice is single-action, uses full historical snapshot
+reconstruction and full native candidate checks, blocks all profile
+changes during rebase, does not implement an authenticated authorization
+service or automated merge queue, and does not switch the live project
+profile to allocated labels. A dedicated integration command, intrinsic
+receipt-chain auditing/checkpoints, safe retry recovery and multi-action
+intents are subsequent work. Historical reconstruction assumes trusted
+native history, not adversarial RDF import.
