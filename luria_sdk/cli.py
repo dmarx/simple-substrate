@@ -8,7 +8,7 @@ from uuid import UUID
 from simple_substrate import Store, Assertion, MaterialReference, SubstrateError, entity_iri
 from pyoxigraph import Store as NativeStore
 from . import (install, load, discover, invoke, preview, capture, review_amendment,
-               amend, snapshot, restore, contribution, review, apply)
+               amend, snapshot, restore, contribution, revision_contribution, review, apply)
 from .runtime import PREFIX, SCHEME, TITLE, BODY, field, uid
 
 
@@ -52,7 +52,7 @@ def parser():
     q.add_argument("--root",type=Path,required=True);q.add_argument("--definitions",type=Path,required=True);q.add_argument("--project",required=True)
     q=sub.add_parser("draft",help="author offline against an exported baseline")
     q.add_argument("--base",required=True);q.add_argument("--actor",required=True);q.add_argument("--reason",required=True)
-    q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile")
+    q.add_argument("--action");q.add_argument("--inputs");q.add_argument("--profile");q.add_argument("--migration",help="explicit bounded vocabulary rename (requires --profile, no action)")
     for name in ("init","discover","profile","invoke","preview","capture","review-amendment","amend",
                  "export","restore","review","apply","query","inspect","commit","check"):
         q=sub.add_parser(name);q.add_argument("--db",type=Path,required=True)
@@ -75,13 +75,16 @@ def execute(a):
     cmd=a.command
     if cmd=="capabilities":
         return {"checked_update":callable(getattr(NativeStore,"checked_update",None)),
-                "profile_format":1,"transport_format":1,"trusted_local_only":True}
+                "profile_format":1,"transport_format":1,"transport_formats":[1,2],"trusted_local_only":True}
     if cmd=="assemble":
         from .catalog import normalize
         c=read(a.definitions)[a.project]
         return {"format":1,"catalog":normalize(a.root),"actions":c["actions"],
                 "views":c["views"],"templates":c["templates"],"checks":c.get("checks",[])}
     if cmd=="draft":
+        if a.migration:
+            if not a.profile or a.action or a.inputs:raise ValueError("migration requires profile, no action")
+            return revision_contribution(read(a.base),actor=a.actor,reason=a.reason,profile=read(a.profile),migration=read(a.migration))
         if (a.action is None)!=(a.inputs is None):raise ValueError("--action and --inputs must accompany each other")
         return contribution(read(a.base),actor=a.actor,reason=a.reason,action=a.action,
               inputs=read(a.inputs) if a.inputs else None,profile=read(a.profile) if a.profile else None)

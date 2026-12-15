@@ -11,6 +11,7 @@ from pyoxigraph import Store as NativeStore, RdfFormat, NamedNode, Literal
 from simple_substrate import Store, Conflict, Rejected, CapabilityUnavailable, NS
 from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, load,
                      plan_action, stage_action, review_amendment, checks)
+from .revision import plan_revision, stage_revision
 
 
 def hash_bytes(data):return sha256(data).hexdigest()
@@ -70,8 +71,18 @@ def contribution(base,*,actor,reason,action=None,inputs=None,profile=None,id=Non
             "profile":profile}
 
 
+def revision_contribution(base,*,actor,reason,profile,migration,id=None):
+    """Explicit v2 one-term migration; v1 artifacts remain unchanged."""
+    result=contribution(base,actor=actor,reason=reason,profile=profile,id=id)
+    result["format"]=2
+    result["migration"]=migration
+    return result
+
+
 def prepare(view,c):
-    if set(c)!={"format","id","base","actor","reason","action","profile"} or c["format"]!=1:
+    keys={"format","id","base","actor","reason","action","profile"}
+    if c.get("format")==2:keys.add("migration")
+    if c.get("format") not in (1,2) or set(c)!=keys:
         raise ValueError("unsupported contribution envelope")
     id=UUID(c["id"])
     if str(id)!=c["id"]:raise ValueError("noncanonical contribution UUID")
@@ -83,6 +94,11 @@ def prepare(view,c):
     old=load(view)
     amendment=None
     p=old
+    if c["format"]==2:
+        if c["action"] is not None or c["profile"] is None:raise ValueError("migration must be a separate contribution")
+        p=c["profile"]
+        amendment=plan_revision(view,p,c["migration"])
+        return id,p,amendment,None
     if c["profile"] is not None:
         p=c["profile"]
         amendment=review_amendment(view,p)
@@ -101,6 +117,8 @@ def stage(tx,c,p,amendment,plan):
     if amendment:
         tx.set_values(PROFILE,DEFINITION,[canonical(p)])
         tx.set_values(PROFILE,DIGEST,[digest(p)])
+    if c["format"]==2:
+        stage_revision(tx,amendment)
     if plan is None:return None
     # Allocation order is stable, including plural reference occurrence order.
     namespace=UUID(c["id"])
@@ -162,7 +180,7 @@ def evaluate(db,c):
                        "expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),
                        "result":normalized})
     delta={"added":triple_rows(result[-3]),"removed":triple_rows(result[-2])}
-    summary={"format":1,"contribution_sha256":digest(c),"base":c["base"],
+    summary={"format":c["format"],"contribution_sha256":digest(c),"base":c["base"],
              "identity":str(identity) if identity else None,"amendment":amendment,
              "action":c["action"],"actor":c["actor"],"reason":c["reason"],
              "candidate_profile":digest(p),"candidate_generation":n,
