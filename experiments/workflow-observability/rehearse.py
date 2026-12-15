@@ -13,7 +13,7 @@ from ontology import ACTION, SCHEME, VIEW, extend
 from queries import EVENTS, CADENCE, scoped
 from luria_sdk import contribution, review, apply, restore, snapshot, load, preview
 from luria_sdk.runtime import canonical, digest, field, plan_action, stage_action, checks
-from simple_substrate import Store, Conflict
+from simple_substrate import Store, Conflict, Missing
 from pyoxigraph import Literal
 
 HERE = Path(__file__).resolve().parent
@@ -101,8 +101,16 @@ def import_events(db, rows):
         commit = uuid5(NAMESPACE_URL, "workflow-event/commit/" + row["event_key"])
         identity = uuid5(commit, "surface-operation/1")
         with db.read() as r:
-            if r.find_commit(commit) is not None:
-                if r.values(identity, field("source_payload_sha256")) != frozenset([Literal(row["source_payload_sha256"])]):
+            # Selective migration preserves the event UUID but does not
+            # copy the original commit into the destination's history.
+            try:
+                r.entity(identity)
+            except Missing:
+                if r.find_commit(commit) is not None:
+                    raise Conflict("event commit exists without its identity")
+            else:
+                if (r.values(identity, field("event_key")) != frozenset([Literal(row["event_key"])])
+                    or r.values(identity, field("source_payload_sha256")) != frozenset([Literal(row["source_payload_sha256"])])):
                     raise Conflict("event key already imported with different payload")
                 continue
             p = load(r)
