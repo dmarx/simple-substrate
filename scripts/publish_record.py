@@ -1,8 +1,10 @@
-"""Review and publish a single contribution against a trusted Git base.
+"""Review submitted contributions and verify publications against a trusted Git base.
 
 Project projection is configuration; all mutation uses the installed SDK.
 This wrapper does not authorize a merge, mutate a source checkout or sign
-a receipt. It supports one exact-base contribution per publication.
+a receipt. Any number of contributions may be submitted as
+submitted/<contribution id>.json; each publication integrates exactly one,
+against the exact current baseline.
 """
 import argparse
 import json
@@ -15,6 +17,12 @@ from simple_substrate import Store, Conflict
 from luria_sdk import load, preview, snapshot, restore, review, apply
 from luria_sdk.runtime import uid, GENERATION, SELECTION, VIEW, PARAMETERS, DIGEST
 from luria_sdk.transport import satisfied
+
+import sys
+# -I does not add this script's directory to sys.path.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import submissions
+from submissions import SUBMITTED
 
 
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
@@ -106,9 +114,12 @@ def verify_baseline(path,config):
         return desc
 
 
-def generate(base,config,pending,out):
-    """Generate a candidate, even when the draft has no supplied review yet."""
-    c=read(pending/"contribution.json")
+def generate(base,config,contribution,out,review_file=None):
+    """Generate a candidate publication of one contribution file.
+
+    review_file, when given and present, must equal the fresh native review.
+    """
+    c=read(contribution)
     id=str(UUID(c["id"]))
     require(id==c["id"],"noncanonical contribution id")
     out.mkdir(parents=True,exist_ok=False)
@@ -117,15 +128,15 @@ def generate(base,config,pending,out):
     with TemporaryDirectory() as tmp:
         path=Path(tmp);db=path/"db"
         desc,index=open_base(base,db)
-        require(c["base"]==desc,"draft is not based on actual Git base")
+        require(c["base"]==desc,"contribution is not based on the current baseline")
         with Store(db) as store:
             with store.read() as r:
                 committed_checks(r)
                 original,_=projections(r,desc,config,index)
                 require(original["identities"]==index["identities"],"base identities differ")
             reviewed=review(store,c)
-            supplied=pending/"review.json"
-            if supplied.exists():require(read(supplied)==reviewed,"supplied review differs")
+            if review_file is not None and review_file.exists():
+                require(read(review_file)==reviewed,"supplied review differs")
             require(reviewed["eligible"],"native candidate has failed checks")
             with store.read() as r:
                 require(snapshot(r)==(desc,(base/"base.nq").read_bytes()),"review changed baseline")
@@ -140,7 +151,7 @@ def generate(base,config,pending,out):
         (dest/"CONTEXT.md").write_text(context,encoding="utf-8")
         # Preserve the exact submitted draft. Review and receipt use our
         # stable JSON serialization; review equality is semantic.
-        (archive/"contribution.json").write_bytes((pending/"contribution.json").read_bytes())
+        (archive/"contribution.json").write_bytes(contribution.read_bytes())
         write(archive/"review.json",reviewed)
         write(archive/"receipt.json",{"base":desc,"result":new,"native_receipt":receipt})
         replica=path/"replica"
@@ -149,6 +160,28 @@ def generate(base,config,pending,out):
             require(snapshot(r)==(new,data),"successor roundtrip differs")
         verify_baseline(dest,config)
     return new
+
+
+def report(baseline,config,head,ids):
+    """Status of submissions a PR does not touch. Informational, never fatal.
+
+    Under exact-base review, integrating one contribution makes every other
+    open submission stale; that must not turn the authoritative branch red.
+    """
+    with TemporaryDirectory() as tmp:
+        for id in ids:
+            try:
+                generate(baseline,config,head/SUBMITTED/(id+".json"),Path(tmp)/id)
+                print("SUBMISSION_ELIGIBLE "+id,flush=True)
+            except (Conflict,ValueError) as e:
+                print("SUBMISSION_NOT_READY "+id+": "+str(e),flush=True)
+
+
+def print_chunks(out):
+    for p,data in sorted(files(out).items()):
+        text=data.decode("utf-8")
+        for i in range(0,len(text),2400):
+            print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
 
 
 def validate_pr(base,head,out):
@@ -160,34 +193,35 @@ def validate_pr(base,head,out):
     extra=set(new_archive)-set(old_archive)
     require(bool(old),"bootstrap uses the separate original verification path")
     verify_baseline(base/"baseline",config)
-    pending=head/"pending"
+    base_subs=submissions.load(base);head_subs=submissions.load(head)
+    changes=submissions.compare(base_subs,head_subs)
+    for id in changes.withdrawn:print("SUBMISSION_WITHDRAWN "+id,flush=True)
     if old==new:
         require(not extra,"archive cannot advance without baseline")
-        if not pending.exists():
-            print("BASELINE_UNCHANGED",flush=True)
-            return
-        require(not (base/"pending").exists(),"base contains unintegrated pending artifacts")
-        require(set(files(pending)) in ({"contribution.json"},{"contribution.json","review.json"}),"unexpected pending files")
-        if (base/"publication.json").exists():
+        if changes.touched and (base/"publication.json").exists():
             require((base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"separate publication config edits")
-        result=generate(base/"baseline",config,pending,out)
-        print("PUBLICATION_CANDIDATE_OK "+json.dumps(result,sort_keys=True),flush=True)
-        for p,data in sorted(files(out).items()):
-            text=data.decode("utf-8")
-            for i in range(0,len(text),2400):
-                print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
+        # Every added or changed submission must be eligible on the current
+        # baseline; each gets its own candidate publication.
+        for id in changes.touched:
+            result=generate(base/"baseline",config,head/SUBMITTED/(id+".json"),out/id)
+            print("PUBLICATION_CANDIDATE_OK "+id+" "+json.dumps(result,sort_keys=True),flush=True)
+        report(base/"baseline",config,head,changes.unchanged)
+        if changes.touched:print_chunks(out)
+        else:print("BASELINE_UNCHANGED",flush=True)
         return
-    require(not pending.exists(),"integrated tree contains pending files")
     require((base/"publication.json").exists() and (base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"publication config changed with integration")
     ids={p.split("/")[0] for p in extra}
     require(len(ids)==1,"exactly one new contribution receipt required")
     id=ids.pop()
     require(id==str(UUID(id)),"new archive must be contribution UUID")
     require(extra=={id+"/"+name for name in ("contribution.json","review.json","receipt.json")},"incomplete or extra archive files")
-    result=generate(base/"baseline",config,head/"contributions"/id,out)
+    submissions.check_integration(id,changes,base_subs,new_archive[id+"/contribution.json"])
+    archived=head/"contributions"/id
+    result=generate(base/"baseline",config,archived/"contribution.json",out,review_file=archived/"review.json")
     require(files(out/"baseline")==new,"candidate snapshot or projections differ from replay")
     require(files(out/"contributions")=={k:new_archive[k] for k in extra},"candidate receipt differs from replay")
     print("PUBLICATION_REPLAY_VERIFIED "+json.dumps(result,sort_keys=True),flush=True)
+    report(head/"baseline",config,head,changes.unchanged)
 
 
 def main():
