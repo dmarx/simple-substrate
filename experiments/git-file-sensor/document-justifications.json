@@ -560,6 +560,11 @@
           "source": "PROP-004",
           "relation": "standing-of",
           "reason": "Publication and evidence do not confer adoption."
+        },
+        {
+          "source": "CON-003",
+          "relation": "interpreted-by",
+          "reason": "The published Standing concept distinguishes publication, adoption, evidence and scheme-dependent standing."
         }
       ]
     },
