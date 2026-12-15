@@ -38,7 +38,7 @@ def queries(cfg,catalog):
         # The exact original variable names are immaterial to witness order;
         # assert parsed source text against known literal rule below.
         variables=("t","s") if rev else ("s","t")
-        result[name]=(variables,query(variables,f'?s sf:scheme "{a}" ; <urn:luria:surface:v1:field/status> "{sa}" . ?t l:scheme "{b}" ; <urn:luria:surface:v1:field/status> "{sb}" . '+edge(0,"s",f,"t",{"s":a,"t":b})))
+        result[name]=(variables,query(variables,f'?s sf:scheme "{a}" ; <urn:luria:surface:v1:field/status> "{sa}" . ?t sf:scheme "{b}" ; <urn:luria:surface:v1:field/status> "{sb}" . '+edge(0,"s",f,"t",{"s":a,"t":b})))
     guards={
         "current_account_on_superseded_claim":"(s:SYNTHESIS {status: 'Current'})-[:integrates]->(c:CLAIM {status: 'Superseded'})",
         "current_account_on_superseded_account":"(s:SYNTHESIS {status: 'Current'})-[:integrates]->(p:SYNTHESIS {status: 'Superseded'})",
@@ -52,8 +52,9 @@ def queries(cfg,catalog):
     }
     for name,(source,variables,types,edges,extra) in DERIVED.items():
         guards[name]=source
-        body=" ".join(f'?{v} l:scheme "{s}" .' for v,s in types)+" "+" ".join(edge(i,*e,dict(types)) for i,e in enumerate(edges))+extra
+        body=" ".join(f'?{v} sf:scheme "{s}" .' for v,s in types)+" "+" ".join(edge(i,*e,dict(types)) for i,e in enumerate(edges))+extra
         result[name]=(variables,query(variables,body))
+    assert set(cfg.patterns)==set(guards),"pattern inventory changed"
     for name,source in guards.items():
         assert " ".join(cfg.patterns[name].match.split())==" ".join(source.split()),name
     return result
