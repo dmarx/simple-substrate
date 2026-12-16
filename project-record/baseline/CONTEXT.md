@@ -1,6 +1,6 @@
 # Project context
 
-Generation 76. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 80. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -280,6 +280,45 @@ In successful run 49927776872 job 153883025633, the exact-tree CI_REGRESSION_SCO
 
 Two separable problems: repeated generation of freshly prepared artifacts, and the need to alter a workflow for dependent knowledge filing. The initial review/application, successor restoration, and actual-target replay have distinguishable assurance purposes. Whether the preparation replay catches a distinct counterexample, whether final replay can be replaced by trusted generation, and whether source-only transport can eliminate the snapshot handoff remain questions, not established findings. No verification requirement is withdrawn, no new policy adopted, and no remedy is deemed correct by filing this observation. Measure each phase and test independent counterfeit/stale/altered-input witnesses before changing it. Relates #80/#87/#120 and #121; separate later explanation and design rationale from this pinned observation.
 Reference: 93bddbc4-d235-5272-9330-728736482edd
+
+# Owner's direction (verbatim)
+
+"hey while we're filing stuff: you should propose to yourself what to file. It's better to ask forgiveness than permission. The validity of that statement is a measure of how aligned we are as collaborators. If I see something I don't like, I'll interject. You don't need to wait for me before documenting things on the substrate, you can file as you go."
+
+# Context and assistant retrospective
+
+The owner asked why knowledge-only PRs need native replay, then asked the assistant to consider Luria/Nucleation's earlier workflow. During the exchange, the assistant proposed branch-only preparation (#126), despite the owner's valuing the navigability of PRs; the proposal was withdrawn. The owner then clarified that PR readiness concerns endorsement of content, not technical mergeability. The resulting protocol was filed in #121 (G75, PROT-002). In preparing it, a temporary workflow edit selected implementation regressions even for knowledge-only work; #128 records the pinned code and measurements. #127 is a proposed implementation remedy, not yet authoritative at the time of this observation.
+
+The assistant initially said it would keep the eventual journal entry grounded in what the fix actually changes. Asked what it would add absent that constraint, it identified three conjectures and a self-critique: a verification step can outlive the grounds for requiring it; distribution of work between contributor and substrate is an architectural decision; collaboration friction can provide evidence about inadequately chosen abstractions. It reported a tendency in this exchange to add infrastructure before examining the necessity of existing machinery. This is an attributed self-assessment of specific actions, not a general diagnosis or a validated causal theory.
+
+# Working interpretation of delegation
+
+During active collaboration, proactively select and file relevant observations, questions, conjectures, corrections, and lessons with suitable standing and attribution. Do not require a separate request or pre-filing permission for each item. Keep the owner informed of what was filed and its grounds, allow interjection and revision, and preserve uncertainty, original material and meaningful alternatives. Filing a conjecture is not adopting it. The owner's statement about alignment is a proposed practical test of the relationship, not an assertion that every future choice will be correct.
+
+This is a report of explicit collaboration direction, not a new mandatory authorization mechanism or carte blanche to change governing standing, merge on the owner's behalf, or perform unrelated operations. It bears on PROT-002 and PROC-002; retain the distinction between ordinary authoring delegation and authoritative acceptance. No requirement that filing wait on implementation completion, and no implication that the owner endorses every assistant-authored conjecture.
+Reference: 35d777c3-a2a7-5335-865c-fb70940b2847
+
+# Journal — implemented change
+
+#127 merged at 23:40:48 UTC on 2026-12-16, merge commit 3784bb14591167f4db2f0791825ae8f8dd99ed42, implementation head 22057cf113c0890e3aad02488c398624e1927aec. The motivating pre-change observation is #128, candidate OBS-013, UUID aca05702-d0d6-58a4-876d-dd8722c69151 (not yet published at this note's authorship); it pins the earlier unconditional prepare/replay call and measures #121's workflow-edit overhead.
+
+The merged direct_publication.py (blob e0d34aeadad8d9281e569c5a8455716f77283674, lines 72–115) changes the function signature to prepare(record,sources,out,*,replay=False) and the final replay call to:
+
+```python
+        if replay:
+            validate_pr(record,head,root/"replay")
+```
+
+CLI --replay remains a diagnostic. Each generate retains its native checked application, review and separate successor restore. Final actual-target replay is not changed.
+
+The merged publish_record.py (blob 343de8d7428206e084ecae87df91216d8e5b057e, lines 245–277) identifies a newly authored composition whose single terminal covers all newly added intents by declared dependency closure. It prepares the closure once and exports the complete successor baseline and all exact native archives under the terminal UUID. It retains optional advisory review, and falls back to legacy individual diagnostics for cases outside that bounded shape. No privileged CI writer or temporary workflow change is required for this supported case.
+
+# Evidence and limits
+
+All three workflows for the final implementation revision passed. Publication job 153892679783, run 49930539136, logged DIRECT_PUBLICATION_TIMING at 23:22:32.795 UTC: G71, 1,463,283 snapshot bytes, direct preparation 4.010 s, final replay 4.997 s, total 9.007 s, legacy 10.530 s, identical_native_result true. The two paths are measured once on one runner, not a controlled old-vs-new speedup. The same job passed the direct mechanisms suite (including a mock that rejects redundant prepare replay, byte equality against --replay diagnostics and adverse actual-target witnesses), DEPENDENT_AMENDMENT_BATCH_OK and UNBOUNDED_BATCH_REVIEW_OK, including explicit advisory review. These are exercised checks, not a proof of every possible workload.
+
+The change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements.
+Reference: 4640d78c-fcd1-5ab3-912f-5606b69be071
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
@@ -931,6 +970,23 @@ claim, about what successors can know, does not state. No change
 proposed. The note is the assistant's (Claude, in this session), reporting A's (ChatGPT's) text; any change it proposes waits on the owner.
 
 Reference: 8b3710af-63ff-5ca0-b7fc-7795a892f308
+
+# Conjecture
+
+A collaboration interface may allocate responsibilities to the wrong actor even when each component works correctly. Repeated contributor work to generate, verify and transport derived state, or repeated need to alter implementation machinery just to file knowledge, is a possible sensor of that misallocation. The resulting collaboration friction is evidence worth investigating, not by itself proof of an inadequate abstraction.
+
+The older Luria workflow assigns source authoring to the contributor and mechanical repair/lint to CI, while derived views are generated after merge. Nucleation ADR-054@2 records a concrete removal of duplicated local and CI work: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-054.md. The earlier decision is historical evidence of a possible division of labor, not a requirement to copy Markdown storage, bot write permissions, staging branches or any other implementation choice. In Simple Substrate, preserve the distinction between authorial content, native transaction validity and trust in transported derived state.
+
+# Related conjecture: verification obligations can become detached from their implementation
+
+A verification step introduced to discharge a particular obligation may persist after a change of architecture has discharged that obligation elsewhere. Repeated green checks do not establish the continued necessity of each execution. Conversely, a successful intervention may conceal evidence of its own necessity (HYP-002); removing it on the basis of low utilization or superficially identical results is unsafe. Recover the grounds of each obligation and seek a discriminating counterexample. Distinguish the capability to verify independently (POL-002, Proposed) from how often it is invoked. DP-008 asks for counterfeit-rejecting checks; DP-007 distinguishes evidence, origin and implementation. Neither this conjecture nor the observed duplication in #128 establishes that final actual-target replay can safely be removed.
+
+# Implications for investigation
+
+Treat workflow observations, including the assistant's own overengineering and the owner's corrections, as empirical input to interface design. Seek the smallest effective remedy, preserving explicit responsibility for native constraints, attribution, concurrency, history and meaningful human review. In the present case #127 is a candidate intervention; actual operational evidence must follow. No proposal to adopt a binding policy or change native standing is made here. The two narrower ideas (misallocated mechanical work, stale verification obligations) may merit independent entries when a discriminating inquiry requires it.
+
+The implementation journal observation cf47cfa9-932f-5801-bc8f-18bf6427d523 documents #127's merged remedy and exercised checks. It bears on the conjecture but does not establish an actual operational speedup.
+Reference: dc60f14b-78cd-5a28-ada2-38df20243857
 
 # Steward verification capability independently of utilization
 
