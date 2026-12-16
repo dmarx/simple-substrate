@@ -52,7 +52,19 @@ the same reviewed transaction. Every stored label for the field and
 prefix counts; a project must forbid later reuse/edits if it wants
 permanent serial labels. The allocator scans existing labels; it is
 not an efficient global counter or a guarantee of uniqueness across
-arbitrary profile actions. Keep native uniqueness checks. No identity
+arbitrary profile actions. Keep native uniqueness checks.
+
+Suggested inbox batch review uses the installed native grammar and the actual
+allocator to detect an impending collision with a pending explicit scalar-text
+label claim. It tries ready claimants first, in the existing deterministic
+order, and recomputes predictions after each verified successor. A rejected or
+dependency-blocked claim does not reserve a label. Competing explicit claims
+remain subject to native uniqueness checks; explicit batch orders, standalone
+review and exact replay do not change. The summary records successful label
+preemptions and the claimant, automatic intent, field and label. This is an
+advisory ordering mechanism, not a reservation service or a general optimal
+batch planner; claims requiring uninstalled grammar are not predicted until
+the grammar exists. No identity
 renaming, no rewrite of citations. Projects may omit labels entirely
 if their checks and projections permit it.
 
