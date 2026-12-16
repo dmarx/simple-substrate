@@ -271,6 +271,8 @@ def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
                             for id in order:
                                 shutil.copytree(candidate/"contributions"/id,dest/"contributions"/id)
                             print("SUBMISSION_DEPENDENCY_CHAIN_OK "+terminal+" "+json.dumps({"order":order,"result":result},sort_keys=True),flush=True)
+                            if review_unchanged:
+                                report(base/"baseline",config,head,changes.unchanged)
                             print_chunks(out)
                             return
         # Other added or changed submissions retain individual review.

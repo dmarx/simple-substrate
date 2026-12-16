@@ -159,6 +159,12 @@ def dependent_amendment(source=ROOT):
                  "awaiting committed dependencies")
         log=quiet(lambda:validate_pr(before,submitted,root/"submission-review",base_sha=head))
         assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+c["id"] in log
+        # Explicit advisory diagnostics must not be lost in the fast path.
+        from unittest.mock import patch
+        with patch("publish_record.report") as advisory:
+            quiet(lambda:validate_pr(before,submitted,root/"submission-advisory",
+                                     base_sha=head,review_unchanged=True))
+            advisory.assert_called_once_with(before/"baseline",config,submitted,[])
         direct=root/"submission-review"/c["id"]
         assert read(direct/"baseline/base.json")["generation"]==base["generation"]+3
         assert {p.name for p in (direct/"contributions").iterdir()}=={a["id"],b["id"],c["id"]}
