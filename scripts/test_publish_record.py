@@ -3,6 +3,7 @@
 import io
 import json
 from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
@@ -71,14 +72,16 @@ def main():
         assert (path/"submit-out"/a["id"]/"baseline/base.nq").exists()
         assert (path/"submit-out"/b["id"]/"baseline/base.nq").exists()
 
-        # Integrate A with B still open: verified; B reported stale, not fatal.
+        # Integrate A with B still open: verify the transition without speculative work.
         accepted=integrate(path,submitted,a["id"],"accepted")
-        log=quiet(lambda:validate_pr(submitted,accepted,path/"replay"))
-        assert "PUBLICATION_REPLAY_VERIFIED" in log,log
+        with patch("publish_record.report",side_effect=AssertionError("unexpected advisory review")):
+            log=quiet(lambda:validate_pr(submitted,accepted,path/"replay"))
+            assert "PUBLICATION_REPLAY_VERIFIED" in log,log
+            log=quiet(lambda:validate_pr(accepted,accepted,path/"noop"))
+            assert "BASELINE_UNCHANGED" in log,log
+        # Explicit diagnostics still identify stale submissions without failing.
+        log=quiet(lambda:validate_pr(accepted,accepted,path/"advisory",review_unchanged=True))
         assert "SUBMISSION_NOT_READY "+b["id"] in log,log
-        # An untouched stale submission does not fail an ordinary PR either.
-        log=quiet(lambda:validate_pr(accepted,accepted,path/"noop"))
-        assert "BASELINE_UNCHANGED" in log and "SUBMISSION_NOT_READY "+b["id"] in log,log
 
         # Integration must remove its submission and archive exactly what was submitted.
         kept=path/"kept";shutil.copytree(accepted,kept);submit(kept,a)

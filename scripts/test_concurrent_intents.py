@@ -99,7 +99,7 @@ def main():
         log=quiet(lambda:validate_pr(record,submitted,root/"candidates"))
         assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+dep["id"] in log
         accepted=integrate(root,submitted,x["id"],"accepted")
-        log=quiet(lambda:validate_pr(submitted,accepted,root/"replay"))
+        log=quiet(lambda:validate_pr(submitted,accepted,root/"replay",review_unchanged=True))
         assert "SUBMISSION_ELIGIBLE "+y["id"] in log and "SUBMISSION_ELIGIBLE "+dep["id"] in log
         second=integrate(root,accepted,y["id"],"second")
         quiet(lambda:validate_pr(accepted,second,root/"replay2"))

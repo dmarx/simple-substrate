@@ -223,7 +223,7 @@ def print_chunks(out):
             print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
 
 
-def validate_pr(base,head,out,*,base_sha=None):
+def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
     """Base and head directories must come from actual Git trees."""
     config=read(head/"publication.json")
     old=files(base/"baseline");new=files(head/"baseline")
@@ -268,7 +268,8 @@ def validate_pr(base,head,out,*,base_sha=None):
                     print("SUBMISSION_BLOCKED "+id+": "+str(e),flush=True)
                 continue
             print("PUBLICATION_CANDIDATE_OK "+id+" "+json.dumps(result,sort_keys=True),flush=True)
-        report(base/"baseline",config,head,changes.unchanged)
+        if review_unchanged:
+            report(base/"baseline",config,head,changes.unchanged)
         if changes.touched:print_chunks(out)
         else:print("BASELINE_UNCHANGED",flush=True)
         return
@@ -278,7 +279,8 @@ def validate_pr(base,head,out,*,base_sha=None):
         from batch_publication import replay_batch
         replay_batch(base,head,out,base_sha=base_sha,config=config,extra=extra,
                      changes=changes,base_subs=base_subs,new_archive=new_archive)
-        report(head/"baseline",config,head,changes.unchanged)
+        if review_unchanged:
+            report(head/"baseline",config,head,changes.unchanged)
         return
     require(len(ids)==1,"exactly one new contribution receipt required")
     id=ids.pop()
@@ -296,7 +298,8 @@ def validate_pr(base,head,out,*,base_sha=None):
     require(files(out/"baseline")==new,"candidate snapshot or projections differ from replay")
     require(files(out/"contributions")=={k:new_archive[k] for k in extra},"candidate receipt differs from replay")
     print("PUBLICATION_REPLAY_VERIFIED "+json.dumps(result,sort_keys=True),flush=True)
-    report(head/"baseline",config,head,changes.unchanged)
+    if review_unchanged:
+        report(head/"baseline",config,head,changes.unchanged)
 
 
 def main():
@@ -306,8 +309,9 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--target-branch",default="main")
     p.add_argument("--base-sha",required=True,help="actual target Git commit")
+    p.add_argument("--review-unchanged",action="store_true",help="Opt in to expensive advisory review of untouched submissions")
     a=p.parse_args()
     require(a.target_branch=="main" or files(a.base)==files(a.record),"record changes must target authoritative main")
-    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve(),base_sha=a.base_sha)
+    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve(),base_sha=a.base_sha,review_unchanged=a.review_unchanged)
 
 if __name__=="__main__":main()
