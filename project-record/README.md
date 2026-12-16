@@ -133,7 +133,8 @@ For several already submitted intents, review and authorize **one ordered
 chain** instead of repeating the Git publication cycle for each native
 commit. The main inbox workflow proposes a deterministic eligible batch
 (ordinary intents before profile amendments, UUID tie break, retry
-blocked dependencies after each successful step). This is a suggested
+blocked dependencies after each successful step; try ready explicit label
+claims before an automatic allocation that would consume their label). This is a suggested
 order, not authorization. It considers the entire inbox and stops when
 no remaining contribution can be applied. It may leave incompatible or
 blocked members in the inbox. For an explicitly chosen order, run:
