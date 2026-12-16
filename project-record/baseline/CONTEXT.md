@@ -1,6 +1,6 @@
 # Project context
 
-Generation 54. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 68. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -247,6 +247,181 @@ The experiment in experiments/git-file-sensor implements local, read-only Git re
 This is an application of the proposed perspective/sensor coupling hypothesis and of requirements I1–I5: external events may affect the knowledge whose interpretation depends on them without the sensor changing the authority, standing or identity of that knowledge.
 Reference: 99c7dc25-10e7-5c24-b3f7-76c9275d93f1
 
+# Approval scope was conflated with a physical transaction budget
+
+The owner explained that the original batching suggestion was to limit the size of a write-ahead log by controlling changes per physical database commit, not to restrict staging or approval to eight prospective changes. The owner does not recall a justification for the specific number eight. This records the owner's clarification, not a newly adopted WAL budget or a verbatim transcript.
+
+Inspection of scripts/authorization.py, scripts/batch_publication.py and scripts/publish_record.py at 98d5af6f3e239c1e9956562a62f8b6a8b06bb094 shows MAX_BATCH=8 restricts authorization, suggested/explicit review and dependent submission closure. Each generate/apply step is already a separate native generation/transaction on a disposable record. PR #70 introduced the number without a recorded measurement or correctness argument; no rationale found in the inspected PR, code or documentation. The two G35–G43 and G43–G50 batches show real extra coordination, not a measured WAL improvement. See https://github.com/dmarx/simple-substrate/issues/101 and https://github.com/dmarx/simple-substrate/pull/102. #102 is a candidate correction, not verified adoption or proof of unbounded execution capacity. Measure transaction resource costs independently, and keep exact authorization and replay.
+Reference: 910958d6-3153-5980-ade6-9bb839d7a939
+
+# Independent oracle detects a counterfeit shared evaluator
+
+## Local interpretation and scope
+
+Use independent expected witness sets, deliberate counterfeit evaluators and negative controls in #73 and #97; fresh evaluation is a maintenance oracle but shared defects require independent tests. Historical evidence only, not Oxigraph certification.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Independent oracle detects a counterfeit shared evaluator
+
+PR #78, head 97e2101c056a9a0da2686ec8c39b295c97dc1d90. Python matrix, Luria parity and publication passed; graph, native delta and deliberate counterfeit tests passed in https://github.com/dmarx/luria-substrate/actions/runs/48772243968/job/149939072428 (151 tests total). The independent oracle rejects a wrong argued_from evaluator even when incremental and fresh evaluation share it. This is scoped evidence, not universal certification; native authoring generated valid deltas, not a comprehensive test of authoring.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-033@1, permanent source UUID f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f, last revision transaction 56, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f.html.
+
+Source fragments and occurrence identifiers: c4bb128d-e5be-4484-b28b-4ed920b952a1 / 0c52bd24-20c4-4adc-86cd-bdefcced39c8 [0, 583). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 2329a26f-bc3c-58bd-ad28-c6fc5cba1129
+
+# Undeclared evaluator drift can persist mixed-generation results
+
+## Local interpretation and scope
+
+For #73 and #84, evaluator meaning/version and dependency state matter independently of graph mutations. Characterization of the predecessor's trusted-caller contract; no current fingerprint policy or proof of a Simple Substrate defect.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Undeclared evaluator drift can persist mixed-generation results
+
+PR #79, head a6f6260d71b91b07bb6087eff81106bebc4849b9. Three characterization tests passed across JSON, compact and interned in https://github.com/dmarx/luria-substrate/actions/runs/48772519322/job/149940013984 . Reopen with multiplier 3 under unchanged version after materializing multiplier 2, edit only a, and obtain {(a,15),(b,6)} versus fresh {(a,15),(b,9)}. The mismatch persists after reopen; version bump rejects and equivalent implementation passes. This violates the documented trusted caller obligation, not a scheduler defect within that contract. No fingerprint policy adopted.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-034@1, permanent source UUID de432467-07b3-47a7-904b-166b907b99ce, last revision transaction 56, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-de432467-07b3-47a7-904b-166b907b99ce.html.
+
+Source fragments and occurrence identifiers: fecba0bf-d2b5-4e1d-8c55-9ac90c8a8f13 / 7e0963a9-f2b7-43e9-8360-0f702731017a [0, 660). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 0ecf6cb8-2c50-5db4-acec-12d136c3fa26
+
+# Commitments are an umbrella category, not a mandatory motivating parent
+
+## Local interpretation and scope
+
+Relates to #94, #99 and #100. A conceptual umbrella need not be a parent entry or a motivation edge. A taxonomy's shape does not determine per-entry classification or adoption. Old exact-type union and reclassification are historical facts, not an imported SDK contract.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Commitments are an umbrella category, not a mandatory motivating parent
+
+Owner agreed to represent GOAL and REQUIREMENT as conceptual subtypes of COMMITMENT using existing ontology features and redistribute the residual undertakings. The earlier #117 direct-motivation candidate passed its scoped checks but was closed unmerged: it addressed an unnecessary requirement to create literal commitment parents. Preserve the COMMITMENT structural definition's identity as a conceptual umbrella with no direct members under a project convention. Conceptual-subtype-of assertions relate the GOAL and REQUIREMENT type definitions to it. Native predicate contracts cannot restrict these untyped definition endpoints by structural kind; the assertions are authoring conventions, not inherited contracts or executable subtype membership. Historical specialization transformations are not used as synchronic subsumption. Reclassify COMMITMENT-001 as REQ-024 (verification coverage during CI optimization), COMMITMENT-002 as REQ-025 (explicit owner acceptance review, conditional on a replacement claim), and COMMITMENT-003 as GOAL-007 (short reliable feedback cycles). Preserve UUIDs, original prose, standing and prior assertions; retain original labels in historical revisions. REQ-024 and REQ-025 acquire explicit criteria, but no satisfaction assessments; existing assessments remain anchored to their original requirements. QUERY-COMMITMENTS uses a versioned exact-type union of GOAL and REQUIREMENT. PUB-GOALS-REQUIREMENTS publishes both once, not a duplicated general section. No inheritance, dynamic hierarchy expansion, abstract-type enforcement, taxonomy of principles/guidelines/decisions, new library machinery or task labeling is adopted.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-050@1, permanent source UUID 6f08d8e3-6364-4633-8f88-dec9e46e6cb4, last revision transaction 106, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-6f08d8e3-6364-4633-8f88-dec9e46e6cb4.html.
+
+Source fragments and occurrence identifiers: 03178968-29ad-4308-99db-6501f0090a34 / f869f296-c326-49fe-9ac5-dc942492f44f [0, 1744). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 68e32638-b09c-5072-aa8d-4f24f1414cac
+
+# Dynamic commitment selection can follow asserted conceptual subtype edges
+
+## Local interpretation and scope
+
+Relates to #94 and #100: possible dynamic commitment inventory after demonstrated need. Do not infer executable inheritance or current parity from the historical worklist implementation.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Dynamic commitment selection can follow asserted conceptual subtype edges
+
+The #123 pilot uses a reusable callback worklist with tracked adjacency and type-member reads, including empty reads and independently bound consumers. The independent three-format fixtures exercise cycles, duplicate support, withdrawal, restoration, rollback/reopen and copy migration from earlier plans. Restricted publication scopes reject v5 conservatively. Its initial standard CI and upstream parity passed. The owner merged #123 and #124. This contribution revises the existing QUERY-COMMITMENT-UNION and QUERY-COMMITMENTS identities in place to follow incoming transitive conceptual-subtype-of edges, with a separate unrestricted PUB-COMMITMENTS. Exact GOAL and REQUIREMENT publications remain unchanged. At native head 112 the exact union has 46 members; adoption must preserve the exact set and expose the two candidate types. Tests must exercise the adopted query without restaging its definition. This is reachability, not inherited structural contracts, semantic proof, automatic classification or unrestricted recursion. No satisfaction assessment is implied by the pilot or adoption.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-055@1, permanent source UUID 1d2db0b4-c379-45cc-9f19-38d177791e7e, last revision transaction 113, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-1d2db0b4-c379-45cc-9f19-38d177791e7e.html.
+
+Source fragments and occurrence identifiers: b9683bae-bba8-4805-8cb5-2926229ef77d / 0b2bed2c-8a6b-4eb2-aabb-2aecf2c2c1c6 [0, 1178). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 06fae628-dfa6-5eaf-bd9c-5a423c78534b
+
+# The first onboarding inventory duplicated ontology classification in code
+
+## Local interpretation and scope
+
+Relates to #93 and #100: static enumerations of schemes are bounded and tests that duplicate the same enumeration do not establish completeness. Investigate single semantic source when adding more schemes; no automatic view change.
+
+## Retained predecessor material (verbatim composition)
+
+
+## The first onboarding inventory duplicated ontology classification in code
+
+The initial #163 survey explicitly enumerated five types and compared its output to a raw revision scan using those same types. The run passed membership equality within that declared domain; it did not establish completeness relative to a dynamically extended commitment hierarchy, comprehension or relevance. The existing QUERY-COMMITMENTS traverses conceptual-subtype-of from COMMITMENT; only GOAL and REQUIREMENT were linked before this contribution. Owner directed reuse of this query and classification of PRINCIPLE and GUIDELINE. Remove the duplicate consumer inventory rather than retain parallel classification policy.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-063@1, permanent source UUID 7bce174b-4a59-45b8-9f5c-a45085a3c4f7, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-7bce174b-4a59-45b8-9f5c-a45085a3c4f7.html.
+
+Source fragments and occurrence identifiers: a182765d-a7c5-41f8-882c-416963643e50 / 0a55edb0-d40d-4b21-af06-d6af9910e0b3 [0, 707). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: d7657661-92e2-56f9-8cf2-27e2afc615ce
+
+# Active decisions need not be enduring commitments
+
+## Local interpretation and scope
+
+Relates to #94 and #98: an Active historical decision may not establish a continuing commitment; preserve applicable decisions without treating DECISION as universally a commitment. Retain scope of sample.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Active decisions need not be enduring commitments
+
+Pinned Nucleation has 196 ADR files (excluding directory stub and template). Active ADR-002 and ADR-049 express continuing rules; ADR-070 documents a terminology split, ADR-146 a particular atlas reorganization, and ADR-176 a dialectic implementation change. The examples mix historical dispositions and ongoing obligations. Owner endorsed classifying principles and guidelines but raised concern about blanket decision classification. Keep DECISION outside the commitment hierarchy; retrieve applicable decisions in task-specific work, and investigate independently addressable enduring obligations where needed. This is a sampled comparison, not an exhaustive audit or a claim that decisions have no governing authority.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-064@1, permanent source UUID c457c5e8-1036-4cf2-bad1-1d23e455c10c, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-c457c5e8-1036-4cf2-bad1-1d23e455c10c.html.
+
+Source fragments and occurrence identifiers: 8c8ddb9f-ab19-49f2-83e2-da5f7f8ec059 / 42de382d-b325-4404-a2fa-fea4c4c89b28 [0, 778). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 20fb5575-d2b4-57ee-b7ca-3e9cb77374c3
+
+# Onboarding exposes contextual applicability of commitments
+
+## Local interpretation and scope
+
+Relates to #94 and #99: applicability, motivation, procedure and fulfillment remain distinct; missing scope should not silently become universal.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Onboarding exposes contextual applicability of commitments
+
+The original requirement scheme largely left project applicability implicit. The onboarding requirements instead concern a particular undertaking or protocol, while their motivating goal remains project-wide. Applicability is distinct from motivation, procedure and fulfillment. TERM-060@4 explicitly admits context-indexed obligations; CLAIM-470@10 relates inquiry to revisable specification. These motivate the local representation, not a general formal contextuality result. Missing scope remains unclassified, not universal. No broad migration, inheritance or automatic compatibility judgment.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-065@1, permanent source UUID f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d.html.
+
+Source fragments and occurrence identifiers: d5a0a3c0-6389-424f-aa50-e09544619f77 / b7ad3784-2959-4771-94d5-88ea2706b3fa [0, 662). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: 0a6ab01d-c050-5f04-87c0-33a11b68f704
+
+# Metatype classification is distinct but its governance is deferred
+
+## Local interpretation and scope
+
+Relates to #84 and #100: type-definition classification and conceptual subsumption are distinct, but no new metatype machinery absent a demonstrated workload.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Metatype classification is distinct but its governance is deferred
+
+The owner distinguishes conceptual subsumption (upward-closed membership) from classification of type definitions as objects; the latter is relevant to generic ontological purposes but awaits demonstrated need. Disposable PR 168 confirms existing define_type classification can enforce required definition metadata and predicate endpoint type contracts without changing subsumption; an ordinary entity can also satisfy that metaclass classification, so kind exclusivity is not enforced. The initial relational-alternative check failed due to reversed incoming lookup arguments; corrected experiment passes and confirms an independent role relation can identify the intended definitions. No new kernel kind, metatype governance obligation or live reclassification adopted. Reconsider when a concrete definition-level query or validation need cannot be adequately met by existing relations and contracts.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-074@1, permanent source UUID 2867e2f0-d253-4d36-b987-378134f22c60, last revision transaction 125, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-2867e2f0-d253-4d36-b987-378134f22c60.html.
+
+Source fragments and occurrence identifiers: 7c809f48-43a2-4b35-b503-2bbe0f28bdf5 / 92cabc77-723b-4311-8b8c-75b907edbc18 [0, 975). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+Reference: e161eb20-0737-5986-9bb7-13e5f598d70e
+
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
 
@@ -314,6 +489,100 @@ Local standing is Proposed until a configured, explicitly authorized adoption tr
 
 Reference: 295afc76-ff01-558a-8398-f95fd2f02e8a
 
+# Treat ontology pressure as evidence about the model
+
+## Local interpretation and scope
+
+For #84, #94 and #100: investigate representational friction rather than forcing a nearest label; preserve classification changes, pinned participants and reasons. A revised taxonomy does not prove old memberships correct. Reuse DP-004 (local culture/friction principle), without treating every awkward case as need for machinery.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Treat ontology pressure as evidence about the model
+
+If useful content does not fit a vocabulary, first reconsider the organizing axis rather than forcing a nearest wrong label or dropping the content. Represent partitions, specializations, fusions and recompositions with pinned participants and rationale. A new taxonomy does not establish the right classification of its old instances.
+
+
+## Provenance and limits
+
+Luria Substrate DP-008@1, permanent source UUID dca5e000-0000-4000-8000-000000000068, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000068.html.
+
+Source fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000066 / dca5e000-0000-4000-8000-000000000067 [0, 393). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+
+Local standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.
+Reference: 46e67175-b230-5d2d-b8cb-4ca57d50021c
+
+# Keep distinctions that can disagree
+
+## Local interpretation and scope
+
+For reclassification (#91), portfolio/assessments (#94), and the owner’s approval-vs-physical-batching correction (#101), preserve distinct meanings and lifetimes when foreseeable corrections could separate them. Avoid treating equal current outputs as equivalence of the underlying meanings. Reuse DP-003's practical addressability and DP-001's demonstrated need to bound proliferation.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Keep distinctions that can disagree
+
+Separate assertions when their standing, identity, rationale, or lifetime can diverge. A paragraph can carry several claims; a text span is not automatically the claim it expresses. A field that needs two meanings or an edge whose explanation must identify which half of its target matters signals a missing distinction. Model that distinction before hiding it in prose.
+
+A further test is correction safety: preserve independently distinguishable premises or assertions when a foreseeable correction could separate them, even if their current query consequences agree. Nucleation CLAIM-1427@3 establishes the precise criterion for declared deterministic correction and query families; it does not require retaining every conceivable distinction. DP-014 supplies addressability at the granularity of such distinctions.
+
+
+## Provenance and limits
+
+Luria Substrate DP-005@2, permanent source UUID dca5e000-0000-4000-8000-000000000057, last revision transaction 57, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis), ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000057.html.
+
+Source fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000055 / dca5e000-0000-4000-8000-000000000056 [0, 412); 2691a3e3-388e-4687-a922-c18a1f204886 / 1d37fcd0-9b6c-4b82-b81a-617bd4dbd86f [0, 448). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+
+Local standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.
+Reference: d5086c42-61c8-5898-8070-4f855a274321
+
+# Origin, evidence, and implementation are different
+
+## Local interpretation and scope
+
+For #80, #94 and #97: distinguish author/origin, motivating evidence, adopted authority, implementation attribution and assessment of fulfillment. A Git merge can publish a Proposed entry without adopting it; distinguish publication from adoption rather than importing the predecessor's merged-PR wording as a universal rule. Preserve exact citations and scoped results.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Origin, evidence, and implementation are different
+
+Distinguish where an idea came from, what tests or observations support it, and which code currently manifests it. A merged PR demonstrates adoption; an independent parity test establishes only its tested equivalence; a scoped benchmark establishes only its measured workload. Neither implementation nor repetition is evidence of general correctness.
+
+
+## Provenance and limits
+
+Luria Substrate DP-007@1, permanent source UUID dca5e000-0000-4000-8000-000000000062, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000062.html.
+
+Source fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000060 / dca5e000-0000-4000-8000-000000000061 [0, 407). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+
+Local standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.
+Reference: 8eaa3b08-8745-5cfe-9c06-c5f4b7192901
+
+# Accept only checks that reject the counterfeit
+
+## Local interpretation and scope
+
+For #73 and #97: test expected refusal and deliberately counterfeit behavior; independent answer/witness sets where shared evaluator defects matter. Full-evaluation parity does not alone prove query correctness. Apply with proportionality and retain limits. POL-002 and GL-002 complement this principle rather than replace it.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Accept only checks that reject the counterfeit
+
+A green test is evidence about a specific exercised behavior, not proof of the project. Deliberately break a new guard and verify that it catches. For incremental maintenance, compare complete outputs after additions, retractions, empty-result changes and reopen against an independent evaluator or full rebuild. A matching count alone cannot establish equality. Record the falsifying case and the scope of the test.
+
+
+## Provenance and limits
+
+Luria Substrate DP-004@1, permanent source UUID dca5e000-0000-4000-8000-000000000051, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000051.html.
+
+Source fragments and occurrence identifiers: dca5e000-0000-4000-8000-00000000004f / dca5e000-0000-4000-8000-000000000050 [0, 469). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+
+Local standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.
+Reference: dee98e5f-4116-5474-b732-3a8617b71d9d
+
 # Make verification intelligible and comparative evidence discriminating
 
 Explain important tests as executable accounts of the intended contract: fixture purpose, expected behavior, plausible counterfeit or regression rejected, and limitations. Link non-obvious expectations to relevant requirements or motivating defects where helpful. Characterize a reproducible discrepancy before claiming repair; use independent oracles and negative controls appropriate to the claim. For comparisons affected by environmental variance, prefer replicated paired measurements on the same worker, counterbalance/interleave where practical, retain raw observations and provenance, and report variability and scoped effects. Do not require a universal replication count. Distinguish modeled improvement from measured improvement, and a green check from the broader correctness or acceptance claim.
@@ -361,6 +630,31 @@ OBS-004 is prior workflow evidence and OBS-006 illustrates the cost of fixtures 
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 7ebb19ff-c49f-5c3e-b1a5-00a9c7ddec35
+
+# Avoid magic numbers and arbitrary limits
+
+## Local interpretation and scope
+
+For #101: distinguish staging/approval scope from physical transaction cost. The owner clarified that batching was intended to limit physical writes/WAL, not how many prospective changes can be staged or approved. MAX_BATCH=8 was documented but no numerical rationale located; #102 removes the misplaced ceiling pending verification. No universal numerical lint or new fixed bound. Measure actual transaction cost and justify any later resource limit.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Avoid magic numbers and arbitrary limits
+
+A number that encodes policy, a resource bound, a threshold or a non-obvious invariant needs an explanation of what it means, where it comes from and why that value is appropriate. Prefer deriving it from the relevant constraint, standard, measurement or authored configuration. Do not replace an unjustified literal with a named constant and call the problem solved: if the bound has no real requirement, remove it. Use a named constant when a justified value needs shared meaning, not merely because it is numeric.
+
+Ordinary arithmetic identities, obvious indices and protocol/schema literals whose meaning is clear do not need gratuitous names. Keep units explicit for meaningful limits; distinguish author-chosen semantic budgets, measured resource limits and model-specific constraints. Test the behavior at the real boundary and invalid values. Review context and purpose rather than enforcing a blanket numeric-literal lint. The PR #50 byte-budget ceiling was removed because it had no supporting requirement; max_bytes remains a positive integer chosen by the publication author.
+
+
+## Provenance and limits
+
+Luria Substrate GL-006@2, permanent source UUID 48e7cdff-c723-4860-ba15-6b1ccd78f107, last revision transaction 54, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-48e7cdff-c723-4860-ba15-6b1ccd78f107.html.
+
+Source fragments and occurrence identifiers: aa7bdb73-a739-4a8d-9d66-faefdb69bf5d / 4871651a-a48f-425a-bdf9-7840327dfab9 [0, 1134). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
+
+Local standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.
+Reference: 62d995bd-b84b-59e7-ae01-3e7486b3b099
 
 # Make consequential knowledge progressively more justifiable
 

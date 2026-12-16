@@ -1,0 +1,285 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Independent oracle detects a counterfeit shared evaluator\n\n## Local interpretation and scope\n\nUse independent expected witness sets, deliberate counterfeit evaluators and negative controls in #73 and #97; fresh evaluation is a maintenance oracle but shared defects require independent tests. Historical evidence only, not Oxigraph certification.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Independent oracle detects a counterfeit shared evaluator\n\nPR #78, head 97e2101c056a9a0da2686ec8c39b295c97dc1d90. Python matrix, Luria parity and publication passed; graph, native delta and deliberate counterfeit tests passed in https://github.com/dmarx/luria-substrate/actions/runs/48772243968/job/149939072428 (151 tests total). The independent oracle rejects a wrong argued_from evaluator even when incremental and fresh evaluation share it. This is scoped evidence, not universal certification; native authoring generated valid deltas, not a comprehensive test of authoring.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-033@1, permanent source UUID f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f, last revision transaction 56, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f.html.\n\nSource fragments and occurrence identifiers: c4bb128d-e5be-4484-b28b-4ed920b952a1 / 0c52bd24-20c4-4adc-86cd-bdefcced39c8 [0, 583). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.",
+      "code": "OBS-LURIA-033",
+      "source": "Luria Substrate OBS-033@1, permanent source UUID f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f, last revision transaction 56, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f1a05d24-46e6-4f8f-bc06-cc19a76dbb3f.html.",
+      "title": "Independent oracle detects a counterfeit shared evaluator"
+    },
+    "name": "observe"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "base": {
+    "format": 1,
+    "generation": 57,
+    "head": "44b652e1-7862-5953-b12c-fed25e806394",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b1e5e9882ec631b9aa90e0c257bdd6c41d4401b9cbbc6b566b9e55d9144ec149"
+  },
+  "candidate_generation": 58,
+  "candidate_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "d26f2b6c927fdba981cb3c8407958e6ca8e72b21a312e9166e32316dc36a1dc9",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "de22f26e92708115a063049cb1dade94cae7efffffac832f371c0bef16f79bce"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "0e485ce1-d756-5503-b225-59acfc3249e6",
+  "profile_reconciliation": {
+    "action": "observe",
+    "authored_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "format": 1,
+    "integration_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "intervening": [
+      [
+        "actions",
+        "adopt-goal"
+      ],
+      [
+        "actions",
+        "adopt-requirement"
+      ],
+      [
+        "actions",
+        "correct-goal"
+      ],
+      [
+        "actions",
+        "correct-requirement"
+      ],
+      [
+        "actions",
+        "link-requirement-goal"
+      ],
+      [
+        "actions",
+        "propose-goal"
+      ],
+      [
+        "actions",
+        "propose-requirement"
+      ],
+      [
+        "actions",
+        "record-goal-basis"
+      ],
+      [
+        "actions",
+        "record-requirement-basis"
+      ],
+      [
+        "actions",
+        "replace-requirement-goal"
+      ],
+      [
+        "actions",
+        "retire-requirement-goal"
+      ],
+      [
+        "actions",
+        "supersede-goal"
+      ],
+      [
+        "actions",
+        "supersede-requirement"
+      ],
+      [
+        "actions",
+        "withdraw-goal"
+      ],
+      [
+        "actions",
+        "withdraw-requirement"
+      ],
+      [
+        "catalog",
+        "schemes",
+        "GOAL"
+      ],
+      [
+        "catalog",
+        "schemes",
+        "REQUIREMENT"
+      ],
+      [
+        "templates",
+        "adopted-goals"
+      ],
+      [
+        "templates",
+        "adopted-requirements"
+      ],
+      [
+        "templates",
+        "goals"
+      ],
+      [
+        "templates",
+        "governing-with-commitments"
+      ],
+      [
+        "templates",
+        "requirements"
+      ],
+      [
+        "views",
+        "adopted-goals"
+      ],
+      [
+        "views",
+        "adopted-requirements"
+      ],
+      [
+        "views",
+        "goals"
+      ],
+      [
+        "views",
+        "governing-with-commitments"
+      ],
+      [
+        "views",
+        "requirements"
+      ]
+    ],
+    "unchanged_schemes": [
+      "OBSERVATION"
+    ]
+  },
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve OBS-033 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "rebased": true,
+  "requires": []
+}
