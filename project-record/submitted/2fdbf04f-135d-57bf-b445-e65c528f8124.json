@@ -1,0 +1,32 @@
+{
+  "format": 3,
+  "id": "2fdbf04f-135d-57bf-b445-e65c528f8124",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve DP-002@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Derive projections; serialize publication",
+      "condition": "Publication, authoritative mutation and derived views.",
+      "evidence": [
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "2ccd53c7-c647-5640-b728-70e7b56954ce",
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1"
+      ],
+      "body": "# Derive projections; serialize publication\n\n## Local interpretation and scope\n\nOne semantic authority per independently governed record; indexes and contexts are derived. Multiple distinct physical commits may form one exact authorized publication (OBS-012). No global centralization or single required transport. Complements POL-001; #75/#81/#83.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Derive projections; serialize publication\n\nMaintain one authoritative semantic record. Indexes, context packets, generated documentation and search results are realizations, not independent sources. A writer publishes through a single explicit transaction boundary. Where independent Git contributions contend, detect the conflict and review/rebase semantic changes rather than letting a generated artifact or last writer erase one.\n\n\n## Provenance and limits\n\nLuria Substrate DP-002@1; UUID dca5e000-0000-4000-8000-000000000047; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000047.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000045 / dca5e000-0000-4000-8000-000000000046 [0, 437). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
