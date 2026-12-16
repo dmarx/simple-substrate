@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "111d4c47-9d36-5083-843d-af60a113fd96",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve OBS-072@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-072",
+      "title": "Consolidated CI preserves exercised correctness checks with reduced routine work",
+      "source": "Luria Substrate OBS-072@1; UUID d362cbef-e927-49ea-901e-b832cd7be931; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-d362cbef-e927-49ea-901e-b832cd7be931.html.",
+      "body": "# Consolidated CI preserves exercised correctness checks with reduced routine work\n\n## Local interpretation and scope\n\nPreserve scoped observed CI measures, coverage rationale and caveats. No inference of current performance or comprehensive verification. #87/#97.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Consolidated CI preserves exercised correctness checks with reduced routine work\n\nPR 165 head 45fea0f0dda117052ce0be93e8d6d231b8463e42 completed comprehensive regression in 295 seconds, human publication in 22, columnar in 119 and Luria parity in 32. Four standalone shards replace twelve, human delivery no longer duplicates standalone tests, columnar benchmarks move to explicit dispatch, optional dependency tests remain. This is one measured run, not a causal estimate or evidence all verification needs are satisfied. Required-check protection inspection denied by GitHub integration.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-072@1; UUID d362cbef-e927-49ea-901e-b832cd7be931; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-d362cbef-e927-49ea-901e-b832cd7be931.html.\n\nSource fragment / occurrence identifiers and bounds: fa2b9462-edbb-4cbb-9f87-102e8fc223bd / 23aad052-569e-49cf-84e4-93ab16d80d80 [0, 594). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

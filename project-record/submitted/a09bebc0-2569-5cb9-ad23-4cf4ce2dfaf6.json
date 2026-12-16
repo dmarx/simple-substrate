@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "a09bebc0-2569-5cb9-ad23-4cf4ce2dfaf6",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve OBS-057@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-057",
+      "title": "Equal grouped counts can hide incorrect derived field semantics",
+      "source": "Luria Substrate OBS-057@1; UUID 303839ea-e263-4bef-b5ca-0e847375f6fd; transaction 115; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-303839ea-e263-4bef-b5ca-0e847375f6fd.html.",
+      "body": "# Equal grouped counts can hide incorrect derived field semantics\n\n## Local interpretation and scope\n\nCompare ordered derived values and witnesses as well as counts; reordering can change answers without changing membership. Scoped published-row agreement is not import fidelity. #76/#84/#94/#99.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Equal grouped counts can hide incorrect derived field semantics\n\nThe #139 source oracle at the pinned Nucleation commit matched 1304 published line/reading/user-count tuples, 27 declared line counts and 33 work group tuples, but initially misassigned all 139 no-line readings to no primary topic despite matching their exact identities and headline count. The authored configuration defines primary_topic by tags[0]; THEORY-1005 and THEORY-636 have ordered tags but no authored primary_topic. The corrected run checks the pinned declaration and computes the first tag without changing authored frontmatter; all 139 topic tuples then match, as do the other grouped comparisons. A tag reorder counterexample changes the derived topic without changing membership. The artifact retains source-derived individual users, but the generated page does not expose their identities; this is scoped published-row agreement, not native import or full user-identity parity. NOTE also derives fields from a referenced paper. REQ-032 addresses ordered multivalues and REQ-021 addresses preservation of source mapping, but neither explicitly requires versioned derived-field definitions, dependencies and provenance for native consumers. #140 investigates that gap; no arbitrary template evaluation or legacy compatibility promise follows.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-057@1; UUID 303839ea-e263-4bef-b5ca-0e847375f6fd; transaction 115; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-303839ea-e263-4bef-b5ca-0e847375f6fd.html.\n\nSource fragment / occurrence identifiers and bounds: c82bbc1d-4a2d-4194-b8cc-53682ebb29bc / 4fe84af2-d5e7-4116-9a9d-187d77c25c6d [0, 1327). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

@@ -1,0 +1,34 @@
+{
+  "format": 3,
+  "id": "7b111615-1718-55ac-a314-86b64422067a",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve GL-004@2 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "propose-guideline",
+    "inputs": {
+      "title": "Proposals state their promotion condition",
+      "condition": "Proposing, deferring, adopting or reconsidering commitments.",
+      "evidence": [
+        "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
+        "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+        "1807606f-b5db-52a8-ba5a-0048fef23186"
+      ],
+      "body": "# Proposals state their promotion condition\n\n## Local interpretation and scope\n\nExpose substantive promotion conditions and actual reliance, distinct from attribution. Existing condition and basis fields are affordances, not proof of automatic premise invalidation. #88/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Proposals state their promotion condition\n\nA Proposed or Deferred entry identifies the evidence or review that could change its standing. Do not present it as governing instruction. Keep explicit reliance edges for premises that would invalidate a decision if changed; attribution links alone do not assert reliance.\n\n\n## Provenance and limits\n\nLuria Substrate GL-004@2; UUID dca5e000-0000-4000-8000-000000000098; transaction 41; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000098.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000096 / dca5e000-0000-4000-8000-000000000097 [0, 321). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "010bc41d-e760-505c-977f-c69db259725d"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

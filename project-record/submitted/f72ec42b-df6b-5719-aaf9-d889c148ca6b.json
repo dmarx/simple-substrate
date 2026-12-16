@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "f72ec42b-df6b-5719-aaf9-d889c148ca6b",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve OBS-051@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-051",
+      "title": "Recursive evaluation can delegate traversal while retaining tracked reads",
+      "source": "Luria Substrate OBS-051@1; UUID bd20c25d-8778-4c14-8caa-499611fbbd5e; transaction 108; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): Codex; revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-bd20c25d-8778-4c14-8caa-499611fbbd5e.html.",
+      "body": "# Recursive evaluation can delegate traversal while retaining tracked reads\n\n## Local interpretation and scope\n\nDelegated traversal can retain dependencies through tracked adjacency and empty reads. Measurements apply to the old synthetic workload only; no requirement to adopt SQLite or Clingo. #73/#84.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Recursive evaluation can delegate traversal while retaining tracked reads\n\nFor #119, a Python worklist, SQLite recursive UNION and Clingo positive grounding used the same Reader-backed adjacency callback. All matched a current-payload scan across 20 committed steps per storage format (JSON, compact, interned), a veto and reopen. Empty membership reads caught the first member and disconnected edits evaluated no selectors. The incoming strict closure from COMMITMENT at head 107 recovered GOAL and REQUIREMENT and the 32 member identities of QUERY-COMMITMENTS.\n\nThe worklist had the lowest median latency in six synthetic cases with fresh engine setup. For the two-type star the medians were 82, 210 and 453 microseconds respectively. Measurements cover warm in-memory JSON selection on one worker, excluding commit. This supports considering reuse of the variable-hop traversal in luria_adapter.hop_targets before taking on an engine dependency. It establishes no result for arbitrary joins, persistent solver state, inherited contracts or justification paths. Versioned integration, restricted scope checks and changing the saved query remain open.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-051@1; UUID bd20c25d-8778-4c14-8caa-499611fbbd5e; transaction 108; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): Codex; revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-bd20c25d-8778-4c14-8caa-499611fbbd5e.html.\n\nSource fragment / occurrence identifiers and bounds: 6345dae9-5e74-4095-a5f7-eec8a9bb3f43 / 534a9508-7567-4804-903c-221dce6ff6db [0, 1157). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

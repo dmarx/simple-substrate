@@ -1,0 +1,35 @@
+{
+  "format": 3,
+  "id": "5db5f875-554a-5dc3-9f92-73e65dce9c23",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve DP-010@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Locality is a correctness property before it is a speed claim",
+      "condition": "Incremental maintenance and computational locality.",
+      "evidence": [
+        "eca9c58a-8d65-5920-9b09-5bd3300f280f",
+        "c09f174b-8003-5795-9b47-c1fca9f8fb2d",
+        "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2"
+      ],
+      "body": "# Locality is a correctness property before it is a speed claim\n\n## Local interpretation and scope\n\nRequire maintained=fresh under same facts and versioned semantics; distinguish computational reads from evidence. REQ-003 supplies existing I2 acceptance criteria; this does not replace them. #73/#87/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Locality is a correctness property before it is a speed claim\n\nA maintained result must equal full evaluation of the same committed state under the same versioned definitions. Over-invalidation is safe but costly; under-invalidation is incorrect. Separate semantic dependencies, computational reads and source attribution. Measure actual affected work and wall time before optimizing representation.\n\n\n## Provenance and limits\n\nLuria Substrate DP-010@1; UUID dca5e000-0000-4000-8000-000000000075; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000075.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000073 / dca5e000-0000-4000-8000-000000000074 [0, 404). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "f72ec42b-df6b-5719-aaf9-d889c148ca6b",
+    "e3eece7c-5f2e-5a1d-bad7-2dd1e81377cf"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
