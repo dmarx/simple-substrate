@@ -1,0 +1,168 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Readiness convention\n\nOpen a draft PR when the author wants a navigable work surface but does not personally endorse the intended substantive content for merging without further changes. Draft is a statement about the author's assessment of content, not the epistemic or normative standing of any native entry, nor the technical mergeability of the PR. Mark ready for review when the author endorses the intended content for merging, even if CI is pending or failing, the branch has conflicts, or mechanical packaging and integration work remains. Readiness is not a certificate that the current tree is safe to merge, a waiver of required checks, or permission to publish a preparation-only change. Identify outstanding technical blockers separately. A reviewer may disagree, request changes or decline to merge. Return to draft if the author no longer endorses the content, not automatically because a check fails. If a technical failure exposes a substantive problem, reassess endorsement.\n\nA Proposed hypothesis, decision or policy may be filed in a merge-ready PR: filing is not adoption, and PR readiness is not certification of truth, fulfillment or governing standing. Native standing changes continue to be explicit configured actions with their own grounds. Conversely, a draft PR can contain work on an Active entry.\n\nThis preference reflects the owner's explicit clarification after the #122/#124 handoff incidents and rejection of branch-only preparation (#126). It does not require an additional authorization artifact, a separate admission PR, a particular review UI, a reviewer signature or a prescribed number of approvals. It is not a machine-enforced check or replacement for repository merge controls. This entry is Proposed; the descriptive protocol records the working preference, not adoption of a new binding policy. Revise or withdraw the convention if experience reveals a better one.",
+      "condition": "For ordinary GitHub-mediated collaboration on this project, especially direct filing of native knowledge; a preferred collaboration convention, revisable in light of observed friction. Not a new gate on native publication.",
+      "evidence": [
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e"
+      ],
+      "title": "Distinguish author merge readiness from native knowledge standing"
+    },
+    "name": "propose-policy"
+  },
+  "actor": "ChatGPT (documenting owner-described collaboration preference)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
+  },
+  "base": {
+    "format": 1,
+    "generation": 72,
+    "head": "a18dcb60-3d65-4e55-9b28-e0e65b831c2c",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "950e9ae7e64733e4561b224b06e8b619456215b7f41bdc75e780e6e4f9d667ae"
+  },
+  "candidate_generation": 73,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "a9a7092c5a8880d52f417cf072ca7d588d66462e38b3637a1416cbcce7190f80",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "30295112cf4c7fc3c3016308dda027fadd3d27925de417e1249e75d117742935"
+  },
+  "depends_on": [
+    "a18dcb60-3d65-4e55-9b28-e0e65b831c2c"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "228aeb17-2ad3-5159-a5aa-caef84bd0616",
+  "reason": "Capture the author's readiness convention as a proposed, independently revisable constituent; preserve separation from native standing.",
+  "rebased": true,
+  "requires": []
+}

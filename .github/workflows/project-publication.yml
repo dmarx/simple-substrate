@@ -87,17 +87,12 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
         run: python -I scripts/ci_regression_scope.py --base-dir review-base --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --output "$GITHUB_OUTPUT"
       - name: Verify publication or generate candidate
-        if: (github.event_name == 'pull_request' || github.event_name == 'merge_group') && !(github.event_name == 'pull_request' && github.head_ref == 'record/direct-publication-cost-observation')
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           TARGET_BRANCH: ${{ github.base_ref || github.event.merge_group.base_ref }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}" --base-sha "$BASE_SHA"
-      - name: Generate explicitly ordered protocol candidate (temporary preparation step)
-        if: github.event_name == 'pull_request' && github.head_ref == 'record/direct-publication-cost-observation'
-        run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/direct_publication.py --record review-base/project-record --output "${{ runner.temp }}/protocol-candidate" --contribution project-record/submitted/a18dcb60-3d65-4e55-9b28-e0e65b831c2c.json --contribution project-record/submitted/a774f1dd-cc11-47d4-b884-6d8b73e5c711.json --contribution project-record/submitted/bd6407a1-833c-47f1-b090-60d117fb8567.json --contribution project-record/submitted/ee4c3647-315b-4bdc-922c-a0441f62e491.json
-          "${{ runner.temp }}/record-env/bin/python" -I -c 'import sys; from pathlib import Path; sys.path.insert(0,"scripts"); from publish_record import files,print_chunks; base=Path(sys.argv[1]); candidate=Path(sys.argv[2]); out=Path(sys.argv[3]); before=files(base); after=files(candidate); assert not set(before)-set(after); paths={p:v for p,v in after.items() if before.get(p)!=v}; assert all(p.startswith(("baseline/","contributions/")) for p in paths); out.mkdir(); [( (out/p).parent.mkdir(parents=True,exist_ok=True), (out/p).write_bytes(v)) for p,v in paths.items()]; print_chunks(out)' review-base/project-record "${{ runner.temp }}/protocol-candidate" "${{ runner.temp }}/integration"
       - name: Verify regression selection
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: python -I scripts/test_ci_regression_scope.py
