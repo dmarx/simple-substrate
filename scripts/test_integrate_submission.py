@@ -53,7 +53,9 @@ def main():
         assert (candidate/"submitted"/(b["id"]+".json")).is_file()
         rejected(lambda:validate_pr(record,candidate,root/"wrong-target",base_sha="0"*40),"authorization Git head differs")
         missing=root/"missing";shutil.copytree(candidate,missing)
-        (missing/"contributions"/a["id"]/"authorization.json").unlink()
+        # Authorization is now optional for new publications. A missing native
+        # receipt remains invalid; historical authorization archives are immutable.
+        (missing/"contributions"/a["id"]/"receipt.json").unlink()
         rejected(lambda:validate_pr(record,missing,root/"missing-out"),"archive")
         # Simulate owner accepting the integration and fetching main.
         git(repo,"update-ref",AUTHORITY,first["commit"],head)

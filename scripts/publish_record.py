@@ -3,8 +3,9 @@
 Project projection is configuration; all mutation uses the installed SDK.
 This wrapper does not authorize a merge, mutate a source checkout or sign
 a receipt. Any number of contributions may be submitted as
-submitted/<contribution id>.json; each publication integrates one contribution or one explicitly authorized
-ordered batch, against the exact current baseline.
+submitted/<contribution id>.json; each publication integrates one contribution or an ordered chain against
+the exact current baseline. Historical authorization-bearing publications
+retain their original verification path.
 """
 import argparse
 import json
@@ -275,6 +276,13 @@ def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
         return
     require((base/"publication.json").exists() and (base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"publication config changed with integration")
     ids={p.split("/")[0] for p in extra}
+    if extra and not any(p.endswith("/authorization.json") for p in extra):
+        from direct_publication import replay_direct
+        replay_direct(base,head,out,config=config,extra=extra,changes=changes,
+                      base_subs=base_subs,new_archive=new_archive)
+        if review_unchanged:
+            report(head/"baseline",config,head,changes.unchanged)
+        return
     if len(ids)>1:
         from batch_publication import replay_batch
         replay_batch(base,head,out,base_sha=base_sha,config=config,extra=extra,
