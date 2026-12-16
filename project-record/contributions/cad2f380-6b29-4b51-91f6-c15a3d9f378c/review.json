@@ -1,0 +1,549 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "On a reviewed representative sample of requirements, decisions and implementation clauses, a successor can locate exact motivating observations, alternatives, evidence and corrections, distinguish historical citations from current reliance, and identify missing, stale, contested or unavailable grounds. Exercise a changed or unavailable source; preserve the earlier pinned material and expose the relevant gap, without inventing justification or treating a sensor observation as a verdict. Report sample and unresolved coverage separately.",
+      "body": "# Expose consequential grounds and justification gaps\n\nMake consequential grounds, alternatives and gaps discoverable at meaningful granularity. Preserve the distinction between evidence, motivation, approval and implementation, and retain historical grounds when current knowledge changes. This is the assessable requirement serving the proposed justifiability goal; the first-slice stewardship principle gives the broader direction for judgment. #80 and U2 provide existing work and related requirements, not proof of this requirement's satisfaction.\n\nSource: https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; REQ-018@1, GOAL-005@1\n\nApplicability: Consequential requirements, decisions and implementation claims where later collaborators rely on the recorded knowledge; scope and granularity proportionate to reliance.\n\nAcceptance evidence (not verdict): On a reviewed representative sample of requirements, decisions and implementation clauses, a successor can locate exact motivating observations, alternatives, evidence and corrections, distinguish historical citations from current reliance, and identify missing, stale, contested or unavailable grounds. Exercise a changed or unavailable source; preserve the earlier pinned material and expose the relevant gap, without inventing justification or treating a sensor observation as a verdict. Report sample and unresolved coverage separately.\n\nStanding is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.\n",
+      "condition": "Consequential requirements, decisions and implementation claims where later collaborators rely on the recorded knowledge; scope and granularity proportionate to reliance.",
+      "evidence": [
+        "e79ee7aa-9245-405f-a060-08b616d08f70",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+      ],
+      "goals": [
+        "f795e183-69c2-5c8a-842d-921f72e14166"
+      ],
+      "source": "https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; REQ-018@1, GOAL-005@1",
+      "title": "Expose consequential grounds and justification gaps"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [],
+    "added_views": [],
+    "base_digest": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "base_generation": 52,
+    "candidate_digest": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "reconciliation": {
+      "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+      "candidate_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "adopt-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "adopt-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "correct-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "correct-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "link-requirement-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "propose-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "propose-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-goal-basis"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-requirement-basis"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "replace-requirement-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-requirement-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "supersede-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "supersede-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "GOAL"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "REQUIREMENT"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "adopted-goals"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "adopted-requirements"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "goals"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "governing-with-commitments"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "requirements"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "adopted-goals"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "adopted-requirements"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "goals"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "governing-with-commitments"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "requirements"
+          ]
+        }
+      ],
+      "incoming_profile": "b058db7a35e0a847aa2f0d559f9d12d54d25399481395cdd9d1449d3c908ab07",
+      "integration_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+      "intervening": [
+        [
+          "actions",
+          "adopt-goal"
+        ],
+        [
+          "actions",
+          "adopt-principle"
+        ],
+        [
+          "actions",
+          "adopt-requirement"
+        ],
+        [
+          "actions",
+          "correct-goal"
+        ],
+        [
+          "actions",
+          "correct-principle"
+        ],
+        [
+          "actions",
+          "correct-requirement"
+        ],
+        [
+          "actions",
+          "link-requirement-goal"
+        ],
+        [
+          "actions",
+          "propose-goal"
+        ],
+        [
+          "actions",
+          "propose-principle"
+        ],
+        [
+          "actions",
+          "propose-requirement"
+        ],
+        [
+          "actions",
+          "record-goal-basis"
+        ],
+        [
+          "actions",
+          "record-principle-basis"
+        ],
+        [
+          "actions",
+          "record-requirement-basis"
+        ],
+        [
+          "actions",
+          "replace-requirement-goal"
+        ],
+        [
+          "actions",
+          "retire-requirement-goal"
+        ],
+        [
+          "actions",
+          "supersede-goal"
+        ],
+        [
+          "actions",
+          "supersede-principle"
+        ],
+        [
+          "actions",
+          "supersede-requirement"
+        ],
+        [
+          "actions",
+          "withdraw-goal"
+        ],
+        [
+          "actions",
+          "withdraw-principle"
+        ],
+        [
+          "actions",
+          "withdraw-requirement"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "GOAL"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "PRINCIPLE"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "REQUIREMENT"
+        ],
+        [
+          "templates",
+          "adopted-goals"
+        ],
+        [
+          "templates",
+          "adopted-principles"
+        ],
+        [
+          "templates",
+          "adopted-requirements"
+        ],
+        [
+          "templates",
+          "goals"
+        ],
+        [
+          "templates",
+          "governing-with-commitments"
+        ],
+        [
+          "templates",
+          "governing-with-principles"
+        ],
+        [
+          "templates",
+          "principles"
+        ],
+        [
+          "templates",
+          "requirements"
+        ],
+        [
+          "views",
+          "adopted-goals"
+        ],
+        [
+          "views",
+          "adopted-principles"
+        ],
+        [
+          "views",
+          "adopted-requirements"
+        ],
+        [
+          "views",
+          "goals"
+        ],
+        [
+          "views",
+          "governing-with-commitments"
+        ],
+        [
+          "views",
+          "governing-with-principles"
+        ],
+        [
+          "views",
+          "principles"
+        ],
+        [
+          "views",
+          "requirements"
+        ]
+      ]
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 52,
+    "head": "7adab321-d8ac-4707-9823-1978ba9abf21",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "25328642fbf363328f7e2288c82b29ed33be086b33c12edcdcae2104bdfeba24"
+  },
+  "candidate_generation": 53,
+  "candidate_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "da6143ddf0477d7d428fb48e5ad2fa8181e87663ff4a3a24873fc1cd0b991cc8",
+  "delta": {
+    "added": 40,
+    "removed": 0,
+    "sha256": "c0655e4903b6432720e68105f6a6157fdf6f6064757d3dc9a0bb22c412025e05"
+  },
+  "depends_on": [
+    "72fa2c93-9314-4ae4-a8cc-0bb7e3f4eb1a"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
+  "reason": "Owner requested continuing the ontology/commitment investigation. Exercise distinct project-local goals and requirements using a bounded real portfolio slice; no automatic adoption or source migration.",
+  "rebased": true,
+  "reconciled": true
+}

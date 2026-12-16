@@ -1,9 +1,9 @@
 # Project context
 
-Generation 50. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 54. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
-## Governing decisions, policies and principles
+## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
 
 Use Oxigraph as the authoritative embedded graph store. The owner selected Oxigraph after the standalone comparison. This records the owner's direction, not a claim that all performance or concurrency requirements are already met.
 
@@ -362,6 +362,18 @@ Local standing is Proposed until a configured, explicitly authorized adoption tr
 
 Reference: 7ebb19ff-c49f-5c3e-b1a5-00a9c7ddec35
 
+# Make consequential knowledge progressively more justifiable
+
+Increase collaborators' ability to retrieve, inspect, challenge and revise the grounds of consequential knowledge. Preserve historical grounds, unresolved objections and gaps at proportionate cost. This desired direction does not promise monotonic numerical coverage, truth or achieved satisfaction. The previously submitted principle describes the corresponding norm of judgment; this goal states an independently assessable aim, not a second copy of the principle. OBS-004 and OBS-011 motivate the aim; #80 is a concrete consumer of it.
+
+Source: https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; GOAL-005@1, DP-013@4, DP-014@2
+
+Applicability: Overarching Simple Substrate project inquiry and stewardship; proportionate to consequences, foreseeable reliance and reconstruction cost.
+
+Standing is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.
+
+Reference: 4406cf93-2516-523c-887a-9541877d7d94
+
 # Perspectives coupled as an apparatus of inquiry
 
 ## Owner's formulation, preserved verbatim
@@ -430,3 +442,61 @@ Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
 Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
 
 Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
+
+# C3 — Reviewed grammar extension and historical interpretation
+
+## Existing product requirement C3
+
+Reviewed portable contributions can extend the grammar and use the distinction atomically; stale or invalid candidates cannot publish.
+
+## Existing acceptance evidence
+
+Real schema-extension/use exercise, candidate review/veto, exact apply on replicas and retained earlier profile/capture. For nonadditive changes, explicit affected population, migration and historical interpretation; no silent reinterpretation.
+
+This is a faithful proposed native representation of the existing working specification row, not an additional requirement, replacement of its stable source identifier, weakening of the acceptance gate, or judgment of fulfillment. Reconcile this representation with the source specification and PROP-003 before adoption. Preserve the existing acceptance ledger's scope and evidence; the local observation links are motivation or bounded evidence only. Issue #84 tracks broader schema lifecycle; #91 adds bounded compatible-entry reclassification, not general migration satisfaction.
+
+Source: https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row C3; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35.
+
+Applicability: Exactly the existing C3 requirement scope in the pinned product requirements; no new normative conditions or reduced gates.
+
+Acceptance evidence (not verdict): Real schema-extension/use exercise, candidate review/veto, exact apply on replicas and retained earlier profile/capture. For nonadditive changes, explicit affected population, migration and historical interpretation; no silent reinterpretation.
+
+Standing is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.
+
+Reference: 8a6c692d-16ab-57ff-bc74-4c127036627b
+
+# Expose consequential grounds and justification gaps
+
+Make consequential grounds, alternatives and gaps discoverable at meaningful granularity. Preserve the distinction between evidence, motivation, approval and implementation, and retain historical grounds when current knowledge changes. This is the assessable requirement serving the proposed justifiability goal; the first-slice stewardship principle gives the broader direction for judgment. #80 and U2 provide existing work and related requirements, not proof of this requirement's satisfaction.
+
+Source: https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; REQ-018@1, GOAL-005@1
+
+Applicability: Consequential requirements, decisions and implementation claims where later collaborators rely on the recorded knowledge; scope and granularity proportionate to reliance.
+
+Acceptance evidence (not verdict): On a reviewed representative sample of requirements, decisions and implementation clauses, a successor can locate exact motivating observations, alternatives, evidence and corrections, distinguish historical citations from current reliance, and identify missing, stale, contested or unavailable grounds. Exercise a changed or unavailable source; preserve the earlier pinned material and expose the relevant gap, without inventing justification or treating a sensor observation as a verdict. Report sample and unresolved coverage separately.
+
+Standing is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.
+
+Reference: 3d8a9d08-7b10-56b3-bac4-0f4d29cacde7
+
+# I2 — Equivalence of incremental and fresh evaluation
+
+## Existing product requirement I2
+
+Incremental results equal fresh results on the same graph/profile, including negative facts, deletions, changed reachability and changing domains.
+
+## Existing acceptance evidence
+
+Differential test each transaction sequence against full reference evaluation; compare entire witness/result sets, including absence, repeated witnesses, edge retirement, new entities, schema changes and randomized sequences. Zero unexplained mismatches.
+
+This is a faithful proposed native representation of the existing working specification row, not an additional requirement, replacement of its stable source identifier, weakening of the acceptance gate, or judgment of fulfillment. Reconcile this representation with the source specification and PROP-003 before adoption. Preserve the existing acceptance ledger's scope and evidence; the local observation links are motivation or bounded evidence only. Issue #73 tracks general incrementality; full-query correctness alone does not demonstrate maintained-result parity.
+
+Source: https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row I2; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35.
+
+Applicability: Exactly the existing I2 requirement scope in the pinned product requirements; no new normative conditions or reduced gates.
+
+Acceptance evidence (not verdict): Differential test each transaction sequence against full reference evaluation; compare entire witness/result sets, including absence, repeated witnesses, edge retirement, new entities, schema changes and randomized sequences. Zero unexplained mismatches.
+
+Standing is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.
+
+Reference: 4f6d79c4-fb94-577a-be09-2bd1af2f9910
