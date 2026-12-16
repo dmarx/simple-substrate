@@ -1,6 +1,6 @@
 # Project context
 
-Generation 71. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 75. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -229,6 +229,33 @@ The owner explained that the original batching suggestion was to limit the size 
 
 Inspection of scripts/authorization.py, scripts/batch_publication.py and scripts/publish_record.py at 98d5af6f3e239c1e9956562a62f8b6a8b06bb094 shows MAX_BATCH=8 restricts authorization, suggested/explicit review and dependent submission closure. Each generate/apply step is already a separate native generation/transaction on a disposable record. PR #70 introduced the number without a recorded measurement or correctness argument; no rationale found in the inspected PR, code or documentation. The two G35–G43 and G43–G50 batches show real extra coordination, not a measured WAL improvement. See https://github.com/dmarx/simple-substrate/issues/101 and https://github.com/dmarx/simple-substrate/pull/102. #102 is a candidate correction, not verified adoption or proof of unbounded execution capacity. Measure transaction resource costs independently, and keep exact authorization and replay.
 Reference: 910958d6-3153-5980-ade6-9bb839d7a939
+
+# Real workload: recover OBS-LURIA-072 without reauthoring
+
+On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
+
+Job 153860405821, run 49921305336, log timestamps (UTC): ordinary no-record-change verification started 22:30:26.922, BASELINE_UNCHANGED 22:30:27.912 (approximately 0.99 s); targeted direct command started 22:30:27.931, PUBLICATION_DIRECT_REPLAY_VERIFIED 22:30:36.013 (approximately 8.08 s, includes generation, staging and independent replay, not just native mutation). Artifact 17056466867 finished uploading 22:30:38.519 (10.59 s from targeted step start; compressed 181,140 bytes). These are wall-clock intervals between log markers, not instrumented kernel timings. The full job was cancelled during subsequent ordered-batch regression; the targeted generation and upload steps succeeded. The G69 snapshot was 1,427,897 bytes.
+
+# Coordination failure and recovery
+
+#122 was opened at 22:29:58 and merged at 22:36:53 (6 min 55 s), but the only merged change was the temporary candidate-generation workflow step. The native record remained G69, and the source observation remained submitted. This is not a completed one-PR filing or a publication latency measurement. The candidate was generated in seconds, but generation, human interpretation of merge readiness, and artifact-to-Git handoff were separate operations. The temporary implementation edit also selected full mechanism regression suites rather than a record-only review. #123 was opened at 22:38:57 to recover the exact emitted G70 candidate, restore the original workflow, remove only the integrated submission, and independently replay the actual transition. #123 then independently replayed the actual target in approximately 3.82 s (job 153866356334, 22:39:13.449–22:39:17.270 UTC), merged at 22:42:36, and published OBS-LURIA-072 at G70. End-to-end time from #122 opening to authoritative publication: 12m38s, including the premature preparation merge and corrective PR.
+
+# Second real workload: fresh Nucleation filing
+
+#124 prepared a new local hypothesis from Nucleation CLAIM-1670@2 against G70. Candidate generation and checks took approximately 3.96 s (job 153871124764, run 49924365899, 22:46:46.639–22:46:50.600 UTC); the PR opened 22:46:21 and merged the preparation-only intent at 22:47:18. #125 opened 22:48:01, independently replayed the exact transition in about 4.10 s (job 153872171465, run 49924663290, 22:48:29.726–22:48:33.823 UTC) and merged at 22:49:49, publishing HYP-002 at G71 with Proposed standing. All #125 workflows passed. Total first-PR-to-native-publication elapsed time 3m28s; corrective PR elapsed 1m48s. The candidate and native replay intervals are log-marker wall times, not instrumented kernel timings.
+
+# Collaboration convention
+
+The owner clarified that draft PRs are valuable for GitHub navigation and should remain the contribution workspace. Draft means the author does not yet endorse the intended content for merging; ready for review means the author endorses that content for merge consideration, not that the knowledge introduced is adopted or that the PR is technically mergeable. Native Proposed standing is independent. Accordingly, #126's branch-only experiment is not the desired UX; keep a single navigable PR through candidate preparation, stage the actual native artifacts on the same PR and independently verify replay. The owner further clarified that author readiness concerns content: CI need not pass before the PR leaves draft. Pending or failing technical checks, structural conflicts and packaging repairs can coexist with content readiness; readiness is not permission to bypass those checks. Avoid conflating an eligible candidate-generation check with completion of a publication transition. This is a collaboration convention, not a separate authorization artifact or native governing policy.
+
+# Comparison with controlled fixture
+
+The successful #118 publication job 153843017184 (run 49916361992) reported G69 direct_seconds 8.733 and legacy_seconds 9.394, with identical native baseline and contribution/review/receipt bytes excluding the legacy authorization artifact. In #122's later run the same comparison reported 6.147 and 6.951 seconds, respectively, also identical native results. Each comparison is one local run per path, legacy reuses submission candidate, excludes Git/CI queue/build and human waiting. Neither establishes a reliable causal speedup, general equivalence, or scale behavior.
+
+# Interpretation and implications
+
+The real workload establishes bounded feasibility of exact authored-intent reconciliation and replay without a separate authorization artifact; it also exposes an operational bottleneck in candidate transport and merge readiness, not evidence that the native kernel is slow. A single PR is not sufficient if the PR can be merged while it contains only preparation machinery. Use a targeted, non-speculative PR-local candidate-generation path, using draft status only while the author withholds endorsement of the intended content; track native artifact staging and independent replay separately. Test the workflow without adding another mandatory persistent queue. Measure actual publication latency and interaction counts only for completed native transitions; record generation, replay, upload, reconstruction and human waiting separately. Both mechanisms still perform full snapshot work; investigate #73/#74/#75 as independent problems. This observation establishes neither adoption nor requirement fulfillment.
+Reference: 98a26ec1-1c68-5ee9-a00d-82c88239d6f4
 
 # Independent oracle detects a counterfeit shared evaluator
 
@@ -869,6 +896,15 @@ OBS-003 is checked-update evidence, OBS-006 a real regression/correct refusal an
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 451e0b3d-eac7-500b-892d-ae56dde8a49a
+
+# Readiness convention
+
+Open a draft PR when the author wants a navigable work surface but does not personally endorse the intended substantive content for merging without further changes. Draft is a statement about the author's assessment of content, not the epistemic or normative standing of any native entry, nor the technical mergeability of the PR. Mark ready for review when the author endorses the intended content for merging, even if CI is pending or failing, the branch has conflicts, or mechanical packaging and integration work remains. Readiness is not a certificate that the current tree is safe to merge, a waiver of required checks, or permission to publish a preparation-only change. Identify outstanding technical blockers separately. A reviewer may disagree, request changes or decline to merge. Return to draft if the author no longer endorses the content, not automatically because a check fails. If a technical failure exposes a substantive problem, reassess endorsement.
+
+A Proposed hypothesis, decision or policy may be filed in a merge-ready PR: filing is not adoption, and PR readiness is not certification of truth, fulfillment or governing standing. Native standing changes continue to be explicit configured actions with their own grounds. Conversely, a draft PR can contain work on an Active entry.
+
+This preference reflects the owner's explicit clarification after the #122/#124 handoff incidents and rejection of branch-only preparation (#126). It does not require an additional authorization artifact, a separate admission PR, a particular review UI, a reviewer signature or a prescribed number of approvals. It is not a machine-enforced check or replacement for repository merge controls. This entry is Proposed; the descriptive protocol records the working preference, not adoption of a new binding policy. Revise or withdraw the convention if experience reveals a better one.
+Reference: 7e8e1a48-18d6-50b0-b7f4-0ac1210d1105
 
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 

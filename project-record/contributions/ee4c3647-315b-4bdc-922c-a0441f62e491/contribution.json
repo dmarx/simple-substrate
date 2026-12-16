@@ -1,0 +1,41 @@
+{
+  "format": 3,
+  "id": "ee4c3647-315b-4bdc-922c-a0441f62e491",
+  "base": {
+    "format": 1,
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
+  },
+  "actor": "ChatGPT (documenting owner-described collaboration preference)",
+  "reason": "Compose the readiness convention and operational procedure into a concrete independently addressable protocol with linked measured evidence.",
+  "action": {
+    "name": "describe-protocol",
+    "inputs": {
+      "title": "Navigable draft PRs and direct native knowledge filing",
+      "scope": "Working collaboration protocol for ordinary Git-mediated native filing after POL-001 retirement. The proposed readiness convention supplies the intended interpretation of PR status; the described filing procedure implements the current practical path. Neither constituent is a blanket authorization or a new adoption rule.",
+      "source": "Owner's clarification of preferred collaboration workflow, 2026-12-16 (recorded in #120); actual filing evidence #122–#125 and #87. https://github.com/dmarx/simple-substrate/issues/120 ; https://github.com/dmarx/simple-substrate/issues/87",
+      "policies": [
+        "228aeb17-2ad3-5159-a5aa-caef84bd0616"
+      ],
+      "procedures": [
+        "3e7f6905-65be-5c0a-aac1-d1f8088c5d8f"
+      ],
+      "observations": [
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e"
+      ],
+      "body": "# Preferred workflow\n\nUse GitHub pull requests as navigable human–agent workspaces. Keep content the author does not yet endorse in a draft PR; carry the same PR through candidate generation, exact artifact staging and independent replay. Author readiness is a separate signal and can precede completion of those technical steps. Merge the actual native transition, then confirm authoritative publication. Review the knowledge in the native record rather than a persistent admission queue.\n\n## Constituent roles\n\nThe readiness convention distinguishes whether the author personally endorses the intended substantive content for merging from both technical mergeability and what standing the native knowledge has or ought to have. It is recorded as Proposed, not imposed as a new mandatory authorization policy. The filing procedure describes the operational activities, inputs, outputs and failure handling. The two are related but independently revisable; description of the procedure is not an obligation to use it for every operation.\n\n## Boundaries\n\n- Draft versus ready is the author's content endorsement signal, not native standing or technical mergeability. Pending or failing CI and mechanical integration blockers may coexist with readiness. Ready versus merged is also distinct from actually published native state. Content readiness never waives validation or repository controls.\n- Filing a Proposed entry neither endorses nor adopts it. A separate native action is needed for any subsequent change of standing.\n- Retain native validation, immutable attributed intent/receipt history, actual-target replay, conflict refusal and ordinary repository permissions. POL-001 remains Withdrawn; the previous authorization-centric protocol and procedure remain historical descriptions, not prerequisites.\n- No separate authorization artifact, mandatory prepublication main inbox, branch-only authoring convention, or privileged automation is introduced.\n- Keep preparation and publication distinguishable to humans. Avoid requiring extra interaction solely to satisfy a redundant transport convention.\n\n## Iteration and evidence\n\nRecord actual observations, concerns and candidate revisions against this protocol or its individual constituents. The real #122/#123 and #124/#125 sequences showed that computation was brief compared with elapsed coordination and that a preparation-only merge is not native publication. They motivate this workflow but do not establish its optimality. Compare future genuine one-PR filings: authored draft to ready, ready to merge, native replay duration, artifact handoff cost, number of PRs and human interactions, recovery/refusal outcomes. Keep record-size effects separate from human waiting. Where friction remains, investigate the need before imposing new machinery. This Described entry is a concrete working protocol, not a declaration that its Proposed policy constituent is Active."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "a18dcb60-3d65-4e55-9b28-e0e65b831c2c",
+    "a774f1dd-cc11-47d4-b884-6d8b73e5c711",
+    "bd6407a1-833c-47f1-b090-60d117fb8567"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

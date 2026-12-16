@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "bd6407a1-833c-47f1-b090-60d117fb8567",
+  "base": {
+    "format": 1,
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
+  },
+  "actor": "ChatGPT (documenting owner-described collaboration preference)",
+  "reason": "Document concrete current filing steps, inputs, checks, outputs and failure recovery without introducing a new workflow gate.",
+  "action": {
+    "name": "describe-procedure",
+    "inputs": {
+      "title": "File native knowledge through one navigable draft pull request",
+      "scope": "Ordinary new native contributions, and explicitly selected recovery of legacy submissions, using the current Git publication adapter. Includes authors, reviewers, candidate generator and independent actual-target verifier; does not grant merge authority.",
+      "source": "Owner's clarification of preferred collaboration workflow, 2026-12-16 (recorded in #120); actual filing evidence #122–#125 and #87. https://github.com/dmarx/simple-substrate/issues/120 ; https://github.com/dmarx/simple-substrate/issues/87",
+      "observations": [
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e"
+      ],
+      "body": "# Inputs and roles\n\nThe author starts with a motivating inquiry, issue or substantive knowledge item, the inspected accepted native head and profile, and the attributable source material. The author constructs one or more portable intents with stable identities, explicit dependencies and suitable native standing. The reviewer uses the PR as a navigable workspace; the candidate generator and independent verifier are computation, not approvers.\n\n# Procedure\n\n1. Orient against accepted main: inspect the relevant material, index, profile and standing; check for duplicate native entries and outstanding intents. Preserve original sources and attribution, distinguish interpretation from evidence, and give the intended contribution a concrete motivation. Choose the configured action and standing appropriate to the knowledge rather than the desired PR state.\n2. Open a draft PR early if the author has not yet endorsed the intended content, with title, motivation, scope, source and current blocker. Author and revise the intent on that branch. The GitHub-only adapter currently uses temporary submitted/<UUID>.json files on the PR branch for candidate generation; they are not an authoritative inbox entry and should not be merged as preparation. A contributor who endorses the intended content may open a ready PR even when mechanical preparation or CI work remains; identify those blockers explicitly.\n3. Generate a candidate against the actual target baseline using native checked review and application. Use explicit dependency order for related chains; no speculative sweep of unrelated submissions. For a local SDK checkout use scripts/direct_publication.py with ordered --contribution arguments; GitHub-only single-intent generation uses the existing publication CI candidate-integration artifact. For a related chain not yet supported by the normal PR artifact, explicitly generate that chain on a disposable replica. Treat an eligible candidate as preparation, not publication.\n4. On the same PR, replace temporary intent files with the exact candidate baseline and archived contribution.json, review.json and receipt.json for each native transition. Preserve original authored bytes, existing archives and unrelated submissions; remove only the selected integrated old submissions. Check candidate base and result, review eligibility, complete file transfer and source identity. Restore any temporary preparation-only implementation changes. Do not create a separate authorization artifact for ordinary direct filing.\n5. Assess content readiness independently of technical validation, at any point in this procedure: when the author endorses the intended substantive content for merging, mark ready for review. Do not wait for CI solely to mark ready. A ready PR may still need structural or mechanical fixes, artifact staging, conflict resolution or replay. Run the normal independent publication check against the actual target. If main advances or a check fails, investigate and regenerate using permitted native reconciliation or explicitly revise the authored intent; never hand-merge competing successor snapshots. Inspect the staged Git diff, native standing and relevant review results. State technical blockers separately; remain or return to draft only when the author does not endorse the substantive content. If a technical failure reveals a content defect, reassess that endorsement.\n6. Review and merge the actual native transition using the ordinary GitHub collaboration path and applicable technical checks and repository controls. A ready PR is an invitation to review the intended content, not an adoption of its contents or a claim that the current tree can be merged safely. Readiness alone is not sufficient for publication; do not merge temporary preparation-only changes as if they were the intended filing. Do not infer publication from candidate eligibility, a green check, PR readiness or even a merge without verifying actual main.\n7. Confirm authoritative publication: read main's native descriptor, UUID-addressed entry, intended standing and receipt; check the human projection when relevant. Record failures, timings, additional coordination and lessons under the motivating issue. Use native review views to inquire into filed knowledge; adopt or change native standing through distinct configured actions only when motivated.\n\n# Outputs and failure handling\n\nOne accepted Git transition with reproducible native effects, attributed material, exact receipts and historical continuity. A blocked or withdrawn draft may remain navigable or be closed without native mutation. A stale candidate is not published. If a preparation-only change is merged, inspect actual main, preserve the authored bytes, recover the eligible candidate or regenerate, remove only the selected temporary submission, and record the coordination failure. Never report preparation as successful publication. The GitHub adapter and tooling may change without changing the collaboration distinction; revise this procedure as the actual workflow evolves."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "a18dcb60-3d65-4e55-9b28-e0e65b831c2c"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
