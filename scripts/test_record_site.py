@@ -27,6 +27,16 @@ class SiteTests(unittest.TestCase):
                     view=preview(r,selected_view(load(r),v),v["parameters"])
                     self.assertEqual(m["views"][f"view-{i}.html"]["name"],view["view"])
                     self.assertEqual(m["views"][f"view-{i}.html"]["references"],[x["reference"] for x in view["entries"]])
+                review=(a/"review.html").read_text()
+                self.assertIn("Review published knowledge",review)
+                self.assertIn("not an admission queue",review)
+                for name in ("proposed-knowledge","inquiries","hypotheses","requirements","evaluation-evidence"):
+                    if name not in load(r)["views"]:continue
+                    realized=preview(r,name,{"role":"contributor"})
+                    for item in realized["entries"]:
+                        ref=item["reference"]
+                        owner=m["references"][ref]["owner"]
+                        self.assertIn('href="'+filename(owner)+"#"+anchor(ref)+'"',review)
                 schema=(a/"schema.html").read_text()
                 browse=(a/"browse.html").read_text()
                 self.assertIn("Configured views (queries, not schemes)",schema)
