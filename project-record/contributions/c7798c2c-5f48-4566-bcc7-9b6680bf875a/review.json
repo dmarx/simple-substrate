@@ -1,0 +1,667 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Protocol: authorization and authoritative native publication\n\nThis protocol composes the independently addressable applicability and authority policy (e6413584-aee4-5ba0-a8f2-b032163f1c37) with the authorization and authoritative native publication procedure (4c6564e3-c582-5123-999b-3dc708e48d97). The owner requested this factorization and then clarified that the constituents and the composite must be creatable together rather than imposing one collaboration handoff per logical object. This description is assistant-authored in response.\n\n## Coordination\n\nThe constituent policy characterizes when the publication procedure is called for: advancement of the authoritative native project record, including reviewed single changes or ordered batches, rather than ordinary drafting, submission, read-only review, sensing or non-record Git work. It states the proposed conditions for authority and when renewed authorization should be sought.\n\nThe constituent procedure characterizes how review, explicit scoped authorization, checked replay, exact receipts and publication are presently performed, including its stricter current Git-target guard. When the policy applies and is adopted by the appropriate authority, the procedure is the described means of discharging its obligations. In particular, the proposed compatibility criterion is not yet implemented; do not bypass the current exact-head verifier. No policy is adopted merely by creating this protocol or linking its constituents.\n\n## Independent inquiry\n\nThe policy, procedure and protocol composition have separate identities, standing, material and revision history. A criticism of the trigger or authority rule belongs to the policy; a criticism of the implementation or its operational burden belongs to the procedure; a criticism of their coordination belongs to the protocol. Observations may bear on more than one object, with distinct attributed links. The protocol may be corrected or its constituent links changed without rewriting the historical policy or procedure. The relation between policy and procedure is explicit coordination, not a claim that every procedure automatically implements every policy.\n\nThis composition is itself a bounded test of dependent authoring. The two constituent contribution UUIDs are declared dependencies of this immutable submission. Their predicted entry UUIDs use the existing deterministic first-allocation rule; review must resolve the actual entries and correct target schemes after both dependencies have committed in the disposable candidate chain. All three native creations can then be independently reviewed, authorized as one ordered batch and published together through one Git integration. Neither the prediction nor a successful review is publication authority.",
+      "concerns": [
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "observations": [
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d",
+        "0e597808-3332-5fef-912b-1ee30dabf73b",
+        "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20"
+      ],
+      "policies": [
+        "e6413584-aee4-5ba0-a8f2-b032163f1c37"
+      ],
+      "procedures": [
+        "4c6564e3-c582-5123-999b-3dc708e48d97"
+      ],
+      "related_decisions": [
+        "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+        "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+      ],
+      "scope": "Coordination of the applicability/authority policy and the native publication procedure; descriptive composition, no adoption or execution authority.",
+      "source": "Owner collaboration 2026-12-15; constituent procedure and policy submissions dec28b91-f14c-4a67-8b80-7e9f212a2d05 and 6b21ce1b-0d92-49de-bb13-8638987925b7; assistant synthesis.",
+      "title": "Authorization and authoritative native publication protocol"
+    },
+    "name": "describe-protocol"
+  },
+  "actor": "Assistant (project-record contribution; owner formulation attributed in material)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [],
+    "added_views": [],
+    "base_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "base_generation": 34,
+    "candidate_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "reconciliation": {
+      "authored_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+      "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "add-protocol-policy"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "add-protocol-procedure"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "correct-procedure"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "correct-protocol"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "describe-procedure"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "describe-protocol"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-procedure-change"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-procedure-concern"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-procedure-decision"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-procedure-observation"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-protocol-change"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-protocol-concern"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-protocol-decision"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-protocol-observation"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "replace-protocol-policy"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "replace-protocol-procedure"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-procedure-change"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-procedure-concern"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-procedure-decision"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-procedure-observation"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-change"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-concern"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-decision"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-observation"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-policy"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-protocol-procedure"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "PROCEDURE"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "PROTOCOL"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "procedures"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "protocols"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "procedures"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "protocols"
+          ]
+        }
+      ],
+      "incoming_profile": "ef16f9cddb151f7bf7d24a1dc5a87057eb0a1638a7bd68f46f95f7c3681058ab",
+      "integration_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+      "intervening": [
+        [
+          "actions",
+          "add-protocol-policy"
+        ],
+        [
+          "actions",
+          "add-protocol-procedure"
+        ],
+        [
+          "actions",
+          "correct-hypothesis"
+        ],
+        [
+          "actions",
+          "correct-inquiry"
+        ],
+        [
+          "actions",
+          "correct-perspectival-coupling"
+        ],
+        [
+          "actions",
+          "correct-perspective"
+        ],
+        [
+          "actions",
+          "correct-procedure"
+        ],
+        [
+          "actions",
+          "correct-protocol"
+        ],
+        [
+          "actions",
+          "describe-perspective"
+        ],
+        [
+          "actions",
+          "describe-procedure"
+        ],
+        [
+          "actions",
+          "describe-protocol"
+        ],
+        [
+          "actions",
+          "propose-hypothesis"
+        ],
+        [
+          "actions",
+          "propose-perspectival-coupling"
+        ],
+        [
+          "actions",
+          "record-coupling-evidence"
+        ],
+        [
+          "actions",
+          "record-hypothesis-concern"
+        ],
+        [
+          "actions",
+          "record-hypothesis-evidence"
+        ],
+        [
+          "actions",
+          "record-inquiry-evidence"
+        ],
+        [
+          "actions",
+          "record-perspective-evidence"
+        ],
+        [
+          "actions",
+          "record-procedure-change"
+        ],
+        [
+          "actions",
+          "record-procedure-concern"
+        ],
+        [
+          "actions",
+          "record-procedure-decision"
+        ],
+        [
+          "actions",
+          "record-procedure-observation"
+        ],
+        [
+          "actions",
+          "record-protocol-change"
+        ],
+        [
+          "actions",
+          "record-protocol-concern"
+        ],
+        [
+          "actions",
+          "record-protocol-decision"
+        ],
+        [
+          "actions",
+          "record-protocol-observation"
+        ],
+        [
+          "actions",
+          "replace-protocol-policy"
+        ],
+        [
+          "actions",
+          "replace-protocol-procedure"
+        ],
+        [
+          "actions",
+          "specify-inquiry"
+        ],
+        [
+          "actions",
+          "withdraw-procedure-change"
+        ],
+        [
+          "actions",
+          "withdraw-procedure-concern"
+        ],
+        [
+          "actions",
+          "withdraw-procedure-decision"
+        ],
+        [
+          "actions",
+          "withdraw-procedure-observation"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-change"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-concern"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-decision"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-observation"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-policy"
+        ],
+        [
+          "actions",
+          "withdraw-protocol-procedure"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "HYPOTHESIS"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "INQUIRY"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "PERSPECTIVAL_COUPLING"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "PERSPECTIVE"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "PROCEDURE"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "PROTOCOL"
+        ],
+        [
+          "templates",
+          "couplings"
+        ],
+        [
+          "templates",
+          "hypotheses"
+        ],
+        [
+          "templates",
+          "inquiries"
+        ],
+        [
+          "templates",
+          "perspectives"
+        ],
+        [
+          "templates",
+          "procedures"
+        ],
+        [
+          "templates",
+          "protocols"
+        ],
+        [
+          "views",
+          "couplings"
+        ],
+        [
+          "views",
+          "hypotheses"
+        ],
+        [
+          "views",
+          "inquiries"
+        ],
+        [
+          "views",
+          "perspectives"
+        ],
+        [
+          "views",
+          "procedures"
+        ],
+        [
+          "views",
+          "protocols"
+        ]
+      ]
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 30,
+    "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+  },
+  "base": {
+    "format": 1,
+    "generation": 34,
+    "head": "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aa4964b389e3b7508626ed5d10b1783860e36b044be924754c3750aa8a03d56d"
+  },
+  "candidate_generation": 35,
+  "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "f94e9eca323ce1f28948203eee37197e34b9e3a5f902fae4a0c861a51b8c40f7",
+  "delta": {
+    "added": 75,
+    "removed": 0,
+    "sha256": "8c0bc6e04f9a2ff06323557afee07458bcacba0be11def3e0913e28d21789826"
+  },
+  "depends_on": [
+    "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+    "6b21ce1b-0d92-49de-bb13-8638987925b7"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5",
+  "reason": "Create the composite authorization protocol in the same ordered publication as its policy and procedure, using explicit dependencies and deterministic native identities without intermediate human handoffs.",
+  "rebased": true,
+  "reconciled": true
+}

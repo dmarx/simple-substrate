@@ -1,0 +1,2094 @@
+{
+  "actor": "dmarx (repository owner; chat authorization attested by assistant)",
+  "decision": "authorize-batch",
+  "format": 2,
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 2,
+    "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+    "steps": [
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+          "id": "6b21ce1b-0d92-49de-bb13-8638987925b7",
+          "integration_base": {
+            "format": 1,
+            "generation": 30,
+            "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+            "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Policy: applicability and authority of native record publication\n\n## Proposed rule\n\nWhen an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.\n\nThe applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.\n\nFor an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.\n\n## Applicability boundaries\n\n- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.\n- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.\n- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.\n- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.\n\n## Rationale and limits\n\nOBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.\n\nThis is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.",
+                "condition": "Before an operation advances the authoritative native project record, including profile or standing changes or an ordered batch. Not triggered merely by drafting, submission, read-only review, observation or ordinary non-record Git changes. Prior authorization is reusable only within its verified scope and the currently implemented procedure's compatibility conditions.",
+                "evidence": [
+                  "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+                  "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+                  "7d057f6a-1b63-5065-91b1-48ec2066399d",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b"
+                ],
+                "title": "Applicability and authority of native record publication"
+              },
+              "name": "propose-policy"
+            },
+            "actor": "Assistant (project-record contribution; owner distinction attributed in material)",
+            "amendment": null,
+            "authored_base": {
+              "format": 1,
+              "generation": 30,
+              "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+            },
+            "base": {
+              "format": 1,
+              "generation": 30,
+              "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+            },
+            "candidate_generation": 31,
+            "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "b6002c99b804c2ec53c5014f2e9ef2bee048c79c99db181e0d4220a4dbb885e9",
+            "delta": {
+              "added": 38,
+              "removed": 0,
+              "sha256": "b2561d6fbe8b2465b0e8a1529838598adb5971597e1697f503af39ff9f6407ed"
+            },
+            "depends_on": [],
+            "eligible": true,
+            "format": 3,
+            "identity": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+            "reason": "Propose the applicability and authority policy separately from the described publication procedure, distinguishing native publication from drafting, review and ordinary Git work and material authorization changes from unrelated transport changes.",
+            "rebased": false,
+            "requires": []
+          },
+          "submission_sha256": "07e46200a7e049578381005acfe0033bef6248126b6f61f21c2023bd5a3390c1"
+        },
+        "result": {
+          "format": 1,
+          "generation": 31,
+          "head": "6b21ce1b-0d92-49de-bb13-8638987925b7",
+          "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "7a23ce8ef158922c95e8dc5bd3efa5b2c9b99afeea7cd8c9ef54947256ecaff2"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+          "id": "af51d223-bc87-4cd2-93f1-a06a5b3d2cc3",
+          "integration_base": {
+            "format": 1,
+            "generation": 31,
+            "head": "6b21ce1b-0d92-49de-bb13-8638987925b7",
+            "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "7a23ce8ef158922c95e8dc5bd3efa5b2c9b99afeea7cd8c9ef54947256ecaff2"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Git file sensor and externally retained material\n\nOwner's suggestion, verbatim:\n\n> let's also add a sensor that monitors git for file changes. we  could  then reference slices of external files without having to  ingest them, and let the sensor be responsible for  detecting changes that cause invalidations of upstream knowledge.\n\nThe owner proposes a second specialized sensor inquiry alongside CI telemetry. The observation is of the design request, not evidence that its new implementation has passed CI.\n\nAssistant synthesis: distinguish an immutable historical source selection from a current reliance on it. A Git source slice may be described by stable repository identity, exact commit and path, blob identity, ordered half-open Unicode codepoint intervals and selected-content digests. Resolve transiently from a trusted retained mirror instead of ingesting source bytes as native fragments. Keep source observation (which head/blob was observed and when), endorsement, and historical citation separate. The sensor is a source of findings about changed, missing, divergent or unobserved sources, not an authority that withdraws or revises the primary perspective's knowledge.\n\nDefault to file-context dependence; even unchanged selected bytes can be stale in changed context. Explicit slice-only reliance is narrower and verifies only equal content at the original offsets. Shifted or ambiguous correspondence needs reconciliation; never silently re-pin. Preserve exact old source and distinguish semantic reliance from a historical citation. Propagate advisory review requirements through explicit live dependence edges with witnesses and evaluated head/generation; uncertainty cannot establish freshness. The initial adapter does not infer arbitrary query dependencies, monitor every intermediate Git commit, or grant write authority to the sensor.\n\nThe experiment in experiments/git-file-sensor implements local, read-only Git resolution, a distinct native SOURCE_OBSERVATION sensor record, metadata-only source pins, and advisory reverse transitive reliance findings. It uses existing substrate and SDK operations. Acceptance includes context/slice changes, shifted selections, deletion, divergence, missing observations, cycles, retired edges and no persisted external source text. A runnable one-shot scanner is not yet an automatic collector; source admission, archival retention, reliable head coverage, general external material addresses, observation transport, notification and sound general incremental invalidation remain further work. No test pass asserted here; record actual verification evidence separately.\n\nThis is an application of the proposed perspective/sensor coupling hypothesis and of requirements I1–I5: external events may affect the knowledge whose interpretation depends on them without the sensor changing the authority, standing or identity of that knowledge.",
+                "source": "dmarx, collaboration 2026-12-15; owner request and assistant implementation proposal; Git sensor experiment",
+                "title": "Git file changes as sensory evidence for external material reliance"
+              },
+              "name": "observe-auto"
+            },
+            "actor": "Assistant (project-record contribution; owner idea attributed)",
+            "amendment": null,
+            "authored_base": {
+              "format": 1,
+              "generation": 26,
+              "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+            },
+            "base": {
+              "format": 1,
+              "generation": 31,
+              "head": "6b21ce1b-0d92-49de-bb13-8638987925b7",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "7a23ce8ef158922c95e8dc5bd3efa5b2c9b99afeea7cd8c9ef54947256ecaff2"
+            },
+            "candidate_generation": 32,
+            "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "f9387487fecc73c2a7796b78429405ec9be449446162af712ab3e8a439cf93d5",
+            "delta": {
+              "added": 14,
+              "removed": 0,
+              "sha256": "612f9ce79cd8106115c72a403bf39f11ad8c3e5b485c19daf12d9db318605a61"
+            },
+            "depends_on": [
+              "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17"
+            ],
+            "eligible": true,
+            "format": 3,
+            "identity": "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+            "reason": "Retain the owner-requested Git source sensor and proposed external material reliance contract separately from its future verification results.",
+            "rebased": true,
+            "requires": []
+          },
+          "submission_sha256": "e5c117f2d34e21c7dc9c81a78816c0af09e4a3a7a3f67c56d54a998f7cfbffd2"
+        },
+        "result": {
+          "format": 1,
+          "generation": 32,
+          "head": "af51d223-bc87-4cd2-93f1-a06a5b3d2cc3",
+          "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "148f2a978871e68f749a309d20d7c9d36c68b997495b2bf4ee5e001661d3f31f"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+          "id": "a03222e1-3ec8-472d-be40-d7c01f51e053",
+          "integration_base": {
+            "format": 1,
+            "generation": 32,
+            "head": "af51d223-bc87-4cd2-93f1-a06a5b3d2cc3",
+            "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "148f2a978871e68f749a309d20d7c9d36c68b997495b2bf4ee5e001661d3f31f"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Perspectives coupled as an apparatus of inquiry\n\n## Owner's formulation, preserved verbatim\n\nOn 2026-12-15, during collaboration on the separate telemetry record, dmarx wrote:\n\n> if we treat each substrate object as a \"perspective\" in the dmarx/nucleation sense, then from the frame of any particular perspective, its surrounding neighbor perspectives function as sensors. from the frame of our primary knowledge record, the telemetry record is a sensor that attends to attend measures the CI workflow, i.e. it literally comprises a CI-focused \"inquiry\" (agin in the formal sense provided by dmarx/nucleation). From the frame of that inquiry's perspective, the primary knowledge record is a source of meaning and salience. The primary perspective (the knowledge store) subjugates the sensor perspective (the CI measurements record).\n\nThe owner subsequently asked that the discussion be preserved on the knowledge substrate, inviting proposals for useful new schemes. No durable chat URL or precise original authorization timestamp is asserted. The wording above is the owner's hypothesis, not a verified finding; the following formalization, qualifications, candidate ontology and test plan are assistant synthesis.\n\n## Relation to the source research\n\n[Nucleation TERM-072, perspective](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/terms.d/TERM-072.md) distinguishes organizational, represented and phenomenal senses. The organizational sense concerns an enacted interpretive organization of availability, significance, efficacy, evaluation and revision; it is not synonymous with a single frame, self, will-organization or phenomenal subject. Nested and overlapping regimes are possible. [TERM-095, inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/terms.d/TERM-095.md) specifies a question-pursuing process as (Σ, A, I, O, K, B), not a standard universal definition. [CLAIM-470](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-470.md) argues that inquiry is specification and can revise the differences that count as an answer; keep that thesis distinct from the definition. [Organization of Perspective](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/works/organization-of-perspective.md), [Organization of Inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/works/organization-of-inquiry.md) and [Records of Inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/lines/records-of-inquiry.md) are related maps, not proof of the present application.\n\n## Proposed characterization\n\nFrom a focal perspective P, a neighboring perspective S can function as a sensor insofar as its operations make distinctions accessible and consequential within P's inquiry. P can supply questions, evaluation, significance, priorities and resource bounds to S. In the telemetry example S observes actual development/CI workflow and communicates evidence, findings and obstructions to P; P provides a context of meaning, salience and purpose. This is reciprocal but asymmetric coupling. The owner's word **subjugates** is retained: a functional subordination of a sensor inquiry by a primary perspective through the latter's specification of conditions under which the sensor's outputs matter. That is a candidate interpretation of subjugation here, not a newly adopted formal definition from Nucleation. It does not entail legal ownership, unilateral control of sensor evidence, or negation of the sensor's independent history and admission authority. Epistemic independence may strengthen correction even under functional subordination.\n\nSensorhood is a perspectival role, not a fixed substrate kind. The same record may serve as a sensor for project development, evidence for inquiry into human–AI collaboration, the object of investigation when measuring instrument reliability, or a primary perspective relative to subordinate collectors. Coupling can recurse or overlap. Graph adjacency affords coupling but is not sufficient evidence of actual information access, significance or efficacy. A bare addressable object may be the locus/carrier of a candidate perspective, not necessarily an independently realized organizational perspective. Storage, authority, perspective, inquiry and agency boundaries need not coincide. No claim of phenomenal perspective or independent agency is made.\n\n## The CI inquiry instantiated\n\nQuestion: where do development and integration bottlenecks occur, and which interventions reduce them without weakening correctness or increasing attention cost?\n- Σ language: event ontology, native and external identity, temporal distinctions, interval/duration and provenance vocabulary.\n- A answer space: latency distributions, bottleneck classes, comparisons of workflow designs, residual uncertainty and changed question spaces.\n- I interventions: CI fast paths, cached or parallel checks, notification and integration transport changes, new instrumentation and controlled admission.\n- O observations: provider PR/job/step events, future authorization/notification/observation events and exact review or replay findings.\n- K evaluation: reduced coordination latency and attention, retained exact authorization and native correctness, comparability and coverage of measurements.\n- B resources: compute, time, storage, tools and human attention.\n\nStrictly, persistent telemetry is a record of inquiry; its collector, configured questions, evaluation and revision processes together realize inquiry. The historical exercise made inquiry reflexive: measuring durations disclosed handoff gaps, making new distinctions (event versus observation time, queue/start/finish and authorization versus publication) necessary. Future measurements should make their own adequacy and cost objects of inquiry rather than optimize an inadequate fixed metric. The previously filed observation contributions 671f2e40-46e8-46c6-bbf5-bb362123ae74 and 0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3 contain the measured baseline and bounded federation evidence. Their predicted native entry identities, computed by UUIDv5, are 0e597808-3332-5fef-912b-1ee30dabf73b and c7404fbc-1ab3-55ef-8dd5-0c27fc513f20 respectively. These are material citations pending actual publication and subsequent typed evidence links, not claims of existing references or evidence of the theoretical generalization.\n\n## Proposed project-local ontology (this submission's candidate profile)\n\nPERSPECTIVE (PER-) describes a candidate sense, carrier, organization and source; descriptive standing does not certify actual realization. INQUIRY (INQ-) describes the six components plus question, optional focal perspective and evidence. PERSPECTIVAL_COUPLING (CPL-) describes a directed, scoped relationship between two perspective descriptions; proposed roles distinguish sensory access (sensor to focal perspective), salience specification and functional subjugation (focal perspective to sensor). These can coexist without a symmetric edge being presumed. A coupling has independently addressable material, conditions, optional inquiry and evidence references. The native occurrence-based assertion model remains underneath; the reified description is project-local because the SDK does not yet expose generic qualified cross-record relations. HYPOTHESIS (HYP-) distinguishes a conjecture from a DECISION (what to do), CONCEPT (vocabulary), OBSERVATION (finding or source report), POLICY and GUIDELINE. Its source, scope, defeater/test and optional evidence/concern links make warrant inspectable. First hypothesis has Proposed standing. The candidate adds create, material correction, and evidence-link actions and scheme-specific material views; no governing views, old declarations or existing checks change. No standing promotion action, no cross-record resolver, no generic perspective schema in the substrate, and no adopted epistemic authority are implied. Publishing the amendment would permit expressions in these schemes, not establish the hypothesis. Later create descriptions for the primary and telemetry perspectives, specify the CI inquiry, and file the directed couplings with typed links only after their targets exist. The proposed new vocabulary is subject to revision through inquiry, not a fixed taxonomy.\n\n## Tests and defeaters\n\nCompare a connected but inert neighbor with an actively integrated sensor under the same observations; establish whether availability, salience, evaluation and action actually differ. Hold raw telemetry fixed while changing the focal question/evaluation and test whether the sensor's selections, collection and reported distinctions change in observable ways. Hold the question fixed while perturbing the sensor's information or accessibility and measure whether the focal perspective loses relevant distinctions, detects stale evidence and revises decisions. Test whether preserving independent evidence admission protects correction against inconvenient findings rather than making the primary perspective merely insulated from them. Measure whether the resulting distinctions improve explanations, workflow design and evaluation beyond ordinary coordinated feedback. A mere static link, arbitrary carrier, label, or data-volume partition is not a demonstration of organizational perspective; lack of distinguishable consequences or explanatory advantage under the proposed interventions weakens the characterization. The verified 98-event experiment demonstrates bounded information portability and offline pin resolution, not these organizational claims. No inference from organizational to represented or phenomenal sense.\n\n## Broader hypothesis\n\nLuria may be studied as infrastructure for composing, coupling, individuating and reorganizing perspectives, not merely storing a graph. Partitioning can realize one kind of individuation without severing epistemic relations; remotes and migration can support reorganization without changing object identity. The project record and telemetry record are a small, measurable test bed for this claim. Preserve the owner's formulation, source research, observed workflow, proposed mechanisms, and defeaters separately so we can revise the hypothesis without rewriting the history of inquiry.",
+                "scope": "Organizational sense of perspective; relational sensorhood and functional subjugation in a configurable knowledge environment; initial case is project knowledge and CI telemetry. No claim about phenomenal subjectivity, agency or ownership.",
+                "source": "dmarx (owner), collaboration on 2026-12-15; Nucleation TERM-072, TERM-095 and CLAIM-470 at 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c; assistant synthesis explicitly distinguished",
+                "test": "Contrast inert graph adjacency with actual sensory access; vary the focal question/evaluation holding evidence fixed and vary access holding the question fixed; measure change in distinctions, action, correction and explanatory value beyond coordinated feedback. If these effects cannot be distinguished, the characterization is weakened.",
+                "title": "Neighbor perspectives can participate as sensors in a primary inquiry"
+              },
+              "name": "propose-hypothesis"
+            },
+            "actor": "Assistant (project-record contribution; owner insight attributed in material)",
+            "amendment": {
+              "added_actions": [
+                "correct-hypothesis",
+                "correct-inquiry",
+                "correct-perspectival-coupling",
+                "correct-perspective",
+                "describe-perspective",
+                "propose-hypothesis",
+                "propose-perspectival-coupling",
+                "record-coupling-evidence",
+                "record-hypothesis-concern",
+                "record-hypothesis-evidence",
+                "record-inquiry-evidence",
+                "record-perspective-evidence",
+                "specify-inquiry"
+              ],
+              "added_fields": {},
+              "added_schemes": [
+                "HYPOTHESIS",
+                "INQUIRY",
+                "PERSPECTIVAL_COUPLING",
+                "PERSPECTIVE"
+              ],
+              "added_templates": [
+                "couplings",
+                "hypotheses",
+                "inquiries",
+                "perspectives"
+              ],
+              "added_views": [
+                "couplings",
+                "hypotheses",
+                "inquiries",
+                "perspectives"
+              ],
+              "base_digest": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "base_generation": 32,
+              "candidate_digest": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+              "reconciliation": {
+                "authored_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+                "candidate_profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-hypothesis"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-inquiry"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-perspectival-coupling"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-perspective"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "describe-perspective"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "propose-hypothesis"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "propose-perspectival-coupling"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-coupling-evidence"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-hypothesis-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-hypothesis-evidence"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-inquiry-evidence"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-perspective-evidence"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "specify-inquiry"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "HYPOTHESIS"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "INQUIRY"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PERSPECTIVAL_COUPLING"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PERSPECTIVE"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "couplings"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "hypotheses"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "inquiries"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "perspectives"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "couplings"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "hypotheses"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "inquiries"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "perspectives"
+                    ]
+                  }
+                ],
+                "incoming_profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+                "integration_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+                "intervening": []
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 26,
+              "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+            },
+            "base": {
+              "format": 1,
+              "generation": 32,
+              "head": "af51d223-bc87-4cd2-93f1-a06a5b3d2cc3",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "148f2a978871e68f749a309d20d7c9d36c68b997495b2bf4ee5e001661d3f31f"
+            },
+            "candidate_generation": 33,
+            "candidate_profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "2ba2b77d74787dbcb75d52dba2a7c464a42f27bdcbe589a7582001a2ba5d7211",
+            "delta": {
+              "added": 18,
+              "removed": 2,
+              "sha256": "ae58c881f261ba7e2a48ce477cf5feeb73737aed35061075852f73e44d76e11c"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
+            "reason": "Propose project-local schemes for expressing inquiries and perspectival coupling; preserve the owner's conjecture as a first-class hypothesis with explicit scope, source and discriminating tests. No adoption or authority transfer.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "31a7ee5fa8cd3e92301ba2945153dc52665c8b1541e77f26725da771f262f273"
+        },
+        "result": {
+          "format": 1,
+          "generation": 33,
+          "head": "a03222e1-3ec8-472d-be40-d7c01f51e053",
+          "profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "8271b52b782f22a84cfe5fbcec0a05b0c6b12d3e0b847c520f76d7328cd2e78c"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+          "id": "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+          "integration_base": {
+            "format": 1,
+            "generation": 33,
+            "head": "a03222e1-3ec8-472d-be40-d7c01f51e053",
+            "profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "8271b52b782f22a84cfe5fbcec0a05b0c6b12d3e0b847c520f76d7328cd2e78c"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Procedure: authorization and authoritative native publication\n\n## Identity and scope\n\nThis is a description of how the implemented Git-mediated authorization and publication operation is performed for the Simple Substrate project record, observed at Git commit `6353e151bd55cadde73fde7aac7e6ba6f8b469a7`, native generation 30. It is an object of inquiry, not a governing decision, authenticated approval, or delegation of authority. The owner requested that the protocol itself be addressable, observable, criticizable and correctable, and subsequently distinguished a protocol's constituent policies (when a procedure applies) from its procedures (how an operation is performed). This object describes the latter. The assistant authored this description in response. The associated applicability policy is a separate Proposed POLICY contribution (6b21ce1b-0d92-49de-bb13-8638987925b7); this description neither adopts that proposal nor expands the scope of authority.\n\nThe process specification is distributed across the [project record runbook](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/project-record/README.md), [concurrent authorship](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/docs/concurrent-authorship.md), and [requirements A3–A4](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/docs/requirements.md). The executable contracts are [authorization](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/scripts/authorization.py), [single integration](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/scripts/integrate_submission.py), [batch integration](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/scripts/batch_publication.py), [publication replay](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/scripts/publish_record.py), and [CI](https://github.com/dmarx/simple-substrate/blob/6353e151bd55cadde73fde7aac7e6ba6f8b469a7/.github/workflows/project-publication.yml). These are immutable historical source pins, not independent governing authority. A revised implementation or document may trigger review of this description; preserve the historical pins.\n\n## Present procedure (descriptive, not an instruction to grant authority)\n\n1. An author drafts an immutable submission with stable contribution UUID, exact authored native base, action/profile and provenance. The submission resides on main before integration. Native eligibility is not authorization.\n2. Review generates exact candidate effects and findings on a trusted baseline; dependencies, guards, reconciliation and profile semantics are checked by the current SDK. Format-1 authorization binds original submission bytes, fresh review, integration base and inspected Git head. A human gives explicit scoped authorization; the actor and reason are attested, not authenticated by this mechanism.\n3. Format-2 authorization, implemented in [PR #70](https://github.com/dmarx/simple-substrate/pull/70), binds one ordered chain of two to eight already-submitted contributions, each reviewed against the previous candidate, with its own exact result descriptor. Approval covers all and only the ordered chain, not a general grant. Each member retains its own native transaction and receipt.\n4. Stage produces a candidate Git tree with exact successor baseline, generated projections, exact archived contribution/review/receipt/authorization, and removal of only the integrated submissions. Local ref guards do not constitute a remote lock. Independent CI replays the native transitions, compares the archive and result, and verifies the authorized Git target. Publication occurs when the successor is reachable from authoritative main. Adoption and withdrawal of domain knowledge standing are separate configured actions.\n5. Existing implementation requires a fresh packet and authorization if the target Git head changes. Required checks against the actual target and branch protection are deployment requirements, not established enforcement. Existing receipt recovery and content binding are not authenticated authorization or a general intrinsic history audit.\n\n## Observed operation and criticism\n\nOBS-005 records the first reviewed Git-mediated contribution; OBS-007/008 record actual reconciliation preserving authored identity and bytes; OBS-009 measures the 1,610-second workflow cadence, including repeated human and CI handoffs. OBS-010 records bounded separate telemetry inquiry and pinned remotes. These linked observations support or challenge different aspects of the protocol, not its universal correctness.\n\nThe owner criticized repeated authorization and merge cycles as unnecessarily painful. The ordered batch implementation is one response; its regression passed [CI 49678480465](https://github.com/dmarx/simple-substrate/actions/runs/49678480465) with ORDERED_BATCH_PUBLICATION_OK. At this inspection, live G30-to-G32 batch review is eligible in [CI 49681685205](https://github.com/dmarx/simple-substrate/actions/runs/49681685205), but no live batch publication is asserted.\n\nA concrete discrepancy: PR #70 merged at `4ea00cb8435086f352cce53a18f2f1a0c37c155a` before the previously authorized [PR #69](https://github.com/dmarx/simple-substrate/pull/69). #69 was authorized against `372ad80f8ababa7fea03d1caac5e7ab40c1ddde3` (G29); its earlier PR replay [CI 49677531806](https://github.com/dmarx/simple-substrate/actions/runs/49677531806) used that exact target. The intervening #70 changed the implementation and runbook, but the G29 native descriptor was byte-equivalent in the inspected JSON fields. #69 merged as `6353e151bd55cadde73fde7aac7e6ba6f8b469a7`, first parent 4ea00cb..., second parent 7af5e4d5dde4589abc0433a3d7ce27f70fd50058. Its authoritative G30 snapshot digest `4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68` equals the exact authorized candidate's digest, and post-merge checks succeeded. This establishes a preserved native result despite a mismatch with the current protocol's Git-target condition. It does not establish that the changed verifier replayed the exact transition against the actual merge parent, nor prove general compatibility or enforced authority. Preserve the original attestation; no rollback or retroactive authorization is claimed.\n\n## Criticism and possible procedure correction (not adopted)\n\nThe current procedure treats the exact Git head as a conservative proxy for the authorization's dependencies. Whether a changed head ought to require a new human authorization is a question of policy, distinct from how the current verifier refuses an incompatible packet. It may change without changing the relevant native base, submitted bytes, intended effects or policy findings. Conversely, a changed implementation, authority configuration, source pin or verification contract can matter even if the native descriptor stays equal. The observed incident motivates inquiry into a compatibility witness that distinguishes harmless transport changes from materially changed authorization conditions. A verifier would bind the original attestation and relevant dependencies, independently replay at the actual current target, and explicitly record the compatibility result or require fresh authorization if it cannot establish equivalence. Do not silently rewrite the authorized packet or treat the incident as a general license to bypass existing checks.\n\nMeasure latency, approval/attention burden, bypass detection, stale/unknown evidence, and exact authorized effects against the current protocol. Compare ordered batch publication and a possible dependency-scoped authorization against the old protocol. Retain deliberate human review when scope, effects, policy or authority genuinely changes. The acceptance criteria of PROP-003 remain Proposed and are not satisfied merely by the batch regression or this description.\n\n## Lifecycle\n\nThis procedure has Described standing. Correct its description through correct-procedure, preserving historical material. Attach observations, concerns and proposed changes as independently addressable links. A protocol combines this procedure with at least one POLICY specifying when it applies; the policy has independent standing and is not implied by the procedure's existence. The composition identifies which procedures discharge which applicable obligations. A correction to the description does not itself change the implementation or the policy. The Git sensor may monitor the pinned specifications and implementation; its observations are not authority to revise, adopt or execute anything automatically.",
+                "concerns": [
+                  "0e597808-3332-5fef-912b-1ee30dabf73b"
+                ],
+                "observations": [
+                  "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+                  "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+                  "7d057f6a-1b63-5065-91b1-48ec2066399d",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b",
+                  "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20"
+                ],
+                "related_decisions": [
+                  "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+                  "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+                ],
+                "scope": "How the Simple Substrate project record's Git-mediated review, scoped authorization, replay and publication are performed; pinned G30 implementation. Applicability and authority are separately specified by policies.",
+                "source": "Owner request in collaboration 2026-12-15; pinned Git specifications and CI results at 6353e151bd55cadde73fde7aac7e6ba6f8b469a7; assistant synthesis and explicitly distinguished proposed correction.",
+                "title": "Authorization and authoritative native publication procedure"
+              },
+              "name": "describe-procedure"
+            },
+            "actor": "Assistant (project-record contribution; owner request attributed in material)",
+            "amendment": {
+              "added_actions": [
+                "add-protocol-policy",
+                "add-protocol-procedure",
+                "correct-procedure",
+                "correct-protocol",
+                "describe-procedure",
+                "describe-protocol",
+                "record-procedure-change",
+                "record-procedure-concern",
+                "record-procedure-decision",
+                "record-procedure-observation",
+                "record-protocol-change",
+                "record-protocol-concern",
+                "record-protocol-decision",
+                "record-protocol-observation",
+                "replace-protocol-policy",
+                "replace-protocol-procedure",
+                "withdraw-procedure-change",
+                "withdraw-procedure-concern",
+                "withdraw-procedure-decision",
+                "withdraw-procedure-observation",
+                "withdraw-protocol-change",
+                "withdraw-protocol-concern",
+                "withdraw-protocol-decision",
+                "withdraw-protocol-observation",
+                "withdraw-protocol-policy",
+                "withdraw-protocol-procedure"
+              ],
+              "added_fields": {},
+              "added_schemes": [
+                "PROCEDURE",
+                "PROTOCOL"
+              ],
+              "added_templates": [
+                "procedures",
+                "protocols"
+              ],
+              "added_views": [
+                "procedures",
+                "protocols"
+              ],
+              "base_digest": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+              "base_generation": 33,
+              "candidate_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "reconciliation": {
+                "authored_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+                "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "add-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "add-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-protocol"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "describe-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "describe-protocol"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-procedure-change"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-procedure-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-procedure-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-procedure-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-protocol-change"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-protocol-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-protocol-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-protocol-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "replace-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "replace-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-change"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-change"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PROCEDURE"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PROTOCOL"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "procedures"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "protocols"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "procedures"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "protocols"
+                    ]
+                  }
+                ],
+                "incoming_profile": "ef16f9cddb151f7bf7d24a1dc5a87057eb0a1638a7bd68f46f95f7c3681058ab",
+                "integration_profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+                "intervening": [
+                  [
+                    "actions",
+                    "correct-hypothesis"
+                  ],
+                  [
+                    "actions",
+                    "correct-inquiry"
+                  ],
+                  [
+                    "actions",
+                    "correct-perspectival-coupling"
+                  ],
+                  [
+                    "actions",
+                    "correct-perspective"
+                  ],
+                  [
+                    "actions",
+                    "describe-perspective"
+                  ],
+                  [
+                    "actions",
+                    "propose-hypothesis"
+                  ],
+                  [
+                    "actions",
+                    "propose-perspectival-coupling"
+                  ],
+                  [
+                    "actions",
+                    "record-coupling-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-hypothesis-concern"
+                  ],
+                  [
+                    "actions",
+                    "record-hypothesis-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-inquiry-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-perspective-evidence"
+                  ],
+                  [
+                    "actions",
+                    "specify-inquiry"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "HYPOTHESIS"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "INQUIRY"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PERSPECTIVAL_COUPLING"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PERSPECTIVE"
+                  ],
+                  [
+                    "templates",
+                    "couplings"
+                  ],
+                  [
+                    "templates",
+                    "hypotheses"
+                  ],
+                  [
+                    "templates",
+                    "inquiries"
+                  ],
+                  [
+                    "templates",
+                    "perspectives"
+                  ],
+                  [
+                    "views",
+                    "couplings"
+                  ],
+                  [
+                    "views",
+                    "hypotheses"
+                  ],
+                  [
+                    "views",
+                    "inquiries"
+                  ],
+                  [
+                    "views",
+                    "perspectives"
+                  ]
+                ]
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 30,
+              "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+            },
+            "base": {
+              "format": 1,
+              "generation": 33,
+              "head": "a03222e1-3ec8-472d-be40-d7c01f51e053",
+              "profile": "15bbc4e86706879f8245e30265ad52807a04868417c1ead0794d65f0c52692b1",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "8271b52b782f22a84cfe5fbcec0a05b0c6b12d3e0b847c520f76d7328cd2e78c"
+            },
+            "candidate_generation": 34,
+            "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "194d377e43b6de1672ad44724042708f8f95440d454b1aa86449b5649d3e4ba2",
+            "delta": {
+              "added": 65,
+              "removed": 2,
+              "sha256": "8f3f6e4834a8dd8933ae4e10068432ad3031f4140b244b4f9dc8deda5c2d9a6b"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "4c6564e3-c582-5123-999b-3dc708e48d97",
+            "reason": "Describe the existing authorization/publication procedure separately from its applicability policy; add PROCEDURE and a composite PROTOCOL scheme requiring at least one policy and one procedure.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "e46c57c36324998abba416960cd0c7477c063c3899047c19d48ed255011c946d"
+        },
+        "result": {
+          "format": 1,
+          "generation": 34,
+          "head": "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+          "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "aa4964b389e3b7508626ed5d10b1783860e36b044be924754c3750aa8a03d56d"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "d066bb453cbc9307caf11aa74ce9bab37ebebd50",
+          "id": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+          "integration_base": {
+            "format": 1,
+            "generation": 34,
+            "head": "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+            "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "aa4964b389e3b7508626ed5d10b1783860e36b044be924754c3750aa8a03d56d"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Protocol: authorization and authoritative native publication\n\nThis protocol composes the independently addressable applicability and authority policy (e6413584-aee4-5ba0-a8f2-b032163f1c37) with the authorization and authoritative native publication procedure (4c6564e3-c582-5123-999b-3dc708e48d97). The owner requested this factorization and then clarified that the constituents and the composite must be creatable together rather than imposing one collaboration handoff per logical object. This description is assistant-authored in response.\n\n## Coordination\n\nThe constituent policy characterizes when the publication procedure is called for: advancement of the authoritative native project record, including reviewed single changes or ordered batches, rather than ordinary drafting, submission, read-only review, sensing or non-record Git work. It states the proposed conditions for authority and when renewed authorization should be sought.\n\nThe constituent procedure characterizes how review, explicit scoped authorization, checked replay, exact receipts and publication are presently performed, including its stricter current Git-target guard. When the policy applies and is adopted by the appropriate authority, the procedure is the described means of discharging its obligations. In particular, the proposed compatibility criterion is not yet implemented; do not bypass the current exact-head verifier. No policy is adopted merely by creating this protocol or linking its constituents.\n\n## Independent inquiry\n\nThe policy, procedure and protocol composition have separate identities, standing, material and revision history. A criticism of the trigger or authority rule belongs to the policy; a criticism of the implementation or its operational burden belongs to the procedure; a criticism of their coordination belongs to the protocol. Observations may bear on more than one object, with distinct attributed links. The protocol may be corrected or its constituent links changed without rewriting the historical policy or procedure. The relation between policy and procedure is explicit coordination, not a claim that every procedure automatically implements every policy.\n\nThis composition is itself a bounded test of dependent authoring. The two constituent contribution UUIDs are declared dependencies of this immutable submission. Their predicted entry UUIDs use the existing deterministic first-allocation rule; review must resolve the actual entries and correct target schemes after both dependencies have committed in the disposable candidate chain. All three native creations can then be independently reviewed, authorized as one ordered batch and published together through one Git integration. Neither the prediction nor a successful review is publication authority.",
+                "concerns": [
+                  "0e597808-3332-5fef-912b-1ee30dabf73b"
+                ],
+                "observations": [
+                  "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+                  "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+                  "7d057f6a-1b63-5065-91b1-48ec2066399d",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b",
+                  "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20"
+                ],
+                "policies": [
+                  "e6413584-aee4-5ba0-a8f2-b032163f1c37"
+                ],
+                "procedures": [
+                  "4c6564e3-c582-5123-999b-3dc708e48d97"
+                ],
+                "related_decisions": [
+                  "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+                  "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+                ],
+                "scope": "Coordination of the applicability/authority policy and the native publication procedure; descriptive composition, no adoption or execution authority.",
+                "source": "Owner collaboration 2026-12-15; constituent procedure and policy submissions dec28b91-f14c-4a67-8b80-7e9f212a2d05 and 6b21ce1b-0d92-49de-bb13-8638987925b7; assistant synthesis.",
+                "title": "Authorization and authoritative native publication protocol"
+              },
+              "name": "describe-protocol"
+            },
+            "actor": "Assistant (project-record contribution; owner formulation attributed in material)",
+            "amendment": {
+              "added_actions": [],
+              "added_fields": {},
+              "added_schemes": [],
+              "added_templates": [],
+              "added_views": [],
+              "base_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "base_generation": 34,
+              "candidate_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "reconciliation": {
+                "authored_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+                "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "add-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "add-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "correct-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "correct-protocol"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "describe-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "describe-protocol"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-procedure-change"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-procedure-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-procedure-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-procedure-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-protocol-change"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-protocol-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-protocol-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-protocol-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "replace-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "replace-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-change"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-procedure-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-change"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-concern"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-decision"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-observation"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-policy"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-protocol-procedure"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PROCEDURE"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PROTOCOL"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "procedures"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "protocols"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "procedures"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "protocols"
+                    ]
+                  }
+                ],
+                "incoming_profile": "ef16f9cddb151f7bf7d24a1dc5a87057eb0a1638a7bd68f46f95f7c3681058ab",
+                "integration_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "intervening": [
+                  [
+                    "actions",
+                    "add-protocol-policy"
+                  ],
+                  [
+                    "actions",
+                    "add-protocol-procedure"
+                  ],
+                  [
+                    "actions",
+                    "correct-hypothesis"
+                  ],
+                  [
+                    "actions",
+                    "correct-inquiry"
+                  ],
+                  [
+                    "actions",
+                    "correct-perspectival-coupling"
+                  ],
+                  [
+                    "actions",
+                    "correct-perspective"
+                  ],
+                  [
+                    "actions",
+                    "correct-procedure"
+                  ],
+                  [
+                    "actions",
+                    "correct-protocol"
+                  ],
+                  [
+                    "actions",
+                    "describe-perspective"
+                  ],
+                  [
+                    "actions",
+                    "describe-procedure"
+                  ],
+                  [
+                    "actions",
+                    "describe-protocol"
+                  ],
+                  [
+                    "actions",
+                    "propose-hypothesis"
+                  ],
+                  [
+                    "actions",
+                    "propose-perspectival-coupling"
+                  ],
+                  [
+                    "actions",
+                    "record-coupling-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-hypothesis-concern"
+                  ],
+                  [
+                    "actions",
+                    "record-hypothesis-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-inquiry-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-perspective-evidence"
+                  ],
+                  [
+                    "actions",
+                    "record-procedure-change"
+                  ],
+                  [
+                    "actions",
+                    "record-procedure-concern"
+                  ],
+                  [
+                    "actions",
+                    "record-procedure-decision"
+                  ],
+                  [
+                    "actions",
+                    "record-procedure-observation"
+                  ],
+                  [
+                    "actions",
+                    "record-protocol-change"
+                  ],
+                  [
+                    "actions",
+                    "record-protocol-concern"
+                  ],
+                  [
+                    "actions",
+                    "record-protocol-decision"
+                  ],
+                  [
+                    "actions",
+                    "record-protocol-observation"
+                  ],
+                  [
+                    "actions",
+                    "replace-protocol-policy"
+                  ],
+                  [
+                    "actions",
+                    "replace-protocol-procedure"
+                  ],
+                  [
+                    "actions",
+                    "specify-inquiry"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-procedure-change"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-procedure-concern"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-procedure-decision"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-procedure-observation"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-change"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-concern"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-decision"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-observation"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-policy"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-protocol-procedure"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "HYPOTHESIS"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "INQUIRY"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PERSPECTIVAL_COUPLING"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PERSPECTIVE"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PROCEDURE"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PROTOCOL"
+                  ],
+                  [
+                    "templates",
+                    "couplings"
+                  ],
+                  [
+                    "templates",
+                    "hypotheses"
+                  ],
+                  [
+                    "templates",
+                    "inquiries"
+                  ],
+                  [
+                    "templates",
+                    "perspectives"
+                  ],
+                  [
+                    "templates",
+                    "procedures"
+                  ],
+                  [
+                    "templates",
+                    "protocols"
+                  ],
+                  [
+                    "views",
+                    "couplings"
+                  ],
+                  [
+                    "views",
+                    "hypotheses"
+                  ],
+                  [
+                    "views",
+                    "inquiries"
+                  ],
+                  [
+                    "views",
+                    "perspectives"
+                  ],
+                  [
+                    "views",
+                    "procedures"
+                  ],
+                  [
+                    "views",
+                    "protocols"
+                  ]
+                ]
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 30,
+              "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+              "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+            },
+            "base": {
+              "format": 1,
+              "generation": 34,
+              "head": "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "aa4964b389e3b7508626ed5d10b1783860e36b044be924754c3750aa8a03d56d"
+            },
+            "candidate_generation": 35,
+            "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "f94e9eca323ce1f28948203eee37197e34b9e3a5f902fae4a0c861a51b8c40f7",
+            "delta": {
+              "added": 75,
+              "removed": 0,
+              "sha256": "8c0bc6e04f9a2ff06323557afee07458bcacba0be11def3e0913e28d21789826"
+            },
+            "depends_on": [
+              "dec28b91-f14c-4a67-8b80-7e9f212a2d05",
+              "6b21ce1b-0d92-49de-bb13-8638987925b7"
+            ],
+            "eligible": true,
+            "format": 1,
+            "identity": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5",
+            "reason": "Create the composite authorization protocol in the same ordered publication as its policy and procedure, using explicit dependencies and deterministic native identities without intermediate human handoffs.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "05b8d403cae616147c26f367f6500728a110eb6bbc7a2120fb22554f67bdd125"
+        },
+        "result": {
+          "format": 1,
+          "generation": 35,
+          "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+          "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+        }
+      }
+    ]
+  },
+  "packet_sha256": "70722c650789b0c6e4781ca1e25f705289d2a089dcdcaf8d8cdcb95a73b688e8",
+  "reason": "Owner explicitly authorized in chat: I authorize the exact reviewed five-member ordered batch from authoritative review run 49691352394 against main d066bb453cbc9307caf11aa74ce9bab37ebebd50, advancing G30 to G35. Approval is limited to this ordered chain, not adoption of the proposed policy or hypothesis, nor further publication authority."
+}
