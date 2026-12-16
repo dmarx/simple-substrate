@@ -1,17 +1,17 @@
 {
   "base": {
     "format": 1,
-    "generation": 35,
-    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "generation": 43,
+    "head": "cbb3415c-a833-48e2-bbf7-94cbb2d6704b",
     "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+    "sha256": "b0e3c349e1fdd1f9916c413d5f6452174c520272f2adb116d84be4a7dfa5a53e"
   },
   "capture_status": {
     "governing_capture": {
       "inspected_generation": 13,
       "matches_current_profile": false,
-      "matches_current_selection": true,
+      "matches_current_selection": false,
       "matches_current_text": false,
       "matches_current_view": false
     }
@@ -63,8 +63,29 @@
       "code": "\"GL-001\"",
       "id": "<urn:simple-substrate:v3:entity/fd884767-da53-55fc-b37a-642042dba745>",
       "scheme": "\"GUIDELINE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Convention: allocate collision-free names for test-only declarations\""
+    },
+    {
+      "code": "\"GL-002\"",
+      "id": "<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make verification intelligible and comparative evidence discriminating\""
+    },
+    {
+      "code": "\"GL-003\"",
+      "id": "<urn:simple-substrate:v3:entity/a83c8a01-5390-5dc5-b66c-da886cce8e49>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make handoffs actionable and preserve collaborator attention\""
+    },
+    {
+      "code": "\"GL-004\"",
+      "id": "<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Keep the working repository navigable and easy to change\""
     },
     {
       "code": "\"HYP-001\"",
@@ -154,7 +175,7 @@
       "code": "\"POL-001\"",
       "id": "<urn:simple-substrate:v3:entity/e6413584-aee4-5ba0-a8f2-b032163f1c37>",
       "scheme": "\"POLICY\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Applicability and authority of native record publication\""
     },
     {
@@ -189,7 +210,7 @@
       "code": "\"PROP-004\"",
       "id": "<urn:simple-substrate:v3:entity/95acacc8-1fae-5293-9346-7dd7a151b0b7>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Extend reconciliation to explicitly opted-in create intents across additive profiles\""
     },
     {
@@ -213,6 +234,9 @@
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
     "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
+    "GL-002": "349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb",
+    "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
+    "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
