@@ -1,0 +1,175 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "value": "Proposed adoption basis for owner review: the owner distinguished applicability policy from execution procedure; OBS-005, OBS-007/008 and OBS-009 plus the G30→G35 five-member publication #72 support this scope. Adopt applicability and authority of native publication, distinguishing drafting/read-only review/ordinary Git work from authoritative native transitions; preserve explicit authorization of exact reviewed effects and distinct domain standing. Continue using the current stricter exact-Git-target procedure until independently reviewed compatibility work (#81) is implemented. No implicit delegation, authentication, or bypass permission. Enforced publication authority remains #78."
+    },
+    "name": "record-policy-basis"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 36,
+    "head": "225c4a85-5aa0-4ea8-bb0d-cd46e7d59910",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c3b8a8a9b4f5b1bcb98a2b2ddcbd0da2ede4b2e4a9ba360569df067a26f54449"
+  },
+  "candidate_generation": 37,
+  "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "dbe7e73b9b1ea392165f0ff8ca815f2cf5a452f8eb64098ae34d36fc67276f4f",
+  "delta": {
+    "added": 1,
+    "removed": 0,
+    "sha256": "a3036732c7a3d52945217e4b97a57b7d7f2c335b959e60c16ae49d90fefc6335"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+  "reason": "Record scoped adoption rationale for POL-001 in response to owner's backlog review request; separate explicit standing transition.",
+  "rebased": true,
+  "requires": [
+    {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "equals": null,
+      "field": "basis",
+      "scheme": "POLICY"
+    },
+    {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "equals": "Proposed",
+      "field": "status",
+      "scheme": "POLICY"
+    }
+  ]
+}

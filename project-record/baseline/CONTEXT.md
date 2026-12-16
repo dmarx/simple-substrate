@@ -1,6 +1,6 @@
 # Project context
 
-Generation 35. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 43. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions and policies
@@ -16,6 +16,39 @@ Reference: e95e30e1-9e6b-4bb3-b6e4-493f7b37cc8e
 Develop the initial opt-in Luria SDK pilot in Simple Substrate, informed by how the earlier native record was used. Do not change the shipping Markdown record or bring the old experimental engine back as a dependency.
 
 Reference: 44f82a12-747c-458a-b47f-8f424c622937
+
+# Policy: applicability and authority of native record publication
+
+## Proposed rule
+
+When an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.
+
+The applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.
+
+For an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.
+
+## Applicability boundaries
+
+- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.
+- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.
+- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.
+- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.
+
+## Rationale and limits
+
+OBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.
+
+This is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.
+Reference: f69a22f3-ee77-54c2-ae8a-e987a8fbcb5e
+
+# Next bounded reconciliation slice
+
+Real G17–G19 reconciliation establishes additive amendment composition but format-3 action intents still reject every changed profile digest. A harmless unrelated schema addition can stale an otherwise independent authored create. Extend the contract for explicitly opted-in creates only: verify the exact historical descriptor and profile, ensure the intervening profile is additive, ensure the authored action and complete source and referenced target schemes are identical, retain dependency and guard checks, and re-evaluate against the current integration base. Preserve the immutable authored envelope and stable allocation namespace. Record the grammar compatibility account and bind fresh authorization.
+
+Keep original opt-in same-profile semantics unchanged for older intents. Do not infer compatibility for nonadditive migrations, changed checks, existing-entry edits or arbitrary semantic equivalence. Use a disposable real-input fixture to exercise both success and refusal, and an actual reviewed contribution sequence before claiming collaborative acceptance.
+
+This is a Proposed scope and acceptance gate, not endorsement of PROP-003 or permission to bypass policy.
+Reference: dd4f813c-311c-5a37-837d-3c50d94dbd03
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Observations (not instructions)
@@ -146,16 +179,53 @@ Reference: 99c7dc25-10e7-5c24-b3f7-76c9275d93f1
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
 
-# Test fixture naming convention
+# Make verification intelligible and comparative evidence discriminating
 
-When a test exercises a project-grammar extension on a disposable replica of the installed profile, **allocate a fixture-local declaration name that is absent from the inspected profile**. Use a recognizable test-only namespace/prefix and check occupancy; deterministically extend or disambiguate the candidate if occupied. Pass the chosen name through fixture setup and invocation. Assert that existing declarations are unchanged. Never overwrite a live action merely to obtain a convenient test fixture.
+Explain important tests as executable accounts of the intended contract: fixture purpose, expected behavior, plausible counterfeit or regression rejected, and limitations. Link non-obvious expectations to relevant requirements or motivating defects where helpful. Characterize a reproducible discrepancy before claiming repair; use independent oracles and negative controls appropriate to the claim. For comparisons affected by environmental variance, prefer replicated paired measurements on the same worker, counterbalance/interleave where practical, retain raw observations and provenance, and report variability and scoped effects. Do not require a universal replication count. Distinguish modeled improvement from measured improvement, and a green check from the broader correctness or acceptance claim.
 
-This convention applies to test-only definitions (actions, schemes, views, templates and other named declarations) when their names are incidental to the behavior under test. A fixture that specifically tests a named production declaration should inspect and exercise that actual declaration instead. Tests intentionally demonstrating a conflict must keep the colliding name and assert rejection. Pin a historical baseline when the purpose is to reproduce a particular historical transition; use the live baseline when testing compatibility with evolving project grammar.
+## Grounding and adaptation
 
-The observed fix in PR #42 uses `test-fixture-observe-auto` and appends `-fixture` while the name is occupied. That deterministic probing convention is sufficient here. A UUID-conditioned suffix is another possible convention, not what the fix actually implemented or a mandatory replacement. Check uniqueness even with derived suffixes.
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
 
-This is the separately addressable GUIDELINE codifying the practice adopted in the fixture repair, grounded by the native observation linked as evidence. Proposed is its standing, not its scheme. Adoption as project guidance is a separate action, not implied by publication. It is a recommended practice rather than a governing POLICY. The original unintegrated DECISION draft was explicitly revised at the project owner's request; the allocated convention identity is retained.
-Reference: 8f8f2f82-2ef8-5554-926b-e40a6210a351
+Source commitments: GL-014@2, GL-007@2, GL-002@2; DP-004@1.
+
+OBS-001/002/003 illustrate scoped comparison and verification; OBS-006 records a real fixture collision; OBS-009 demonstrates runner variability and coordination timing. Q2 and I2 already require differential checks, and GL-001 concerns test-only names. This guidance does not duplicate that naming convention.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: dc7c0289-cfaa-5e03-99ee-a88553eac276
+
+# Make handoffs actionable and preserve collaborator attention
+
+Provide a proportionate self-contained handoff: what changed or was learned, exact current state, consequential uncertainties or blockers, next concrete action, who needs to act and the relevant durable reference. Clearly distinguish independently executable work from required owner decisions; do not disguise an authorization or merge dependency as no action needed. Reuse the inspected native context and avoid forcing collaborators to reconstruct it from chat. Read applicable commitments before changing them; preserve evidence and grounds with the corresponding work through linked reviewable artifacts, not necessarily one Git PR. Honor explicitly authorized direction without inventing substantive uncertainty, while keeping domain adoption, exact transition authorization and actual publication separate.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: GL-019@1; GL-001@2, GL-005@2, GL-009@1.
+
+OBS-009 measures handoff intervals; OBS-005/007/008 show actual reviewed integration. This guidance does not change POL-001, PROC-001, the verifier, standing, or merge authority.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 616338a0-3635-5f2a-a11c-2895297b3407
+
+# Keep the working repository navigable and easy to change
+
+Treat maintainability and navigability as substantive development concerns. Consolidate redundant scaffolding, remove or reorganize obsolete implementation artifacts when their purpose is no longer justified, and update maintained references, tests and entry points. Preserve authoritative record material, exact historical evidence and reproducibility through their appropriate historical mechanisms. Distinguish maintained documentation, exploratory experiments and measured reports; do not impose a particular directory layout or delete historical fixtures just because they are old. Prefer a coherent working tree over compatibility arrangements without an identified consumer.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: DP-012@2; GL-017@1.
+
+OBS-004 is prior workflow evidence and OBS-006 illustrates the cost of fixtures assuming an obsolete grammar; neither establishes a general repository-footprint problem. P2 already addresses consolidation; this is guidance for everyday maintenance, not authorization for bulk deletion.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 7ebb19ff-c49f-5c3e-b1a5-00a9c7ddec35
 
 # Perspectives coupled as an apparatus of inquiry
 
@@ -201,30 +271,6 @@ Compare a connected but inert neighbor with an actively integrated sensor under 
 
 Luria may be studied as infrastructure for composing, coupling, individuating and reorganizing perspectives, not merely storing a graph. Partitioning can realize one kind of individuation without severing epistemic relations; remotes and migration can support reorganization without changing object identity. The project record and telemetry record are a small, measurable test bed for this claim. Preserve the owner's formulation, source research, observed workflow, proposed mechanisms, and defeaters separately so we can revise the hypothesis without rewriting the history of inquiry.
 Reference: 53a10237-6dc7-5169-b23c-12f1b0415606
-
-# Policy: applicability and authority of native record publication
-
-## Proposed rule
-
-When an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.
-
-The applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.
-
-For an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.
-
-## Applicability boundaries
-
-- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.
-- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.
-- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.
-- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.
-
-## Rationale and limits
-
-OBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.
-
-This is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.
-Reference: f69a22f3-ee77-54c2-ae8a-e987a8fbcb5e
 
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 
@@ -304,12 +350,3 @@ https://github.com/dmarx/simple-substrate/actions/runs/49422596445
 
 
 Reference: 4852c4d5-15e7-505f-9022-9d5a7094b48e
-
-# Next bounded reconciliation slice
-
-Real G17–G19 reconciliation establishes additive amendment composition but format-3 action intents still reject every changed profile digest. A harmless unrelated schema addition can stale an otherwise independent authored create. Extend the contract for explicitly opted-in creates only: verify the exact historical descriptor and profile, ensure the intervening profile is additive, ensure the authored action and complete source and referenced target schemes are identical, retain dependency and guard checks, and re-evaluate against the current integration base. Preserve the immutable authored envelope and stable allocation namespace. Record the grammar compatibility account and bind fresh authorization.
-
-Keep original opt-in same-profile semantics unchanged for older intents. Do not infer compatibility for nonadditive migrations, changed checks, existing-entry edits or arbitrary semantic equivalence. Use a disposable real-input fixture to exercise both success and refusal, and an actual reviewed contribution sequence before claiming collaborative acceptance.
-
-This is a Proposed scope and acceptance gate, not endorsement of PROP-003 or permission to bypass policy.
-Reference: dd4f813c-311c-5a37-837d-3c50d94dbd03

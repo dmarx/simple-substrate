@@ -1,0 +1,169 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Make handoffs actionable and preserve collaborator attention\n\nProvide a proportionate self-contained handoff: what changed or was learned, exact current state, consequential uncertainties or blockers, next concrete action, who needs to act and the relevant durable reference. Clearly distinguish independently executable work from required owner decisions; do not disguise an authorization or merge dependency as no action needed. Reuse the inspected native context and avoid forcing collaborators to reconstruct it from chat. Read applicable commitments before changing them; preserve evidence and grounds with the corresponding work through linked reviewable artifacts, not necessarily one Git PR. Honor explicitly authorized direction without inventing substantive uncertainty, while keeping domain adoption, exact transition authorization and actual publication separate.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: GL-019@1; GL-001@2, GL-005@2, GL-009@1.\n\nOBS-009 measures handoff intervals; OBS-005/007/008 show actual reviewed integration. This guidance does not change POL-001, PROC-001, the verifier, standing, or merge authority.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+      "condition": "At substantive handoffs, review dependencies, and transitions requiring another collaborator’s action.",
+      "evidence": [
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d",
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "title": "Make handoffs actionable and preserve collaborator attention"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 39,
+    "head": "a9cd9a8b-e28d-48db-984b-39b13a98b321",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fc1526c87ddf2d724d236ac6349b11872486ed9d781451ae7ad5c7ef226e88c1"
+  },
+  "candidate_generation": 40,
+  "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "ae01d76861dda610272f0ff11b642dfbecfb9eafaa57b44a44230f0f3ccee83f",
+  "delta": {
+    "added": 38,
+    "removed": 0,
+    "sha256": "e500469cd96420dfd21f81f2337cd78b930617367e01a505e0439bdb5f594f5c"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
+  "reason": "Owner requested proceeding with the reviewed carry-forward recommendation; submit a locally adapted commitment for exact native review, not publication authorization or a standing transition.",
+  "rebased": true,
+  "requires": []
+}

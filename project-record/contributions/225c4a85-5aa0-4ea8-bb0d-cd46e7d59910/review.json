@@ -1,0 +1,175 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "value": "Proposed adoption basis for owner review: OBS-007 and OBS-008, the existing evaluation-evidence link from PROP-004 to OBS-008, the published G24–G26 live opt-in create reconciliation, pinned cross-profile fixture tests and PR #71 verification (run 49689547396) support the stated bounded contract. Accept explicit opt-in creation across compatible additive profiles with exact authored ancestry, unchanged source/allowed target/guard schemes and checks, preserved identities and bytes, dependency guards, fresh exact review and refusal of incompatible changes. This does not endorse arbitrary semantic rebase, schema migration or broaden approval; independent collaborator exercise remains #79 and broader intent work #83."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "candidate_generation": 36,
+  "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "09f9499f7d07e829c060b73261cf7c65634586617fd661b27ee8cdafbcbfef89",
+  "delta": {
+    "added": 1,
+    "removed": 0,
+    "sha256": "08753481d48d367c70cde75b29587bdea1b31be88489b4db110ac8e1de2672f0"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+  "reason": "Record scoped adoption rationale for PROP-004 in response to owner's backlog review request; separate explicit standing transition.",
+  "rebased": false,
+  "requires": [
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "equals": null,
+      "field": "basis",
+      "scheme": "DECISION"
+    },
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "equals": "Proposed",
+      "field": "status",
+      "scheme": "DECISION"
+    }
+  ]
+}
