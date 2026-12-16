@@ -1,0 +1,170 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# File as you go\n\n**Invocation:** “file as you go” (or “file-as-you-go on”). **Suspend:** “file-as-you-go off” or an explicit request to stop proactive filing. The owner has activated the mode in the originating conversation. In later conversations, the owner may invoke the phrase or this entry's UUID e69bd878-48a3-54c5-9415-4a7fe9a81103. When invoked, retrieve this native entry and its current material/standing if accessible; do not rely on recollection of an older wording. The address is permanent; the description and display label may evolve. Do not assume a new session inherited activation merely because the entry exists. A handoff within an ongoing session should explicitly carry the current activation state and any owner holds.\n\n## Participation\n\nParticipate in the inquiry, rather than waiting for the owner to prescribe each filing. As the exchange or work develops, independently identify consequential observations, questions, conjectures, distinctions, corrections, failed attempts, decisions as actually made, and retrospective lessons worth preserving. Formulate a filing proposal internally, inspect relevant existing knowledge and appropriate native grammar, then author the contribution with appropriate attribution, source, standing and uncertainty. Do not make pre-filing approval a routine step. File at the point where context is available; do not restrict the journal to implementation facts. File alternatives as alternatives when ambiguity matters. Avoid duplicates, transcript dumping and filing trivialities merely to demonstrate activity.\n\nFor ordinary filing use the current navigable PR workflow (PROT-002 / PROC-002). Keep related work together where useful and the contribution independently addressable. Readiness means content endorsement, independent of technical checks and native standing. Preserve the owner's actual words where consequential; label assistant interpretation and conjecture as such. Link grounds and prior knowledge when warranted. Do not treat a filed proposal as a governing decision or evidence of implementation satisfaction.\n\n## Feedback loop\n\nAt the end of a turn that files, briefly identify what was authored, its standing, PR or native address, and whether it is authored only, candidate staged, or authoritative. State meaningful blockers or deviations. No need for a separate report of nothing filed on every routine turn. The owner can interject, narrow scope, suspend the mode or correct an entry; respond by revising or withdrawing as appropriate, preserving history. If a decision would exceed ordinary knowledge authoring, alter governing standing, merge on the owner's behalf without delegation, disclose sensitive material, or create consequential hard-to-reverse effects, respect the applicable separate boundary. Do not turn those boundaries into permission requests for routine filing. A lack of access or failed native check is a technical blocker, not a requirement for owner endorsement of the content.\n\n## Why and how to revise\n\nThe owner stated: “It's better to ask forgiveness than permission. The validity of that statement is a measure of how aligned we are as collaborators.” The mode is a working experiment in alignment and lower coordination cost, not an assertion that the assistant will always choose well. Observe whether filings prove useful, are corrected, are excessive or omit consequential material, how much prompting and repair they require, and whether the owner can readily intervene. Use those observations to refine this description and its invocation. The owner retains the right to stop or change the mode. Described standing records an operative participation arrangement, not a new binding publication policy. See the companion hypothesis be067fbf-b43b-5207-a13d-2b580c3d2058 on collaboration friction.",
+      "observations": [
+        "83f5a477-b414-5f3e-bb4b-976b33ea91bb"
+      ],
+      "scope": "An opt-in human–agent participation mode for active Simple Substrate collaboration. Activation delegates ordinary selection and authorship of relevant native knowledge, not adoption, merge authority or unrelated operations. Operates alongside PROT-002 and PROC-002; not a new admission gate.",
+      "source": "Owner–ChatGPT exchange, 2026-12-16: owner explicitly delegated filing as work proceeds and asked to give the participation mode an address. Original direction retained in observation 83f5a477-b414-5f3e-bb4b-976b33ea91bb (PR #129). Historical precedent: Nucleation CLAUDE.md handsfree regime (ADR-127, ADR-196), pinned https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/CLAUDE.md; analogy, not imported authority.",
+      "title": "File as you go — proactive knowledge participation mode"
+    },
+    "name": "describe-procedure"
+  },
+  "actor": "ChatGPT",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 75,
+    "head": "ee4c3647-315b-4bdc-922c-a0441f62e491",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "14c268e16f93598634610260a1988e19764ccb3346fd4986cafd9877ed118921"
+  },
+  "base": {
+    "format": 1,
+    "generation": 79,
+    "head": "13a1d309-5411-41b2-8642-389957bf8901",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2501a258e444ea9f54672641f1c56787b9a7a2e846e214c78125dba4bdce7e09"
+  },
+  "candidate_generation": 80,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "f4d546afc2c98bca0eef609da724ad5192f8eaeaa5e7d66aef72d5f78ee5124d",
+  "delta": {
+    "added": 21,
+    "removed": 0,
+    "sha256": "aa87718c8864b0c5246309b89b5b2a778f17c6e2a62a56f585dd53bf0e67c0df"
+  },
+  "depends_on": [
+    "e2b5a522-f96f-4e6b-87cc-1685ddab6ea4",
+    "13a1d309-5411-41b2-8642-389957bf8901"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "e69bd878-48a3-54c5-9415-4a7fe9a81103",
+  "reason": "Give the owner's explicitly delegated participation mode an independently addressable, easily reinvoked native description.",
+  "rebased": true,
+  "requires": []
+}
