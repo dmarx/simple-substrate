@@ -64,11 +64,18 @@ actions and views separately. The Views navigation identifies query
 projections rather than suggesting new object types.
 
 A publication view slot can specify a label and an explicitly named
-`preferred_view`. The publisher uses that native view if installed,
-otherwise the original slot name. No native view definition is changed.
+`preferred_view`, or an ordered `preferred_views` list (not both). The
+publisher selects the first installed preference, otherwise the original
+slot name. An empty or ambiguous preference list is invalid. No native view definition is changed.
 Both CONTEXT and Pages resolve the same slot. The original name remains
 available to historical captures; their freshness compares the actual
 selected view name and parameters. The proposed-knowledge slot switches
 from the decision-only legacy view to a standing-based cross-scheme view
-when the grammar extension is published. The governing-knowledge slot
-will select active decisions and policies, not advisory guidelines.
+when the grammar extension is published. The governing slot prefers the combined commitment view when installed,
+then the principles-aware view, then governing-knowledge, then its
+legacy name. Only installed views are selected; at the current G35
+baseline the effective governing view is unchanged. This preserves active
+policies during independent scheme publication and includes adopted
+principles, goals and requirements as their views become available,
+without treating advisory guidelines or satisfaction assessments as
+governing obligations.

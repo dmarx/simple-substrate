@@ -11,8 +11,12 @@
       "parameters": {
         "role": "contributor"
       },
-      "preferred_view": "governing-knowledge",
-      "label": "Governing knowledge"
+      "label": "Governing knowledge",
+      "preferred_views": [
+        "governing-with-commitments",
+        "governing-with-principles",
+        "governing-knowledge"
+      ]
     },
     {
       "name": "observations",

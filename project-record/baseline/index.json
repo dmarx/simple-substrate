@@ -1,17 +1,17 @@
 {
   "base": {
     "format": 1,
-    "generation": 35,
-    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
-    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
   },
   "capture_status": {
     "governing_capture": {
       "inspected_generation": 13,
       "matches_current_profile": false,
-      "matches_current_selection": true,
+      "matches_current_selection": false,
       "matches_current_text": false,
       "matches_current_view": false
     }
@@ -60,11 +60,60 @@
       "title": "\"Standing\""
     },
     {
+      "code": "\"DP-001\"",
+      "id": "<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Establish the need before designing an intervention\""
+    },
+    {
+      "code": "\"DP-002\"",
+      "id": "<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make consequential knowledge increasingly justifiable\""
+    },
+    {
+      "code": "\"DP-003\"",
+      "id": "<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Give consequential knowledge discoverable addresses\""
+    },
+    {
+      "code": "\"DP-004\"",
+      "id": "<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Learn from friction before turning culture into machinery\""
+    },
+    {
       "code": "\"GL-001\"",
       "id": "<urn:simple-substrate:v3:entity/fd884767-da53-55fc-b37a-642042dba745>",
       "scheme": "\"GUIDELINE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Convention: allocate collision-free names for test-only declarations\""
+    },
+    {
+      "code": "\"GL-002\"",
+      "id": "<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make verification intelligible and comparative evidence discriminating\""
+    },
+    {
+      "code": "\"GL-003\"",
+      "id": "<urn:simple-substrate:v3:entity/a83c8a01-5390-5dc5-b66c-da886cce8e49>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make handoffs actionable and preserve collaborator attention\""
+    },
+    {
+      "code": "\"GL-004\"",
+      "id": "<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Keep the working repository navigable and easy to change\""
     },
     {
       "code": "\"HYP-001\"",
@@ -154,8 +203,15 @@
       "code": "\"POL-001\"",
       "id": "<urn:simple-substrate:v3:entity/e6413584-aee4-5ba0-a8f2-b032163f1c37>",
       "scheme": "\"POLICY\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Applicability and authority of native record publication\""
+    },
+    {
+      "code": "\"POL-002\"",
+      "id": "<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778>",
+      "scheme": "\"POLICY\"",
+      "status": "\"Proposed\"",
+      "title": "\"Steward verification capability independently of utilization\""
     },
     {
       "code": "\"PROC-001\"",
@@ -182,14 +238,14 @@
       "code": "\"PROP-003\"",
       "id": "<urn:simple-substrate:v3:entity/bbe766ab-85d4-548f-be0f-361e0e1e4bc3>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"MVP acceptance and requirements\""
     },
     {
       "code": "\"PROP-004\"",
       "id": "<urn:simple-substrate:v3:entity/95acacc8-1fae-5293-9346-7dd7a151b0b7>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Extend reconciliation to explicitly opted-in create intents across additive profiles\""
     },
     {
@@ -212,7 +268,14 @@
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+    "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
+    "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
+    "DP-003": "e1f93533-791a-568c-b276-423106760259",
+    "DP-004": "7c55fce9-2d98-59f9-be71-9ed44cefaafc",
     "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
+    "GL-002": "349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb",
+    "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
+    "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
@@ -226,6 +289,7 @@
     "OBS-010": "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
     "OBS-011": "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+    "POL-002": "5713c05e-8af6-50a3-b337-92b330595778",
     "PROC-001": "4c6564e3-c582-5123-999b-3dc708e48d97",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",

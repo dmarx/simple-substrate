@@ -1,0 +1,295 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Establish the need before designing an intervention\n\nEstablish the relevant need or limitation before undertaking a compensating intervention. Inspect whether existing capabilities, tools, vocabulary or arrangements suffice; distinguish demonstrated failure, unfamiliarity, implementation preference and speculative demand. The required grounds should be proportionate to intervention cost, consequences and reversibility. Exploratory work to discover a need and warranted precautions against credible risk are legitimate; neither proves an observed failure. Avoid unjustified resource limits: derive meaningful numbers from requirements, measurements or stated constraints, and remove bounds that serve no demonstrated purpose. This does not require a new approval step for ordinary reversible exploration.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-015@1; GL-006@2, GL-011@1, GL-017@1, GL-018@1.\n\nOBS-001/002 document comparative storage/query investigation and OBS-009 measures actual publication cadence. Q3/B1 already prefer existing infrastructure; this principle generalizes the inquiry to other interventions, including local conventions and ontology.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+      "condition": "When proposing work intended to compensate for a limitation, meet a need, or change an existing mechanism or representation.",
+      "evidence": [
+        "840f695a-b6db-46e0-a737-ff9a68a8e58d",
+        "826824bf-c846-4156-8e22-439be10d7703",
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "title": "Establish the need before designing an intervention"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "amendment": {
+    "added_actions": [
+      "adopt-principle",
+      "correct-principle",
+      "propose-principle",
+      "record-principle-basis",
+      "supersede-principle",
+      "withdraw-principle"
+    ],
+    "added_fields": {},
+    "added_schemes": [
+      "PRINCIPLE"
+    ],
+    "added_templates": [
+      "adopted-principles",
+      "governing-with-principles",
+      "principles"
+    ],
+    "added_views": [
+      "adopted-principles",
+      "governing-with-principles",
+      "principles"
+    ],
+    "base_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "base_generation": 46,
+    "candidate_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "reconciliation": {
+      "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+      "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "adopt-principle"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "correct-principle"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "propose-principle"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "record-principle-basis"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "supersede-principle"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "withdraw-principle"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "catalog",
+            "schemes",
+            "PRINCIPLE"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "templates",
+            "adopted-principles"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "templates",
+            "governing-with-principles"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "templates",
+            "principles"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "views",
+            "adopted-principles"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "views",
+            "governing-with-principles"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "views",
+            "principles"
+          ]
+        }
+      ],
+      "incoming_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+      "integration_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+      "intervening": []
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 46,
+    "head": "f8402c1f-5da9-4b26-ac6b-21592d737ce9",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f352956bcee0fb41e06620658e0150b7b4436dbced942272a29169197d21845a"
+  },
+  "candidate_generation": 47,
+  "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "63b20e2fac13248fe2da96bf63bd4f098d141c3a774535a7c36f8e1578dbaa1d",
+  "delta": {
+    "added": 34,
+    "removed": 2,
+    "sha256": "6d869d203ce24d17711d19db6f0873516d7b56bb036a6d5123e256237ed59ce9"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
+  "reason": "Explicit author revision of the still-unpublished G35 submission after owner clarified the distinction between policy (applicability of obligations/procedures) and enduring design principles. Preserve contribution UUID, predicted permanent entry identity, source grounds and material; add the same bounded additive PRINCIPLE scheme and lifecycle/view declarations with first use. No change to existing schemes, checks, or adopted standing. Original envelope remains in Git at 7eabef3244d382419218a34006a5bfe65a99f58f.",
+  "rebased": true,
+  "reconciled": true
+}

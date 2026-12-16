@@ -1,0 +1,1999 @@
+{
+  "format": 2,
+  "decision": "authorize-batch",
+  "actor": "Project owner (explicit authorization in chat; assistant-attested)",
+  "reason": "I authorize the exact seven-member G43–G50 publication batch against Git head 55ba8dd76733e49979b09732225dbf00c7670f60, packet SHA-256 2784d4eca4ec4a73e701a8772fdcdcd21c13be97781444f5439c66c6fe46cd2a.",
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 2,
+    "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+    "steps": [
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+          "integration_base": {
+            "format": 1,
+            "generation": 43,
+            "head": "cbb3415c-a833-48e2-bbf7-94cbb2d6704b",
+            "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "b0e3c349e1fdd1f9916c413d5f6452174c520272f2adb116d84be4a7dfa5a53e"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+                "value": "Proposed adoption basis for owner review: the owner requested clearing the proposal backlog after reviewing the remaining roadmap. Accept PROP-003 as the project's scope and acceptance requirements, not as a declaration that the MVP is complete. The G35 acceptance ledger distinguishes measured scoped results from open gates. Retain I1–I5, S1–S2, standardized query/constraint inquiry, independently exercised collaboration, packaging and migration requirements. Track remaining work in GitHub issues #73–#87. No exception, authority transfer, release claim, or waiver of acceptance tests is implied."
+              },
+              "name": "record-approval-basis"
+            },
+            "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+            "amendment": null,
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 43,
+              "head": "cbb3415c-a833-48e2-bbf7-94cbb2d6704b",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "b0e3c349e1fdd1f9916c413d5f6452174c520272f2adb116d84be4a7dfa5a53e"
+            },
+            "candidate_generation": 44,
+            "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "42d206d8885963f6ad8e9111e537602b7518a0cbf9b150adda77b1f4654dbe83",
+            "delta": {
+              "added": 1,
+              "removed": 0,
+              "sha256": "ee9bd5e793565ece2c1ebfd5f27182b4883e0bdac3809d9e995d93d8c9d23895"
+            },
+            "depends_on": [],
+            "eligible": true,
+            "format": 3,
+            "identity": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+            "reason": "Record scoped adoption rationale for PROP-003 in response to owner's backlog review request; separate explicit standing transition.",
+            "rebased": true,
+            "requires": [
+              {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+                "equals": null,
+                "field": "basis",
+                "scheme": "DECISION"
+              },
+              {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+                "equals": "Proposed",
+                "field": "status",
+                "scheme": "DECISION"
+              }
+            ]
+          },
+          "submission_sha256": "5e45f5488a50fc6137e3b1cfd0bf2a8521a7d61daa74e2618520bb480e228080"
+        },
+        "result": {
+          "format": 1,
+          "generation": 44,
+          "head": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+          "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "0f0963bd5a2fa2b7c73a338768ba671cc354ccbd3d5f0ec804a5eadab297d04c"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "e08c92bc-f6ad-4a4a-b772-0ac0b6f9c701",
+          "integration_base": {
+            "format": 1,
+            "generation": 44,
+            "head": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+            "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "0f0963bd5a2fa2b7c73a338768ba671cc354ccbd3d5f0ec804a5eadab297d04c"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+              },
+              "name": "approve"
+            },
+            "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+            "amendment": null,
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 44,
+              "head": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "0f0963bd5a2fa2b7c73a338768ba671cc354ccbd3d5f0ec804a5eadab297d04c"
+            },
+            "candidate_generation": 45,
+            "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "71e33b535203e26c6dc37ad4ca728c34b60ab103c2844cc85ba1cb75eaffed03",
+            "delta": {
+              "added": 1,
+              "removed": 1,
+              "sha256": "b9ab4574c33da8ba07188fffa62f5276363406ea4e43befd5a394bf9518190c3"
+            },
+            "depends_on": [
+              "d3174ad1-6f40-4b81-8cbf-d43a1ac25432"
+            ],
+            "eligible": true,
+            "format": 3,
+            "identity": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+            "reason": "Propose explicit adoption of PROP-003 for owner's review of exact transition; no implementation completion or additional publication authority asserted.",
+            "rebased": true,
+            "requires": [
+              {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+                "equals": "Proposed",
+                "field": "status",
+                "scheme": "DECISION"
+              },
+              {
+                "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+                "equals": "Proposed adoption basis for owner review: the owner requested clearing the proposal backlog after reviewing the remaining roadmap. Accept PROP-003 as the project's scope and acceptance requirements, not as a declaration that the MVP is complete. The G35 acceptance ledger distinguishes measured scoped results from open gates. Retain I1–I5, S1–S2, standardized query/constraint inquiry, independently exercised collaboration, packaging and migration requirements. Track remaining work in GitHub issues #73–#87. No exception, authority transfer, release claim, or waiver of acceptance tests is implied.",
+                "field": "basis",
+                "scheme": "DECISION"
+              }
+            ]
+          },
+          "submission_sha256": "4aab35e5b12070fcdc76f4ad4ee1f0d800a86a46cd094308e925cc78e24c8296"
+        },
+        "result": {
+          "format": 1,
+          "generation": 45,
+          "head": "e08c92bc-f6ad-4a4a-b772-0ac0b6f9c701",
+          "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "fe6f2100237740b1e6e48a71e503f34da085001999783429e328be5c2ee81834"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "f8402c1f-5da9-4b26-ac6b-21592d737ce9",
+          "integration_base": {
+            "format": 1,
+            "generation": 45,
+            "head": "e08c92bc-f6ad-4a4a-b772-0ac0b6f9c701",
+            "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "fe6f2100237740b1e6e48a71e503f34da085001999783429e328be5c2ee81834"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Steward verification capability independently of utilization\n\nDistinguish the capability to detect consequential faults from the tests, tools and schedule that implement it. In a candidate reduction identify protected behavior, rare consequential failures, independence, recovery and scope; establish adequate replacement, obsolete purpose or explicitly reviewed residual risk before retiring protection. Retain proportionate evidence of actual detection, challenged expectations, controls, redundancy and unexercised scope; do not treat a passing run, absence of failures or high cost as proof of dispensability. Measurements inform judgment and do not automatically authorize retirement. Compare lifecycle cost, detection latency, replacement effort and restoration; preserve negative and inconclusive results. Seek short reliable feedback without unexamined loss of confidence. This neither mandates retaining every test nor prescribes a test-inventory system.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: REQ-024@2, REQ-044–047@1; DP-004@1, GL-016@1.\n\nOBS-003 is checked-update evidence, OBS-006 a real regression/correct refusal and OBS-009 the measured latency baseline. #87 is the immediate consumer. I2/I4/A3/A4 already specify correctness and authorization; this adds stewardship of verification capacity.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+                "condition": "When modifying checks, test suites, verification cadence, CI, or other fault-detection arrangements.",
+                "evidence": [
+                  "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
+                  "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b"
+                ],
+                "title": "Steward verification capability independently of utilization"
+              },
+              "name": "propose-policy"
+            },
+            "actor": "Assistant (project-record contribution)",
+            "amendment": null,
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 45,
+              "head": "e08c92bc-f6ad-4a4a-b772-0ac0b6f9c701",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "fe6f2100237740b1e6e48a71e503f34da085001999783429e328be5c2ee81834"
+            },
+            "candidate_generation": 46,
+            "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "6681c4fcf1fd72ffd8cd5aa7c37fab1be1caa1491113ca3edd04008a4ecbda26",
+            "delta": {
+              "added": 32,
+              "removed": 0,
+              "sha256": "022c53daf59944436ba6361a264f66f7d1600c42daa1708ccc1a210593911d16"
+            },
+            "depends_on": [],
+            "eligible": true,
+            "format": 3,
+            "identity": "5713c05e-8af6-50a3-b337-92b330595778",
+            "reason": "Owner requested proceeding with the reviewed carry-forward recommendation; submit a locally adapted commitment for exact native review, not publication authorization or a standing transition.",
+            "rebased": true,
+            "requires": []
+          },
+          "submission_sha256": "a7c1af519830c26cebaaa3733625f94ba6ae54491432d838d47204d4ecb53276"
+        },
+        "result": {
+          "format": 1,
+          "generation": 46,
+          "head": "f8402c1f-5da9-4b26-ac6b-21592d737ce9",
+          "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "f352956bcee0fb41e06620658e0150b7b4436dbced942272a29169197d21845a"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "59ec5194-a8c2-4ef5-b019-f01eb07958fc",
+          "integration_base": {
+            "format": 1,
+            "generation": 46,
+            "head": "f8402c1f-5da9-4b26-ac6b-21592d737ce9",
+            "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "f352956bcee0fb41e06620658e0150b7b4436dbced942272a29169197d21845a"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Establish the need before designing an intervention\n\nEstablish the relevant need or limitation before undertaking a compensating intervention. Inspect whether existing capabilities, tools, vocabulary or arrangements suffice; distinguish demonstrated failure, unfamiliarity, implementation preference and speculative demand. The required grounds should be proportionate to intervention cost, consequences and reversibility. Exploratory work to discover a need and warranted precautions against credible risk are legitimate; neither proves an observed failure. Avoid unjustified resource limits: derive meaningful numbers from requirements, measurements or stated constraints, and remove bounds that serve no demonstrated purpose. This does not require a new approval step for ordinary reversible exploration.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-015@1; GL-006@2, GL-011@1, GL-017@1, GL-018@1.\n\nOBS-001/002 document comparative storage/query investigation and OBS-009 measures actual publication cadence. Q3/B1 already prefer existing infrastructure; this principle generalizes the inquiry to other interventions, including local conventions and ontology.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+                "condition": "When proposing work intended to compensate for a limitation, meet a need, or change an existing mechanism or representation.",
+                "evidence": [
+                  "840f695a-b6db-46e0-a737-ff9a68a8e58d",
+                  "826824bf-c846-4156-8e22-439be10d7703",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b"
+                ],
+                "title": "Establish the need before designing an intervention"
+              },
+              "name": "propose-principle"
+            },
+            "actor": "Assistant (project-record contribution)",
+            "amendment": {
+              "added_actions": [
+                "adopt-principle",
+                "correct-principle",
+                "propose-principle",
+                "record-principle-basis",
+                "supersede-principle",
+                "withdraw-principle"
+              ],
+              "added_fields": {},
+              "added_schemes": [
+                "PRINCIPLE"
+              ],
+              "added_templates": [
+                "adopted-principles",
+                "governing-with-principles",
+                "principles"
+              ],
+              "added_views": [
+                "adopted-principles",
+                "governing-with-principles",
+                "principles"
+              ],
+              "base_digest": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "base_generation": 46,
+              "candidate_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "reconciliation": {
+                "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "adopt-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "correct-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "propose-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "record-principle-basis"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "supersede-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "actions",
+                      "withdraw-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PRINCIPLE"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "templates",
+                      "principles"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "add",
+                    "path": [
+                      "views",
+                      "principles"
+                    ]
+                  }
+                ],
+                "incoming_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "integration_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "intervening": []
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 46,
+              "head": "f8402c1f-5da9-4b26-ac6b-21592d737ce9",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "f352956bcee0fb41e06620658e0150b7b4436dbced942272a29169197d21845a"
+            },
+            "candidate_generation": 47,
+            "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "63b20e2fac13248fe2da96bf63bd4f098d141c3a774535a7c36f8e1578dbaa1d",
+            "delta": {
+              "added": 34,
+              "removed": 2,
+              "sha256": "6d869d203ce24d17711d19db6f0873516d7b56bb036a6d5123e256237ed59ce9"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
+            "reason": "Explicit author revision of the still-unpublished G35 submission after owner clarified the distinction between policy (applicability of obligations/procedures) and enduring design principles. Preserve contribution UUID, predicted permanent entry identity, source grounds and material; add the same bounded additive PRINCIPLE scheme and lifecycle/view declarations with first use. No change to existing schemes, checks, or adopted standing. Original envelope remains in Git at 7eabef3244d382419218a34006a5bfe65a99f58f.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "7f560221873d10a1ac9562f6baa50323ca5591f0cee3a1743cfe191f9c5839bc"
+        },
+        "result": {
+          "format": 1,
+          "generation": 47,
+          "head": "59ec5194-a8c2-4ef5-b019-f01eb07958fc",
+          "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "61464c69c9a1012efcaddf6a0596b2c95b8cc2295923905c59ece964ae59db81"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "786f2849-6e77-44d9-a799-493b4f9d44d1",
+          "integration_base": {
+            "format": 1,
+            "generation": 47,
+            "head": "59ec5194-a8c2-4ef5-b019-f01eb07958fc",
+            "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "61464c69c9a1012efcaddf6a0596b2c95b8cc2295923905c59ece964ae59db81"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Make consequential knowledge increasingly justifiable\n\nPreserve and progressively expose the grounds of consequential claims, decisions, requirements and implementation behavior. Distinguish origin, supporting evidence, reliance, alternatives, approval and implementation. Record significant corrections with the evidence or insight that prompted them; preserve historical grounds and expose missing, stale, contested or incomplete current grounds. Do not invent a rationale to satisfy a check. A successor should be able to locate, examine and challenge the relevant reasons without reconstructing a private conversation. This principle is an objective of project stewardship, not a requirement to exhaustively justify every edit or impose a particular native justification schema.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-013@4, GOAL-005@1, REQ-018@1, GL-013@1; DP-007@1.\n\nOBS-004 describes predecessor usage, OBS-011 motivates external-source reliance monitoring, and OBS-006 preserves an actual correction and its cause. They motivate this principle; they do not demonstrate general justification coverage. C2/U2 already cover orientation and exact sources; #80 addresses concrete attribution work.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+                "condition": "When creating, relying on, correcting or reviewing consequential project knowledge; effort proportionate to future reliance and reconstruction cost.",
+                "evidence": [
+                  "e79ee7aa-9245-405f-a060-08b616d08f70",
+                  "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+                  "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+                ],
+                "title": "Make consequential knowledge increasingly justifiable"
+              },
+              "name": "propose-principle"
+            },
+            "actor": "Assistant (project-record contribution)",
+            "amendment": {
+              "added_actions": [],
+              "added_fields": {},
+              "added_schemes": [],
+              "added_templates": [],
+              "added_views": [],
+              "base_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "base_generation": 47,
+              "candidate_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "reconciliation": {
+                "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "adopt-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "correct-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "propose-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-principle-basis"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "supersede-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PRINCIPLE"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "principles"
+                    ]
+                  }
+                ],
+                "incoming_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "integration_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "intervening": [
+                  [
+                    "actions",
+                    "adopt-principle"
+                  ],
+                  [
+                    "actions",
+                    "correct-principle"
+                  ],
+                  [
+                    "actions",
+                    "propose-principle"
+                  ],
+                  [
+                    "actions",
+                    "record-principle-basis"
+                  ],
+                  [
+                    "actions",
+                    "supersede-principle"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-principle"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PRINCIPLE"
+                  ],
+                  [
+                    "templates",
+                    "adopted-principles"
+                  ],
+                  [
+                    "templates",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "templates",
+                    "principles"
+                  ],
+                  [
+                    "views",
+                    "adopted-principles"
+                  ],
+                  [
+                    "views",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "views",
+                    "principles"
+                  ]
+                ]
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 47,
+              "head": "59ec5194-a8c2-4ef5-b019-f01eb07958fc",
+              "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "61464c69c9a1012efcaddf6a0596b2c95b8cc2295923905c59ece964ae59db81"
+            },
+            "candidate_generation": 48,
+            "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "9fce5bee3a7f63256c0170300f98fec5e4f5cecc7636ae8ec87c77f472895038",
+            "delta": {
+              "added": 32,
+              "removed": 0,
+              "sha256": "883fedbce384c9945cc49ffd3bd71bb0c17dda38ef788a8918268ebc4fcf1ce6"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
+            "reason": "Explicit author revision of the still-unpublished G35 submission after owner clarified the distinction between policy (applicability of obligations/procedures) and enduring design principles. Preserve contribution UUID, predicted permanent entry identity, source grounds and material; add the same bounded additive PRINCIPLE scheme and lifecycle/view declarations with first use. No change to existing schemes, checks, or adopted standing. Original envelope remains in Git at 7eabef3244d382419218a34006a5bfe65a99f58f.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "5a8ef9fa5e606b0cee1425c66af4ff7f8dbb8a1e0206c045d6fb205000996c85"
+        },
+        "result": {
+          "format": 1,
+          "generation": 48,
+          "head": "786f2849-6e77-44d9-a799-493b4f9d44d1",
+          "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "5a7d58efc14e550db266af159c7619a2cea43446cbce23dc487c4138d49f109d"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "812e1a9c-faf2-49c6-904a-dd22a663d13e",
+          "integration_base": {
+            "format": 1,
+            "generation": 48,
+            "head": "786f2849-6e77-44d9-a799-493b4f9d44d1",
+            "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "5a7d58efc14e550db266af159c7619a2cea43446cbce23dc487c4138d49f109d"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Give consequential knowledge discoverable addresses\n\nGive consequential knowledge stable, resolvable and discoverable addresses at the granularity at which later inquiry needs to distinguish it. An address may identify an enduring object, exact revision, assertion, occurrence or selection; do not equate addresses with display codes or insist that every passage become a separate entity. Preserve distinct meanings that could require independent correction. Assess retrieval and practical discoverability as well as storage identity. A known source pin is not proof that a collaborator can locate it. Reuse existing identifiers and selection affordances before creating new ones.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-014@2; DP-005@2.\n\nOBS-007/008 demonstrate stable identities through reconciliation, and OBS-011 demonstrates pinned external selections. These are relevant positive capability evidence, not an audit of discoverability. G1, K1–K2, A1 and U2 already protect technical identity; this principle concerns meaningful granularity and discoverability.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+                "condition": "When independent reference, revision, review, reuse, challenge or reliance is consequential.",
+                "evidence": [
+                  "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+                  "7d057f6a-1b63-5065-91b1-48ec2066399d",
+                  "4f95c715-389c-5843-b0a9-3bdcacf07d3d"
+                ],
+                "title": "Give consequential knowledge discoverable addresses"
+              },
+              "name": "propose-principle"
+            },
+            "actor": "Assistant (project-record contribution)",
+            "amendment": {
+              "added_actions": [],
+              "added_fields": {},
+              "added_schemes": [],
+              "added_templates": [],
+              "added_views": [],
+              "base_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "base_generation": 48,
+              "candidate_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "reconciliation": {
+                "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "adopt-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "correct-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "propose-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-principle-basis"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "supersede-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PRINCIPLE"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "principles"
+                    ]
+                  }
+                ],
+                "incoming_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "integration_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "intervening": [
+                  [
+                    "actions",
+                    "adopt-principle"
+                  ],
+                  [
+                    "actions",
+                    "correct-principle"
+                  ],
+                  [
+                    "actions",
+                    "propose-principle"
+                  ],
+                  [
+                    "actions",
+                    "record-principle-basis"
+                  ],
+                  [
+                    "actions",
+                    "supersede-principle"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-principle"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PRINCIPLE"
+                  ],
+                  [
+                    "templates",
+                    "adopted-principles"
+                  ],
+                  [
+                    "templates",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "templates",
+                    "principles"
+                  ],
+                  [
+                    "views",
+                    "adopted-principles"
+                  ],
+                  [
+                    "views",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "views",
+                    "principles"
+                  ]
+                ]
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 48,
+              "head": "786f2849-6e77-44d9-a799-493b4f9d44d1",
+              "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "5a7d58efc14e550db266af159c7619a2cea43446cbce23dc487c4138d49f109d"
+            },
+            "candidate_generation": 49,
+            "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "42f14482b051a18b6ae9b714a7ceef632a54b83e98e10bc1df56c7e5b8fd0ce1",
+            "delta": {
+              "added": 32,
+              "removed": 0,
+              "sha256": "26982b46398a8381e7ce47358442cba3946466837114696322cd203cfe338c97"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "e1f93533-791a-568c-b276-423106760259",
+            "reason": "Explicit author revision of the still-unpublished G35 submission after owner clarified the distinction between policy (applicability of obligations/procedures) and enduring design principles. Preserve contribution UUID, predicted permanent entry identity, source grounds and material; add the same bounded additive PRINCIPLE scheme and lifecycle/view declarations with first use. No change to existing schemes, checks, or adopted standing. Original envelope remains in Git at 7eabef3244d382419218a34006a5bfe65a99f58f.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "050fd92e8fd8fd81a46be5c35ab0cea81aef08dacc28ef8bddb7a90cdbe0823a"
+        },
+        "result": {
+          "format": 1,
+          "generation": 49,
+          "head": "812e1a9c-faf2-49c6-904a-dd22a663d13e",
+          "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "8a005f544fb73ae886f4a035daed6ffffa1a7a3961a387cdef6fd1ba4cf9e186"
+        }
+      },
+      {
+        "packet": {
+          "authority": "refs/heads/main",
+          "format": 1,
+          "git_head": "55ba8dd76733e49979b09732225dbf00c7670f60",
+          "id": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+          "integration_base": {
+            "format": 1,
+            "generation": 49,
+            "head": "812e1a9c-faf2-49c6-904a-dd22a663d13e",
+            "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "schema": "urn:simple-substrate:v3:",
+            "sha256": "8a005f544fb73ae886f4a035daed6ffffa1a7a3961a387cdef6fd1ba4cf9e186"
+          },
+          "review": {
+            "action": {
+              "inputs": {
+                "body": "# Learn from friction before turning culture into machinery\n\nTreat recurring friction as a signal for inquiry, not proof of missing machinery. Record the expected operation, actual failure, workaround and any meaningful restriction. Clarify the distinction or convention, expose a useful affordance, automate mechanical work where justified, and enforce only an established invariant. A check should explain the failure it rejects and the consequence. Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project’s experience.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-003@1, GL-015@1, GL-008@2, GL-017@1, GL-018@1; DP-015@1.\n\nOBS-006 motivates collision-safe fixture guidance, OBS-009 motivates coordination inquiry, and OBS-011 illustrates a bounded adapter. C1/U1/B1 already establish configurability; this is a principle orienting judgment about when it is worth changing.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n",
+                "condition": "When repeated corrections, awkward consumer operations or collaboration friction suggest a new convention, interface, check or ontology distinction.",
+                "evidence": [
+                  "f4cb0ce2-4786-5133-88c3-070c6f069c7b",
+                  "0e597808-3332-5fef-912b-1ee30dabf73b",
+                  "4f95c715-389c-5843-b0a9-3bdcacf07d3d"
+                ],
+                "title": "Learn from friction before turning culture into machinery"
+              },
+              "name": "propose-principle"
+            },
+            "actor": "Assistant (project-record contribution)",
+            "amendment": {
+              "added_actions": [],
+              "added_fields": {},
+              "added_schemes": [],
+              "added_templates": [],
+              "added_views": [],
+              "base_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "base_generation": 49,
+              "candidate_digest": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "reconciliation": {
+                "authored_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+                "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "format": 1,
+                "incoming": [
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "adopt-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "correct-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "propose-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "record-principle-basis"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "supersede-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "actions",
+                      "withdraw-principle"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "catalog",
+                      "schemes",
+                      "PRINCIPLE"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "templates",
+                      "principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "adopted-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "governing-with-principles"
+                    ]
+                  },
+                  {
+                    "disposition": "already-present",
+                    "path": [
+                      "views",
+                      "principles"
+                    ]
+                  }
+                ],
+                "incoming_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "integration_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+                "intervening": [
+                  [
+                    "actions",
+                    "adopt-principle"
+                  ],
+                  [
+                    "actions",
+                    "correct-principle"
+                  ],
+                  [
+                    "actions",
+                    "propose-principle"
+                  ],
+                  [
+                    "actions",
+                    "record-principle-basis"
+                  ],
+                  [
+                    "actions",
+                    "supersede-principle"
+                  ],
+                  [
+                    "actions",
+                    "withdraw-principle"
+                  ],
+                  [
+                    "catalog",
+                    "schemes",
+                    "PRINCIPLE"
+                  ],
+                  [
+                    "templates",
+                    "adopted-principles"
+                  ],
+                  [
+                    "templates",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "templates",
+                    "principles"
+                  ],
+                  [
+                    "views",
+                    "adopted-principles"
+                  ],
+                  [
+                    "views",
+                    "governing-with-principles"
+                  ],
+                  [
+                    "views",
+                    "principles"
+                  ]
+                ]
+              }
+            },
+            "authored_base": {
+              "format": 1,
+              "generation": 35,
+              "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+              "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+            },
+            "base": {
+              "format": 1,
+              "generation": 49,
+              "head": "812e1a9c-faf2-49c6-904a-dd22a663d13e",
+              "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+              "schema": "urn:simple-substrate:v3:",
+              "sha256": "8a005f544fb73ae886f4a035daed6ffffa1a7a3961a387cdef6fd1ba4cf9e186"
+            },
+            "candidate_generation": 50,
+            "candidate_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+            "checks": [
+              {
+                "expect": "empty",
+                "index": 0,
+                "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 1,
+                "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "code"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 2,
+                "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 3,
+                "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 4,
+                "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 5,
+                "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 6,
+                "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 7,
+                "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id"
+                  ]
+                },
+                "satisfied": true
+              },
+              {
+                "expect": "empty",
+                "index": 8,
+                "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+                "result": {
+                  "kind": "select",
+                  "rows": [],
+                  "variables": [
+                    "id",
+                    "p"
+                  ]
+                },
+                "satisfied": true
+              }
+            ],
+            "contribution_sha256": "5fdb93dddfe30f69f1aaa22892dcad3cd7db964057b414110197eeaab144a00d",
+            "delta": {
+              "added": 32,
+              "removed": 0,
+              "sha256": "3d701b5b504ddaa6791956dc818c719eb2d82e6926434bb002a3547aeec899cc"
+            },
+            "eligible": true,
+            "format": 1,
+            "identity": "7c55fce9-2d98-59f9-be71-9ed44cefaafc",
+            "reason": "Explicit author revision of the still-unpublished G35 submission after owner clarified the distinction between policy (applicability of obligations/procedures) and enduring design principles. Preserve contribution UUID, predicted permanent entry identity, source grounds and material; add the same bounded additive PRINCIPLE scheme and lifecycle/view declarations with first use. No change to existing schemes, checks, or adopted standing. Original envelope remains in Git at 7eabef3244d382419218a34006a5bfe65a99f58f.",
+            "rebased": true,
+            "reconciled": true
+          },
+          "submission_sha256": "043824448e661b4b1439f355e3d8ec667661f32b5cc3a1c41aaf9929d45e99e3"
+        },
+        "result": {
+          "format": 1,
+          "generation": 50,
+          "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+          "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+          "schema": "urn:simple-substrate:v3:",
+          "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+        }
+      }
+    ]
+  },
+  "packet_sha256": "2784d4eca4ec4a73e701a8772fdcdcd21c13be97781444f5439c66c6fe46cd2a"
+}

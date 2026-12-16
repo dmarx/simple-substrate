@@ -10,7 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from publish_record import generate,validate_pr,read,write
 from test_publish_record import quiet,submit,integrate,rejected
 from luria_sdk import intent,first_identity,review_difference,Blocked,review,apply,restore,snapshot,load,contribution
-from luria_sdk.runtime import field
+from luria_sdk.runtime import field,effective_fields
 from simple_substrate import Store,Conflict
 from pyoxigraph import Literal
 
@@ -71,11 +71,23 @@ def main():
             rejected(lambda:review(db,forged),"inspected snapshot")
             rejected(lambda:review(db,a),"already committed")
             entry=mvp
-            guard={"entry":entry,"scheme":"DECISION","field":"basis","equals":None}
-            edit=intent(current,actor="Test",reason="Basis",action="record-approval-basis",inputs={"entry":entry,"value":"Test only"},requires=[guard],rebase=True)
-            other=intent(current,actor="Test",reason="Basis other",action="record-approval-basis",inputs={"entry":entry,"value":"Other"},requires=[guard],rebase=True)
-            apply(db,edit,review(db,edit))
+            # The live decision may already have an approval basis. Guard
+            # the actual inspected effective value, not historical absence.
+            with db.read() as r:
+                fields=load(r)["catalog"]["schemes"]["DECISION"]["fields"]
+                before=effective_fields(r,UUID(entry),fields).get("basis")
+            guard={"entry":entry,"scheme":"DECISION","field":"basis","equals":before}
+            first="Test only" if before!="Test only" else "Test only (changed)"
+            competing="Other" if before!="Other" else "Other (changed)"
+            edit=intent(current,actor="Test",reason="Basis",action="record-approval-basis",inputs={"entry":entry,"value":first},requires=[guard],rebase=True)
+            other=intent(current,actor="Test",reason="Basis other",action="record-approval-basis",inputs={"entry":entry,"value":competing},requires=[guard],rebase=True)
+            # Both can be reviewed on their common inspected base.
+            reviewed=review(db,edit)
+            assert review(db,other)["eligible"]
+            apply(db,edit,reviewed)
             rejected(lambda:review(db,other),"field precondition failed")
+            with db.read() as r:
+                assert effective_fields(r,UUID(entry),fields).get("basis")==first
             # Historical review never changes the immutable draft.
             assert b["base"]==base
         # Exercise Git publication with stale v3 draft, no profile changes.

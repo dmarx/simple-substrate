@@ -54,9 +54,18 @@ def selected_view(profile,spec):
     """Resolve an explicit publication slot without rewriting a native view."""
     name=spec["name"]
     preferred=spec.get("preferred_view")
-    if preferred is not None:
+    preferences=spec.get("preferred_views")
+    if "preferred_views" in spec:
+        require("preferred_view" not in spec,"ambiguous preferred views")
+        require(isinstance(preferences,list) and bool(preferences)
+                and all(isinstance(v,str) and bool(v) for v in preferences)
+                and len(preferences)==len(set(preferences)),"invalid preferred views")
+    elif preferred is not None:
         require(isinstance(preferred,str) and bool(preferred),"invalid preferred view")
-        if preferred in profile["views"]:name=preferred
+        preferences=[preferred]
+    else:
+        preferences=[]
+    name=next((v for v in preferences if v in profile["views"]),name)
     require(name in profile["views"],"publication view is not installed: "+name)
     return name
 

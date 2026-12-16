@@ -142,15 +142,20 @@ def project_view(root):
         with db.read() as r:
             p=load(r)
             assert "record-evaluation-evidence" in p["actions"]
+            mvp="bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+            assert mvp in idx["identities"].values()
+            # Standing can change by authorized publication; the evaluation
+            # view itself is advisory and must not change that standing.
+            before=r.values(UUID(mvp),field("status"))
+            indexed=next(e for e in idx["entries"] if e["id"]==str(entity_iri(UUID(mvp))))
+            assert before==frozenset([Literal(json.loads(indexed["status"]))])
             result=preview(r,"evaluation-evidence",{"role":"reader"})
             assert "not endorsements or acceptance judgments" in result["text"]
             id=UUID(idx["identities"]["OBS-005"])
             rows=r.query(PREFIX+"SELECT ?ref WHERE { ?ref a ss:MaterialReference ; ss:owner "+str(entity_iri(id))+" ; ss:role sf:body }")
             assert len(rows)==1 and str(uid(rows[0]["ref"])) in [e["reference"] for e in result["entries"]]
             assert "The generation-14 project publication" in result["text"]
-            mvp="bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
-            assert mvp in idx["identities"].values()
-            assert r.values(UUID(mvp),field("status"))==frozenset([Literal("Proposed")])
+            assert r.values(UUID(mvp),field("status"))==before
         with db.read(at=16) as r:assert "record-evaluation-evidence" not in load(r)["actions"]
     print("EVALUATION_VIEW_OK",flush=True)
 
