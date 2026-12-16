@@ -105,3 +105,26 @@ verified Pages generation/deployment still execute.
 This is a scope rule, not proof of compatibility of previous test results
 or a substitute for branch protection. The live acceptance tests still
 depend on the live record and should run when it changes.
+
+## Direct composition artifacts and preparation replay
+
+The normal PR candidate workflow previously reviewed present dependency
+closures only in disposable directories, without exporting the composed
+candidate. #121 consequently used a temporary workflow edit that selected
+all implementation regressions. For a newly authored composition whose
+single terminal intent depends transitively on all added members, generate
+that declared closure once and export its final baseline and all native
+archives under the terminal UUID. No arbitrary scheduling or inclusion of
+unrelated old submissions. If external dependencies are blocked, preserve
+legacy diagnostic behavior rather than emit a partial composition as ready.
+
+Direct preparation already uses checked native review/application and
+independent successor restoration for every member. Remove the extra
+whole-chain replay of those same freshly generated artifacts during
+preparation; retain optional --replay for diagnostic comparison. Final
+actual-target PR replay remains unchanged because the existing Git adapter
+accepts externally supplied snapshots and receipts, not a trusted native
+transaction. Compare exact output bytes and adverse cases. This is not a
+claim that full replay is intrinsically required: a different trusted
+publication transport may discharge integrity/continuity obligations
+without executing an identical transition twice. See #87/#120.

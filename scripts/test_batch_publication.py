@@ -159,6 +159,13 @@ def dependent_amendment(source=ROOT):
                  "awaiting committed dependencies")
         log=quiet(lambda:validate_pr(before,submitted,root/"submission-review",base_sha=head))
         assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+c["id"] in log
+        direct=root/"submission-review"/c["id"]
+        assert read(direct/"baseline/base.json")["generation"]==base["generation"]+3
+        assert {p.name for p in (direct/"contributions").iterdir()}=={a["id"],b["id"],c["id"]}
+        final=root/"direct-final";shutil.copytree(before,final)
+        shutil.copytree(direct/"baseline",final/"baseline",dirs_exist_ok=True)
+        shutil.copytree(direct/"contributions",final/"contributions",dirs_exist_ok=True)
+        assert "PUBLICATION_DIRECT_REPLAY_VERIFIED" in quiet(lambda:validate_pr(before,final,root/"direct-final-replay",base_sha=head))
         # Authoring profile is retained even when the declarations were installed by A.
         order=[a["id"],b["id"],c["id"]]
         pck=review_order(submitted,head,root/"batch",order)
@@ -219,8 +226,11 @@ def larger_proposal_batch():
         head="a"*40
         original=files(submitted)
         log=quiet(lambda:validate_pr(before,submitted,root/"submission-review",base_sha=head))
-        assert log.count("PUBLICATION_CANDIDATE_OK")==8
+        assert log.count("PUBLICATION_CANDIDATE_OK")==0
         assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+order[-1] in log
+        direct=root/"submission-review"/order[-1]
+        assert {p.name for p in (direct/"contributions").iterdir()}==set(order)
+        assert read(direct/"baseline/base.json")["generation"]==base["generation"]+len(order)
         # Suggested and explicit review must cover the entire eligible set.
         suggested=review_order(submitted,head,root/"suggested")
         suggested_order=[s["packet"]["id"] for s in suggested["steps"]]

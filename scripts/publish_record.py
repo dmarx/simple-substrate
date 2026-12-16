@@ -9,6 +9,7 @@ retain their original verification path.
 """
 import argparse
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
@@ -241,8 +242,38 @@ def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
         require(not extra,"archive cannot advance without baseline")
         if changes.touched and (base/"publication.json").exists():
             require((base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"separate publication config edits")
-        # Every added or changed submission must be eligible on the current
-        # baseline; each gets its own candidate publication.
+        # For a newly authored composition with a single terminal intent
+        # covering every added member, materialize the declared closure once.
+        # This is the PR's actual unit of work, not a speculative inbox batch.
+        # Keep the old individual review behavior for unrelated work, edits to
+        # existing submissions, or blocked external dependencies.
+        if len(changes.added)>1 and not changes.changed and not changes.withdrawn:
+            added={id:head_subs[id] for id in changes.added}
+            parents={dep for raw in added.values()
+                     for dep in json.loads(raw).get("depends_on",[]) if dep in added}
+            terminals=set(added)-parents
+            if len(terminals)==1:
+                terminal=next(iter(terminals))
+                order=submissions.dependency_order(added,terminal)
+                if set(order)==set(added):
+                    from direct_publication import prepare
+                    with TemporaryDirectory() as tmp:
+                        candidate=Path(tmp)/"candidate"
+                        try:
+                            result=prepare(base,[head/SUBMITTED/(id+".json") for id in order],candidate)
+                        except Blocked:
+                            # Keep blocked drafts reviewable; don't emit an
+                            # apparently publishable prefix of this composition.
+                            pass
+                        else:
+                            dest=out/terminal
+                            shutil.copytree(candidate/"baseline",dest/"baseline")
+                            for id in order:
+                                shutil.copytree(candidate/"contributions"/id,dest/"contributions"/id)
+                            print("SUBMISSION_DEPENDENCY_CHAIN_OK "+terminal+" "+json.dumps({"order":order,"result":result},sort_keys=True),flush=True)
+                            print_chunks(out)
+                            return
+        # Other added or changed submissions retain individual review.
         for id in changes.touched:
             try:
                 result=generate(base/"baseline",config,head/SUBMITTED/(id+".json"),out/id)
