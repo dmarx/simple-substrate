@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "id": "cf6d7f3c-42cb-40f6-9b76-f5cad0052925",
+  "base": {
+    "format": 1,
+    "generation": 75,
+    "head": "ee4c3647-315b-4bdc-922c-a0441f62e491",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "14c268e16f93598634610260a1988e19764ccb3346fd4986cafd9877ed118921"
+  },
+  "actor": "ChatGPT",
+  "reason": "Journal the now-merged remedy for the pinned repetition/transport problem, with measured verification and explicit limitations.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "Direct preparation no longer repeats the full chain by default; CI exports newly authored compositions",
+      "source": "https://github.com/dmarx/simple-substrate/pull/127 ; https://github.com/dmarx/simple-substrate/blob/3784bb14591167f4db2f0791825ae8f8dd99ed42/scripts/direct_publication.py#L72-L115 ; https://github.com/dmarx/simple-substrate/blob/3784bb14591167f4db2f0791825ae8f8dd99ed42/scripts/publish_record.py#L245-L277 ; https://github.com/dmarx/simple-substrate/actions/runs/49930539136/job/153892679783",
+      "body": "# Journal — implemented change\n\n#127 merged at 23:40:48 UTC on 2026-12-16, merge commit 3784bb14591167f4db2f0791825ae8f8dd99ed42, implementation head 22057cf113c0890e3aad02488c398624e1927aec. The motivating pre-change observation is #128, candidate OBS-013, UUID aca05702-d0d6-58a4-876d-dd8722c69151 (not yet published at this note's authorship); it pins the earlier unconditional prepare/replay call and measures #121's workflow-edit overhead.\n\nThe merged direct_publication.py (blob e0d34aeadad8d9281e569c5a8455716f77283674, lines 72–115) changes the function signature to prepare(record,sources,out,*,replay=False) and the final replay call to:\n\n```python\n        if replay:\n            validate_pr(record,head,root/\"replay\")\n```\n\nCLI --replay remains a diagnostic. Each generate retains its native checked application, review and separate successor restore. Final actual-target replay is not changed.\n\nThe merged publish_record.py (blob 343de8d7428206e084ecae87df91216d8e5b057e, lines 245–277) identifies a newly authored composition whose single terminal covers all newly added intents by declared dependency closure. It prepares the closure once and exports the complete successor baseline and all exact native archives under the terminal UUID. It retains optional advisory review, and falls back to legacy individual diagnostics for cases outside that bounded shape. No privileged CI writer or temporary workflow change is required for this supported case.\n\n# Evidence and limits\n\nAll three workflows for the final implementation revision passed. Publication job 153892679783, run 49930539136, logged DIRECT_PUBLICATION_TIMING at 23:22:32.795 UTC: G71, 1,463,283 snapshot bytes, direct preparation 4.010 s, final replay 4.997 s, total 9.007 s, legacy 10.530 s, identical_native_result true. The two paths are measured once on one runner, not a controlled old-vs-new speedup. The same job passed the direct mechanisms suite (including a mock that rejects redundant prepare replay, byte equality against --replay diagnostics and adverse actual-target witnesses), DEPENDENT_AMENDMENT_BATCH_OK and UNBOUNDED_BATCH_REVIEW_OK, including explicit advisory review. These are exercised checks, not a proof of every possible workload.\n\nThe change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

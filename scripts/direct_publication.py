@@ -69,12 +69,17 @@ def replay_direct(base,head,out,*,config,extra,changes,base_subs,new_archive):
     return result
 
 
-def prepare(record,sources,out):
-    """Return a verified candidate record in a new directory; never modify input."""
+def prepare(record,sources,out,*,replay=False):
+    """Generate a checked candidate once; optional diagnostic full replay.
+
+    Each generate() still checks native effects and restores its written
+    successor. Final publication verification must replay against actual main.
+    """
     require(bool(sources),"at least one contribution required")
     require(not out.exists(),"output already exists")
     config=read(record/"publication.json")
     base_subs=submissions.load(record)
+    submissions.validate_dependencies(base_subs)
     seen=set()
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
@@ -93,7 +98,8 @@ def prepare(record,sources,out):
             shutil.copytree(dest/"contributions",head/"contributions",dirs_exist_ok=True)
             baseline=dest/"baseline"
         shutil.copytree(baseline,head/"baseline",dirs_exist_ok=True)
-        validate_pr(record,head,root/"replay")
+        if replay:
+            validate_pr(record,head,root/"replay")
         shutil.copytree(head,out)
     return read(out/"baseline/base.json")
 
@@ -104,8 +110,9 @@ def main():
     p.add_argument("--contribution",type=Path,action="append",required=True,
                    help="Explicit ordered intent file; repeat for dependent filings")
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--replay",action="store_true",help="Diagnostic: independently replay the prepared chain before returning it")
     a=p.parse_args()
-    prepare(a.record.resolve(),[p.resolve() for p in a.contribution],a.output.resolve())
+    prepare(a.record.resolve(),[p.resolve() for p in a.contribution],a.output.resolve(),replay=a.replay)
 
 
 if __name__=="__main__":main()
