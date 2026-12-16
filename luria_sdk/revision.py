@@ -1,4 +1,4 @@
-"""Bounded schema evolution: closed scalar term rename or label reallocation.
+"""Bounded schema evolution: closed scalar term rename, label reallocation or compatible entry reclassification.
 
 This is not general schema migration. Existing meaning is not inferred.
 The reviewer asserts that the new name is the intended replacement.
@@ -10,9 +10,12 @@ from pyoxigraph import Literal
 from simple_substrate import Conflict
 from .runtime import (load, validate_profile, digest, field, uid, PREFIX, scalar)
 from .relabel import label_profile, plan_relabel, stage_relabel
+from .reclassify import reclassification_profile, plan_reclassification, stage_reclassification
 
 
 def expected_profile(old,migration):
+    if migration.get("kind")=="reclassify-entry":
+        return reclassification_profile(old,migration)
     if migration.get("kind")=="reallocate-labels":
         return label_profile(old,migration)
     if set(migration)!={"scheme","field","from","to"}:raise ValueError("invalid migration descriptor")
@@ -55,6 +58,8 @@ def expected_profile(old,migration):
 
 
 def plan_revision(view,new,migration):
+    if migration.get("kind")=="reclassify-entry":
+        return plan_reclassification(view,new,migration)
     if migration.get("kind")=="reallocate-labels":
         return plan_relabel(view,new,migration)
     old=load(view)
@@ -81,6 +86,8 @@ def plan_revision(view,new,migration):
 
 
 def stage_revision(tx,plan):
+    if plan["kind"]=="reclassify-entry":
+        return stage_reclassification(tx,plan)
     if plan["kind"]=="reallocate-labels":
         return stage_relabel(tx,plan)
     m=plan["migration"]
