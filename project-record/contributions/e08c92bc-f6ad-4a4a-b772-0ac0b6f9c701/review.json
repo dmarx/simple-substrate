@@ -1,0 +1,176 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3"
+    },
+    "name": "approve"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "base": {
+    "format": 1,
+    "generation": 44,
+    "head": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0f0963bd5a2fa2b7c73a338768ba671cc354ccbd3d5f0ec804a5eadab297d04c"
+  },
+  "candidate_generation": 45,
+  "candidate_profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "71e33b535203e26c6dc37ad4ca728c34b60ab103c2844cc85ba1cb75eaffed03",
+  "delta": {
+    "added": 1,
+    "removed": 1,
+    "sha256": "b9ab4574c33da8ba07188fffa62f5276363406ea4e43befd5a394bf9518190c3"
+  },
+  "depends_on": [
+    "d3174ad1-6f40-4b81-8cbf-d43a1ac25432"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+  "reason": "Propose explicit adoption of PROP-003 for owner's review of exact transition; no implementation completion or additional publication authority asserted.",
+  "rebased": true,
+  "requires": [
+    {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+      "equals": "Proposed",
+      "field": "status",
+      "scheme": "DECISION"
+    },
+    {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+      "equals": "Proposed adoption basis for owner review: the owner requested clearing the proposal backlog after reviewing the remaining roadmap. Accept PROP-003 as the project's scope and acceptance requirements, not as a declaration that the MVP is complete. The G35 acceptance ledger distinguishes measured scoped results from open gates. Retain I1–I5, S1–S2, standardized query/constraint inquiry, independently exercised collaboration, packaging and migration requirements. Track remaining work in GitHub issues #73–#87. No exception, authority transfer, release claim, or waiver of acceptance tests is implied.",
+      "field": "basis",
+      "scheme": "DECISION"
+    }
+  ]
+}

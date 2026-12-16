@@ -1,9 +1,9 @@
 # Project context
 
-Generation 43. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 50. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
-## Governing decisions and policies
+## Governing decisions, policies and principles
 
 Use Oxigraph as the authoritative embedded graph store. The owner selected Oxigraph after the standalone comparison. This records the owner's direction, not a claim that all performance or concurrency requirements are already met.
 
@@ -40,6 +40,77 @@ OBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded 
 
 This is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.
 Reference: f69a22f3-ee77-54c2-ae8a-e987a8fbcb5e
+
+# MVP acceptance and requirements
+
+Standing: proposed scope and acceptance criteria, for owner review. Direction
+to consolidate and dogfood was given by the owner; the detailed gates below
+are proposed, not a claim of completed validation.
+
+## Immediate MVP gates
+
+- K1: Stable object and independently addressable assertion identity; parallel
+  and meta-assertions; coherent current native SPARQL and exact history.
+- K2: Attributed fragments, native composition and exact pinned selections;
+  revision/correction retains earlier material and captures.
+- K3: Coherent graph/material/history commits, candidate SPARQL, advisory
+  findings and explicit veto; missing capability fails closed.
+- K4: Correct/withdraw existing relations, revise current body, and change
+  project-defined standing without destroying earlier assertions.
+- C1: A project defines schemes, fields, vocabularies, actions, views and
+  checks; no hardcoded knowledge ontology in the shared runtime.
+- C2: An agent can discover actions, orient using a role/task brief, inspect
+  sources and contribute without raw RDF writes.
+- C3: A reviewed portable contribution can amend the grammar and use the new
+  distinction atomically; stale or invalid candidates cannot publish.
+- C4: Two independent checkouts can exchange a contribution via Git, review,
+  integrate and recover prior material and profile. Actual human/agent Git
+  exercise still outstanding.
+- P1: A reproducibly identified, installable checked-update binding and
+  supported SDK entry point. Linux CI build verified; cross-platform
+  packaging and installation still open.
+- P2: Consolidate pilots into one supported API/CLI, with source migration
+  scope explicit. Current profiles are experiments, not production defaults.
+
+## Retained technical requirements
+
+Q1–Q3: Standard query/constraint authoring, actual inquiry patterns,
+reuse established execution infrastructure. SPARQL is adopted; SHACL
+remains an investigation. No bespoke query DSL.
+
+I1–I5: Localized validation, equivalence to fresh evaluation including
+negative/deleted/domain-changing facts, no manual invalidation contract
+for authors, coherent advisory/enforced findings, reconstructible and
+explicitly fresh derived state. Full native candidate checks are a
+proposed small-team MVP fallback, not satisfaction of I1–I3 or I5.
+
+S1–S2: 100K floor, 1M collaborative and 10M exploratory workload,
+degree distribution, concurrent contention, history and memory/storage
+costs. 100K synthetic single-writer benchmark completed; larger scale and
+multi-process evidence remain open.
+
+B1: Separate storage, query, material, computation and domain semantics.
+No resurrected custom journal, general query engine or standalone
+FancyDoc dependency.
+
+## End-to-end acceptance
+
+Two collaborators orient using a project brief, investigate, contribute,
+correct existing knowledge, introduce and review a needed schema
+distinction, integrate through Git, then restore a consistent replica
+and recover old captured context. Repeat without editing SDK code for
+ordinary project-specific operations. Explicitly review nonadditive
+schema change, packaging and missing lifecycle operations before calling
+the SDK a general MVP.
+
+Evidence: https://github.com/dmarx/simple-substrate/blob/experiment/graph-validation/docs/direction.md
+https://github.com/dmarx/simple-substrate/actions/runs/49415210707
+https://github.com/dmarx/simple-substrate/actions/runs/49416443519
+https://github.com/dmarx/simple-substrate/actions/runs/49421404834
+https://github.com/dmarx/simple-substrate/actions/runs/49422596445
+
+
+Reference: 4852c4d5-15e7-505f-9022-9d5a7094b48e
 
 # Next bounded reconciliation slice
 
@@ -179,6 +250,70 @@ Reference: 99c7dc25-10e7-5c24-b3f7-76c9275d93f1
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
 
+# Establish the need before designing an intervention
+
+Establish the relevant need or limitation before undertaking a compensating intervention. Inspect whether existing capabilities, tools, vocabulary or arrangements suffice; distinguish demonstrated failure, unfamiliarity, implementation preference and speculative demand. The required grounds should be proportionate to intervention cost, consequences and reversibility. Exploratory work to discover a need and warranted precautions against credible risk are legitimate; neither proves an observed failure. Avoid unjustified resource limits: derive meaningful numbers from requirements, measurements or stated constraints, and remove bounds that serve no demonstrated purpose. This does not require a new approval step for ordinary reversible exploration.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: DP-015@1; GL-006@2, GL-011@1, GL-017@1, GL-018@1.
+
+OBS-001/002 document comparative storage/query investigation and OBS-009 measures actual publication cadence. Q3/B1 already prefer existing infrastructure; this principle generalizes the inquiry to other interventions, including local conventions and ontology.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 94788080-cf19-539a-8e2d-df6100e46158
+
+# Make consequential knowledge increasingly justifiable
+
+Preserve and progressively expose the grounds of consequential claims, decisions, requirements and implementation behavior. Distinguish origin, supporting evidence, reliance, alternatives, approval and implementation. Record significant corrections with the evidence or insight that prompted them; preserve historical grounds and expose missing, stale, contested or incomplete current grounds. Do not invent a rationale to satisfy a check. A successor should be able to locate, examine and challenge the relevant reasons without reconstructing a private conversation. This principle is an objective of project stewardship, not a requirement to exhaustively justify every edit or impose a particular native justification schema.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: DP-013@4, GOAL-005@1, REQ-018@1, GL-013@1; DP-007@1.
+
+OBS-004 describes predecessor usage, OBS-011 motivates external-source reliance monitoring, and OBS-006 preserves an actual correction and its cause. They motivate this principle; they do not demonstrate general justification coverage. C2/U2 already cover orientation and exact sources; #80 addresses concrete attribution work.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: dce0ae54-21e5-5436-bbe2-c703e3b84e2f
+
+# Give consequential knowledge discoverable addresses
+
+Give consequential knowledge stable, resolvable and discoverable addresses at the granularity at which later inquiry needs to distinguish it. An address may identify an enduring object, exact revision, assertion, occurrence or selection; do not equate addresses with display codes or insist that every passage become a separate entity. Preserve distinct meanings that could require independent correction. Assess retrieval and practical discoverability as well as storage identity. A known source pin is not proof that a collaborator can locate it. Reuse existing identifiers and selection affordances before creating new ones.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: DP-014@2; DP-005@2.
+
+OBS-007/008 demonstrate stable identities through reconciliation, and OBS-011 demonstrates pinned external selections. These are relevant positive capability evidence, not an audit of discoverability. G1, K1–K2, A1 and U2 already protect technical identity; this principle concerns meaningful granularity and discoverability.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 64031aeb-a6ff-5d77-bc49-b15b978033d3
+
+# Learn from friction before turning culture into machinery
+
+Treat recurring friction as a signal for inquiry, not proof of missing machinery. Record the expected operation, actual failure, workaround and any meaningful restriction. Clarify the distinction or convention, expose a useful affordance, automate mechanical work where justified, and enforce only an established invariant. A check should explain the failure it rejects and the consequence. Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project’s experience.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: DP-003@1, GL-015@1, GL-008@2, GL-017@1, GL-018@1; DP-015@1.
+
+OBS-006 motivates collision-safe fixture guidance, OBS-009 motivates coordination inquiry, and OBS-011 illustrates a bounded adapter. C1/U1/B1 already establish configurability; this is a principle orienting judgment about when it is worth changing.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 295afc76-ff01-558a-8398-f95fd2f02e8a
+
 # Make verification intelligible and comparative evidence discriminating
 
 Explain important tests as executable accounts of the intended contract: fixture purpose, expected behavior, plausible counterfeit or regression rejected, and limitations. Link non-obvious expectations to relevant requirements or motivating defects where helpful. Characterize a reproducible discrepancy before claiming repair; use independent oracles and negative controls appropriate to the claim. For comparisons affected by environmental variance, prefer replicated paired measurements on the same worker, counterbalance/interleave where practical, retain raw observations and provenance, and report variability and scoped effects. Do not require a universal replication count. Distinguish modeled improvement from measured improvement, and a green check from the broader correctness or acceptance claim.
@@ -272,6 +407,22 @@ Compare a connected but inert neighbor with an actively integrated sensor under 
 Luria may be studied as infrastructure for composing, coupling, individuating and reorganizing perspectives, not merely storing a graph. Partitioning can realize one kind of individuation without severing epistemic relations; remotes and migration can support reorganization without changing object identity. The project record and telemetry record are a small, measurable test bed for this claim. Preserve the owner's formulation, source research, observed workflow, proposed mechanisms, and defeaters separately so we can revise the hypothesis without rewriting the history of inquiry.
 Reference: 53a10237-6dc7-5169-b23c-12f1b0415606
 
+# Steward verification capability independently of utilization
+
+Distinguish the capability to detect consequential faults from the tests, tools and schedule that implement it. In a candidate reduction identify protected behavior, rare consequential failures, independence, recovery and scope; establish adequate replacement, obsolete purpose or explicitly reviewed residual risk before retiring protection. Retain proportionate evidence of actual detection, challenged expectations, controls, redundancy and unexercised scope; do not treat a passing run, absence of failures or high cost as proof of dispensability. Measurements inform judgment and do not automatically authorize retirement. Compare lifecycle cost, detection latency, replacement effort and restoration; preserve negative and inconclusive results. Seek short reliable feedback without unexamined loss of confidence. This neither mandates retaining every test nor prescribes a test-inventory system.
+
+## Grounding and adaptation
+
+Predecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.
+
+Source commitments: REQ-024@2, REQ-044–047@1; DP-004@1, GL-016@1.
+
+OBS-003 is checked-update evidence, OBS-006 a real regression/correct refusal and OBS-009 the measured latency baseline. #87 is the immediate consumer. I2/I4/A3/A4 already specify correctness and authorization; this adds stewardship of verification capacity.
+
+Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
+
+Reference: 451e0b3d-eac7-500b-892d-ae56dde8a49a
+
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 
 Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
@@ -279,74 +430,3 @@ Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
 Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
 
 Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
-
-# MVP acceptance and requirements
-
-Standing: proposed scope and acceptance criteria, for owner review. Direction
-to consolidate and dogfood was given by the owner; the detailed gates below
-are proposed, not a claim of completed validation.
-
-## Immediate MVP gates
-
-- K1: Stable object and independently addressable assertion identity; parallel
-  and meta-assertions; coherent current native SPARQL and exact history.
-- K2: Attributed fragments, native composition and exact pinned selections;
-  revision/correction retains earlier material and captures.
-- K3: Coherent graph/material/history commits, candidate SPARQL, advisory
-  findings and explicit veto; missing capability fails closed.
-- K4: Correct/withdraw existing relations, revise current body, and change
-  project-defined standing without destroying earlier assertions.
-- C1: A project defines schemes, fields, vocabularies, actions, views and
-  checks; no hardcoded knowledge ontology in the shared runtime.
-- C2: An agent can discover actions, orient using a role/task brief, inspect
-  sources and contribute without raw RDF writes.
-- C3: A reviewed portable contribution can amend the grammar and use the new
-  distinction atomically; stale or invalid candidates cannot publish.
-- C4: Two independent checkouts can exchange a contribution via Git, review,
-  integrate and recover prior material and profile. Actual human/agent Git
-  exercise still outstanding.
-- P1: A reproducibly identified, installable checked-update binding and
-  supported SDK entry point. Linux CI build verified; cross-platform
-  packaging and installation still open.
-- P2: Consolidate pilots into one supported API/CLI, with source migration
-  scope explicit. Current profiles are experiments, not production defaults.
-
-## Retained technical requirements
-
-Q1–Q3: Standard query/constraint authoring, actual inquiry patterns,
-reuse established execution infrastructure. SPARQL is adopted; SHACL
-remains an investigation. No bespoke query DSL.
-
-I1–I5: Localized validation, equivalence to fresh evaluation including
-negative/deleted/domain-changing facts, no manual invalidation contract
-for authors, coherent advisory/enforced findings, reconstructible and
-explicitly fresh derived state. Full native candidate checks are a
-proposed small-team MVP fallback, not satisfaction of I1–I3 or I5.
-
-S1–S2: 100K floor, 1M collaborative and 10M exploratory workload,
-degree distribution, concurrent contention, history and memory/storage
-costs. 100K synthetic single-writer benchmark completed; larger scale and
-multi-process evidence remain open.
-
-B1: Separate storage, query, material, computation and domain semantics.
-No resurrected custom journal, general query engine or standalone
-FancyDoc dependency.
-
-## End-to-end acceptance
-
-Two collaborators orient using a project brief, investigate, contribute,
-correct existing knowledge, introduce and review a needed schema
-distinction, integrate through Git, then restore a consistent replica
-and recover old captured context. Repeat without editing SDK code for
-ordinary project-specific operations. Explicitly review nonadditive
-schema change, packaging and missing lifecycle operations before calling
-the SDK a general MVP.
-
-Evidence: https://github.com/dmarx/simple-substrate/blob/experiment/graph-validation/docs/direction.md
-https://github.com/dmarx/simple-substrate/actions/runs/49415210707
-https://github.com/dmarx/simple-substrate/actions/runs/49416443519
-https://github.com/dmarx/simple-substrate/actions/runs/49421404834
-https://github.com/dmarx/simple-substrate/actions/runs/49422596445
-
-
-Reference: 4852c4d5-15e7-505f-9022-9d5a7094b48e
