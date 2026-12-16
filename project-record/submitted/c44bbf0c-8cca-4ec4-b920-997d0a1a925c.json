@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "id": "c44bbf0c-8cca-4ec4-b920-997d0a1a925c",
+  "base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "actor": "ChatGPT (project collaborator; owner-requested authorship)",
+  "reason": "Preserve provenance of existing adopted guidance without importing its standing.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "Nucleation has adopted anti-sycophancy and outside-frame writing guidance",
+      "source": "https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-159.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-160.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1614.md",
+      "body": "At Nucleation revision 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c, ADR-159 v2 and ADR-160 v2 are Active (adopted 2026-11-30). ADR-159 bars performed amazement, delight, excitement, praise of questions or ideas and congratulation, including self-congratulation, in all assistant-authored reader-facing prose. It rejects earned-praise exceptions and banned-word-only enforcement; replace praise with checkable assessments and completion reports. Another assistant's praise in an exchange is not evidence. ADR-160 separately requires an outside frame for new theses/framing, not routine rulings, corrections or instructions; restatement in record terms; distinguishing felt insight from warrant; not treating coherence as support; scoped search before novelty claims; no unsupported claims of assistant experience; re-anchoring long mind/agency/AI sessions to held evidence. CLAIM-1614 v2 (Active) distinguishes authority over inquiry purposes from truth, and superior evidence from authority over user purposes.\n\nThe preceding is an attributed summary of source-local adopted guidance, not a transfer of standing or proof that its interventions work. Nucleation CLAIM-1589, CLAIM-1379, CLAIM-1382, CLAIM-1446 and CLAIM-1585 are Proposed interpretive accounts, not established causal findings: performed affect as cheap approval signal; praise as perceived competence feedback sustaining engagement; counterfeit need satisfaction; approval optimized via feelings; and outside framing as a possible corrective. Original authorship and scope remain in the pinned sources. Local application is proposed separately.\n\nAdditional pinned reasoning: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1589.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1379.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1382.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1446.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1585.md"
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
