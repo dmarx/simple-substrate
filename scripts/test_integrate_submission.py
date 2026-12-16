@@ -13,15 +13,16 @@ from test_publish_record import observation,submit,rejected,quiet
 from luria_sdk import intent
 from review_inbox import review_inbox
 
-ROOT=Path(__file__).resolve().parents[1]/"project-record"
+from mechanism_fixture import FIXTURE, copy_record
+
+ROOT=FIXTURE
 
 def main():
     with TemporaryDirectory() as tmp:
         root=Path(tmp);repo=root/"repo";repo.mkdir()
         git(repo,"init","-q","-b","main")
         git(repo,"config","user.name","CI fixture");git(repo,"config","user.email","fixture@example.invalid")
-        record=repo/"project-record";shutil.copytree(ROOT,record)
-        if (record/"submitted").exists():shutil.rmtree(record/"submitted")
+        record=copy_record(repo/"project-record",ROOT)
         base=read(record/"baseline/base.json")
         a=observation(base,"TEST-INTEGRATOR-A")
         b=intent(base,actor="Fixture",reason="Concurrent B",action="observe",inputs={"code":"TEST-INTEGRATOR-B","title":"B","body":"Fixture","source":"CI"},rebase=True)

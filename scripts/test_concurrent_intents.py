@@ -1,4 +1,4 @@
-"""Concurrent intents against the actual published project, with native checks."""
+"""Concurrent intent mechanisms against pinned G17 inputs, with native checks."""
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -14,12 +14,13 @@ from luria_sdk.runtime import field,effective_fields
 from simple_substrate import Store,Conflict
 from pyoxigraph import Literal
 
-ROOT=Path(__file__).resolve().parents[1]/"project-record"
+from mechanism_fixture import FIXTURE, copy_record
+
+ROOT=FIXTURE
 
 def main():
     with TemporaryDirectory() as tmp:
-        root=Path(tmp);record=root/"record";shutil.copytree(ROOT,record)
-        if (record/"submitted").exists():shutil.rmtree(record/"submitted")
+        root=Path(tmp);record=copy_record(root/"record",ROOT)
         desc=read(record/"baseline/base.json");config=read(record/"publication.json")
         native=root/"db"
         restore(native,desc,(record/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
@@ -71,8 +72,7 @@ def main():
             rejected(lambda:review(db,forged),"inspected snapshot")
             rejected(lambda:review(db,a),"already committed")
             entry=mvp
-            # The live decision may already have an approval basis. Guard
-            # the actual inspected effective value, not historical absence.
+            # Guard the actual inspected effective value, not assumed absence.
             with db.read() as r:
                 fields=load(r)["catalog"]["schemes"]["DECISION"]["fields"]
                 before=effective_fields(r,UUID(entry),fields).get("basis")
