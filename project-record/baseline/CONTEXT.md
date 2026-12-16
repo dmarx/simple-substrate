@@ -1,6 +1,6 @@
 # Project context
 
-Generation 68. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 69. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -16,30 +16,6 @@ Reference: e95e30e1-9e6b-4bb3-b6e4-493f7b37cc8e
 Develop the initial opt-in Luria SDK pilot in Simple Substrate, informed by how the earlier native record was used. Do not change the shipping Markdown record or bring the old experimental engine back as a dependency.
 
 Reference: 44f82a12-747c-458a-b47f-8f424c622937
-
-# Policy: applicability and authority of native record publication
-
-## Proposed rule
-
-When an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.
-
-The applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.
-
-For an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.
-
-## Applicability boundaries
-
-- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.
-- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.
-- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.
-- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.
-
-## Rationale and limits
-
-OBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.
-
-This is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.
-Reference: f69a22f3-ee77-54c2-ae8a-e987a8fbcb5e
 
 # MVP acceptance and requirements
 

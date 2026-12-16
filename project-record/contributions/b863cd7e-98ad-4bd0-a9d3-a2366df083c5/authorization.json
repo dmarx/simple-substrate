@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "decision": "authorize-integration",
+  "actor": "ChatGPT (delegated by project owner)",
+  "reason": "Explicit owner instruction on 2026-12-16 to retire POL-001 as counterproductive and revisit explicit authorization when workflow demands it. Reviewed exact G68-to-G69 candidate: retire-policy, original UUID retained, three additions and three removals, one additive action, all nine checks satisfied. No other contribution authorized.",
+  "packet": {
+    "authority": "refs/heads/main",
+    "format": 1,
+    "git_head": "a1ab9761f2b96f05f68714bc9f4deaeaa7eab99c",
+    "id": "b863cd7e-98ad-4bd0-a9d3-a2366df083c5",
+    "integration_base": {
+      "format": 1,
+      "generation": 68,
+      "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+      "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+      "schema": "urn:simple-substrate:v3:",
+      "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+    },
+    "review": {
+      "action": {
+        "inputs": {
+          "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37"
+        },
+        "name": "retire-policy"
+      },
+      "actor": "ChatGPT (on explicit project owner direction)",
+      "amendment": {
+        "added_actions": [
+          "retire-policy"
+        ],
+        "added_fields": {},
+        "added_schemes": [],
+        "added_templates": [],
+        "added_views": [],
+        "base_digest": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+        "base_generation": 68,
+        "candidate_digest": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265"
+      },
+      "base": {
+        "format": 1,
+        "generation": 68,
+        "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+        "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+        "schema": "urn:simple-substrate:v3:",
+        "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+      },
+      "candidate_generation": 69,
+      "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+      "checks": [
+        {
+          "expect": "empty",
+          "index": 0,
+          "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 1,
+          "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "code"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 2,
+          "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 3,
+          "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 4,
+          "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 5,
+          "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 6,
+          "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 7,
+          "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id"
+            ]
+          },
+          "satisfied": true
+        },
+        {
+          "expect": "empty",
+          "index": 8,
+          "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+          "result": {
+            "kind": "select",
+            "rows": [],
+            "variables": [
+              "id",
+              "p"
+            ]
+          },
+          "satisfied": true
+        }
+      ],
+      "contribution_sha256": "3546695fea517d25ade5a7455600fd70ff1b04c9a3db73213194f64ff04c2dfd",
+      "delta": {
+        "added": 3,
+        "removed": 3,
+        "sha256": "ba454486557b05b684667004c17b5bec0f897e1f0210f83840cea914bdeb78dd"
+      },
+      "eligible": true,
+      "format": 1,
+      "identity": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "reason": "Owner ruling, 2026-12-16: “Let's retire POL-001 as counterproductive. we can revisit explicit authorization when our workflow demands it.” Retire without replacement; preserve the policy identity, original material, adoption basis, protocol and history. Add the narrowly scoped Active-to-Withdrawn policy action because the existing withdraw-policy is Proposed-only and supersede-policy implies supersession. This standing change does not itself remove native validation or alter publication scripts."
+    },
+    "submission_sha256": "ec617eb38b1f8fad7393098616c4e80ba35c09baef8af7dee42d4d7cba230fc5"
+  },
+  "packet_sha256": "11af360fc9abd9d4ac3488c68827a3ad8375ba5a3e1aed570a579a7bbca112f9"
+}

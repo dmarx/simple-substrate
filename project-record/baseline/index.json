@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 68,
-    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
-    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "generation": 69,
+    "head": "b863cd7e-98ad-4bd0-a9d3-a2366df083c5",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+    "sha256": "583fe4e0240219878ee55af9772ab48996f3db3e9bdd372746a2f3ed6b087724"
   },
   "capture_status": {
     "governing_capture": {
@@ -308,7 +308,7 @@
       "code": "\"POL-001\"",
       "id": "<urn:simple-substrate:v3:entity/e6413584-aee4-5ba0-a8f2-b032163f1c37>",
       "scheme": "\"POLICY\"",
-      "status": "\"Active\"",
+      "status": "\"Withdrawn\"",
       "title": "\"Applicability and authority of native record publication\""
     },
     {
