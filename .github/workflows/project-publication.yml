@@ -104,6 +104,10 @@ jobs:
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_direct_publication.py
+      - name: Verify branch-only candidate preparation
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_prepare_record_branch.py
       - name: Verify concurrent authoring and semantic rebase
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |

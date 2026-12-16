@@ -1,0 +1,79 @@
+name: Prepare native filing
+on:
+  push:
+    branches: ['prepare-record/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: prepare-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      - name: Checkout exact authored branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: authored
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reuse verified native wheel
+        id: wheel
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - uses: actions/checkout@v4
+        if: steps.wheel.outcome != 'success'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.wheel.outcome != 'success'
+      - name: Build pinned binding if artifact unavailable
+        if: steps.wheel.outcome != 'success'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
+      - name: Install trusted SDK and checked binding
+        run: |
+          python -m venv "${{ runner.temp }}/record-env"
+          py="${{ runner.temp }}/record-env/bin/python"
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          "$py" -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          "$py" -m pip install './trusted[sdk]'
+          "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+          "$py" -m pip check
+      - name: Prepare explicitly ordered intents against main
+        env:
+          AUTHOR_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C authored rev-parse HEAD)" = "$AUTHOR_SHA"
+          base="$(git -C trusted rev-parse HEAD)"
+          "${{ runner.temp }}/record-env/bin/python" -I trusted/scripts/prepare_record_branch.py --record trusted/project-record --drafts authored/project-record/drafts --output "${{ runner.temp }}/prepared" --base-sha "$base" --author-sha "$AUTHOR_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-native-filing
+          path: ${{ runner.temp }}/prepared/
+          if-no-files-found: error

@@ -30,13 +30,35 @@ only native reconciliation may accept a stale authored intent. Unrelated Git
 changes that leave the native baseline and configuration unchanged do not
 invalidate the native review. No automatic push or merge is performed.
 
-For GitHub-only contributors, temporarily add the authored file under
-`submitted/<id>.json` on the contribution PR branch and use that PR's
-candidate-integration artifact. Before merging, replace that temporary draft
-with its generated baseline and three archive files **on the same PR**.
-Do not merge the draft into main first. The final PR will independently
-replay the publication. Local staging supports explicit ordered chains;
-GitHub-only draft artifacts currently generate individual candidates only.
+For GitHub-only contributors, prepare a candidate **before opening a PR**:
+
+1. Create a branch named `prepare-record/<unique-name>` from main. Add
+   `project-record/drafts/order.json`, a JSON array of contribution UUIDs in
+   the intended order, and `project-record/drafts/<uuid>.json` for each new
+   authored intent. An explicitly selected existing submission can instead
+   be read from main if no corresponding draft file is supplied.
+2. A push to that branch starts the read-only Prepare native filing
+   workflow, using the trusted main checkout for code and baseline. It
+   executes only the specified ordered chain, generates and independently
+   replays the candidate, and emits a compact tree-delta artifact and log
+   chunks. Its manifest records the exact main and authored Git commits,
+   changed file SHA-256 hashes and removal paths.
+3. Apply the artifact's changed files and listed removals on a new branch
+   based on the manifest's main commit (or on the preparation branch if
+   its base is still correct, removing the entire drafts directory).
+   Verify manifest hashes, do not commit manifest.json, and open **one**
+   publication PR only after the final native artifacts are staged.
+   Final CI independently replays against actual main. If native state
+   moved, regenerate from the same authored bytes. No writer token,
+   automatic merge, approval artifact or authoritative inbox is required.
+
+The required publication check rejects a drafts directory and new or
+changed submitted files; old submissions remain readable, withdrawable
+and directly integrable. Legacy candidate diagnostics remain usable via
+the Python API for historical reproduction, not as a main admission path.
+This prevents preparation-only PRs from passing the publication check,
+provided the repository actually enforces that check and disallows bypass.
+No repository settings are modified by this change.
 
 Existing submitted intents may be filed directly using their exact original
 bytes and removing only the integrated submissions. Incompatible or blocked
@@ -44,7 +66,10 @@ intents remain untouched. There is no automatic sweep of the backlog.
 The older authorization-based path remains available for compatibility, not
 as an additional prerequisite. The sections below describe that legacy path.
 
-## Repeated collaboration (legacy inbox path)
+## Historical repeated collaboration (legacy inbox path)
+
+The following describes the previous workflow for interpreting older artifacts;
+new or changed submissions are no longer accepted by the ordinary PR check.
 
 1. Orient using baseline/CONTEXT.md and index.json. Read the actual native
    profile with luria-record profile/discover after restoring if necessary.

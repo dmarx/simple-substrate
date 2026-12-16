@@ -224,8 +224,9 @@ def print_chunks(out):
             print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
 
 
-def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
+def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False,allow_new_submissions=True):
     """Base and head directories must come from actual Git trees."""
+    require(not (head/"drafts").exists(),"preparation drafts must not enter the published record")
     config=read(head/"publication.json")
     old=files(base/"baseline");new=files(head/"baseline")
     old_archive=files(base/"contributions");new_archive=files(head/"contributions")
@@ -235,6 +236,8 @@ def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
     verify_baseline(base/"baseline",config)
     base_subs=submissions.load(base);head_subs=submissions.load(head)
     changes=submissions.compare(base_subs,head_subs)
+    require(allow_new_submissions or not changes.touched,
+            "new or changed submissions must use branch preparation, not main")
     submissions.validate_dependencies(head_subs)
     for id in changes.withdrawn:print("SUBMISSION_WITHDRAWN "+id,flush=True)
     if old==new:
@@ -320,6 +323,6 @@ def main():
     p.add_argument("--review-unchanged",action="store_true",help="Opt in to expensive advisory review of untouched submissions")
     a=p.parse_args()
     require(a.target_branch=="main" or files(a.base)==files(a.record),"record changes must target authoritative main")
-    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve(),base_sha=a.base_sha,review_unchanged=a.review_unchanged)
+    validate_pr(a.base.resolve(),a.record.resolve(),a.output.resolve(),base_sha=a.base_sha,review_unchanged=a.review_unchanged,allow_new_submissions=False)
 
 if __name__=="__main__":main()
