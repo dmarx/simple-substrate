@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "id": "b44c8662-9298-4f17-aec2-d88c1f3dd8c8",
+  "base": {
+    "format": 1,
+    "generation": 80,
+    "head": "3d16c3d6-c21e-40da-b46b-f45b5b9f5382",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e38c36446287e28af2bffbc4c233e3604d68ca71365c376b82acf9a14f230a1b"
+  },
+  "actor": "ChatGPT",
+  "reason": "Relate operational evidence to HYP-003 without promotion.",
+  "action": {
+    "name": "record-hypothesis-evidence",
+    "inputs": {
+      "source": "be067fbf-b43b-5207-a13d-2b580c3d2058",
+      "target": "4ff2414b-30db-5218-b35b-43a8875fb402"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "b1c6c49a-be0d-429c-b369-6dd88fda0ab0"
+  ],
+  "requires": [],
+  "rebase": true
+}
