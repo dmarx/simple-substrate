@@ -1,0 +1,32 @@
+{
+  "format": 3,
+  "id": "a774f1dd-cc11-47d4-b884-6d8b73e5c711",
+  "base": {
+    "format": 1,
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
+  },
+  "actor": "ChatGPT (documenting owner-described collaboration preference)",
+  "reason": "Capture the author's readiness convention as a proposed, independently revisable constituent; preserve separation from native standing.",
+  "action": {
+    "name": "propose-policy",
+    "inputs": {
+      "title": "Distinguish author merge readiness from native knowledge standing",
+      "condition": "For ordinary GitHub-mediated collaboration on this project, especially direct filing of native knowledge; a preferred collaboration convention, revisable in light of observed friction. Not a new gate on native publication.",
+      "evidence": [
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e"
+      ],
+      "body": "# Readiness convention\n\nOpen a draft PR when the author wants a navigable work surface but does not personally endorse merging the present change without further changes. Draft is a statement about the author's assessment of the Git change, not the epistemic or normative standing of any native entry. Keep it draft while the author considers additional work necessary; explicitly mark it ready for review when the author endorses the actual change as fit for merge consideration. A reviewer may disagree, request changes or decline to merge. If further required changes emerge, communicate them and return the PR to draft where appropriate.\n\nA Proposed hypothesis, decision or policy may be filed in a merge-ready PR: filing is not adoption, and PR readiness is not certification of truth, fulfillment or governing standing. Native standing changes continue to be explicit configured actions with their own grounds. Conversely, a draft PR can contain work on an Active entry.\n\nThis preference reflects the owner's explicit clarification after the #122/#124 handoff incidents and rejection of branch-only preparation (#126). It does not require an additional authorization artifact, a separate admission PR, a particular review UI, a reviewer signature or a prescribed number of approvals. It is not a machine-enforced check or replacement for repository merge controls. This entry is Proposed; the descriptive protocol records the working preference, not adoption of a new binding policy. Revise or withdraw the convention if experience reveals a better one."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "a18dcb60-3d65-4e55-9b28-e0e65b831c2c"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
