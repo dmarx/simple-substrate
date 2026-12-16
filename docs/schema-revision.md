@@ -67,3 +67,37 @@ migration review. Do not silently rewrite historical material or
 textual citations. Pages uses UUID entry URLs; consumers of the current
 label-keyed index must refresh. No automatic aliases, arbitrary
 schema edits or standing changes.
+
+
+## Reclassify one published entry (bounded, compatible fields)
+
+Format 2 also supports an exact-base data-only migration:
+
+    {"kind":"reclassify-entry","entry":"<permanent entry UUID>","from":"POLICY","to":"PRINCIPLE"}
+
+Both schemes must already be installed and have identical field declarations.
+Use `expected_profile(old, migration)` to obtain the unchanged candidate
+profile, then the existing `revision_contribution` and exact review/apply
+path. This is an explicit classification judgment, not proof that the two
+schemes are semantically equivalent. General field mapping, changes to
+vocabularies or constraints and derived/sourced fields are not supported.
+
+The review enumerates the selected entry and its incident live SDK typed
+references. All must remain valid against the target classification,
+including incoming references from other schemes (for example, a protocol
+requiring a POLICY cannot silently point to a PRINCIPLE). A move with
+incompatible links or unknown typed fields fails closed. The entire candidate
+is subject to existing native checks. Historical captures are unchanged;
+inspect live views and external dependencies separately. The only domain
+delta for a successful move is replacement of the scheme value. Identity,
+authored profile digest, material/occurrence identities, existing assertions,
+standing, display label and historical classification survive. Display label
+normalization, when warranted, is a distinct reviewed operation using the
+existing label-reallocation migration.
+
+The actual project-profile rehearsal uses a disposable copy of the accepted
+baseline, a compatible test scheme, a refusal of moving the policy linked
+from the native protocol, and a newly filed disposable policy as the
+positive move. It checks review rollback, delta, exact material and evidence
+retention, historical readback, stale/tampered review refusal and deterministic
+replay on a restored replica. No published project entry is moved by the test.

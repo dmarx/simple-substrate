@@ -7,7 +7,7 @@ import json
 from pyoxigraph import Literal
 from simple_substrate import Store, Conflict, entity_iri
 from luria_sdk import install,invoke,load,preview,snapshot,restore,revision_contribution,contribution,review,apply
-from luria_sdk.runtime import PREFIX,field,uid
+from luria_sdk.runtime import PREFIX,field,uid,SCHEME,DIGEST,BODY
 from luria_sdk.revision import expected_profile
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
@@ -72,6 +72,69 @@ def migration(root):
         new_id=invoke(db,"file",{"title":"New","body":"Text"},actor="Fixture",reason="New fixed term")
         with db.read() as r:assert r.values(new_id,field("state"))==frozenset([Literal("Pending")])
 
+def reclassify(root):
+    # Rehearse with the actual installed project grammar, in a disposable
+    # replica. No fixture name assumes an unoccupied production label.
+    desc=read(ROOT/"baseline/base.json");idx=read(ROOT/"baseline/index.json")
+    restore(root/"move",desc,(ROOT/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
+    with Store(root/"move") as db:
+        with db.read() as r:
+            old=load(r)
+        p=deepcopy(old)
+        scheme="TEST_FIXTURE_PRINCIPLE"
+        while scheme in p["catalog"]["schemes"]:scheme+="_FIXTURE"
+        p["catalog"]["schemes"][scheme]=deepcopy(p["catalog"]["schemes"]["POLICY"])
+        p["catalog"]["schemes"][scheme]["title"]="Fixture principle"
+        with db.read() as r:base,_=snapshot(r)
+        add=contribution(base,actor="Fixture",reason="Install compatible target scheme",profile=p)
+        apply(db,add,review(db,add))
+        # A real protocol has a typed POLICY link; refusing the move is
+        # required even though the two field dictionaries match exactly.
+        policy=idx["identities"]["POL-001"]
+        with db.read() as r:base,data=snapshot(r)
+        blocked={"kind":"reclassify-entry","entry":policy,"from":"POLICY","to":scheme}
+        rejected(lambda:review(db,revision_contribution(base,actor="Fixture",reason="Would invalidate protocol",profile=p,migration=blocked)))
+        with db.read() as r:assert snapshot(r)==(base,data)
+        entry=invoke(db,"propose-policy",{"title":"Fixture of enduring principle","body":"Preserve my exact body and evidence.",
+            "condition":"Fixture applicability","evidence":[idx["identities"]["OBS-004"]]},actor="Fixture",reason="File disposable policy")
+        with db.read() as r:
+            base,data=snapshot(r)
+            ref=uid(r.query(PREFIX+"SELECT ?ref WHERE { ?ref a ss:MaterialReference ; ss:owner "+str(entity_iri(entry))+" ; ss:role sf:body }")[0]["ref"])
+            body=r.material(ref)
+            before={k:r.values(entry,k) for k in (field("code"),field("status"),DIGEST)}
+            edges=r.query(PREFIX+"SELECT ?a WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(entry))+" }")
+        move={"kind":"reclassify-entry","entry":str(entry),"from":"POLICY","to":scheme}
+        unchanged,_=expected_profile(p,move)
+        assert unchanged==p
+        c=revision_contribution(base,actor="Fixture",reason="Explicit new classification",profile=unchanged,migration=move)
+        reviewed=review(db,c)
+        assert reviewed["eligible"] and reviewed["delta"]["added"]==reviewed["delta"]["removed"]==1
+        assert reviewed["amendment"]["affected_entries"]==[str(entry)]
+        assert {w["assertion"] for w in reviewed["amendment"]["incident_typed_references"]}=={str(uid(row["a"])) for row in edges}
+        with db.read() as r:assert snapshot(r)==(base,data)
+        bad=deepcopy(p);bad["catalog"]["schemes"][scheme]["fields"]["extra"]={"kind":"text","many":False}
+        rejected(lambda:review(db,revision_contribution(base,actor="Fixture",reason="Unauthorized profile edit",profile=bad,migration=move)))
+        rejected(lambda:expected_profile(bad,move))
+        tampered=deepcopy(reviewed);tampered["amendment"]["incident_typed_references"]=[]
+        rejected(lambda:apply(db,c,tampered))
+        receipt=apply(db,c,reviewed)
+        with db.read() as r:
+            accepted=snapshot(r)
+            assert r.values(entry,SCHEME)==frozenset([Literal(scheme)])
+            assert {k:r.values(entry,k) for k in before}==before
+            assert r.material(ref)==body
+            assert r.query(PREFIX+"SELECT ?a WHERE { ?a a ss:Assertion ; ss:source "+str(entity_iri(entry))+" }")==edges
+        with db.read(at=base["generation"]) as r:
+            assert r.values(entry,SCHEME)==frozenset([Literal("POLICY")])
+            assert r.material(ref)==body
+        rejected(lambda:apply(db,c,reviewed))
+    restore(root/"move-replica",base,data,trusted_sha256=base["sha256"])
+    with Store(root/"move-replica") as db:
+        assert review(db,c)==reviewed and apply(db,c,reviewed)==receipt
+        with db.read() as r:assert snapshot(r)==accepted
+    print("ENTRY_RECLASSIFICATION_OK",flush=True)
+
+
 def project_view(root):
     desc=read(ROOT/"baseline/base.json");idx=read(ROOT/"baseline/index.json")
     restore(root/"project",desc,(ROOT/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
@@ -93,5 +156,5 @@ def project_view(root):
 
 if __name__=="__main__":
     with TemporaryDirectory() as tmp:
-        root=Path(tmp);migration(root);project_view(root)
+        root=Path(tmp);migration(root);project_view(root);reclassify(root)
     print("BOUNDED_REVISION_OK",flush=True)
