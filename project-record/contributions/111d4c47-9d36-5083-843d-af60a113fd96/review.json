@@ -1,0 +1,179 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Consolidated CI preserves exercised correctness checks with reduced routine work\n\n## Local interpretation and scope\n\nPreserve scoped observed CI measures, coverage rationale and caveats. No inference of current performance or comprehensive verification. #87/#97.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Consolidated CI preserves exercised correctness checks with reduced routine work\n\nPR 165 head 45fea0f0dda117052ce0be93e8d6d231b8463e42 completed comprehensive regression in 295 seconds, human publication in 22, columnar in 119 and Luria parity in 32. Four standalone shards replace twelve, human delivery no longer duplicates standalone tests, columnar benchmarks move to explicit dispatch, optional dependency tests remain. This is one measured run, not a causal estimate or evidence all verification needs are satisfied. Required-check protection inspection denied by GitHub integration.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-072@1; UUID d362cbef-e927-49ea-901e-b832cd7be931; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-d362cbef-e927-49ea-901e-b832cd7be931.html.\n\nSource fragment / occurrence identifiers and bounds: fa2b9462-edbb-4cbb-9f87-102e8fc223bd / 23aad052-569e-49cf-84e4-93ab16d80d80 [0, 594). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.",
+      "code": "OBS-LURIA-072",
+      "source": "Luria Substrate OBS-072@1; UUID d362cbef-e927-49ea-901e-b832cd7be931; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-d362cbef-e927-49ea-901e-b832cd7be931.html.",
+      "title": "Consolidated CI preserves exercised correctness checks with reduced routine work"
+    },
+    "name": "observe"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
+  },
+  "base": {
+    "format": 1,
+    "generation": 69,
+    "head": "b863cd7e-98ad-4bd0-a9d3-a2366df083c5",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "583fe4e0240219878ee55af9772ab48996f3db3e9bdd372746a2f3ed6b087724"
+  },
+  "candidate_generation": 70,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "c3036d87996de899ae568b8a22dab01f96d41c4bb40c0bab6de59490ea849f77",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "08d6b6e03fc18bb1bd9407661b323ec622b4a11786d2cf0d9ce7ec09c505590d"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "cfd9795a-e722-59e1-a04b-8f28b491f457",
+  "profile_reconciliation": {
+    "action": "observe",
+    "authored_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "format": 1,
+    "integration_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "intervening": [
+      [
+        "actions",
+        "retire-policy"
+      ]
+    ],
+    "unchanged_schemes": [
+      "OBSERVATION"
+    ]
+  },
+  "reason": "Owner requested continuation of direct native import (#98/#100); preserve OBS-072@1 with local interpretation and original attribution. No publication authorization or adoption asserted.",
+  "rebased": true,
+  "requires": []
+}
