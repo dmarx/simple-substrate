@@ -110,4 +110,82 @@ def main():
     print("ORDERED_BATCH_PUBLICATION_OK",flush=True)
 
 
-if __name__=="__main__":main()
+def dependent_amendment():
+    """Create two constituents and the dependent object in one publication."""
+    from luria_sdk import contribution, restore, load, first_identity
+    from simple_substrate import Store
+    from publish_record import generate
+    import submissions
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp); before=root/"before"; shutil.copytree(ROOT,before)
+        if (before/"submitted").exists():shutil.rmtree(before/"submitted")
+        base=read(before/"baseline/base.json")
+        dbpath=root/"profile-db"
+        restore(dbpath,base,(before/"baseline/base.nq").read_bytes(),trusted_sha256=base["sha256"])
+        with Store(dbpath) as db,db.read() as r:p=deepcopy(load(r))
+        # Avoid incidental collisions with live grammar.
+        suffix=uuid4().hex
+        component="TEST_COMPONENT_"+suffix
+        composite="TEST_COMPOSITE_"+suffix
+        create_component="test-component-"+suffix
+        create_composite="test-composite-"+suffix
+        fields={"code":{"kind":"text","many":False,"required":False},
+                "status":{"kind":"vocabulary","many":False,"closed":True,"terms":{"Described":{}}}}
+        p["catalog"]["schemes"][component]={"title":"Fixture component","fields":deepcopy(fields)}
+        p["catalog"]["schemes"][composite]={"title":"Fixture composite","fields":{**deepcopy(fields),
+            "parts":{"kind":"reference","many":True,"required":True,"targets":[component,"OBSERVATION"]}}}
+        p["actions"][create_component]={"label":"Fixture component","operation":"create",
+            "scheme":component,"inputs":[],"required":[],"fixed":{"status":"Described"},
+            "allocate_label":{"field":"code","prefix":"FIX-C-"+suffix+"-","width":3}}
+        p["actions"][create_composite]={"label":"Fixture composite","operation":"create",
+            "scheme":composite,"inputs":["parts"],"required":["parts"],"fixed":{"status":"Described"},
+            "allocate_label":{"field":"code","prefix":"FIX-P-"+suffix+"-","width":3}}
+        a=contribution(base,actor="Fixture",reason="Introduce grammar and part",
+                       action=create_component,inputs={"title":"Part A","body":"Fixture"},profile=p)
+        b=intent(base,actor="Fixture",reason="Independent part",
+                 action="observe",inputs={"code":"TEST-PART-"+suffix,"title":"Part B","body":"Fixture","source":"CI"},
+                 rebase=True,allow_profile_extension=True)
+        c=contribution(base,actor="Fixture",reason="Compose parts",action=create_composite,
+                       inputs={"title":"Composite","body":"Fixture","parts":[str(first_identity(a["id"])),str(first_identity(b["id"]))]},
+                       profile=p,depends_on=[a["id"],b["id"]])
+        submitted=root/"submitted";shutil.copytree(before,submitted)
+        for item in (a,b,c):submit(submitted,item)
+        head="a"*40
+        config=read(before/"publication.json")
+        rejected(lambda:generate(before/"baseline",config,submitted/"submitted"/(c["id"]+".json"),root/"blocked"),
+                 "awaiting committed dependencies")
+        log=quiet(lambda:validate_pr(before,submitted,root/"submission-review",base_sha=head))
+        assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+c["id"] in log
+        # Authoring profile is retained even when the declarations were installed by A.
+        order=[a["id"],b["id"],c["id"]]
+        pck=review_order(submitted,head,root/"batch",order)
+        assert pck["steps"][-1]["packet"]["review"]["depends_on"]==c["depends_on"]
+        assert pck["steps"][-1]["packet"]["review"]["reconciled"]
+        assert pck["steps"][-1]["result"]["generation"]==base["generation"]+3
+        assert pck["steps"][-1]["result"]["profile"]==pck["steps"][0]["result"]["profile"]
+        assert pck["steps"][-1]["packet"]["review"]["identity"]==str(first_identity(c["id"]))
+        proposed=review_order(submitted,head,root/"suggested")
+        ids=[s["packet"]["id"] for s in proposed["steps"]]
+        assert set(ids)==set(order) and ids[-1]==c["id"]
+        rejected(lambda:review_order(submitted,head,root/"reversed",[c["id"],a["id"],b["id"]]),"dependencies")
+        bad=deepcopy(c);bad["depends_on"]=[c["id"]]
+        rejected(lambda:submissions.validate_dependencies({bad["id"]:__import__("json").dumps(bad).encode()}),"dependencies")
+        bad=deepcopy(c);bad["action"]["inputs"]["parts"]=[str(uuid4())]
+        invalid=root/"invalid";shutil.copytree(submitted,invalid);submit(invalid,bad)
+        rejected(lambda:validate_pr(before,invalid,root/"invalid-review",base_sha=head))
+        auth=authorize(pck,actor="Fixture reviewer",reason="One reviewed composition")
+        candidate=root/"candidate";shutil.copytree(submitted,candidate)
+        shutil.copytree(root/"batch"/"baseline",candidate/"baseline",dirs_exist_ok=True)
+        shutil.copytree(root/"batch"/"contributions",candidate/"contributions",dirs_exist_ok=True)
+        for id in order:
+            write(candidate/"contributions"/id/"authorization.json",auth)
+            (candidate/"submitted"/(id+".json")).unlink()
+        log=quiet(lambda:validate_pr(submitted,candidate,root/"replay",base_sha=head))
+        assert log.count("PUBLICATION_BATCH_STEP_VERIFIED")==3
+        assert read(candidate/"baseline/base.json")==pck["steps"][-1]["result"]
+    print("DEPENDENT_AMENDMENT_BATCH_OK",flush=True)
+
+
+if __name__=="__main__":
+    main()
+    dependent_amendment()
