@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 50,
-    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
-    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "generation": 54,
+    "head": "da15514c-31e3-42d1-9d31-403bbf8bfd98",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+    "sha256": "b032c44d5df25f74a57ed79cfe6e7e0f319646f11c36a11cec2c1a2cf466feac"
   },
   "capture_status": {
     "governing_capture": {
@@ -114,6 +114,13 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Proposed\"",
       "title": "\"Keep the working repository navigable and easy to change\""
+    },
+    {
+      "code": "\"GOAL-001\"",
+      "id": "<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166>",
+      "scheme": "\"GOAL\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make consequential knowledge progressively more justifiable\""
     },
     {
       "code": "\"HYP-001\"",
@@ -254,6 +261,27 @@
       "scheme": "\"PROTOCOL\"",
       "status": "\"Described\"",
       "title": "\"Authorization and authoritative native publication protocol\""
+    },
+    {
+      "code": "\"REQ-001\"",
+      "id": "<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"C3 — Reviewed grammar extension and historical interpretation\""
+    },
+    {
+      "code": "\"REQ-002\"",
+      "id": "<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"Expose consequential grounds and justification gaps\""
+    },
+    {
+      "code": "\"REQ-003\"",
+      "id": "<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"I2 — Equivalence of incremental and fresh evaluation\""
     }
   ],
   "governing_capture": {
@@ -276,6 +304,7 @@
     "GL-002": "349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb",
     "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
     "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
+    "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
@@ -295,6 +324,9 @@
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
     "PROP-004": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
-    "PROT-001": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5"
+    "PROT-001": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5",
+    "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
+    "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
+    "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f"
   }
 }
