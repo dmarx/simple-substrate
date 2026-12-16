@@ -56,6 +56,24 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(selected_view({"views":{"legacy":{},"replacement":{}}},spec),"replacement")
         self.assertEqual(selected_view({"views":{"legacy":{},"replacement":{}}},{"name":"legacy"}),"legacy")
 
+    def test_ordered_preferred_views(self):
+        spec={"name":"legacy","preferred_views":["complete","principles","policy"]}
+        for names,selected in [
+            (["legacy"],"legacy"),
+            (["legacy","policy"],"policy"),
+            (["legacy","policy","principles"],"principles"),
+            (["legacy","policy","complete"],"complete"),
+            (["legacy","policy","principles","complete"],"complete"),
+        ]:
+            self.assertEqual(selected_view({"views":dict.fromkeys(names,{})},spec),selected)
+        for bad in [[],None,"complete",["complete","complete"],[42],[""]]:
+            with self.assertRaises(ValueError):
+                selected_view({"views":{"legacy":{}}},{"name":"legacy","preferred_views":bad})
+        with self.assertRaises(ValueError):
+            selected_view({"views":{"legacy":{}}},{**spec,"preferred_view":"policy"})
+        with self.assertRaises(ValueError):
+            selected_view({"views":{}},spec)
+
     def test_safe_markup(self):
         h=prose('<script>alert(1)</script>\n\n[bad](javascript:alert(1))\n\n[good](https://example.com)\n\n```html\n<img src=x onerror=alert(1)>\n```')
         self.assertNotIn("<script>",h);self.assertNotIn("<img",h)
