@@ -1,0 +1,293 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Treat ontology pressure as evidence about the model\n\n## Local interpretation and scope\n\nFor #84, #94 and #100: investigate representational friction rather than forcing a nearest label; preserve classification changes, pinned participants and reasons. A revised taxonomy does not prove old memberships correct. Reuse DP-004 (local culture/friction principle), without treating every awkward case as need for machinery.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Treat ontology pressure as evidence about the model\n\nIf useful content does not fit a vocabulary, first reconsider the organizing axis rather than forcing a nearest wrong label or dropping the content. Represent partitions, specializations, fusions and recompositions with pinned participants and rationale. A new taxonomy does not establish the right classification of its old instances.\n\n\n## Provenance and limits\n\nLuria Substrate DP-008@1, permanent source UUID dca5e000-0000-4000-8000-000000000068, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000068.html.\n\nSource fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000066 / dca5e000-0000-4000-8000-000000000067 [0, 393). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority.",
+      "condition": "When meaningful content does not fit the current classification or consumers repeatedly encounter awkward representation.",
+      "evidence": [
+        "761deaed-2b11-5c34-912e-aaecbd17a4eb",
+        "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
+        "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+      ],
+      "title": "Treat ontology pressure as evidence about the model"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "base": {
+    "format": 1,
+    "generation": 59,
+    "head": "8ce03112-ec1b-5b9e-869b-0f8b87b5e018",
+    "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "14d67271678e03d619367353e9a23f7095c8ccb70e1b54dc5442b80891464f14"
+  },
+  "candidate_generation": 60,
+  "candidate_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "fa84fd89c8ae8858776c243e5611a1fe0e0cc4ec14d3b4d1ab012e0014f39e6a",
+  "delta": {
+    "added": 32,
+    "removed": 0,
+    "sha256": "657142577bdeb5b815e4b59e6410ba80408eb282cf08f9050b2c064944f230fb"
+  },
+  "depends_on": [
+    "44b652e1-7862-5953-b12c-fed25e806394",
+    "39a21b15-fe30-5843-90fb-8a93b668ead1"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "55655cfb-8b53-5993-b486-00a6fd2e3819",
+  "profile_reconciliation": {
+    "action": "propose-principle",
+    "authored_profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "format": 1,
+    "integration_profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
+    "intervening": [
+      [
+        "actions",
+        "adopt-goal"
+      ],
+      [
+        "actions",
+        "adopt-requirement"
+      ],
+      [
+        "actions",
+        "correct-goal"
+      ],
+      [
+        "actions",
+        "correct-requirement"
+      ],
+      [
+        "actions",
+        "link-requirement-goal"
+      ],
+      [
+        "actions",
+        "propose-goal"
+      ],
+      [
+        "actions",
+        "propose-requirement"
+      ],
+      [
+        "actions",
+        "record-goal-basis"
+      ],
+      [
+        "actions",
+        "record-requirement-basis"
+      ],
+      [
+        "actions",
+        "replace-requirement-goal"
+      ],
+      [
+        "actions",
+        "retire-requirement-goal"
+      ],
+      [
+        "actions",
+        "supersede-goal"
+      ],
+      [
+        "actions",
+        "supersede-requirement"
+      ],
+      [
+        "actions",
+        "withdraw-goal"
+      ],
+      [
+        "actions",
+        "withdraw-requirement"
+      ],
+      [
+        "catalog",
+        "schemes",
+        "GOAL"
+      ],
+      [
+        "catalog",
+        "schemes",
+        "REQUIREMENT"
+      ],
+      [
+        "templates",
+        "adopted-goals"
+      ],
+      [
+        "templates",
+        "adopted-requirements"
+      ],
+      [
+        "templates",
+        "goals"
+      ],
+      [
+        "templates",
+        "governing-with-commitments"
+      ],
+      [
+        "templates",
+        "requirements"
+      ],
+      [
+        "views",
+        "adopted-goals"
+      ],
+      [
+        "views",
+        "adopted-requirements"
+      ],
+      [
+        "views",
+        "goals"
+      ],
+      [
+        "views",
+        "governing-with-commitments"
+      ],
+      [
+        "views",
+        "requirements"
+      ]
+    ],
+    "unchanged_schemes": [
+      "OBSERVATION",
+      "PRINCIPLE"
+    ]
+  },
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve DP-008 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "rebased": true,
+  "requires": []
+}

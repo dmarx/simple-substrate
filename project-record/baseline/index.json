@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 54,
-    "head": "da15514c-31e3-42d1-9d31-403bbf8bfd98",
+    "generation": 68,
+    "head": "0a4480a1-1785-5bcd-9980-b42c82c02964",
     "profile": "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "b032c44d5df25f74a57ed79cfe6e7e0f319646f11c36a11cec2c1a2cf466feac"
+    "sha256": "a118df456495d7fa52da9193dac794225665e9f2bd7f5115ed9a6103ece53560"
   },
   "capture_status": {
     "governing_capture": {
@@ -88,6 +88,34 @@
       "title": "\"Learn from friction before turning culture into machinery\""
     },
     {
+      "code": "\"DP-005\"",
+      "id": "<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Treat ontology pressure as evidence about the model\""
+    },
+    {
+      "code": "\"DP-006\"",
+      "id": "<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Keep distinctions that can disagree\""
+    },
+    {
+      "code": "\"DP-007\"",
+      "id": "<urn:simple-substrate:v3:entity/3215b26f-4287-505a-8429-1e09abcae2b6>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Origin, evidence, and implementation are different\""
+    },
+    {
+      "code": "\"DP-008\"",
+      "id": "<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Accept only checks that reject the counterfeit\""
+    },
+    {
       "code": "\"GL-001\"",
       "id": "<urn:simple-substrate:v3:entity/fd884767-da53-55fc-b37a-642042dba745>",
       "scheme": "\"GUIDELINE\"",
@@ -114,6 +142,13 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Proposed\"",
       "title": "\"Keep the working repository navigable and easy to change\""
+    },
+    {
+      "code": "\"GL-005\"",
+      "id": "<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Avoid magic numbers and arbitrary limits\""
     },
     {
       "code": "\"GOAL-001\"",
@@ -205,6 +240,69 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Git file changes as sensory evidence for external material reliance\""
+    },
+    {
+      "code": "\"OBS-012\"",
+      "id": "<urn:simple-substrate:v3:entity/2ccd53c7-c647-5640-b728-70e7b56954ce>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Approval scope was conflated with a physical transaction budget\""
+    },
+    {
+      "code": "\"OBS-LURIA-033\"",
+      "id": "<urn:simple-substrate:v3:entity/0e485ce1-d756-5503-b225-59acfc3249e6>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Independent oracle detects a counterfeit shared evaluator\""
+    },
+    {
+      "code": "\"OBS-LURIA-034\"",
+      "id": "<urn:simple-substrate:v3:entity/0db5c85a-10ba-52bf-aa2f-a94f7ce255a2>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Undeclared evaluator drift can persist mixed-generation results\""
+    },
+    {
+      "code": "\"OBS-LURIA-050\"",
+      "id": "<urn:simple-substrate:v3:entity/2fc19ac0-9fc4-5bff-bab1-5fdea7dbeaff>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Commitments are an umbrella category, not a mandatory motivating parent\""
+    },
+    {
+      "code": "\"OBS-LURIA-055\"",
+      "id": "<urn:simple-substrate:v3:entity/0c2bcd5b-6329-5d56-ab81-833d89e1c6b2>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Dynamic commitment selection can follow asserted conceptual subtype edges\""
+    },
+    {
+      "code": "\"OBS-LURIA-063\"",
+      "id": "<urn:simple-substrate:v3:entity/761deaed-2b11-5c34-912e-aaecbd17a4eb>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The first onboarding inventory duplicated ontology classification in code\""
+    },
+    {
+      "code": "\"OBS-LURIA-064\"",
+      "id": "<urn:simple-substrate:v3:entity/1715b5e0-c295-5062-b7bc-35b8e2e549a4>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Active decisions need not be enduring commitments\""
+    },
+    {
+      "code": "\"OBS-LURIA-065\"",
+      "id": "<urn:simple-substrate:v3:entity/a2ed21e4-aaeb-554f-83be-46361cb2c102>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Onboarding exposes contextual applicability of commitments\""
+    },
+    {
+      "code": "\"OBS-LURIA-074\"",
+      "id": "<urn:simple-substrate:v3:entity/c0ec0abd-bbc5-58fb-b6b9-b7606e27f513>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Metatype classification is distinct but its governance is deferred\""
     },
     {
       "code": "\"POL-001\"",
@@ -300,10 +398,15 @@
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
     "DP-004": "7c55fce9-2d98-59f9-be71-9ed44cefaafc",
+    "DP-005": "55655cfb-8b53-5993-b486-00a6fd2e3819",
+    "DP-006": "0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec",
+    "DP-007": "3215b26f-4287-505a-8429-1e09abcae2b6",
+    "DP-008": "431400b3-1671-5073-9360-fcd297139f9b",
     "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
     "GL-002": "349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb",
     "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
     "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
+    "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
@@ -317,6 +420,15 @@
     "OBS-009": "0e597808-3332-5fef-912b-1ee30dabf73b",
     "OBS-010": "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
     "OBS-011": "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+    "OBS-012": "2ccd53c7-c647-5640-b728-70e7b56954ce",
+    "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
+    "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
+    "OBS-LURIA-050": "2fc19ac0-9fc4-5bff-bab1-5fdea7dbeaff",
+    "OBS-LURIA-055": "0c2bcd5b-6329-5d56-ab81-833d89e1c6b2",
+    "OBS-LURIA-063": "761deaed-2b11-5c34-912e-aaecbd17a4eb",
+    "OBS-LURIA-064": "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
+    "OBS-LURIA-065": "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+    "OBS-LURIA-074": "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
     "POL-002": "5713c05e-8af6-50a3-b337-92b330595778",
     "PROC-001": "4c6564e3-c582-5123-999b-3dc708e48d97",
