@@ -12,6 +12,10 @@ on:
         description: Compare pinned and live batch mechanism cases on one runner
         type: boolean
         default: false
+      run_regressions:
+        description: Run all publication regressions explicitly
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -73,6 +77,13 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           path: review-base
           persist-credentials: false
+      - name: Determine affected regression suites
+        id: regression
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python -I scripts/ci_regression_scope.py --base-dir review-base --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --output "$GITHUB_OUTPUT"
       - name: Verify publication or generate candidate
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
@@ -80,32 +91,35 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}" --base-sha "$BASE_SHA"
+      - name: Verify regression selection
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
+        run: python -I scripts/test_ci_regression_scope.py
       - name: Exercise reusable publication
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_publish_record.py
       - name: Verify concurrent authoring and semantic rebase
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_concurrent_intents.py
       - name: Verify additive profile reconciliation against actual G17 submissions
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_profile_reconciliation.py
       - name: Verify opted-in create intents across additive profiles
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_profile_extension_intents.py
       - name: Verify guideline and policy scheme standing
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_scheme_standing.py
       - name: Verify serialized integration candidate and retries
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_integrate_submission.py
       - name: Verify ordered batch publication and recovery
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_batch_publication.py
       - name: Compare live and pinned fixture cost (manual diagnostic)
@@ -115,11 +129,11 @@ jobs:
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_batch_publication.py --compare-live | tee "${{ runner.temp }}/mechanism-timing.log"
           grep '^MECHANISM_TIMING ' "${{ runner.temp }}/mechanism-timing.log" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify bounded schema revision and evaluation view
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py
       - name: Verify deterministic label reallocation
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_label_reallocation.py
       - name: Review authoritative inbox

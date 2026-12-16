@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - luria_sdk/**
+      - simple_substrate/**
       - pyproject.toml
+      - README.md
       - experiments/luria_sdk/surface/installed_probe.py
       - .github/workflows/installable-sdk.yml
   workflow_dispatch:
