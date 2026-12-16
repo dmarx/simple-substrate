@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "cce2ae7e-6932-5a5a-bdff-59536d3c0bc2",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; record the owner's clarification and current observed constraint. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-012",
+      "title": "Approval scope was conflated with a physical transaction budget",
+      "source": "Owner clarification in this collaboration, 2026-12-15; Git 98d5af6f3e239c1e9956562a62f8b6a8b06bb094; issue #101 and PR #102; PR #70 and commit b8d65cf9e22e01878bddde0565c77b2ae32fc10a.",
+      "body": "# Approval scope was conflated with a physical transaction budget\n\nThe owner explained that the original batching suggestion was to limit the size of a write-ahead log by controlling changes per physical database commit, not to restrict staging or approval to eight prospective changes. The owner does not recall a justification for the specific number eight. This records the owner's clarification, not a newly adopted WAL budget or a verbatim transcript.\n\nInspection of scripts/authorization.py, scripts/batch_publication.py and scripts/publish_record.py at 98d5af6f3e239c1e9956562a62f8b6a8b06bb094 shows MAX_BATCH=8 restricts authorization, suggested/explicit review and dependent submission closure. Each generate/apply step is already a separate native generation/transaction on a disposable record. PR #70 introduced the number without a recorded measurement or correctness argument; no rationale found in the inspected PR, code or documentation. The two G35–G43 and G43–G50 batches show real extra coordination, not a measured WAL improvement. See https://github.com/dmarx/simple-substrate/issues/101 and https://github.com/dmarx/simple-substrate/pull/102. #102 is a candidate correction, not verified adoption or proof of unbounded execution capacity. Measure transaction resource costs independently, and keep exact authorization and replay."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

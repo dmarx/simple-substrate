@@ -1,0 +1,35 @@
+{
+  "format": 3,
+  "id": "e3e9d45d-5cdb-5a72-b12c-3875aa3c0abf",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve DP-007 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Origin, evidence, and implementation are different",
+      "condition": "Recording origins, observations, review, implementation, or assessments of a commitment.",
+      "evidence": [
+        "0e485ce1-d756-5503-b225-59acfc3249e6",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "1715b5e0-c295-5062-b7bc-35b8e2e549a4"
+      ],
+      "body": "# Origin, evidence, and implementation are different\n\n## Local interpretation and scope\n\nFor #80, #94 and #97: distinguish author/origin, motivating evidence, adopted authority, implementation attribution and assessment of fulfillment. A Git merge can publish a Proposed entry without adopting it; distinguish publication from adoption rather than importing the predecessor's merged-PR wording as a universal rule. Preserve exact citations and scoped results.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Origin, evidence, and implementation are different\n\nDistinguish where an idea came from, what tests or observations support it, and which code currently manifests it. A merged PR demonstrates adoption; an independent parity test establishes only its tested equivalence; a scoped benchmark establishes only its measured workload. Neither implementation nor repetition is evidence of general correctness.\n\n\n## Provenance and limits\n\nLuria Substrate DP-007@1, permanent source UUID dca5e000-0000-4000-8000-000000000062, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000062.html.\n\nSource fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000060 / dca5e000-0000-4000-8000-000000000061 [0, 407). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "81c66fc1-0ef8-515b-8b32-42e7a45298a7",
+    "b70fcdf6-ece3-5223-a071-c16ccd8e592b"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

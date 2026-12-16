@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "b70fcdf6-ece3-5223-a071-c16ccd8e592b",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve OBS-064 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-064",
+      "title": "Active decisions need not be enduring commitments",
+      "source": "Luria Substrate OBS-064@1, permanent source UUID c457c5e8-1036-4cf2-bad1-1d23e455c10c, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-c457c5e8-1036-4cf2-bad1-1d23e455c10c.html.",
+      "body": "# Active decisions need not be enduring commitments\n\n## Local interpretation and scope\n\nRelates to #94 and #98: an Active historical decision may not establish a continuing commitment; preserve applicable decisions without treating DECISION as universally a commitment. Retain scope of sample.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Active decisions need not be enduring commitments\n\nPinned Nucleation has 196 ADR files (excluding directory stub and template). Active ADR-002 and ADR-049 express continuing rules; ADR-070 documents a terminology split, ADR-146 a particular atlas reorganization, and ADR-176 a dialectic implementation change. The examples mix historical dispositions and ongoing obligations. Owner endorsed classifying principles and guidelines but raised concern about blanket decision classification. Keep DECISION outside the commitment hierarchy; retrieve applicable decisions in task-specific work, and investigate independently addressable enduring obligations where needed. This is a sampled comparison, not an exhaustive audit or a claim that decisions have no governing authority.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-064@1, permanent source UUID c457c5e8-1036-4cf2-bad1-1d23e455c10c, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-c457c5e8-1036-4cf2-bad1-1d23e455c10c.html.\n\nSource fragments and occurrence identifiers: 8c8ddb9f-ab19-49f2-83e2-da5f7f8ec059 / 42de382d-b325-4404-a2fa-fea4c4c89b28 [0, 778). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

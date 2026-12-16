@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "44b652e1-7862-5953-b12c-fed25e806394",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve OBS-063 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-063",
+      "title": "The first onboarding inventory duplicated ontology classification in code",
+      "source": "Luria Substrate OBS-063@1, permanent source UUID 7bce174b-4a59-45b8-9f5c-a45085a3c4f7, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-7bce174b-4a59-45b8-9f5c-a45085a3c4f7.html.",
+      "body": "# The first onboarding inventory duplicated ontology classification in code\n\n## Local interpretation and scope\n\nRelates to #93 and #100: static enumerations of schemes are bounded and tests that duplicate the same enumeration do not establish completeness. Investigate single semantic source when adding more schemes; no automatic view change.\n\n## Retained predecessor material (verbatim composition)\n\n\n## The first onboarding inventory duplicated ontology classification in code\n\nThe initial #163 survey explicitly enumerated five types and compared its output to a raw revision scan using those same types. The run passed membership equality within that declared domain; it did not establish completeness relative to a dynamically extended commitment hierarchy, comprehension or relevance. The existing QUERY-COMMITMENTS traverses conceptual-subtype-of from COMMITMENT; only GOAL and REQUIREMENT were linked before this contribution. Owner directed reuse of this query and classification of PRINCIPLE and GUIDELINE. Remove the duplicate consumer inventory rather than retain parallel classification policy.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-063@1, permanent source UUID 7bce174b-4a59-45b8-9f5c-a45085a3c4f7, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-7bce174b-4a59-45b8-9f5c-a45085a3c4f7.html.\n\nSource fragments and occurrence identifiers: a182765d-a7c5-41f8-882c-416963643e50 / 0a55edb0-d40d-4b21-af06-d6af9910e0b3 [0, 707). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

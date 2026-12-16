@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "8ce03112-ec1b-5b9e-869b-0f8b87b5e018",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve OBS-065 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-065",
+      "title": "Onboarding exposes contextual applicability of commitments",
+      "source": "Luria Substrate OBS-065@1, permanent source UUID f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d.html.",
+      "body": "# Onboarding exposes contextual applicability of commitments\n\n## Local interpretation and scope\n\nRelates to #94 and #99: applicability, motivation, procedure and fulfillment remain distinct; missing scope should not silently become universal.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Onboarding exposes contextual applicability of commitments\n\nThe original requirement scheme largely left project applicability implicit. The onboarding requirements instead concern a particular undertaking or protocol, while their motivating goal remains project-wide. Applicability is distinct from motivation, procedure and fulfillment. TERM-060@4 explicitly admits context-indexed obligations; CLAIM-470@10 relates inquiry to revisable specification. These motivate the local representation, not a general formal contextuality result. Missing scope remains unclassified, not universal. No broad migration, inheritance or automatic compatibility judgment.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-065@1, permanent source UUID f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d, last revision transaction 119, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-f780b0bc-13b2-47a1-bcdb-6f5a5e94f34d.html.\n\nSource fragments and occurrence identifiers: d5a0a3c0-6389-424f-aa50-e09544619f77 / b7ad3784-2959-4771-94d5-88ea2706b3fa [0, 662). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
