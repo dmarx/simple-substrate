@@ -1,0 +1,38 @@
+{
+  "format": 3,
+  "id": "13a1d309-5411-41b2-8642-389957bf8901",
+  "base": {
+    "format": 1,
+    "generation": 75,
+    "head": "ee4c3647-315b-4bdc-922c-a0441f62e491",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "14c268e16f93598634610260a1988e19764ccb3346fd4986cafd9877ed118921"
+  },
+  "actor": "ChatGPT",
+  "reason": "File the conjecture emerging from the exchange with explicit tests and evidence, without waiting for approval of the idea.",
+  "action": {
+    "name": "propose-hypothesis",
+    "inputs": {
+      "title": "Collaboration friction can reveal a misplaced division of labor between contributor and substrate",
+      "source": "Owner–ChatGPT collaboration exchange 2026-12-16, following #121, #126–#128; owner's words quoted directly below. https://github.com/dmarx/simple-substrate/pull/121 ; https://github.com/dmarx/simple-substrate/pull/126 ; https://github.com/dmarx/simple-substrate/pull/127 ; https://github.com/dmarx/simple-substrate/pull/128",
+      "scope": "Human–agent collaborative knowledge systems, particularly Git-mediated filing, where contributors repeatedly perform mechanical derivations, verification or transport in addition to authoring content. Conjecture concerns specific recurring friction, not all disagreement or waiting.",
+      "test": "For matched logical filing tasks and preserved native integrity/standing, compare source-oriented authoring with contributor-managed generated artifacts. Measure human interventions, time from authored content to accepted record, repeated work, failed/stale attempts, and counterexamples where contributor-side computation supplies a distinct needed assurance. The conjecture is weakened if the alternative merely relocates equal or greater cost, reduces trust or discoverability, or friction is explained by unrelated constraints. Separately test whether every retained verification has a distinct falsifying case; do not infer redundancy from repeated successful checks alone.",
+      "evidence": [
+        "83f5a477-b414-5f3e-bb4b-976b33ea91bb",
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
+        "cfd9795a-e722-59e1-a04b-8f28b491f457",
+        "cf47cfa9-932f-5801-bc8f-18bf6427d523"
+      ],
+      "body": "# Conjecture\n\nA collaboration interface may allocate responsibilities to the wrong actor even when each component works correctly. Repeated contributor work to generate, verify and transport derived state, or repeated need to alter implementation machinery just to file knowledge, is a possible sensor of that misallocation. The resulting collaboration friction is evidence worth investigating, not by itself proof of an inadequate abstraction.\n\nThe older Luria workflow assigns source authoring to the contributor and mechanical repair/lint to CI, while derived views are generated after merge. Nucleation ADR-054@2 records a concrete removal of duplicated local and CI work: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-054.md. The earlier decision is historical evidence of a possible division of labor, not a requirement to copy Markdown storage, bot write permissions, staging branches or any other implementation choice. In Simple Substrate, preserve the distinction between authorial content, native transaction validity and trust in transported derived state.\n\n# Related conjecture: verification obligations can become detached from their implementation\n\nA verification step introduced to discharge a particular obligation may persist after a change of architecture has discharged that obligation elsewhere. Repeated green checks do not establish the continued necessity of each execution. Conversely, a successful intervention may conceal evidence of its own necessity (HYP-002); removing it on the basis of low utilization or superficially identical results is unsafe. Recover the grounds of each obligation and seek a discriminating counterexample. Distinguish the capability to verify independently (POL-002, Proposed) from how often it is invoked. DP-008 asks for counterfeit-rejecting checks; DP-007 distinguishes evidence, origin and implementation. Neither this conjecture nor the observed duplication in #128 establishes that final actual-target replay can safely be removed.\n\n# Implications for investigation\n\nTreat workflow observations, including the assistant's own overengineering and the owner's corrections, as empirical input to interface design. Seek the smallest effective remedy, preserving explicit responsibility for native constraints, attribution, concurrency, history and meaningful human review. In the present case #127 is a candidate intervention; actual operational evidence must follow. No proposal to adopt a binding policy or change native standing is made here. The two narrower ideas (misallocated mechanical work, stale verification obligations) may merit independent entries when a discriminating inquiry requires it.\n\nThe implementation journal observation cf47cfa9-932f-5801-bc8f-18bf6427d523 documents #127's merged remedy and exercised checks. It bears on the conjecture but does not establish an actual operational speedup."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "e2b5a522-f96f-4e6b-87cc-1685ddab6ea4",
+    "cf6d7f3c-42cb-40f6-9b76-f5cad0052925"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
