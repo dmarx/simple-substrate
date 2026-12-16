@@ -7,9 +7,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      compare_live_fixture:
+        description: Compare pinned and live batch mechanism cases on one runner
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
+# A newer PR event supersedes an older review of that same PR. Keep
+# independent main/merge-group runs, including their authority artifacts.
+concurrency:
+  group: publication-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('{0}-{1}', github.event_name, github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   publication:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
@@ -98,6 +108,12 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_batch_publication.py
+      - name: Compare live and pinned fixture cost (manual diagnostic)
+        if: github.event_name == 'workflow_dispatch' && inputs.compare_live_fixture
+        run: |
+          set -o pipefail
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_batch_publication.py --compare-live | tee "${{ runner.temp }}/mechanism-timing.log"
+          grep '^MECHANISM_TIMING ' "${{ runner.temp }}/mechanism-timing.log" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify bounded schema revision and evaluation view
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: |

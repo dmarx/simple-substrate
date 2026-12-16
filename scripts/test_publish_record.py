@@ -1,5 +1,5 @@
 # scripts/test_publish_record.py
-"""Test submitted, integrated, amended, invalid and stale publications against the real record."""
+"""Test submitted, integrated, amended, invalid and stale publications against pinned G17 inputs."""
 import io
 import json
 from contextlib import redirect_stdout
@@ -15,7 +15,9 @@ from luria_sdk import contribution, restore, load
 from authorization import packet,authorize
 from simple_substrate import Store, Conflict
 
-ROOT=Path(__file__).resolve().parents[1]/"project-record"
+from mechanism_fixture import FIXTURE, copy_record
+
+ROOT=FIXTURE
 
 
 def rejected(fn,expect=""):
@@ -57,9 +59,7 @@ def quiet(fn):
 def main():
     config=read(ROOT/"publication.json")
     with TemporaryDirectory() as tmp:
-        path=Path(tmp);base=path/"base";shutil.copytree(ROOT,base)
-        # Use the actual checked-out publication, without open submissions.
-        if (base/"submitted").exists():shutil.rmtree(base/"submitted")
+        path=Path(tmp);base=copy_record(path/"base",ROOT)
         desc=read(base/"baseline/base.json")
 
         # Two independent submissions in one PR: each reviewed, each gets a candidate.
@@ -102,13 +102,12 @@ def main():
         rejected(lambda:validate_pr(base,legacy,path/"legacy-out"),"pending/ is no longer read")
 
         # Reject a modified old receipt, a changed snapshot and a changed review.
-        old_receipts=list((base/"contributions").rglob("receipt.json"))
-        if old_receipts:
-            old=old_receipts[0].relative_to(base)
-            original=(accepted/old).read_bytes()
-            (accepted/old).write_bytes(original+b" ")
-            rejected(lambda:validate_pr(submitted,accepted,path/"bad-archive"),"existing receipt archive changed")
-            (accepted/old).write_bytes(original)
+        # The pinned fixture has no archived receipts. A's genuinely integrated
+        # receipt is now an old receipt relative to the next transition.
+        tampered=path/"tampered-old";shutil.copytree(accepted,tampered)
+        old=tampered/"contributions"/a["id"]/"receipt.json"
+        old.write_bytes(old.read_bytes()+b" ")
+        rejected(lambda:validate_pr(accepted,tampered,path/"bad-archive"),"existing receipt archive changed")
         data=(accepted/"baseline/base.nq").read_bytes()
         (accepted/"baseline/base.nq").write_bytes(data+b"\n")
         rejected(lambda:validate_pr(submitted,accepted,path/"bad-snapshot"))

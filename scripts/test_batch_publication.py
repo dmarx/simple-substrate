@@ -1,4 +1,7 @@
 """Independent replay and guarded staging of ordered native publications."""
+import argparse
+import json
+from time import perf_counter
 from copy import deepcopy
 import shutil
 from pathlib import Path
@@ -14,17 +17,18 @@ from publish_record import read, write, validate_pr
 from test_publish_record import submit, rejected, quiet
 from luria_sdk import intent
 
-ROOT=Path(__file__).resolve().parents[1]/"project-record"
+from mechanism_fixture import FIXTURE, LIVE, copy_record, describe
+
+ROOT=FIXTURE
 
 
-def main():
+def main(source=ROOT):
     with TemporaryDirectory() as tmp:
         root=Path(tmp); repo=root/"repo"; repo.mkdir()
         git(repo,"init","-q","-b","main")
         git(repo,"config","user.name","Fixture")
         git(repo,"config","user.email","fixture@example.invalid")
-        record=repo/"project-record"; shutil.copytree(ROOT,record)
-        if (record/"submitted").exists():shutil.rmtree(record/"submitted")
+        record=copy_record(repo/"project-record",source)
         base=read(record/"baseline/base.json")
         def observation(code,depends=()):
             return intent(base,id=uuid4(),actor="Fixture",reason="Batch review fixture",
@@ -110,15 +114,14 @@ def main():
     print("ORDERED_BATCH_PUBLICATION_OK",flush=True)
 
 
-def dependent_amendment():
+def dependent_amendment(source=ROOT):
     """Create two constituents and the dependent object in one publication."""
     from luria_sdk import contribution, restore, load, first_identity
     from simple_substrate import Store
     from publish_record import generate
     import submissions
     with TemporaryDirectory() as tmp:
-        root=Path(tmp); before=root/"before"; shutil.copytree(ROOT,before)
-        if (before/"submitted").exists():shutil.rmtree(before/"submitted")
+        root=Path(tmp); before=copy_record(root/"before",source)
         base=read(before/"baseline/base.json")
         dbpath=root/"profile-db"
         restore(dbpath,base,(before/"baseline/base.nq").read_bytes(),trusted_sha256=base["sha256"])
@@ -195,10 +198,9 @@ def larger_proposal_batch():
     """
     from authorization import verify_batch
     from publish_record import files
-    fixture=ROOT.parent/"tests/fixtures/profile-reconciliation"
+    fixture=FIXTURE
     with TemporaryDirectory() as tmp:
-        root=Path(tmp); before=root/"before"; shutil.copytree(fixture,before)
-        if (before/"submitted").exists():shutil.rmtree(before/"submitted")
+        root=Path(tmp); before=copy_record(root/"before",fixture)
         base=read(before/"baseline/base.json")
         assert base["generation"]==17
         evidence=read(before/"baseline/index.json")["identities"]["OBS-001"]
@@ -251,7 +253,22 @@ def larger_proposal_batch():
     print("UNBOUNDED_BATCH_REVIEW_OK",flush=True)
 
 
+def timed(name, source, fn):
+    context=describe(source)
+    start=perf_counter()
+    fn()
+    result={"case":name, **context, "elapsed_seconds":round(perf_counter()-start,3)}
+    print("MECHANISM_TIMING "+json.dumps(result,sort_keys=True),flush=True)
+
+
 if __name__=="__main__":
-    main()
-    dependent_amendment()
-    larger_proposal_batch()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compare-live",action="store_true",
+                        help="also execute the two formerly live-record cases on the current record")
+    args=parser.parse_args()
+    timed("ordered_batch/pinned",ROOT,main)
+    timed("dependent_amendment/pinned",ROOT,dependent_amendment)
+    timed("nine_member/pinned",ROOT,larger_proposal_batch)
+    if args.compare_live:
+        timed("ordered_batch/live",LIVE,lambda:main(LIVE))
+        timed("dependent_amendment/live",LIVE,lambda:dependent_amendment(LIVE))
