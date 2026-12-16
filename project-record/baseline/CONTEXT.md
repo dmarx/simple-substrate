@@ -1,6 +1,6 @@
 # Project context
 
-Generation 70. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 71. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -709,6 +709,150 @@ Compare a connected but inert neighbor with an actively integrated sensor under 
 
 Luria may be studied as infrastructure for composing, coupling, individuating and reorganizing perspectives, not merely storing a graph. Partitioning can realize one kind of individuation without severing epistemic relations; remotes and migration can support reorganization without changing object identity. The project record and telemetry record are a small, measurable test bed for this claim. Preserve the owner's formulation, source research, observed workflow, proposed mechanisms, and defeaters separately so we can revise the hypothesis without rewriting the history of inquiry.
 Reference: 53a10237-6dc7-5169-b23c-12f1b0415606
+
+# Local interpretation (not predecessor text)
+
+Nucleation CLAIM-1670 v2 gives a useful distinction for Simple Substrate: the evidence that an intervention is working can differ from the evidence that it was needed. An uneventful verification run may conceal the counterexamples that motivated a check; conversely, the persistence of a mechanism is not itself evidence that it is necessary. Preserve the grounds of both adoption and removal, including the bounded observations leading to POL-001's retirement. For #87 and #120, compare the actual function served by the inbox and authorization machinery against the evidence that prompted their introduction, then use direct native replay and recovery witnesses to check which functions survive. Preserve rarely exercised verification capabilities when justified by actual counterexamples, not simply by current utilization. This is a Proposed local conjecture, not an adopted policy or a claim that predecessor examples have been independently reproduced. No automatic transfer of predecessor standing or external typed relations; source relation codes, author attributions and version history are retained in the complete file below. Links within the retained file resolve in the original pinned source directory, not against the local record.
+
+# Retained predecessor file (verbatim)
+
+Source: https://github.com/dmarx/nucleation/blob/8c02008f6044ffd7e10cb9337726b4428e4ce72a/record/claims.d/CLAIM-1670.md
+
+---
+number: 1670
+status: Active
+formerly:
+- CLAIM-tmp90cjn
+title: 'A successful intervention can conceal the evidence of its own necessity'
+statement: >-
+  An intervention that succeeds can remove or obscure the evidence that
+  warranted it, so that a later agent meets a state the intervention
+  produced rather than the one it answered, and cannot tell from that state
+  that the intervention is needed; the acting agent, by changing the world,
+  becomes the holder of evidence others can no longer get, and so a source
+  of their dependence, even when the change is beneficial
+version: 2
+history:
+- version: 2
+  date: '2026-12-07'
+  note: status
+role: thesis
+warrant: interpretive
+defeated_if: >-
+  A showing that in the cases the claim rests on (an oxygen saturation
+  normalized under treatment, a failure that stops once a delay is added)
+  the warranting evidence stays recoverable from the present state by
+  ordinary inquiry at no more cost than it took to gather first, so that
+  the intervention conceals nothing a successor could not see; or an
+  argument that concealment by success is no different in kind from any
+  loss of evidence over time, so that no dependence arises from the
+  intervention as such.
+tags:
+- epistemology
+- ethics
+- design-rationale
+date: '2026-12-02'
+line:
+- organizational-normativity
+- dependence-and-domination
+works:
+- organizational-origins-of-misalignment
+rests_on:
+- CLAIM-518
+complements:
+- CLAIM-702
+- CLAIM-464
+- CLAIM-1266
+grounds:
+- CASE-446
+- CASE-445
+summary: >-
+  A's, A4 §1 and A5 §2 of the exchange "Philosophical Discourse on Care
+  Transfer" (ChatGPT, 2026-12-02): "**The successful intervention
+  suppresses the evidence of its own necessity.**" The owner's U2 named
+  the failure it explains, "risk of inadvertently discontinuing a
+  justified intervention"; the mechanism is A's. A7 §IV names the
+  dependence it creates "action-generated epistemic dependence". It is the
+  converse of [CLAIM-1266](CLAIM-1266.md)'s premise that an inherited arrangement's
+  dependencies are only partly legible. The wording is A's (ChatGPT, at A5
+  of the exchange "Philosophical Discourse on Care Transfer"); adopting it
+  is the owner's call.
+---
+
+
+# CLAIM-1670: A successful intervention can conceal the evidence of its own necessity
+
+## The claim
+
+A4 §1, on the owner's EMT case ([CASE-446](../cases.d/CASE-446.md)): "The intervention has
+potentially obscured the very evidence that originally warranted it. The
+nurse encounters a clinical state partly produced by the EMT's actions,
+rather than the clinical state to which those actions were a response.
+There is a sense in which the intervention creates an **epistemic
+externality**: it changes what subsequent agents can directly know about
+the situation."
+
+A5 §2 carries it to engineering ([CASE-445](../cases.d/CASE-445.md)): "This is structurally
+identical to the oxygen example. **The successful intervention suppresses
+the evidence of its own necessity.** The system as encountered by the
+second engineer does not transparently disclose the conditions that
+warranted its present configuration." So: "Their responsibility therefore
+includes preserving access to knowledge that their successful intervention
+may otherwise render inaccessible."
+
+A7 §IV sets it beside two other sources of epistemic dependence,
+expertise and observation, as the third, "Intervention-generated":
+"Another person's actions altered the circumstances available for
+inquiry." "This produces what we might call **action-generated epistemic
+dependence**. The agent who changes the world can thereby become
+responsible for another agent's diminished ability to understand that
+world. This remains true even when the change itself is beneficial." And
+it is why the duty is more than ordinary help: "The acting agent has
+sometimes actively contributed to the circumstances in which assistance
+becomes necessary."
+
+## Where the record stands
+
+- [CLAIM-518](CLAIM-518.md) holds that normative judgments can depend on histories that
+  present states do not show. This claim names one way that happens: the
+  intervention itself is what makes the present state silent.
+- [CLAIM-702](CLAIM-702.md) holds that compensating effort which prevents failures leaves
+  little trace while its lapse is visible. The same invisibility of
+  prevention, there splitting credit from blame, here hiding a warrant.
+- [CLAIM-464](CLAIM-464.md) holds that an intervention can raise the cost of its own
+  correction. This one can raise the cost of seeing that it is needed, the
+  reverse error: its wrongful removal.
+- [CLAIM-1266](CLAIM-1266.md) grants, with Chesterton's fence, that an inherited
+  arrangement's dependencies are only partly legible, and puts the burden
+  on whoever would remove it. This claim is the converse: it explains why
+  the fence's reasons are illegible, and puts a burden on whoever put it
+  up.
+
+## What it does not say
+
+Not every intervention conceals its warrant; one whose evidence persists
+or is cheap to regather does not. It does not say the concealment is a
+wrong; the duty it grounds is [CLAIM-1672](CLAIM-1672.md)'s.
+
+## Note of 2026-12-06: the exchange "Contemporary Advertising Ecosystem", A21 §3
+
+A21 §3 applies this claim's mechanism to maintenance, without citing it:
+"A successful security intervention may prevent an incident that never
+becomes observable. A successful maintenance effort may make a release
+completely uneventful. Good documentation may prevent thousands of
+questions from ever being asked. The better these activities function,
+the less visible some of their benefits become." A cites [CLAIM-1699](CLAIM-1699.md),
+which cites this claim, for "the difficulty of evaluating constraints
+whose successful operation has concealed the evidence of their
+necessity".
+
+Bearing: [CLAIM-1886](CLAIM-1886.md), filed from the same exchange (maintenance is
+illegible to allocation that tracks the consumption of its outputs),
+rests on this claim. It adds a consequence for allocation, which this
+claim, about what successors can know, does not state. No change
+proposed. The note is the assistant's (Claude, in this session), reporting A's (ChatGPT's) text; any change it proposes waits on the owner.
+
+Reference: 8b3710af-63ff-5ca0-b7fc-7795a892f308
 
 # Steward verification capability independently of utilization
 
