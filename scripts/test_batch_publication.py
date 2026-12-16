@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from authorization import authorize, canonical, digest
@@ -253,6 +253,52 @@ def larger_proposal_batch():
     print("UNBOUNDED_BATCH_REVIEW_OK",flush=True)
 
 
+def dependency_scheduler():
+    """Compare exact successful packets and prove the deferred work was avoided."""
+    from publish_record import files, generate
+    from unittest.mock import patch
+    import publish_record
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp);record=copy_record(root/"record")
+        base=read(record/"baseline/base.json")
+        # Fixed IDs put the dependent and external-blocked intent ahead of
+        # their predecessors, ensuring the test would catch the old retry loop.
+        def obs(n, deps=(), code=None):
+            return intent(base,id=UUID(int=n),actor="Fixture",reason="Dependency scheduling",
+                          action="observe",inputs={"code":code or "TEST-SCHED-"+str(n),
+                          "title":"Fixture","body":"Fixture","source":"CI"},
+                          rebase=True,depends_on=list(deps))
+        a=obs(10); b=obs(1,[a["id"]]); missing=str(UUID(int=100))
+        external=obs(2,[missing]); downstream=obs(3,[external["id"]])
+        # A prerequisite already in native history is not a pending dependency.
+        historic=obs(11,[base["head"]])
+        # Duplicate code fails native checks, not dependency readiness.
+        collision=obs(12,code="TEST-SCHED-10")
+        for c in (a,b,external,downstream,historic,collision):submit(record,c)
+        original=files(record);head="a"*40
+        order=[a["id"],b["id"],historic["id"]]
+        with patch.object(publish_record,"generate",wraps=generate) as calls:
+            p=review_order(record,head,root/"suggested")
+            attempted=[call.args[2].stem for call in calls.call_args_list]
+        assert attempted==order+[collision["id"]],attempted
+        summary=read(root/"suggested"/"summary.json")
+        assert summary["metrics"]["native_review_attempts"]==4
+        assert summary["metrics"]["dependency_deferrals"]>0
+        assert summary["dependency_deferred"]=={external["id"]:[missing],downstream["id"]:[external["id"]]}
+        assert summary["failed_checks"][collision["id"]]["checks"]
+        assert summary["failed_checks"][collision["id"]]["base"]==p["steps"][-1]["result"]
+        explicit=review_order(record,head,root/"explicit",order)
+        assert p==explicit
+        assert files(root/"suggested"/"baseline")==files(root/"explicit"/"baseline")
+        assert files(root/"suggested"/"contributions")==files(root/"explicit"/"contributions")
+        assert files(record)==original
+        # Explicit bad order is still a native rejection, not a deferral.
+        with patch.object(publish_record,"generate",wraps=generate) as calls:
+            rejected(lambda:review_order(record,head,root/"bad-order",[b["id"],a["id"]]),"dependencies")
+            assert calls.call_count==1
+    print("DEPENDENCY_SCHEDULER_OK",flush=True)
+
+
 def timed(name, source, fn):
     context=describe(source)
     start=perf_counter()
@@ -269,6 +315,7 @@ if __name__=="__main__":
     timed("ordered_batch/pinned",ROOT,main)
     timed("dependent_amendment/pinned",ROOT,dependent_amendment)
     timed("nine_member/pinned",ROOT,larger_proposal_batch)
+    timed("dependency_scheduler/pinned",ROOT,dependency_scheduler)
     if args.compare_live:
         timed("ordered_batch/live",LIVE,lambda:main(LIVE))
         timed("dependent_amendment/live",LIVE,lambda:dependent_amendment(LIVE))

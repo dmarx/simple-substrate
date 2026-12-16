@@ -6,7 +6,7 @@ import shutil
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from integrate_submission import git,checkout_record
-from publish_record import generate,verify_baseline,read,write,print_chunks,require
+from publish_record import generate,verify_baseline,read,write,print_chunks,require,CandidateChecksFailed
 from authorization import packet
 from luria_sdk import Blocked
 from simple_substrate import Conflict
@@ -28,6 +28,7 @@ def review_inbox(repo,sha,out):
             except (Conflict,ValueError) as e:
                 if dest.exists():shutil.rmtree(dest)
                 states[id]={"state":"blocked" if isinstance(e,Blocked) else "not_ready","reason":str(e)}
+                if isinstance(e,CandidateChecksFailed):states[id]["failed_checks"]=e.findings
                 continue
             reviewed=read(dest/"contributions"/id/"review.json")
             write(dest/"packet.json",{"state":"reviewed","packet":packet(raw,reviewed,sha)})
