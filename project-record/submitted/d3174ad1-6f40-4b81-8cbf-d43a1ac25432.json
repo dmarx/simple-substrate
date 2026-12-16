@@ -1,0 +1,38 @@
+{
+  "format": 3,
+  "id": "d3174ad1-6f40-4b81-8cbf-d43a1ac25432",
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "reason": "Record scoped adoption rationale for PROP-003 in response to owner's backlog review request; separate explicit standing transition.",
+  "action": {
+    "name": "record-approval-basis",
+    "inputs": {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+      "value": "Proposed adoption basis for owner review: the owner requested clearing the proposal backlog after reviewing the remaining roadmap. Accept PROP-003 as the project's scope and acceptance requirements, not as a declaration that the MVP is complete. The G35 acceptance ledger distinguishes measured scoped results from open gates. Retain I1–I5, S1–S2, standardized query/constraint inquiry, independently exercised collaboration, packaging and migration requirements. Track remaining work in GitHub issues #73–#87. No exception, authority transfer, release claim, or waiver of acceptance tests is implied."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [
+    {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+      "scheme": "DECISION",
+      "field": "basis",
+      "equals": null
+    },
+    {
+      "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

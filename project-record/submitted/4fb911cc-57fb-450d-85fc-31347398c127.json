@@ -1,0 +1,38 @@
+{
+  "format": 3,
+  "id": "4fb911cc-57fb-450d-85fc-31347398c127",
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "reason": "Record scoped adoption rationale for POL-001 in response to owner's backlog review request; separate explicit standing transition.",
+  "action": {
+    "name": "record-policy-basis",
+    "inputs": {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "value": "Proposed adoption basis for owner review: the owner distinguished applicability policy from execution procedure; OBS-005, OBS-007/008 and OBS-009 plus the G30→G35 five-member publication #72 support this scope. Adopt applicability and authority of native publication, distinguishing drafting/read-only review/ordinary Git work from authoritative native transitions; preserve explicit authorization of exact reviewed effects and distinct domain standing. Continue using the current stricter exact-Git-target procedure until independently reviewed compatibility work (#81) is implemented. No implicit delegation, authentication, or bypass permission. Enforced publication authority remains #78."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [
+    {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "scheme": "POLICY",
+      "field": "basis",
+      "equals": null
+    },
+    {
+      "entry": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+      "scheme": "POLICY",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

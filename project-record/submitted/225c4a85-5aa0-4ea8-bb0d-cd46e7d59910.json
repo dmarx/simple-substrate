@@ -1,0 +1,38 @@
+{
+  "format": 3,
+  "id": "225c4a85-5aa0-4ea8-bb0d-cd46e7d59910",
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "actor": "Assistant (drafted for owner review; no publication authority asserted)",
+  "reason": "Record scoped adoption rationale for PROP-004 in response to owner's backlog review request; separate explicit standing transition.",
+  "action": {
+    "name": "record-approval-basis",
+    "inputs": {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "value": "Proposed adoption basis for owner review: OBS-007 and OBS-008, the existing evaluation-evidence link from PROP-004 to OBS-008, the published G24–G26 live opt-in create reconciliation, pinned cross-profile fixture tests and PR #71 verification (run 49689547396) support the stated bounded contract. Accept explicit opt-in creation across compatible additive profiles with exact authored ancestry, unchanged source/allowed target/guard schemes and checks, preserved identities and bytes, dependency guards, fresh exact review and refusal of incompatible changes. This does not endorse arbitrary semantic rebase, schema migration or broaden approval; independent collaborator exercise remains #79 and broader intent work #83."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "scheme": "DECISION",
+      "field": "basis",
+      "equals": null
+    },
+    {
+      "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}
