@@ -1,0 +1,65 @@
+name: Targeted G76 publication recovery
+on:
+  push:
+    branches: ['recovery/g76-file-as-you-go']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7c6ca81f7a2159da6aef4072611acbce500ef470
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reuse verified native wheel from installed SDK run
+        id: wheel
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - uses: actions/checkout@v4
+        if: steps.wheel.outcome != 'success'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.wheel.outcome != 'success'
+      - name: Build pinned binding if artifact unavailable
+        if: steps.wheel.outcome != 'success'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
+      - name: Install SDK and exact binding in fresh environment
+        run: |
+          python -m venv "${{ runner.temp }}/record-env"
+          py="${{ runner.temp }}/record-env/bin/python"
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          "$py" -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          "$py" -m pip install '.[sdk]'
+          "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+          "$py" -m pip check
+      - name: Generate exact four-member recovery candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "7c6ca81f7a2159da6aef4072611acbce500ef470"
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/direct_publication.py --record project-record --output "${{ runner.temp }}/recovered" --contribution project-record/submitted/e2b5a522-f96f-4e6b-87cc-1685ddab6ea4.json --contribution project-record/submitted/cf6d7f3c-42cb-40f6-9b76-f5cad0052925.json --contribution project-record/submitted/13a1d309-5411-41b2-8642-389957bf8901.json --contribution project-record/submitted/3d16c3d6-c21e-40da-b46b-f45b5b9f5382.json
+          "${{ runner.temp }}/record-env/bin/python" -I -c 'import sys; from pathlib import Path; sys.path.insert(0,"scripts"); from publish_record import files,print_chunks; base=Path(sys.argv[1]); candidate=Path(sys.argv[2]); out=Path(sys.argv[3]); before=files(base); after=files(candidate); removed=set(before)-set(after); assert removed=={"submitted/e2b5a522-f96f-4e6b-87cc-1685ddab6ea4.json","submitted/cf6d7f3c-42cb-40f6-9b76-f5cad0052925.json","submitted/13a1d309-5411-41b2-8642-389957bf8901.json","submitted/3d16c3d6-c21e-40da-b46b-f45b5b9f5382.json"}; paths={p:v for p,v in after.items() if before.get(p)!=v}; assert all(p.startswith(("baseline/","contributions/")) for p in paths); out.mkdir(); [((out/p).parent.mkdir(parents=True,exist_ok=True),(out/p).write_bytes(v)) for p,v in paths.items()]; print("RECOVERY_REMOVED "+str(sorted(removed)),flush=True); print_chunks(out)' project-record "${{ runner.temp }}/recovered" "${{ runner.temp }}/integration"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered-native-publication
+          path: ${{ runner.temp }}/integration/
+          if-no-files-found: error
