@@ -299,6 +299,88 @@ def dependency_scheduler():
     print("DEPENDENCY_SCHEDULER_OK",flush=True)
 
 
+
+def label_collision_scheduler():
+    """An automatic allocation must not steal a ready explicit claim."""
+    from luria_sdk import restore, load, contribution, first_identity
+    from luria_sdk.runtime import allocate_label
+    from simple_substrate import Store
+    from publish_record import files, generate
+    from unittest.mock import patch
+    import publish_record
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp); record=copy_record(root/"record")
+        base=read(record/"baseline/base.json")
+        dbpath=root/"profile-db"
+        restore(dbpath,base,(record/"baseline/base.nq").read_bytes(),trusted_sha256=base["sha256"])
+        with Store(dbpath) as db,db.read() as r:
+            p=deepcopy(load(r))
+        # Introduce an allocator through ordinary reviewed profile amendment,
+        # not by assuming the pinned fixture or live grammar contains one.
+        name="test-label-collision-auto"
+        while name in p["actions"]:name+="-fixture"
+        spec={"field":"code","prefix":"TEST-LABEL-","width":3}
+        p["actions"][name]={"label":"Fixture auto","operation":"create",
+                             "scheme":"OBSERVATION","inputs":["source"],"required":["source"],
+                             "fixed":{"status":"Observed"},"allocate_label":spec}
+        amendment=contribution(base,actor="Fixture",reason="Install test allocator",profile=p)
+        source=submit(record,amendment)
+        generate(record/"baseline",read(record/"publication.json"),source,root/"amended")
+        shutil.copytree(root/"amended"/"baseline",record/"baseline",dirs_exist_ok=True)
+        source.unlink()
+        base=read(record/"baseline/base.json")
+        dbpath=root/"amended-db"
+        restore(dbpath,base,(record/"baseline/base.nq").read_bytes(),trusted_sha256=base["sha256"])
+        with Store(dbpath) as db,db.read() as r:
+            claimed=allocate_label(r,spec)
+        def obs(n,action,code=None,deps=(),valid=True):
+            inputs={"title":"Fixture","body":"Fixture only","source":"CI"}
+            if code is not None:inputs["code"]=code
+            if not valid:del inputs["source"]
+            return intent(base,id=UUID(int=n),actor="Fixture",reason="Collision test",
+                          action=action,inputs=inputs,rebase=True,depends_on=list(deps))
+        auto=obs(1,name)
+        claim=obs(5,"observe",claimed)
+        dependent=obs(2,"observe","TEST-DEPENDENT",[claim["id"]])
+        invalid=obs(3,"observe",claimed,valid=False)
+        blocked=obs(4,"observe",claimed,[str(UUID(int=100))])
+        unrelated=obs(6,"observe","TEST-OTHER")
+        for c in (auto,claim,dependent,invalid,blocked,unrelated):submit(record,c)
+        original=files(record); head="a"*40
+        with patch.object(publish_record,"generate",wraps=generate) as calls:
+            packet=review_order(record,head,root/"suggested")
+            attempted=[call.args[2].stem for call in calls.call_args_list]
+        order=[s["packet"]["id"] for s in packet["steps"]]
+        assert order==[claim["id"],auto["id"],dependent["id"],unrelated["id"]],order
+        assert attempted[:2]==[invalid["id"],claim["id"]],attempted
+        summary=read(root/"suggested"/"summary.json")
+        assert summary["label_preemptions"]==[{"automatic":auto["id"],"claimant":claim["id"],
+                                                "field":"code","label":claimed}]
+        assert blocked["id"] in summary["dependency_deferred"]
+        assert invalid["id"] in summary["not_selected"]
+        idx=read(root/"suggested"/"baseline/index.json")["identities"]
+        assert idx[claimed]==str(first_identity(claim["id"]))
+        assert any(k!=claimed and k.startswith(spec["prefix"]) and v==str(first_identity(auto["id"]))
+                   for k,v in idx.items())
+        assert files(record)==original
+        # Explicit order retains its semantics; the reversed collision is
+        # rejected by the real native uniqueness check, not the scheduler.
+        rejected(lambda:review_order(record,head,root/"collision",[auto["id"],claim["id"]]),
+                 "failed checks")
+        exact=review_order(record,head,root/"explicit",order)
+        assert packet==exact
+        assert files(root/"suggested"/"baseline")==files(root/"explicit"/"baseline")
+        assert files(root/"suggested"/"contributions")==files(root/"explicit"/"contributions")
+        # Invalid and externally blocked claims are not permanent reservations.
+        (record/"submitted"/(claim["id"]+".json")).unlink()
+        (record/"submitted"/(dependent["id"]+".json")).unlink()
+        fallback=review_order(record,head,root/"fallback")
+        assert [s["packet"]["id"] for s in fallback["steps"]]==[auto["id"],unrelated["id"]]
+        assert read(root/"fallback"/"baseline/index.json")["identities"][claimed]==str(first_identity(auto["id"]))
+        assert read(root/"fallback"/"summary.json")["label_preemptions"]==[]
+    print("LABEL_COLLISION_SCHEDULER_OK",flush=True)
+
+
 def timed(name, source, fn):
     context=describe(source)
     start=perf_counter()
@@ -316,6 +398,7 @@ if __name__=="__main__":
     timed("dependent_amendment/pinned",ROOT,dependent_amendment)
     timed("nine_member/pinned",ROOT,larger_proposal_batch)
     timed("dependency_scheduler/pinned",ROOT,dependency_scheduler)
+    timed("label_collision_scheduler/pinned",ROOT,label_collision_scheduler)
     if args.compare_live:
         timed("ordered_batch/live",LIVE,lambda:main(LIVE))
         timed("dependent_amendment/live",LIVE,lambda:dependent_amendment(LIVE))
