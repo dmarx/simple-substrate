@@ -7,7 +7,44 @@ regenerate the baseline from those inputs. No RocksDB files are committed.
 The first contribution, PROP-003, was integrated in PR #18 as Proposed
 at generation 15; its exact artifacts are retained in contributions/PROP-003.
 
-## Repeated collaboration
+## Direct filing (experimental default after POL-001 retirement)
+
+Author a portable contribution against the native baseline as before. A new
+publication no longer requires either a submission already on main or an
+explicit authorization artifact. The exact authored contribution, native
+review and native receipt are archived together; historical authorization
+archives remain immutable. Git repository permissions and merge controls
+still determine who can advance main. Filing a proposal does not adopt it.
+
+From an up-to-date trusted checkout with the checked-update SDK:
+
+    python -I scripts/direct_publication.py --record project-record --output /tmp/filing --contribution /tmp/intent.json
+
+Repeat `--contribution` in the intended dependency order for a related chain.
+The output is a complete candidate project-record directory, independently
+replayed before being returned. The input checkout is unchanged. Copy the
+candidate record into a contribution branch and open one PR to main. Do not
+merge candidate snapshots by hand: CI replays against the actual target
+native baseline. If the record advances, regenerate against the new baseline;
+only native reconciliation may accept a stale authored intent. Unrelated Git
+changes that leave the native baseline and configuration unchanged do not
+invalidate the native review. No automatic push or merge is performed.
+
+For GitHub-only contributors, temporarily add the authored file under
+`submitted/<id>.json` on the contribution PR branch and use that PR's
+candidate-integration artifact. Before merging, replace that temporary draft
+with its generated baseline and three archive files **on the same PR**.
+Do not merge the draft into main first. The final PR will independently
+replay the publication. Local staging supports explicit ordered chains;
+GitHub-only draft artifacts currently generate individual candidates only.
+
+Existing submitted intents may be filed directly using their exact original
+bytes and removing only the integrated submissions. Incompatible or blocked
+intents remain untouched. There is no automatic sweep of the backlog.
+The older authorization-based path remains available for compatibility, not
+as an additional prerequisite. The sections below describe that legacy path.
+
+## Repeated collaboration (legacy inbox path)
 
 1. Orient using baseline/CONTEXT.md and index.json. Read the actual native
    profile with luria-record profile/discover after restoring if necessary.
