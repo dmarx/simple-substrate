@@ -1,6 +1,6 @@
 # Project context
 
-Generation 29. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 30. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions and policies
@@ -102,6 +102,29 @@ Native generation is deterministic logical publication order; it suffices for la
 
 Candidate interventions: exact-candidate fast path for record-only changes; cache regressions by relevant implementation/input digests or parallelize independent suites; notifications rather than polling; reduce required human handoffs and avoid unnecessary Pages redeployment; collect automatic event provenance and actual authorization/observation timestamps without requiring one knowledge-publication PR per event. Maintain exact-delta authorization and native checks; measure correctness, latency distributions, attention cost and changes in the inquiry's measurement regime. Distinguish successful workflow run from adoption or correctness of an interpretation.
 Reference: d27af87d-ea80-54ce-8f5d-886d09b4b072
+
+# Separate telemetry record, selective migration and remote references
+
+## Owner's design insight (2026-12-15 collaboration)
+
+The owner proposed a second journal/record to persist and reference telemetry without bloating or weakening the protected project knowledge store. The owner identified three related capabilities: records should reference other records as remotes (already first-class in dmarx/luria); migration/export/import should support initializing another record, including extraction of telemetry already persisted locally; combining those capabilities enables partitioning a disproportionately large scheme into its own independently governed journal.
+
+The existing Luria model keeps external authority external, distinguishes identity from content pin and latest observation from endorsement, and resolves committed remote information offline: [legacy remote concepts](https://github.com/dmarx/luria/blob/a17bb9f9a5326259af617ea097cd259a18680b48/docs/concepts/remotes.md). For the native SDK, record UUID is a routing/authority context; permanent entity UUID survives display label changes and, within demonstrated scope, selective migration. Record alias, storage locator, identity, ownership, provenance and the version being relied upon are distinct.
+
+## Verified experiment
+
+[PR #58](https://github.com/dmarx/simple-substrate/pull/58), [CI 49646762823](https://github.com/dmarx/simple-substrate/actions/runs/49646762823), job 152908242690 recorded WORKFLOW_OBSERVABILITY_OK at 2026-12-15T21:03:46.1160144Z and TELEMETRY_PARTITION_OK entries=98 cadence_s=1610 at 2026-12-15T21:04:18.3421127Z. The merged [contract](https://github.com/dmarx/simple-substrate/blob/24cb154c7836341c55a206e764be2f6a3a892f50/experiments/workflow-observability/FEDERATION.md) and [runner](https://github.com/dmarx/simple-substrate/blob/24cb154c7836341c55a206e764be2f6a3a892f50/experiments/workflow-observability/federation.py) establish a bounded rehearsal using separate stores, independent profiles, record UUIDs and histories. Its checked acceptance compares all selected native triples and identity/material data, reproduces cadence from migrated and independently initialized direct-ingestion telemetry, preserves original authoring-profile digest in the import, and records the source record/snapshot/profile and export digest in native import provenance. Synthetic fixtures additionally cover direct internal assertion UUIDs, retired occurrences, fragment selections, authorship and source locators. Source commits are not fabricated in the destination history. Import retry checks stable event identity and payload rather than assuming source creation commit is present.
+
+The project-side observation has a local assertion to a remote-address object with foreign record UUID, entry UUID, exact snapshot and content digest, not a locally owned copy of the foreign entry. Offline resolution checks wrong record, target, content digest and changed snapshot. An independent remote can therefore be cited without merging its data or implicitly endorsing later changes.
+
+## Boundaries and design consequences
+
+Replication reproduces a whole record/history; export selects material and dependency closure; import integrates it under destination checks; initialization establishes a new history; transfer explicitly relocates authority. These operations are not synonyms. Crossing assertions are inventoried and block the current import. Compositions, meta-assertions, nested material, named-node properties, arbitrary history migration, generic schema slicing, cross-record query execution and authority transfer remain outside the demonstrated scope. No hidden remote fetch or distributed transaction. Actual telemetry persistence and automatic admission authority are not established yet. The smaller project simulation restores the pre-telemetry baseline; no physical compaction or deletion of old source history was demonstrated. Serialized snapshot sizes and timings are available as experiment artifacts; no performance acceptance claim is made here.
+
+Separate records may distinguish storage placement, authority, historical boundary, configuration, inquiry participation and retention. These boundaries need not coincide. A high-volume telemetry record can have its own ontology, append policy and cadence, with reviewed knowledge findings pinned as evidence from the protected project record. A record can participate in more than one inquiry. General partitioning requires explicit boundary-reference dispositions, dependency closure, controlled cutover and rollback, and archival history. Physical footprint reduction in an append-only system may require a smaller successor record, not just retiring exported current objects. Ingest telemetry automatically into its own attributed record under a separately reviewed source-admission/correction/retention policy; this observation grants no such authority.
+
+The experiment used project-adapter code and public native/SDK operations, without adding a federation primitive to the substrate. It provides a workload for first-class remote references and selective interchange, rather than a proof that all federation requires no SDK work.
+Reference: 6a83b304-b9e4-53b4-bba9-c701fa010103
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)

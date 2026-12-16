@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 29,
-    "head": "671f2e40-46e8-46c6-bbf5-bb362123ae74",
+    "generation": 30,
+    "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
     "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "f099349c88b30dea583de2cf25804a57c554fc3f8802f9b83a646e5513cd83a5"
+    "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
   },
   "capture_status": {
     "governing_capture": {
@@ -130,6 +130,13 @@
       "title": "\"Measured publication cadence motivates temporal observability\""
     },
     {
+      "code": "\"OBS-010\"",
+      "id": "<urn:simple-substrate:v3:entity/c7404fbc-1ab3-55ef-8dd5-0c27fc513f20>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Bounded selective migration and pinned remotes reproduce telemetry inquiry results\""
+    },
+    {
       "code": "\"PROP-001\"",
       "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
       "scheme": "\"DECISION\"",
@@ -180,6 +187,7 @@
     "OBS-007": "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
     "OBS-008": "7d057f6a-1b63-5065-91b1-48ec2066399d",
     "OBS-009": "0e597808-3332-5fef-912b-1ee30dabf73b",
+    "OBS-010": "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
     "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
     "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
