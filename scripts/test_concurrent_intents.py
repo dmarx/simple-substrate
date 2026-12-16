@@ -85,7 +85,7 @@ def main():
         submitted=root/"submitted";shutil.copytree(record,submitted)
         for c in (x,y,dep):submit(submitted,c)
         log=quiet(lambda:validate_pr(record,submitted,root/"candidates"))
-        assert "SUBMISSION_BLOCKED "+dep["id"] in log
+        assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+dep["id"] in log
         accepted=integrate(root,submitted,x["id"],"accepted")
         log=quiet(lambda:validate_pr(submitted,accepted,root/"replay"))
         assert "SUBMISSION_ELIGIBLE "+y["id"] in log and "SUBMISSION_ELIGIBLE "+dep["id"] in log
