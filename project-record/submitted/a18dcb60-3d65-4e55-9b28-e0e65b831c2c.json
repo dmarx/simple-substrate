@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "a18dcb60-3d65-4e55-9b28-e0e65b831c2c",
+  "base": {
+    "format": 1,
+    "generation": 69,
+    "head": "b863cd7e-98ad-4bd0-a9d3-a2366df083c5",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "583fe4e0240219878ee55af9772ab48996f3db3e9bdd372746a2f3ed6b087724"
+  },
+  "actor": "ChatGPT",
+  "reason": "Record measured evidence for issue #87 (publication CI and human coordination cost), and exercise one-PR direct filing under #120.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-DIRECT-PUBLICATION-COST",
+      "title": "Direct filing reproduced legacy native effects in a bounded G69 comparison",
+      "body": "On 2026-12-16, the successful Verify project publication run 49916361992, job 153843017184, for PR #118 (head c31367456266b01442f30d36de0d71ed6ac20387) reported DIRECT_PUBLICATION_MECHANISMS_OK and DIRECT_PUBLICATION_TIMING: generation 69; snapshot_bytes 1,427,897; direct_seconds 8.733; legacy_seconds 9.394; identical_native_result true. The test used the same authored observation bytes and native starting baseline; compared exact successor baseline files and native contribution/review/receipt files, excluding the legacy authorization artifact; and checked that the starting record remained unchanged. The legacy path reused its submission candidate artifact. Source: https://github.com/dmarx/simple-substrate/blob/c31367456266b01442f30d36de0d71ed6ac20387/scripts/test_direct_publication.py and https://github.com/dmarx/simple-substrate/actions/runs/49916361992/job/153843017184 .\n\nInterpretation: this is scoped evidence of equivalent native results for one fixture filing, not a proof of general equivalence or a scale benchmark. The observed local elapsed difference was 0.661 s (about 7% of legacy time); one ordered run per path cannot establish a reliable speedup. Git transport, CI queue/build, human waiting and approval events were excluded. The expected benefit of removing the intermediate main submission and separate authorization is chiefly coordination and publication latency; measure that separately on genuine filings. The comparison also does not establish locality: both paths still use full snapshot processing. Track #87, #120, #74 and #75; this observation does not adopt a policy or claim fulfillment.",
+      "source": "https://github.com/dmarx/simple-substrate/actions/runs/49916361992/job/153843017184"
+    }
+  },
+  "profile": null
+}
