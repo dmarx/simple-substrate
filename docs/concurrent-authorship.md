@@ -3,6 +3,10 @@
 Identity is allocated locally; knowledge is authored concurrently;
 integration is authorized and serialized; ordering is assigned at publication.
 
+For activation examples, typed composition fields and the format-1
+dependent additive-create path, see [configuring dependent authoring and
+composition guards](dependent-authoring.md).
+
 ## Intent format 3
 
 `luria-record draft --concurrent --allow-rebase --base base.json --actor ... --reason ... --action ... --inputs input.json`

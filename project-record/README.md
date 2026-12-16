@@ -86,6 +86,9 @@ No background publisher or privileged CI token is necessary.
 
 ## Dependent authoring: compose objects in one batch
 
+For SDK consumers and projects configuring their own grammar or transport,
+see [configuring dependent authoring and composition guards](../docs/dependent-authoring.md).
+
 An author can submit a set of related creations in the same submission PR,
 including objects that refer to other entries created by that set. Assign
 contribution UUIDs before drafting and use the SDK's deterministic

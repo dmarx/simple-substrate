@@ -13,6 +13,10 @@ gaps](docs/acceptance.md) tracks evidence against each requirement.
 [Roadmap](docs/roadmap.md) orders the work; [developer handoff](docs/developer-handoff.md)
 explains the current implementation and how to operate it.
 
+For projects building on the SDK, see [configuring dependent authoring and
+composition guards](docs/dependent-authoring.md) for prerequisite declarations,
+profile validation and ordered publication.
+
 For a human-readable view of the accepted record, see the
 [record publication guide](docs/human-record.md) (GitHub Pages / offline preview).
 
