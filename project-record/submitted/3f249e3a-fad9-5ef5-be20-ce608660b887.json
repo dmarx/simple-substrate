@@ -1,0 +1,38 @@
+{
+  "format": 3,
+  "id": "3f249e3a-fad9-5ef5-be20-ce608660b887",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve DP-005 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Keep distinctions that can disagree",
+      "condition": "Organizing or correcting knowledge, choosing ontology, and designing interfaces that conflate independently evolving concerns.",
+      "evidence": [
+        "2fc19ac0-9fc4-5bff-bab1-5fdea7dbeaff",
+        "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
+        "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+        "2ccd53c7-c647-5640-b728-70e7b56954ce"
+      ],
+      "body": "# Keep distinctions that can disagree\n\n## Local interpretation and scope\n\nFor reclassification (#91), portfolio/assessments (#94), and the owner’s approval-vs-physical-batching correction (#101), preserve distinct meanings and lifetimes when foreseeable corrections could separate them. Avoid treating equal current outputs as equivalence of the underlying meanings. Reuse DP-003's practical addressability and DP-001's demonstrated need to bound proliferation.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Keep distinctions that can disagree\n\nSeparate assertions when their standing, identity, rationale, or lifetime can diverge. A paragraph can carry several claims; a text span is not automatically the claim it expresses. A field that needs two meanings or an edge whose explanation must identify which half of its target matters signals a missing distinction. Model that distinction before hiding it in prose.\n\nA further test is correction safety: preserve independently distinguishable premises or assertions when a foreseeable correction could separate them, even if their current query consequences agree. Nucleation CLAIM-1427@3 establishes the precise criterion for declared deterministic correction and query families; it does not require retaining every conceivable distinction. DP-014 supplies addressability at the granularity of such distinctions.\n\n\n## Provenance and limits\n\nLuria Substrate DP-005@2, permanent source UUID dca5e000-0000-4000-8000-000000000057, last revision transaction 57, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis), ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000057.html.\n\nSource fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000055 / dca5e000-0000-4000-8000-000000000056 [0, 412); 2691a3e3-388e-4687-a922-c18a1f204886 / 1d37fcd0-9b6c-4b82-b81a-617bd4dbd86f [0, 448). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "1910a1fc-06e1-5180-8953-50654b359302",
+    "b70fcdf6-ece3-5223-a071-c16ccd8e592b",
+    "8ce03112-ec1b-5b9e-869b-0f8b87b5e018",
+    "cce2ae7e-6932-5a5a-bdff-59536d3c0bc2"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

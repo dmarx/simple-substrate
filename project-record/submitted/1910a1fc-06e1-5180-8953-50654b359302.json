@@ -1,0 +1,28 @@
+{
+  "format": 3,
+  "id": "1910a1fc-06e1-5180-8953-50654b359302",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve OBS-050 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "observe",
+    "inputs": {
+      "code": "OBS-LURIA-050",
+      "title": "Commitments are an umbrella category, not a mandatory motivating parent",
+      "source": "Luria Substrate OBS-050@1, permanent source UUID 6f08d8e3-6364-4633-8f88-dec9e46e6cb4, last revision transaction 106, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-6f08d8e3-6364-4633-8f88-dec9e46e6cb4.html.",
+      "body": "# Commitments are an umbrella category, not a mandatory motivating parent\n\n## Local interpretation and scope\n\nRelates to #94, #99 and #100. A conceptual umbrella need not be a parent entry or a motivation edge. A taxonomy's shape does not determine per-entry classification or adoption. Old exact-type union and reclassification are historical facts, not an imported SDK contract.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Commitments are an umbrella category, not a mandatory motivating parent\n\nOwner agreed to represent GOAL and REQUIREMENT as conceptual subtypes of COMMITMENT using existing ontology features and redistribute the residual undertakings. The earlier #117 direct-motivation candidate passed its scoped checks but was closed unmerged: it addressed an unnecessary requirement to create literal commitment parents. Preserve the COMMITMENT structural definition's identity as a conceptual umbrella with no direct members under a project convention. Conceptual-subtype-of assertions relate the GOAL and REQUIREMENT type definitions to it. Native predicate contracts cannot restrict these untyped definition endpoints by structural kind; the assertions are authoring conventions, not inherited contracts or executable subtype membership. Historical specialization transformations are not used as synchronic subsumption. Reclassify COMMITMENT-001 as REQ-024 (verification coverage during CI optimization), COMMITMENT-002 as REQ-025 (explicit owner acceptance review, conditional on a replacement claim), and COMMITMENT-003 as GOAL-007 (short reliable feedback cycles). Preserve UUIDs, original prose, standing and prior assertions; retain original labels in historical revisions. REQ-024 and REQ-025 acquire explicit criteria, but no satisfaction assessments; existing assessments remain anchored to their original requirements. QUERY-COMMITMENTS uses a versioned exact-type union of GOAL and REQUIREMENT. PUB-GOALS-REQUIREMENTS publishes both once, not a duplicated general section. No inheritance, dynamic hierarchy expansion, abstract-type enforcement, taxonomy of principles/guidelines/decisions, new library machinery or task labeling is adopted.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-050@1, permanent source UUID 6f08d8e3-6364-4633-8f88-dec9e46e6cb4, last revision transaction 106, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-6f08d8e3-6364-4633-8f88-dec9e46e6cb4.html.\n\nSource fragments and occurrence identifiers: 03178968-29ad-4308-99db-6501f0090a34 / f869f296-c326-49fe-9ac5-dc942492f44f [0, 1744). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

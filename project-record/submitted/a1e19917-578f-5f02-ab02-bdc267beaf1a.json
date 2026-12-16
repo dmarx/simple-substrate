@@ -1,0 +1,35 @@
+{
+  "format": 3,
+  "id": "a1e19917-578f-5f02-ab02-bdc267beaf1a",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve DP-008 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Treat ontology pressure as evidence about the model",
+      "condition": "When meaningful content does not fit the current classification or consumers repeatedly encounter awkward representation.",
+      "evidence": [
+        "761deaed-2b11-5c34-912e-aaecbd17a4eb",
+        "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
+        "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+      ],
+      "body": "# Treat ontology pressure as evidence about the model\n\n## Local interpretation and scope\n\nFor #84, #94 and #100: investigate representational friction rather than forcing a nearest label; preserve classification changes, pinned participants and reasons. A revised taxonomy does not prove old memberships correct. Reuse DP-004 (local culture/friction principle), without treating every awkward case as need for machinery.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Treat ontology pressure as evidence about the model\n\nIf useful content does not fit a vocabulary, first reconsider the organizing axis rather than forcing a nearest wrong label or dropping the content. Represent partitions, specializations, fusions and recompositions with pinned participants and rationale. A new taxonomy does not establish the right classification of its old instances.\n\n\n## Provenance and limits\n\nLuria Substrate DP-008@1, permanent source UUID dca5e000-0000-4000-8000-000000000068, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000068.html.\n\nSource fragments and occurrence identifiers: dca5e000-0000-4000-8000-000000000066 / dca5e000-0000-4000-8000-000000000067 [0, 393). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "44b652e1-7862-5953-b12c-fed25e806394",
+    "39a21b15-fe30-5843-90fb-8a93b668ead1"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

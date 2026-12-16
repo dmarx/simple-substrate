@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "b27d35f0-9603-5ebb-bb6f-fbd0ba9a1ddd",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve GL-006 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "propose-guideline",
+    "inputs": {
+      "title": "Avoid magic numbers and arbitrary limits",
+      "condition": "When introducing, reviewing or changing a meaningful numeric threshold, bound or policy; excludes ordinary arithmetic and transparent protocol literals. Adoption review should inspect #101/#102 and relevant exceptions.",
+      "evidence": [
+        "2ccd53c7-c647-5640-b728-70e7b56954ce",
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "body": "# Avoid magic numbers and arbitrary limits\n\n## Local interpretation and scope\n\nFor #101: distinguish staging/approval scope from physical transaction cost. The owner clarified that batching was intended to limit physical writes/WAL, not how many prospective changes can be staged or approved. MAX_BATCH=8 was documented but no numerical rationale located; #102 removes the misplaced ceiling pending verification. No universal numerical lint or new fixed bound. Measure actual transaction cost and justify any later resource limit.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Avoid magic numbers and arbitrary limits\n\nA number that encodes policy, a resource bound, a threshold or a non-obvious invariant needs an explanation of what it means, where it comes from and why that value is appropriate. Prefer deriving it from the relevant constraint, standard, measurement or authored configuration. Do not replace an unjustified literal with a named constant and call the problem solved: if the bound has no real requirement, remove it. Use a named constant when a justified value needs shared meaning, not merely because it is numeric.\n\nOrdinary arithmetic identities, obvious indices and protocol/schema literals whose meaning is clear do not need gratuitous names. Keep units explicit for meaningful limits; distinguish author-chosen semantic budgets, measured resource limits and model-specific constraints. Test the behavior at the real boundary and invalid values. Review context and purpose rather than enforcing a blanket numeric-literal lint. The PR #50 byte-budget ceiling was removed because it had no supporting requirement; max_bytes remains a positive integer chosen by the publication author.\n\n\n## Provenance and limits\n\nLuria Substrate GL-006@2, permanent source UUID 48e7cdff-c723-4860-ba15-6b1ccd78f107, last revision transaction 54, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT; revision actor: ChatGPT; predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-48e7cdff-c723-4860-ba15-6b1ccd78f107.html.\n\nSource fragments and occurrence identifiers: aa7bdb73-a739-4a8d-9d66-faefdb69bf5d / 4871651a-a48f-425a-bdf9-7840327dfab9 [0, 1134). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "cce2ae7e-6932-5a5a-bdff-59536d3c0bc2"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

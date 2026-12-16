@@ -1,0 +1,35 @@
+{
+  "format": 3,
+  "id": "0a4480a1-1785-5bcd-9980-b42c82c02964",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "e07ce66c-cf21-43ac-b6d2-a854dc75262d",
+    "profile": "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c1cfb084327e6a6a13524b6f57972db91a24c87594e6bdc3299a5744787f1c5a"
+  },
+  "actor": "Assistant (project-record contribution; attributed predecessor import)",
+  "reason": "Owner requested direct native carry-forward, tracked in #98/#100; preserve DP-004 as independently addressable local material and distinguish adaptation. No publication authorization or standing promotion asserted.",
+  "action": {
+    "name": "propose-principle",
+    "inputs": {
+      "title": "Accept only checks that reject the counterfeit",
+      "condition": "Designing or changing verification, tests, incremental evaluation and claimed correctness.",
+      "evidence": [
+        "0e485ce1-d756-5503-b225-59acfc3249e6",
+        "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
+        "56e7a5e2-c6c2-4bde-9439-7df2186f3c13"
+      ],
+      "body": "# Accept only checks that reject the counterfeit\n\n## Local interpretation and scope\n\nFor #73 and #97: test expected refusal and deliberately counterfeit behavior; independent answer/witness sets where shared evaluator defects matter. Full-evaluation parity does not alone prove query correctness. Apply with proportionality and retain limits. POL-002 and GL-002 complement this principle rather than replace it.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Accept only checks that reject the counterfeit\n\nA green test is evidence about a specific exercised behavior, not proof of the project. Deliberately break a new guard and verify that it catches. For incremental maintenance, compare complete outputs after additions, retractions, empty-result changes and reopen against an independent evaluator or full rebuild. A matching count alone cannot establish equality. Record the falsifying case and the scope of the test.\n\n\n## Provenance and limits\n\nLuria Substrate DP-004@1, permanent source UUID dca5e000-0000-4000-8000-000000000051, last revision transaction 1, journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; source material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); predecessor standing Active. Source publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000051.html.\n\nSource fragments and occurrence identifiers: dca5e000-0000-4000-8000-00000000004f / dca5e000-0000-4000-8000-000000000050 [0, 469). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.\n\nLocal standing Proposed; no adoption or assessment of satisfaction is asserted. The typed evidence links motivate review and are not authority."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "81c66fc1-0ef8-515b-8b32-42e7a45298a7",
+    "f8b03c2b-3fcd-5917-8aeb-7398e3a43e31"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
