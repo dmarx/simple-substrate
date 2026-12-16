@@ -225,9 +225,27 @@ def validate_pr(base,head,out,*,base_sha=None):
                 result=generate(base/"baseline",config,head/SUBMITTED/(id+".json"),out/id)
             except Blocked as e:
                 c=read(head/SUBMITTED/(id+".json"))
-                if c.get("format")!=3:raise
-                # Submission is not publication. Dependencies may arrive later.
-                print("SUBMISSION_BLOCKED "+id+": "+str(e),flush=True)
+                if c.get("format")!=3 and not (c.get("format")==1 and "depends_on" in c):raise
+                # Submission is not publication. A present dependency chain
+                # must also be reviewed together, without publishing a prefix.
+                # Truly external missing dependencies can remain blocked.
+                order=submissions.dependency_order(head_subs,id)
+                from authorization import MAX_BATCH
+                require(len(order)<=MAX_BATCH,"dependency closure exceeds batch limit")
+                if len(order)>1:
+                    with TemporaryDirectory() as tmp:
+                        baseline=base/"baseline"
+                        try:
+                            for member in order:
+                                dest=Path(tmp)/member
+                                result=generate(baseline,config,head/SUBMITTED/(member+".json"),dest)
+                                baseline=dest/"baseline"
+                        except Blocked as blocked:
+                            print("SUBMISSION_BLOCKED "+id+": "+str(blocked),flush=True)
+                        else:
+                            print("SUBMISSION_DEPENDENCY_CHAIN_OK "+id+" "+json.dumps({"order":order,"result":result},sort_keys=True),flush=True)
+                else:
+                    print("SUBMISSION_BLOCKED "+id+": "+str(e),flush=True)
                 continue
             print("PUBLICATION_CANDIDATE_OK "+id+" "+json.dumps(result,sort_keys=True),flush=True)
         report(base/"baseline",config,head,changes.unchanged)

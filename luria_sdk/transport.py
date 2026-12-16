@@ -12,7 +12,7 @@ from simple_substrate import Store, Conflict, Rejected, CapabilityUnavailable, N
 from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, load,
                      plan_action, stage_action, review_amendment, checks)
 from .revision import plan_revision, stage_revision
-from .concurrent import verify_intent
+from .concurrent import verify_intent, Blocked, canonical_uuid
 from .reconciliation import reconcile_amendment
 
 
@@ -64,13 +64,31 @@ def restore(path,descriptor,data,*,trusted_sha256):
         staging.rename(path)
 
 
-def contribution(base,*,actor,reason,action=None,inputs=None,profile=None,id=None):
+def contribution(base,*,actor,reason,action=None,inputs=None,profile=None,id=None,depends_on=()):
     """An editable proposal, not a commit, which may be authored offline."""
     if action is None and profile is None:raise ValueError("empty contribution")
-    return {"format":1,"id":str(uuid4() if id is None else UUID(str(id))),
+    result={"format":1,"id":str(uuid4() if id is None else UUID(str(id))),
             "base":base,"actor":actor,"reason":reason,
             "action":None if action is None else {"name":action,"inputs":inputs},
             "profile":profile}
+    if depends_on:
+        result["depends_on"]=list(depends_on)
+        validate_amendment_dependencies(result)
+    return result
+
+
+def validate_amendment_dependencies(c):
+    """Opt-in dependency ordering for a bounded additive create amendment."""
+    deps=c.get("depends_on")
+    if c.get("format")!=1 or not isinstance(c.get("profile"),dict) or not isinstance(c.get("action"),dict):
+        raise ValueError("amendment dependencies require additive profile and create action")
+    if not isinstance(deps,list) or not deps or not all(isinstance(d,str) for d in deps) or len(set(deps))!=len(deps) or c["id"] in deps:
+        raise ValueError("invalid amendment dependencies")
+    for d in deps:canonical_uuid(d)
+    name=c["action"].get("name")
+    spec=c["profile"].get("actions",{}).get(name,{})
+    if spec.get("operation")!="create":raise ValueError("amendment dependencies require create action")
+    return deps
 
 
 def revision_contribution(base,*,actor,reason,profile,migration,id=None):
@@ -84,6 +102,8 @@ def revision_contribution(base,*,actor,reason,profile,migration,id=None):
 def prepare(view,c):
     keys={"format","id","base","actor","reason","action","profile"}
     if c.get("format")==2:keys.add("migration")
+    if c.get("format")==1 and "depends_on" in c:
+        keys.add("depends_on");validate_amendment_dependencies(c)
     if c.get("format")==3:
         keys.update(("depends_on","requires","rebase"))
         if "allow_profile_extension" in c:keys.add("allow_profile_extension")
@@ -117,6 +137,14 @@ def prepare(view,c):
             amendment=review_amendment(view,p)
             if amendment["candidate_digest"]==amendment["base_digest"]:raise ValueError("empty amendment")
     action=c["action"]
+    if c["format"]==1 and "depends_on" in c:
+        # In the exact-base case, require the same newly introduced create
+        # boundary as stale additive reconciliation. Check before blocking.
+        spec=p["actions"][action["name"]]
+        if not stale_amendment and (action["name"] in old["actions"] or spec["scheme"] in old["catalog"]["schemes"]):
+            raise Conflict("dependent amendment must create in a newly introduced scheme")
+        missing=[d for d in c["depends_on"] if view.find_commit(UUID(d)) is None]
+        if missing:raise Blocked("awaiting committed dependencies: "+", ".join(missing))
     if action is None:
         if amendment is None:raise ValueError("empty contribution")
         plan=None
@@ -205,6 +233,8 @@ def evaluate(db,c):
              "checks":policy,"eligible":all(x["satisfied"] for x in policy)}
     if c["format"]==3:
         summary.update(authored_base=c["base"],depends_on=c["depends_on"],requires=c["requires"],rebased=integration_base!=c["base"])
+    if c["format"]==1 and "depends_on" in c:
+        summary["depends_on"]=c["depends_on"]
     if reconciled:
         summary.update(authored_base=c["base"],reconciled=True,rebased=True)
     if plan is not None and "profile_reconciliation" in plan:
@@ -242,6 +272,8 @@ def apply(db,c,reviewed):
         tx.check(exact_delta_query(n,"remove",delta["removed"]),expect="true")
     receipt={"commit":str(id),"generation":n,"identity":str(identity) if identity else None}
     if c["format"]==3:receipt.update(authored_base=c["base"],integration_base=fresh["base"],intent_sha256=digest(c))
+    if c["format"]==1 and "depends_on" in c:
+        receipt["depends_on"]=c["depends_on"]
     if fresh.get("reconciled"):
         receipt.update(authored_base=c["base"],integration_base=fresh["base"],
                        intent_sha256=digest(c),

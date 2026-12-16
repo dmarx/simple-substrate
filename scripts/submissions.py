@@ -94,6 +94,9 @@ def validate_dependencies(submissions:dict[str,bytes])->None:
             from luria_sdk.concurrent import validate
             validate(c)
             edges[id]=c["depends_on"]
+        elif c.get("format")==1 and "depends_on" in c:
+            from luria_sdk.transport import validate_amendment_dependencies
+            edges[id]=validate_amendment_dependencies(c)
         else:edges[id]=[]
     visited=set();active=set()
     def visit(id):
@@ -103,3 +106,19 @@ def validate_dependencies(submissions:dict[str,bytes])->None:
         for d in edges.get(id,[]):visit(d)
         active.remove(id);visited.add(id)
     for id in edges:visit(id)
+
+
+def dependency_order(raw,id):
+    """Present dependency closure in deterministic predecessor-first order.
+
+    Missing external dependencies remain subject to native commit checks.
+    Call after validate_dependencies; no inferred edges or implicit authority.
+    """
+    seen=set();order=[]
+    def visit(member):
+        if member in seen or member not in raw:return
+        seen.add(member)
+        for dep in json.loads(raw[member]).get("depends_on",[]):visit(dep)
+        order.append(member)
+    visit(id)
+    return order

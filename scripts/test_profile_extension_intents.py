@@ -36,7 +36,11 @@ def main():
         shutil.copytree(FIXTURE,record)
         submit(record,accepted)
         log=quiet(lambda:validate_pr(FIXTURE,record,root/"submit"))
-        assert "SUBMISSION_BLOCKED "+accepted["id"] in log
+        # Both profile-amendment predecessors are present in the submitted
+        # fixture. Joint review must resolve them on disposable candidates;
+        # this does not make accepted independently ready on the base.
+        assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+accepted["id"] in log
+        assert "SUBMISSION_CANDIDATE_OK "+accepted["id"] not in log
         first=integrate(root,record,CONCEPT,"first")
         log=quiet(lambda:validate_pr(record,first,root/"first-replay"))
         assert "SUBMISSION_NOT_READY "+accepted["id"] in log

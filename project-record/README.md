@@ -84,6 +84,49 @@ the merge-group check supports one integration publication (single or batch)
 per group. Do not queue competing integrations against the same head.
 No background publisher or privileged CI token is necessary.
 
+## Dependent authoring: compose objects in one batch
+
+For SDK consumers and projects configuring their own grammar or transport,
+see [configuring dependent authoring and composition guards](../docs/dependent-authoring.md).
+
+An author can submit a set of related creations in the same submission PR,
+including objects that refer to other entries created by that set. Assign
+contribution UUIDs before drafting and use the SDK's deterministic
+`luria-record identity UUID` for each create action's future entry identity.
+Put the actual entry UUID in the typed reference input and the predecessor
+*contribution* UUID in `depends_on`. A predicted entry is not proof that
+it exists: the native review checks that every declared predecessor has
+committed and each reference resolves to an allowed scheme.
+
+For unchanged existing grammar, use format-3 intents with explicit
+rebase and dependencies. If a dependent create introduces its scheme in
+a bounded additive amendment, format 1 also supports optional nonempty
+`depends_on`, using `draft --profile ... --action ... --inputs ...
+--depends-on UUID` (repeat as needed). Both the grammar-introducing
+constituent and the dependent create can carry the same authored additive
+profile. The existing reconciliation mechanism checks historical ancestry
+and identical declarations; when already installed, the declarations
+are accounted for as already present. The dependent action must create in
+a scheme introduced relative to the authored profile. This is not a
+general schema migration or multi-action native transaction.
+
+Submission PR review checks a blocked submission's present dependency
+closure in predecessor-first order in disposable candidates. Missing
+external predecessors may remain blocked; cycles, invalid references,
+incompatible grammar, or ineligible steps do not become eligible by
+mere submission. The authoritative inbox batch reviewer can then
+sequence the related creations together. Explicit batch orders are
+limited to eight members; larger compositions remain a future workload.
+The owner reviews the entire exact ordered chain and authorizes it once.
+No constituent need be separately published to main before the composite.
+No automatic adoption or execution of a composed policy/procedure follows.
+
+The original contribution bytes and each native transaction/receipt remain
+independent. Only the final batch snapshot is published to main. A batch
+can contain unrelated eligible contributions too; inspect its exact
+membership before authorizing. This supports ordered acyclic creation,
+not cyclic references between simultaneously new entities.
+
 ## Ordered batch integration (2–8 contributions)
 
 For several already submitted intents, review and authorize **one ordered

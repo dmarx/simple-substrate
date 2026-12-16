@@ -92,13 +92,14 @@ def execute(a):
         if a.concurrent:
             if a.profile or a.migration or not a.action or not a.inputs:raise ValueError("concurrent intent requires one action, no profile/migration")
             return intent(read(a.base),actor=a.actor,reason=a.reason,action=a.action,inputs=read(a.inputs),depends_on=a.depends_on,requires=read(a.requires) if a.requires else [],rebase=a.allow_rebase,allow_profile_extension=a.allow_profile_extension,id=a.id)
-        if a.allow_rebase or a.allow_profile_extension or a.depends_on or a.requires:raise ValueError("concurrent options require --concurrent")
+        if a.allow_rebase or a.allow_profile_extension or a.requires:raise ValueError("concurrent options require --concurrent")
+        if a.depends_on and (not a.profile or not a.action or a.migration):raise ValueError("dependencies require --concurrent or an additive profile/create action")
         if a.migration:
             if not a.profile or a.action or a.inputs:raise ValueError("migration requires profile, no action")
             return revision_contribution(read(a.base),actor=a.actor,reason=a.reason,profile=read(a.profile),migration=read(a.migration),id=a.id)
         if (a.action is None)!=(a.inputs is None):raise ValueError("--action and --inputs must accompany each other")
         return contribution(read(a.base),actor=a.actor,reason=a.reason,action=a.action,
-              inputs=read(a.inputs) if a.inputs else None,profile=read(a.profile) if a.profile else None,id=a.id)
+              inputs=read(a.inputs) if a.inputs else None,profile=read(a.profile) if a.profile else None,id=a.id,depends_on=a.depends_on)
     if cmd=="restore":
         restore(a.db,read(a.descriptor),a.snapshot.read_bytes(),trusted_sha256=a.trusted_sha256)
         return {"restored":True}
