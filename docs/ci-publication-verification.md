@@ -42,3 +42,33 @@ Future work: instrument native generate/review/apply/restore counts, separate
 remaining mixed live/mechanism checks, establish trusted complete verification
 input identities and adverse cases before reusing any result, then investigate
 batch restore/serialization and advisory inbox redundancy.
+
+
+## Normal CI follow-up: avoid known fruitless candidate generation
+
+The G68 authoritative run 49755037303 spent 1723 seconds in inbox review.
+The 54-submission workload contained a failed candidate and a large blocked
+dependency closure. In the *suggested* batch only, verify initial dependency
+membership from the same restored, verified native baseline. Maintain that
+set using successful generated native commits. Skip generation while a
+declared prerequisite is absent, preserve the prior ordering of remaining
+candidates, and retry other native conflicts after each successful step.
+Missing membership is a necessary-condition failure, not a complete
+diagnosis of the intent; every selected member still receives full review.
+Explicit orders, submission PR validation and independent replay are unchanged.
+Retain native failed-check findings in advisory artifacts with exact reviewed
+base and candidate-profile digest. Log native review attempts, dependency
+deferrals and elapsed time; a deferral counts a scheduler visit, not a native
+review. The selected packet and exact baseline/archive bytes must match
+explicit review of the same order. No label reservation or alternative order
+heuristics in this change.
+
+Remove one duplicate successor restoration: verify_baseline already
+independently restores the written successor and verifies exact roundtrip,
+committed checks and projections. The original review veto, apply, successor
+generation/head check, and independent reconstruction remain mandatory.
+No cross-run result reuse or cache, no change to authorization.
+
+Salsa experiments are intentionally outside this normal CI improvement.
+The actual-inbox readiness experiment (49764835888) supports a simple direct
+dependency check here; no experimental library is added to production.

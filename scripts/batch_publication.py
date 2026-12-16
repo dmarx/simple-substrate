@@ -24,30 +24,54 @@ def review_order(record, git_head, out, ids=None):
     retry blocked submissions after successful steps. Explicit orders fail
     closed on any ineligible member. Never rewrite submitted bytes.
     """
-    from publish_record import generate, read, write, require, verify_baseline
+    from publish_record import generate, read, write, require, inspect_baseline, CandidateChecksFailed
+    from time import perf_counter
+    started = perf_counter()
     raw = submissions.load(record)
     submissions.validate_dependencies(raw)
     config = read(record/"publication.json")
-    verify_baseline(record/"baseline", config)
     explicit = ids is not None
+    # Only validated format-3 and dependent format-1 envelopes have this
+    # native prerequisite contract. The suggested scheduler is advisory:
+    # missing membership is a necessary-condition failure, not a complete
+    # diagnosis. Explicit review still executes native review for every member.
+    parsed = {id:json.loads(data) for id,data in raw.items()}
+    deps = {id:c.get("depends_on",[]) if c.get("format") in (1,3) else []
+            for id,c in parsed.items()}
+    _,committed = inspect_baseline(record/"baseline",config,
+                                    {d for ds in deps.values() for d in ds} if not explicit else ())
     if explicit:
         require(len(ids)>=2 and len(ids)==len(set(ids))
                 and all(id in raw for id in ids), "invalid explicit batch order")
         pending = list(ids)
     else:
-        # Format 1 profile additions follow ordinary intents; dependency
-        # failures are revisited against each successful intermediate state.
-        pending = sorted(raw, key=lambda id: (json.loads(raw[id]).get("profile") is not None, id))
+        # Preserve existing priority and retry eligible conflicts after
+        # successful steps. Do not restore/review known missing dependencies.
+        pending = sorted(raw, key=lambda id: (parsed[id].get("profile") is not None, id))
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         baseline = record/"baseline"
         steps = []
         archives = []
         skipped = {}
+        failed_checks = {}
+        deferred = {}
         attempts = 0
+        deferrals = 0
         while pending:
             progress = False
             for id in list(pending):
+                if not explicit:
+                    missing=[d for d in deps[id] if d not in committed]
+                    if missing:
+                        # The history is append-only along this disposable
+                        # chain. Only successful generated commits extend it.
+                        deferred[id]=missing
+                        skipped[id]="awaiting committed dependencies: "+", ".join(missing)
+                        failed_checks.pop(id,None)
+                        deferrals += 1
+                        continue
+                    deferred.pop(id,None)
                 attempts += 1
                 dest = root/str(attempts)
                 try:
@@ -56,6 +80,10 @@ def review_order(record, git_head, out, ids=None):
                     if explicit:
                         raise
                     skipped[id] = str(exc)
+                    if isinstance(exc,CandidateChecksFailed):
+                        failed_checks[id]=exc.findings
+                    else:
+                        failed_checks.pop(id,None)
                     continue
                 arc = dest/"contributions"/id
                 reviewed = read(arc/"review.json")
@@ -64,11 +92,18 @@ def review_order(record, git_head, out, ids=None):
                 baseline = dest/"baseline"
                 pending.remove(id)
                 skipped.pop(id, None)
+                failed_checks.pop(id,None)
+                committed.add(id)
                 progress = True
                 break
             if not progress:
                 break
+        metrics={"native_review_attempts":attempts,"dependency_deferrals":deferrals,
+                 "selected":len(steps),"remaining":len(pending),
+                 "elapsed_seconds":round(perf_counter()-started,3)}
+        print("BATCH_REVIEW_METRICS "+json.dumps(metrics,sort_keys=True),flush=True)
         if len(steps) < 2:
+            # Keep the existing no-batch return contract; metrics remain in logs.
             return None
         p = batch_packet(git_head, steps)
         out.mkdir(parents=True, exist_ok=False)
@@ -81,7 +116,10 @@ def review_order(record, git_head, out, ids=None):
                         "identity":s["packet"]["review"]["identity"],
                         "delta":s["packet"]["review"]["delta"],"result":s["result"]}
                        for s in steps],
-              "not_selected":{id:skipped[id] for id in pending}})
+              "not_selected":{id:skipped[id] for id in pending},
+              "dependency_deferred":{id:deferred[id] for id in pending if id in deferred},
+              "failed_checks":{id:failed_checks[id] for id in pending if id in failed_checks},
+              "metrics":metrics})
         return p
 
 

@@ -120,7 +120,8 @@ def open_base(path,db):
     return desc,index
 
 
-def verify_baseline(path,config):
+def inspect_baseline(path,config,dependency_ids=()):
+    """Verify the exact baseline and read requested commit membership in that replica."""
     with TemporaryDirectory() as tmp:
         db=Path(tmp)/"db"
         desc,index=open_base(path,db)
@@ -134,7 +135,20 @@ def verify_baseline(path,config):
                 require(derived==index,"derived index differs")
                 require(text==(path/"CONTEXT.md").read_text(encoding="utf-8"),"derived context differs")
             require(snapshot(r)==(desc,(path/"base.nq").read_bytes()),"baseline roundtrip differs")
-        return desc
+            committed={id for id in dependency_ids if r.find_commit(UUID(id)) is not None}
+        return desc,committed
+
+
+def verify_baseline(path,config):
+    return inspect_baseline(path,config)[0]
+
+
+class CandidateChecksFailed(Conflict):
+    """Preserve failed native check findings for advisory diagnostics."""
+    def __init__(self,reviewed):
+        super().__init__("native candidate has failed checks")
+        self.findings={"base":reviewed["base"],"candidate_profile":reviewed["candidate_profile"],
+                       "checks":[c for c in reviewed["checks"] if not c["satisfied"]]}
 
 
 def generate(base,config,contribution,out,review_file=None):
@@ -163,7 +177,7 @@ def generate(base,config,contribution,out,review_file=None):
             reviewed=review(store,c)
             if review_file is not None and review_file.exists():
                 require(read(review_file)==reviewed,"supplied review differs")
-            require(reviewed["eligible"],"native candidate has failed checks")
+            if not reviewed["eligible"]:raise CandidateChecksFailed(reviewed)
             with store.read() as r:
                 require(snapshot(r)==(desc,(base/"base.nq").read_bytes()),"review changed baseline")
             receipt=apply(store,c,reviewed)
@@ -180,11 +194,10 @@ def generate(base,config,contribution,out,review_file=None):
         (archive/"contribution.json").write_bytes(contribution.read_bytes())
         write(archive/"review.json",reviewed)
         write(archive/"receipt.json",{"base":desc,"result":new,"native_receipt":receipt})
-        replica=path/"replica"
-        restore(replica,new,data,trusted_sha256=new["sha256"])
-        with Store(replica) as store,store.read() as r:
-            require(snapshot(r)==(new,data),"successor roundtrip differs")
-        verify_baseline(dest,config)
+        # verify_baseline restores a separate replica, checks the exact
+        # descriptor/bytes and validates committed checks and projections.
+        # A second restore of the same freshly written bytes adds no witness.
+        require(verify_baseline(dest,config)==new,"successor descriptor differs")
     return new
 
 
