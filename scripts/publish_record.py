@@ -120,8 +120,8 @@ def open_base(path,db):
     return desc,index
 
 
-def inspect_baseline(path,config,dependency_ids=()):
-    """Verify the exact baseline and read requested commit membership in that replica."""
+def inspect_baseline(path,config,dependency_ids=(),*,on_read=None):
+    """Verify the exact baseline, optionally inspect its verified read view."""
     with TemporaryDirectory() as tmp:
         db=Path(tmp)/"db"
         desc,index=open_base(path,db)
@@ -136,11 +136,12 @@ def inspect_baseline(path,config,dependency_ids=()):
                 require(text==(path/"CONTEXT.md").read_text(encoding="utf-8"),"derived context differs")
             require(snapshot(r)==(desc,(path/"base.nq").read_bytes()),"baseline roundtrip differs")
             committed={id for id in dependency_ids if r.find_commit(UUID(id)) is not None}
+            if on_read is not None:on_read(r)
         return desc,committed
 
 
-def verify_baseline(path,config):
-    return inspect_baseline(path,config)[0]
+def verify_baseline(path,config,*,on_read=None):
+    return inspect_baseline(path,config,on_read=on_read)[0]
 
 
 class CandidateChecksFailed(Conflict):
@@ -151,10 +152,12 @@ class CandidateChecksFailed(Conflict):
                        "checks":[c for c in reviewed["checks"] if not c["satisfied"]]}
 
 
-def generate(base,config,contribution,out,review_file=None):
+def generate(base,config,contribution,out,review_file=None,*,on_successor=None):
     """Generate a candidate publication of one contribution file.
 
     review_file, when given and present, must equal the fresh native review.
+    on_successor is an advisory read-only inspection of the independently
+    verified successor; it does not participate in native review or apply.
     """
     c=read(contribution)
     id=str(UUID(c["id"]))
@@ -197,7 +200,7 @@ def generate(base,config,contribution,out,review_file=None):
         # verify_baseline restores a separate replica, checks the exact
         # descriptor/bytes and validates committed checks and projections.
         # A second restore of the same freshly written bytes adds no witness.
-        require(verify_baseline(dest,config)==new,"successor descriptor differs")
+        require(verify_baseline(dest,config,on_read=on_successor)==new,"successor descriptor differs")
     return new
 
 
