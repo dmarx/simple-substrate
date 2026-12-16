@@ -1,0 +1,165 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Git file sensor and externally retained material\n\nOwner's suggestion, verbatim:\n\n> let's also add a sensor that monitors git for file changes. we  could  then reference slices of external files without having to  ingest them, and let the sensor be responsible for  detecting changes that cause invalidations of upstream knowledge.\n\nThe owner proposes a second specialized sensor inquiry alongside CI telemetry. The observation is of the design request, not evidence that its new implementation has passed CI.\n\nAssistant synthesis: distinguish an immutable historical source selection from a current reliance on it. A Git source slice may be described by stable repository identity, exact commit and path, blob identity, ordered half-open Unicode codepoint intervals and selected-content digests. Resolve transiently from a trusted retained mirror instead of ingesting source bytes as native fragments. Keep source observation (which head/blob was observed and when), endorsement, and historical citation separate. The sensor is a source of findings about changed, missing, divergent or unobserved sources, not an authority that withdraws or revises the primary perspective's knowledge.\n\nDefault to file-context dependence; even unchanged selected bytes can be stale in changed context. Explicit slice-only reliance is narrower and verifies only equal content at the original offsets. Shifted or ambiguous correspondence needs reconciliation; never silently re-pin. Preserve exact old source and distinguish semantic reliance from a historical citation. Propagate advisory review requirements through explicit live dependence edges with witnesses and evaluated head/generation; uncertainty cannot establish freshness. The initial adapter does not infer arbitrary query dependencies, monitor every intermediate Git commit, or grant write authority to the sensor.\n\nThe experiment in experiments/git-file-sensor implements local, read-only Git resolution, a distinct native SOURCE_OBSERVATION sensor record, metadata-only source pins, and advisory reverse transitive reliance findings. It uses existing substrate and SDK operations. Acceptance includes context/slice changes, shifted selections, deletion, divergence, missing observations, cycles, retired edges and no persisted external source text. A runnable one-shot scanner is not yet an automatic collector; source admission, archival retention, reliable head coverage, general external material addresses, observation transport, notification and sound general incremental invalidation remain further work. No test pass asserted here; record actual verification evidence separately.\n\nThis is an application of the proposed perspective/sensor coupling hypothesis and of requirements I1–I5: external events may affect the knowledge whose interpretation depends on them without the sensor changing the authority, standing or identity of that knowledge.",
+      "source": "dmarx, collaboration 2026-12-15; owner request and assistant implementation proposal; Git sensor experiment",
+      "title": "Git file changes as sensory evidence for external material reliance"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Assistant (project-record contribution; owner idea attributed)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 26,
+    "head": "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "349fc1abffbf6a1ab4b7aa34b625380708186e2a38eb5844fdd9a4f51527d95e"
+  },
+  "base": {
+    "format": 1,
+    "generation": 31,
+    "head": "6b21ce1b-0d92-49de-bb13-8638987925b7",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "7a23ce8ef158922c95e8dc5bd3efa5b2c9b99afeea7cd8c9ef54947256ecaff2"
+  },
+  "candidate_generation": 32,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "f9387487fecc73c2a7796b78429405ec9be449446162af712ab3e8a439cf93d5",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "612f9ce79cd8106115c72a403bf39f11ad8c3e5b485c19daf12d9db318605a61"
+  },
+  "depends_on": [
+    "e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+  "reason": "Retain the owner-requested Git source sensor and proposed external material reliance contract separately from its future verification results.",
+  "rebased": true,
+  "requires": []
+}

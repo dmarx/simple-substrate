@@ -1,0 +1,169 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Policy: applicability and authority of native record publication\n\n## Proposed rule\n\nWhen an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.\n\nThe applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.\n\nFor an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.\n\n## Applicability boundaries\n\n- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.\n- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.\n- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.\n- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.\n\n## Rationale and limits\n\nOBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.\n\nThis is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.",
+      "condition": "Before an operation advances the authoritative native project record, including profile or standing changes or an ordered batch. Not triggered merely by drafting, submission, read-only review, observation or ordinary non-record Git changes. Prior authorization is reusable only within its verified scope and the currently implemented procedure's compatibility conditions.",
+      "evidence": [
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d",
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "title": "Applicability and authority of native record publication"
+    },
+    "name": "propose-policy"
+  },
+  "actor": "Assistant (project-record contribution; owner distinction attributed in material)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 30,
+    "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+  },
+  "base": {
+    "format": 1,
+    "generation": 30,
+    "head": "0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3",
+    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "4c7c5e8bc50a22bd8c22226ac8b2443b03578e7c1655ad4e78edf5c6adf4cc68"
+  },
+  "candidate_generation": 31,
+  "candidate_profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "b6002c99b804c2ec53c5014f2e9ef2bee048c79c99db181e0d4220a4dbb885e9",
+  "delta": {
+    "added": 38,
+    "removed": 0,
+    "sha256": "b2561d6fbe8b2465b0e8a1529838598adb5971597e1697f503af39ff9f6407ed"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
+  "reason": "Propose the applicability and authority policy separately from the described publication procedure, distinguishing native publication from drafting, review and ordinary Git work and material authorization changes from unrelated transport changes.",
+  "rebased": false,
+  "requires": []
+}

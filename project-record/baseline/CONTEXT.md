@@ -1,6 +1,6 @@
 # Project context
 
-Generation 30. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 35. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions and policies
@@ -126,6 +126,23 @@ Separate records may distinguish storage placement, authority, historical bounda
 The experiment used project-adapter code and public native/SDK operations, without adding a federation primitive to the substrate. It provides a workload for first-class remote references and selective interchange, rather than a proof that all federation requires no SDK work.
 Reference: 6a83b304-b9e4-53b4-bba9-c701fa010103
 
+# Git file sensor and externally retained material
+
+Owner's suggestion, verbatim:
+
+> let's also add a sensor that monitors git for file changes. we  could  then reference slices of external files without having to  ingest them, and let the sensor be responsible for  detecting changes that cause invalidations of upstream knowledge.
+
+The owner proposes a second specialized sensor inquiry alongside CI telemetry. The observation is of the design request, not evidence that its new implementation has passed CI.
+
+Assistant synthesis: distinguish an immutable historical source selection from a current reliance on it. A Git source slice may be described by stable repository identity, exact commit and path, blob identity, ordered half-open Unicode codepoint intervals and selected-content digests. Resolve transiently from a trusted retained mirror instead of ingesting source bytes as native fragments. Keep source observation (which head/blob was observed and when), endorsement, and historical citation separate. The sensor is a source of findings about changed, missing, divergent or unobserved sources, not an authority that withdraws or revises the primary perspective's knowledge.
+
+Default to file-context dependence; even unchanged selected bytes can be stale in changed context. Explicit slice-only reliance is narrower and verifies only equal content at the original offsets. Shifted or ambiguous correspondence needs reconciliation; never silently re-pin. Preserve exact old source and distinguish semantic reliance from a historical citation. Propagate advisory review requirements through explicit live dependence edges with witnesses and evaluated head/generation; uncertainty cannot establish freshness. The initial adapter does not infer arbitrary query dependencies, monitor every intermediate Git commit, or grant write authority to the sensor.
+
+The experiment in experiments/git-file-sensor implements local, read-only Git resolution, a distinct native SOURCE_OBSERVATION sensor record, metadata-only source pins, and advisory reverse transitive reliance findings. It uses existing substrate and SDK operations. Acceptance includes context/slice changes, shifted selections, deletion, divergence, missing observations, cycles, retired edges and no persisted external source text. A runnable one-shot scanner is not yet an automatic collector; source admission, archival retention, reliable head coverage, general external material addresses, observation transport, notification and sound general incremental invalidation remain further work. No test pass asserted here; record actual verification evidence separately.
+
+This is an application of the proposed perspective/sensor coupling hypothesis and of requirements I1–I5: external events may affect the knowledge whose interpretation depends on them without the sensor changing the authority, standing or identity of that knowledge.
+Reference: 99c7dc25-10e7-5c24-b3f7-76c9275d93f1
+
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
 
@@ -139,6 +156,75 @@ The observed fix in PR #42 uses `test-fixture-observe-auto` and appends `-fixtur
 
 This is the separately addressable GUIDELINE codifying the practice adopted in the fixture repair, grounded by the native observation linked as evidence. Proposed is its standing, not its scheme. Adoption as project guidance is a separate action, not implied by publication. It is a recommended practice rather than a governing POLICY. The original unintegrated DECISION draft was explicitly revised at the project owner's request; the allocated convention identity is retained.
 Reference: 8f8f2f82-2ef8-5554-926b-e40a6210a351
+
+# Perspectives coupled as an apparatus of inquiry
+
+## Owner's formulation, preserved verbatim
+
+On 2026-12-15, during collaboration on the separate telemetry record, dmarx wrote:
+
+> if we treat each substrate object as a "perspective" in the dmarx/nucleation sense, then from the frame of any particular perspective, its surrounding neighbor perspectives function as sensors. from the frame of our primary knowledge record, the telemetry record is a sensor that attends to attend measures the CI workflow, i.e. it literally comprises a CI-focused "inquiry" (agin in the formal sense provided by dmarx/nucleation). From the frame of that inquiry's perspective, the primary knowledge record is a source of meaning and salience. The primary perspective (the knowledge store) subjugates the sensor perspective (the CI measurements record).
+
+The owner subsequently asked that the discussion be preserved on the knowledge substrate, inviting proposals for useful new schemes. No durable chat URL or precise original authorization timestamp is asserted. The wording above is the owner's hypothesis, not a verified finding; the following formalization, qualifications, candidate ontology and test plan are assistant synthesis.
+
+## Relation to the source research
+
+[Nucleation TERM-072, perspective](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/terms.d/TERM-072.md) distinguishes organizational, represented and phenomenal senses. The organizational sense concerns an enacted interpretive organization of availability, significance, efficacy, evaluation and revision; it is not synonymous with a single frame, self, will-organization or phenomenal subject. Nested and overlapping regimes are possible. [TERM-095, inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/terms.d/TERM-095.md) specifies a question-pursuing process as (Σ, A, I, O, K, B), not a standard universal definition. [CLAIM-470](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-470.md) argues that inquiry is specification and can revise the differences that count as an answer; keep that thesis distinct from the definition. [Organization of Perspective](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/works/organization-of-perspective.md), [Organization of Inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/works/organization-of-inquiry.md) and [Records of Inquiry](https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/docs/lines/records-of-inquiry.md) are related maps, not proof of the present application.
+
+## Proposed characterization
+
+From a focal perspective P, a neighboring perspective S can function as a sensor insofar as its operations make distinctions accessible and consequential within P's inquiry. P can supply questions, evaluation, significance, priorities and resource bounds to S. In the telemetry example S observes actual development/CI workflow and communicates evidence, findings and obstructions to P; P provides a context of meaning, salience and purpose. This is reciprocal but asymmetric coupling. The owner's word **subjugates** is retained: a functional subordination of a sensor inquiry by a primary perspective through the latter's specification of conditions under which the sensor's outputs matter. That is a candidate interpretation of subjugation here, not a newly adopted formal definition from Nucleation. It does not entail legal ownership, unilateral control of sensor evidence, or negation of the sensor's independent history and admission authority. Epistemic independence may strengthen correction even under functional subordination.
+
+Sensorhood is a perspectival role, not a fixed substrate kind. The same record may serve as a sensor for project development, evidence for inquiry into human–AI collaboration, the object of investigation when measuring instrument reliability, or a primary perspective relative to subordinate collectors. Coupling can recurse or overlap. Graph adjacency affords coupling but is not sufficient evidence of actual information access, significance or efficacy. A bare addressable object may be the locus/carrier of a candidate perspective, not necessarily an independently realized organizational perspective. Storage, authority, perspective, inquiry and agency boundaries need not coincide. No claim of phenomenal perspective or independent agency is made.
+
+## The CI inquiry instantiated
+
+Question: where do development and integration bottlenecks occur, and which interventions reduce them without weakening correctness or increasing attention cost?
+- Σ language: event ontology, native and external identity, temporal distinctions, interval/duration and provenance vocabulary.
+- A answer space: latency distributions, bottleneck classes, comparisons of workflow designs, residual uncertainty and changed question spaces.
+- I interventions: CI fast paths, cached or parallel checks, notification and integration transport changes, new instrumentation and controlled admission.
+- O observations: provider PR/job/step events, future authorization/notification/observation events and exact review or replay findings.
+- K evaluation: reduced coordination latency and attention, retained exact authorization and native correctness, comparability and coverage of measurements.
+- B resources: compute, time, storage, tools and human attention.
+
+Strictly, persistent telemetry is a record of inquiry; its collector, configured questions, evaluation and revision processes together realize inquiry. The historical exercise made inquiry reflexive: measuring durations disclosed handoff gaps, making new distinctions (event versus observation time, queue/start/finish and authorization versus publication) necessary. Future measurements should make their own adequacy and cost objects of inquiry rather than optimize an inadequate fixed metric. The previously filed observation contributions 671f2e40-46e8-46c6-bbf5-bb362123ae74 and 0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3 contain the measured baseline and bounded federation evidence. Their predicted native entry identities, computed by UUIDv5, are 0e597808-3332-5fef-912b-1ee30dabf73b and c7404fbc-1ab3-55ef-8dd5-0c27fc513f20 respectively. These are material citations pending actual publication and subsequent typed evidence links, not claims of existing references or evidence of the theoretical generalization.
+
+## Proposed project-local ontology (this submission's candidate profile)
+
+PERSPECTIVE (PER-) describes a candidate sense, carrier, organization and source; descriptive standing does not certify actual realization. INQUIRY (INQ-) describes the six components plus question, optional focal perspective and evidence. PERSPECTIVAL_COUPLING (CPL-) describes a directed, scoped relationship between two perspective descriptions; proposed roles distinguish sensory access (sensor to focal perspective), salience specification and functional subjugation (focal perspective to sensor). These can coexist without a symmetric edge being presumed. A coupling has independently addressable material, conditions, optional inquiry and evidence references. The native occurrence-based assertion model remains underneath; the reified description is project-local because the SDK does not yet expose generic qualified cross-record relations. HYPOTHESIS (HYP-) distinguishes a conjecture from a DECISION (what to do), CONCEPT (vocabulary), OBSERVATION (finding or source report), POLICY and GUIDELINE. Its source, scope, defeater/test and optional evidence/concern links make warrant inspectable. First hypothesis has Proposed standing. The candidate adds create, material correction, and evidence-link actions and scheme-specific material views; no governing views, old declarations or existing checks change. No standing promotion action, no cross-record resolver, no generic perspective schema in the substrate, and no adopted epistemic authority are implied. Publishing the amendment would permit expressions in these schemes, not establish the hypothesis. Later create descriptions for the primary and telemetry perspectives, specify the CI inquiry, and file the directed couplings with typed links only after their targets exist. The proposed new vocabulary is subject to revision through inquiry, not a fixed taxonomy.
+
+## Tests and defeaters
+
+Compare a connected but inert neighbor with an actively integrated sensor under the same observations; establish whether availability, salience, evaluation and action actually differ. Hold raw telemetry fixed while changing the focal question/evaluation and test whether the sensor's selections, collection and reported distinctions change in observable ways. Hold the question fixed while perturbing the sensor's information or accessibility and measure whether the focal perspective loses relevant distinctions, detects stale evidence and revises decisions. Test whether preserving independent evidence admission protects correction against inconvenient findings rather than making the primary perspective merely insulated from them. Measure whether the resulting distinctions improve explanations, workflow design and evaluation beyond ordinary coordinated feedback. A mere static link, arbitrary carrier, label, or data-volume partition is not a demonstration of organizational perspective; lack of distinguishable consequences or explanatory advantage under the proposed interventions weakens the characterization. The verified 98-event experiment demonstrates bounded information portability and offline pin resolution, not these organizational claims. No inference from organizational to represented or phenomenal sense.
+
+## Broader hypothesis
+
+Luria may be studied as infrastructure for composing, coupling, individuating and reorganizing perspectives, not merely storing a graph. Partitioning can realize one kind of individuation without severing epistemic relations; remotes and migration can support reorganization without changing object identity. The project record and telemetry record are a small, measurable test bed for this claim. Preserve the owner's formulation, source research, observed workflow, proposed mechanisms, and defeaters separately so we can revise the hypothesis without rewriting the history of inquiry.
+Reference: 53a10237-6dc7-5169-b23c-12f1b0415606
+
+# Policy: applicability and authority of native record publication
+
+## Proposed rule
+
+When an operation would advance the authoritative native project record (including publication of observations, proposals, corrections, profile amendments, standing changes, or ordered batches), apply an authorized native publication procedure before advancing that record. The procedure is the independently described authorization and authoritative native publication procedure, submitted as dec28b91-f14c-4a67-8b80-7e9f212a2d05. This material citation is pending a typed PROTOCOL composition after both objects have published.
+
+The applicable policy determines the scope of the required authority, not the transport or the implementation steps. Publishing a Proposed knowledge entry does not adopt it. A standing change, where applicable, must be explicitly authorized as part of the reviewed effects under the relevant domain governance rules.
+
+For an already submitted intent or an ordered batch, obtain explicit authorization from an actor with authority over the particular native transition. Authorization must cover the original submitted bytes, actual relevant native base, ordered reviewed effects, policy findings and authorized scope. Do not treat write access, successful review, a CI result, a sensor observation, authorship, or submission as publication authority. Do not silently broaden, split, reorder or reuse authorization for materially changed effects. An absent, unverifiable or incompatible authorization requires review and an explicit authority decision before publication.
+
+## Applicability boundaries
+
+- Apply the publication procedure when advancing authoritative native state. The identity of the initiator (human, agent, sensor or tool) does not itself confer publication authority. A batch may be authorized once as one exact reviewed chain; retain the individual native commits and receipts.
+- Drafting, authoring and submitting an intent, generating a disposable candidate, reading or observing the record, and ordinary Git changes outside the native publication are not in themselves native publication and do not trigger this native integration authorization procedure. Such operations may have their own repository or source-admission policies.
+- A prior authorization for the same reviewed transition should not require a new discretionary human decision merely because irrelevant transport context changed. Require a fresh decision if the relevant native state, authorized scope, reviewed effects, applicable governing rules, evidence on which authorization depends or authority conditions materially change, or if compatibility cannot be demonstrated.
+- The present implementation requires an exact Git target and does not yet implement the broader compatibility test. Until a separately reviewed correction implements and validates that test, obey the actual verifier's stricter condition. A Git-head discrepancy is not permission to bypass CI or rewrite the original attestation. Distinguish a compatibility finding from renewed human authorization.
+
+## Rationale and limits
+
+OBS-005 documents reviewed publication, OBS-007 and OBS-008 demonstrate bounded reconciliation preserving authored intent, and OBS-009 measures repeated coordination cost. PR #70 introduced exact ordered-batch approval without conflating native commits and Git publications. The #69/#70 incident motivates distinguishing a relevant authorization dependency from a Git-head change: the published G30 snapshot matched the authorized native result, despite a change in the intervening Git implementation. This observation is not general proof of compatibility or authority enforcement.
+
+This is a proposed policy, authored in response to the owner's request to distinguish policies determining *when* procedures apply from procedures describing *how*. It states a candidate normative boundary and is not an adoption, authentication claim, delegation, or relaxation of the currently implemented exact-head verifier. Evaluate it through the observed costs, exact replay, adverse cases (changed governing rules, altered evidence/intent, unavailable authorization, competing transitions) and the ability to establish compatibility of intervening changes. A later protocol should compose this policy and the procedure using typed native references.
+Reference: f69a22f3-ee77-54c2-ae8a-e987a8fbcb5e
 
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 
