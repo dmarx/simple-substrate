@@ -1,0 +1,13 @@
+[package]
+name = "quad-tracking-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+publish = false
+
+[dependencies]
+oxigraph = { version = "=0.5.14", default-features = false }
+oxrdf = "=0.3.6"
+spareval = "=0.2.10"
+spargebra = "=0.4.9"
+salsa = "=0.28.7"
