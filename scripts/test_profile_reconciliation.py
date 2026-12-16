@@ -33,7 +33,7 @@ def main():
             shutil.copytree(FIXTURE, record)
             first, second = order
             accepted = integrate(arm, record, first, "accepted")
-            log = quiet(lambda: validate_pr(record, accepted, arm / "first-replay"))
+            log = quiet(lambda: validate_pr(record, accepted, arm / "first-replay", review_unchanged=True))
             assert "SUBMISSION_ELIGIBLE " + second in log, log
             final = integrate(arm, accepted, second, "final")
             quiet(lambda: validate_pr(accepted, final, arm / "second-replay"))

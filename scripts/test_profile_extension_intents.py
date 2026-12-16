@@ -42,10 +42,10 @@ def main():
         assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+accepted["id"] in log
         assert "SUBMISSION_CANDIDATE_OK "+accepted["id"] not in log
         first=integrate(root,record,CONCEPT,"first")
-        log=quiet(lambda:validate_pr(record,first,root/"first-replay"))
+        log=quiet(lambda:validate_pr(record,first,root/"first-replay",review_unchanged=True))
         assert "SUBMISSION_NOT_READY "+accepted["id"] in log
         second=integrate(root,first,LABEL,"second")
-        log=quiet(lambda:validate_pr(first,second,root/"second-replay"))
+        log=quiet(lambda:validate_pr(first,second,root/"second-replay",review_unchanged=True))
         assert "SUBMISSION_ELIGIBLE "+accepted["id"] in log
         final=integrate(root,second,accepted["id"],"final")
         quiet(lambda:validate_pr(second,final,root/"final-replay"))
