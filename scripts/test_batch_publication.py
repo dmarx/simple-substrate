@@ -186,6 +186,72 @@ def dependent_amendment():
     print("DEPENDENT_AMENDMENT_BATCH_OK",flush=True)
 
 
+def larger_proposal_batch():
+    """Nine proposals in one review/approval, including a nine-member closure.
+
+    The G17 fixture deliberately supplies a stable grammar and evidence
+    source, independent of subsequent live adoption and scheme changes.
+    Nine is the first case the former ceiling rejected, not a new maximum.
+    """
+    from authorization import verify_batch
+    from publish_record import files
+    fixture=ROOT.parent/"tests/fixtures/profile-reconciliation"
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp); before=root/"before"; shutil.copytree(fixture,before)
+        if (before/"submitted").exists():shutil.rmtree(before/"submitted")
+        base=read(before/"baseline/base.json")
+        assert base["generation"]==17
+        evidence=read(before/"baseline/index.json")["identities"]["OBS-001"]
+        suffix=uuid4().hex
+        submitted=root/"submitted";shutil.copytree(before,submitted)
+        order=[]
+        for n in range(9):
+            code=f"TEST-LARGE-BATCH-{suffix}-{n}"
+            # Eight independent proposals and one depending on all eight.
+            c=intent(base,actor="Fixture",reason="Stage without arbitrary count cap",
+                     action="propose",inputs={"code":code,"title":code,
+                     "body":"Disposable proposal, not adopted.","condition":"Fixture only",
+                     "evidence":[evidence]},rebase=True,
+                     depends_on=order.copy() if n==8 else [])
+            submit(submitted,c);order.append(c["id"])
+        head="a"*40
+        original=files(submitted)
+        log=quiet(lambda:validate_pr(before,submitted,root/"submission-review",base_sha=head))
+        assert log.count("PUBLICATION_CANDIDATE_OK")==8
+        assert "SUBMISSION_DEPENDENCY_CHAIN_OK "+order[-1] in log
+        # Suggested and explicit review must cover the entire eligible set.
+        suggested=review_order(submitted,head,root/"suggested")
+        suggested_order=[s["packet"]["id"] for s in suggested["steps"]]
+        assert len(suggested_order)==9 and set(suggested_order)==set(order)
+        assert suggested_order[-1]==order[-1]
+        assert read(root/"suggested"/"summary.json")["not_selected"]=={}
+        plan=review_order(submitted,head,root/"explicit",order)
+        assert [s["packet"]["id"] for s in plan["steps"]]==order
+        for n,step in enumerate(plan["steps"]):
+            assert step["packet"]["integration_base"]==(base if n==0 else plan["steps"][n-1]["result"])
+            assert step["result"]["generation"]==base["generation"]+n+1
+            assert step["packet"]["review"]["eligible"]
+        assert files(submitted)==original
+        auth=authorize(plan,actor="Fixture reviewer",reason="Approve all nine separate native transitions")
+        assert verify_batch(auth)==plan["steps"]
+        candidate=root/"candidate";shutil.copytree(submitted,candidate)
+        shutil.copytree(root/"explicit"/"baseline",candidate/"baseline",dirs_exist_ok=True)
+        shutil.copytree(root/"explicit"/"contributions",candidate/"contributions",dirs_exist_ok=True)
+        for id in order:
+            write(candidate/"contributions"/id/"authorization.json",auth)
+            (candidate/"submitted"/(id+".json")).unlink()
+        log=quiet(lambda:validate_pr(submitted,candidate,root/"replay",base_sha=head))
+        assert log.count("PUBLICATION_BATCH_STEP_VERIFIED")==9
+        assert "PUBLICATION_BATCH_REPLAY_VERIFIED" in log
+        assert read(candidate/"baseline/base.json")==plan["steps"][-1]["result"]
+        assert files(submitted)==original
+        idx=read(candidate/"baseline/index.json")
+        entries=[e for e in idx["entries"] if suffix in e["code"]]
+        assert len(entries)==9 and all(e["status"]=='"Proposed"' for e in entries)
+    print("UNBOUNDED_BATCH_REVIEW_OK",flush=True)
+
+
 if __name__=="__main__":
     main()
     dependent_amendment()
+    larger_proposal_batch()

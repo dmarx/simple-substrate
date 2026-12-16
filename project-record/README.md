@@ -115,8 +115,8 @@ closure in predecessor-first order in disposable candidates. Missing
 external predecessors may remain blocked; cycles, invalid references,
 incompatible grammar, or ineligible steps do not become eligible by
 mere submission. The authoritative inbox batch reviewer can then
-sequence the related creations together. Explicit batch orders are
-limited to eight members; larger compositions remain a future workload.
+sequence the related creations together. Explicit batch orders may include any finite number of eligible members.
+Submission dependency review is not subject to a publication count limit.
 The owner reviews the entire exact ordered chain and authorizes it once.
 No constituent need be separately published to main before the composite.
 No automatic adoption or execution of a composed policy/procedure follows.
@@ -127,15 +127,16 @@ can contain unrelated eligible contributions too; inspect its exact
 membership before authorizing. This supports ordered acyclic creation,
 not cyclic references between simultaneously new entities.
 
-## Ordered batch integration (2–8 contributions)
+## Ordered batch integration (two or more contributions)
 
 For several already submitted intents, review and authorize **one ordered
 chain** instead of repeating the Git publication cycle for each native
 commit. The main inbox workflow proposes a deterministic eligible batch
 (ordinary intents before profile amendments, UUID tie break, retry
 blocked dependencies after each successful step). This is a suggested
-order, not authorization. It may leave incompatible or blocked members
-in the inbox. For an explicitly chosen order, run:
+order, not authorization. It considers the entire inbox and stops when
+no remaining contribution can be applied. It may leave incompatible or
+blocked members in the inbox. For an explicitly chosen order, run:
 
     git fetch origin main
     python scripts/batch_publication.py --git-head "$(git rev-parse refs/remotes/origin/main)" \
@@ -175,6 +176,13 @@ record. A different ordered chain or moved main requires a new packet
 and explicit authorization. Multiple native transactions become reachable
 together in one Git publication; this is not a new native atomic
 multi-operation transaction or a relaxed authority contract.
+There is no fixed member-count ceiling on staging or authorization.
+Each native step is physically committed separately on a disposable
+record. If a real WAL, memory, disk, runtime or transport budget warrants
+limiting physical work, measure it independently of the number of intents
+in the authorized chain. A failed/incomplete replay cannot publish a prefix.
+Current CI and artifact transport have finite resources; this is not a
+claim of arbitrary-scale execution performance. See issue #101.
 
 This is a bounded workflow improvement, not automatic publication,
 authenticated approval, or a grant of standing. The owner must still

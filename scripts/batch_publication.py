@@ -12,13 +12,13 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from authorization import MAX_BATCH, batch_packet, packet, verify_batch, verify
+from authorization import batch_packet, packet, verify_batch, verify
 from simple_substrate import Conflict
 import submissions
 
 
 def review_order(record, git_head, out, ids=None):
-    """Prepare an exact ordered chain; default is a bounded suggested batch.
+    """Prepare an exact ordered chain; default considers the entire inbox.
 
     Prefer ordinary intents before profile amendments, break ties by UUID,
     retry blocked submissions after successful steps. Explicit orders fail
@@ -31,7 +31,7 @@ def review_order(record, git_head, out, ids=None):
     verify_baseline(record/"baseline", config)
     explicit = ids is not None
     if explicit:
-        require(2 <= len(ids) <= MAX_BATCH and len(ids)==len(set(ids))
+        require(len(ids)>=2 and len(ids)==len(set(ids))
                 and all(id in raw for id in ids), "invalid explicit batch order")
         pending = list(ids)
     else:
@@ -45,7 +45,7 @@ def review_order(record, git_head, out, ids=None):
         archives = []
         skipped = {}
         attempts = 0
-        while pending and len(steps) < MAX_BATCH:
+        while pending:
             progress = False
             for id in list(pending):
                 attempts += 1
@@ -81,7 +81,7 @@ def review_order(record, git_head, out, ids=None):
                         "identity":s["packet"]["review"]["identity"],
                         "delta":s["packet"]["review"]["delta"],"result":s["result"]}
                        for s in steps],
-              "not_selected":{id:skipped.get(id,"batch limit") for id in pending}})
+              "not_selected":{id:skipped[id] for id in pending}})
         return p
 
 
@@ -208,7 +208,7 @@ def main():
     p.add_argument("--repo",type=Path,default=Path.cwd())
     p.add_argument("--git-head",required=True)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--id",action="append",help="explicit ordered member; repeat (2–8)")
+    p.add_argument("--id",action="append",help="explicit ordered member; repeat (at least two)")
     a=p.parse_args()
     require(ref(a.repo)==a.git_head,"fetched main differs")
     with TemporaryDirectory() as tmp:
