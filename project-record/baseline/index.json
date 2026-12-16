@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 69,
-    "head": "b863cd7e-98ad-4bd0-a9d3-a2366df083c5",
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
     "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "583fe4e0240219878ee55af9772ab48996f3db3e9bdd372746a2f3ed6b087724"
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
   },
   "capture_status": {
     "governing_capture": {
@@ -165,6 +165,13 @@
       "title": "\"Neighbor perspectives can participate as sensors in a primary inquiry\""
     },
     {
+      "code": "\"HYP-002\"",
+      "id": "<urn:simple-substrate:v3:entity/3936dff6-9a73-5e9a-9bc6-75433ba795cd>",
+      "scheme": "\"HYPOTHESIS\"",
+      "status": "\"Proposed\"",
+      "title": "\"A successful intervention can conceal the evidence of its own necessity\""
+    },
+    {
       "code": "\"OBS-001\"",
       "id": "<urn:simple-substrate:v3:entity/840f695a-b6db-46e0-a737-ff9a68a8e58d>",
       "scheme": "\"OBSERVATION\"",
@@ -298,6 +305,13 @@
       "title": "\"Onboarding exposes contextual applicability of commitments\""
     },
     {
+      "code": "\"OBS-LURIA-072\"",
+      "id": "<urn:simple-substrate:v3:entity/cfd9795a-e722-59e1-a04b-8f28b491f457>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Consolidated CI preserves exercised correctness checks with reduced routine work\""
+    },
+    {
       "code": "\"OBS-LURIA-074\"",
       "id": "<urn:simple-substrate:v3:entity/c0ec0abd-bbc5-58fb-b6b9-b7606e27f513>",
       "scheme": "\"OBSERVATION\"",
@@ -409,6 +423,7 @@
     "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
+    "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
@@ -428,6 +443,7 @@
     "OBS-LURIA-063": "761deaed-2b11-5c34-912e-aaecbd17a4eb",
     "OBS-LURIA-064": "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
     "OBS-LURIA-065": "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+    "OBS-LURIA-072": "cfd9795a-e722-59e1-a04b-8f28b491f457",
     "OBS-LURIA-074": "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
     "POL-002": "5713c05e-8af6-50a3-b337-92b330595778",
