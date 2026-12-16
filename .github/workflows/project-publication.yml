@@ -4,14 +4,16 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, edited]
   merge_group:
     types: [checks_requested]
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       compare_live_fixture:
         description: Compare pinned and live batch mechanism cases on one runner
         type: boolean
         default: false
+      review_inbox:
+        description: Generate full advisory inbox candidates on demand
+        type: boolean
+        default: true
       run_regressions:
         description: Run all publication regressions explicitly
         type: boolean
@@ -137,13 +139,13 @@ jobs:
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_label_reallocation.py
       - name: Review authoritative inbox
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.review_inbox
         env:
           AUTHORITY_SHA: ${{ github.sha }}
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/review_inbox.py --git-head "$AUTHORITY_SHA" --output "${{ runner.temp }}/authoritative-review"
       - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.review_inbox
         with:
           name: authoritative-review
           path: ${{ runner.temp }}/authoritative-review/

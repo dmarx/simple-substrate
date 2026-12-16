@@ -19,8 +19,9 @@ at generation 15; its exact artifacts are retained in contributions/PROP-003.
    added or changed submission against it. Each must be eligible on the
    current baseline, or the PR fails; each gets its own candidate
    publication (artifact and PUBLICATION_NEXT_CHUNK log lines, under
-   <contribution id>/). Submissions a PR does not touch are reported as
-   SUBMISSION_ELIGIBLE or SUBMISSION_NOT_READY but never fail it.
+   <contribution id>/). Untouched submissions are not speculatively
+   reviewed by default. Local diagnostics can opt in with
+   `publish_record.py --review-unchanged`.
 4. An integrator fetches main, obtains a fresh review packet, records an
    explicit authorization attestation and stages a local integration commit
    using the commands below. The exact submitted bytes, review, receipt and
@@ -191,8 +192,10 @@ a deployment prerequisite.
 
 ## GitHub-only review
 
-On pushes to main (or a manual workflow run on main), the read-only
-publication workflow reviews the authoritative inbox. The
+On a manual workflow run on main with `review_inbox` enabled (the default
+for manual runs), the read-only publication workflow reviews the authoritative
+inbox. Ordinary PRs still validate touched submissions and replay actual
+integrations; pushes do not automatically regenerate speculative candidates. The
 `authoritative-review` artifact contains inbox.json and, for each eligible
 submission UUID, packet.json plus the candidate baseline and archive.
 When two or more can be sequenced, inbox.json also identifies a suggested
