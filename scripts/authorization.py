@@ -20,9 +20,6 @@ def packet(contribution,review,git_head):
             "id":c["id"],"submission_sha256":digest(contribution),
             "integration_base":review["base"],"review":review}
 
-MAX_BATCH = 8
-
-
 def batch_packet(git_head,steps):
     """One Git target; an ordered chain of exact native reviews and results."""
     p={"format":2,"authority":"refs/heads/main","git_head":git_head,"steps":steps}
@@ -34,7 +31,7 @@ def validate_batch_packet(p):
     require(isinstance(p,dict) and set(p)=={"format","authority","git_head","steps"}
             and p["format"]==2 and p["authority"]=="refs/heads/main","invalid batch packet")
     steps=p["steps"]
-    require(isinstance(steps,list) and 2<=len(steps)<=MAX_BATCH,"batch must have 2–8 steps")
+    require(isinstance(steps,list) and len(steps)>=2,"batch must have at least two steps")
     seen=set();previous=None
     for step in steps:
         require(isinstance(step,dict) and set(step)=={"packet","result"},"invalid batch step")

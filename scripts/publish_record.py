@@ -239,8 +239,6 @@ def validate_pr(base,head,out,*,base_sha=None):
                 # must also be reviewed together, without publishing a prefix.
                 # Truly external missing dependencies can remain blocked.
                 order=submissions.dependency_order(head_subs,id)
-                from authorization import MAX_BATCH
-                require(len(order)<=MAX_BATCH,"dependency closure exceeds batch limit")
                 if len(order)>1:
                     with TemporaryDirectory() as tmp:
                         baseline=base/"baseline"

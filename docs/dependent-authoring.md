@@ -185,11 +185,14 @@ its original envelope, own native commit and receipt. Only the final
 successor is published to main; a prefix is not authorized by approval
 of the complete batch.
 
-The reference wrapper currently bounds a batch at eight members
-(`MAX_BATCH` in `scripts/authorization.py`, shared by review and
-verification); this is an implementation limit, not a profile property
-or a general graph restriction. Larger or cyclic creations are not
-supported by this path. The planner is not a general dependency solver.
+The reference wrapper has no fixed member-count ceiling for submission,
+review or authorization. A finite chain of eligible intents is reviewed
+and replayed in separate native transactions, with a single Git publication
+of the complete chain. Physical database transaction and resource budgets
+are distinct from the scope of approval (issue #101). Current CI and
+artifact transport still have finite resources; failure cannot authorize a
+partial chain. Cyclic dependencies are not supported by this path, and
+the planner is not a general dependency solver.
 The existing separation of submission and integration PRs still applies,
 but no separate integration PR is required for each constituent.
 
