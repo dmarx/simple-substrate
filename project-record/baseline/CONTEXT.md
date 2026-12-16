@@ -1,6 +1,6 @@
 # Project context
 
-Generation 69. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 70. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -376,6 +376,27 @@ Luria Substrate OBS-065@1, permanent source UUID f780b0bc-13b2-47a1-bcdb-6f5a5e9
 
 Source fragments and occurrence identifiers: d5a0a3c0-6389-424f-aa50-e09544619f77 / b7ad3784-2959-4771-94d5-88ea2706b3fa [0, 662). Retained text is stored in this local native item's body, not remote-only. The historical source standing and original authorship are distinct from the contributor and local standing. The original fragment/occurrence IDs are recorded as provenance text; this is not a lossless native identity or relation migration.
 Reference: 0a6ab01d-c050-5f04-87c0-33a11b68f704
+
+# Consolidated CI preserves exercised correctness checks with reduced routine work
+
+## Local interpretation and scope
+
+Preserve scoped observed CI measures, coverage rationale and caveats. No inference of current performance or comprehensive verification. #87/#97.
+
+## Retained predecessor material (verbatim composition)
+
+
+## Consolidated CI preserves exercised correctness checks with reduced routine work
+
+PR 165 head 45fea0f0dda117052ce0be93e8d6d231b8463e42 completed comprehensive regression in 295 seconds, human publication in 22, columnar in 119 and Luria parity in 32. Four standalone shards replace twelve, human delivery no longer duplicates standalone tests, columnar benchmarks move to explicit dispatch, optional dependency tests remain. This is one measured run, not a causal estimate or evidence all verification needs are satisfied. Required-check protection inspection denied by GitHub integration.
+
+
+## Provenance and limits
+
+Luria Substrate OBS-072@1; UUID d362cbef-e927-49ea-901e-b832cd7be931; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-d362cbef-e927-49ea-901e-b832cd7be931.html.
+
+Source fragment / occurrence identifiers and bounds: fa2b9462-edbb-4cbb-9f87-102e8fc223bd / 23aad052-569e-49cf-84e4-93ab16d80d80 [0, 594). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.
+Reference: fa21aeb5-fc79-5e04-ad5e-4acf0b992c1b
 
 # Metatype classification is distinct but its governance is deferred
 

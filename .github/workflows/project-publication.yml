@@ -93,18 +93,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/publish_record.py --base review-base/project-record --record project-record --output "${{ runner.temp }}/integration" --target-branch "${TARGET_BRANCH#refs/heads/}" --base-sha "$BASE_SHA"
-      - name: Generate targeted direct filing candidate (temporary PR experiment)
-        if: github.event_name == 'pull_request' && github.head_ref == 'record/direct-import-obs-luria-072'
-        run: |
-          "${{ runner.temp }}/record-env/bin/python" -I scripts/direct_publication.py --record review-base/project-record --output "${{ runner.temp }}/direct-filing" --contribution review-base/project-record/submitted/111d4c47-9d36-5083-843d-af60a113fd96.json
-          "${{ runner.temp }}/record-env/bin/python" -I -c 'import sys; from pathlib import Path; sys.path.insert(0,"scripts"); from publish_record import print_chunks; root=Path(sys.argv[1]); print_chunks(root/"baseline"); print_chunks(root/"contributions"/"111d4c47-9d36-5083-843d-af60a113fd96")' "${{ runner.temp }}/direct-filing"
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'record/direct-import-obs-luria-072'
-        with:
-          name: targeted-direct-filing
-          path: |
-            ${{ runner.temp }}/direct-filing/baseline/
-            ${{ runner.temp }}/direct-filing/contributions/111d4c47-9d36-5083-843d-af60a113fd96/
       - name: Verify regression selection
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: python -I scripts/test_ci_regression_scope.py
