@@ -21,8 +21,11 @@ From an up-to-date trusted checkout with the checked-update SDK:
     python -I scripts/direct_publication.py --record project-record --output /tmp/filing --contribution /tmp/intent.json
 
 Repeat `--contribution` in the intended dependency order for a related chain.
-The output is a complete candidate project-record directory, independently
-replayed before being returned. The input checkout is unchanged. Copy the
+The output is a complete checked candidate project-record directory. Each
+native transition checks its committed effects and serialized successor.
+The final publication PR independently replays against actual main; there
+is no extra full chain replay during preparation unless requested with
+`--replay` for diagnostics. The input checkout is unchanged. Copy the
 candidate record into a contribution branch and open one PR to main. Do not
 merge candidate snapshots by hand: CI replays against the actual target
 native baseline. If the record advances, regenerate against the new baseline;
@@ -34,9 +37,15 @@ For GitHub-only contributors, temporarily add the authored file under
 `submitted/<id>.json` on the contribution PR branch and use that PR's
 candidate-integration artifact. Before merging, replace that temporary draft
 with its generated baseline and three archive files **on the same PR**.
-Do not merge the draft into main first. The final PR will independently
-replay the publication. Local staging supports explicit ordered chains;
-GitHub-only draft artifacts currently generate individual candidates only.
+Do not merge the draft into main first. The final PR will independently replay the publication. Open the PR early
+for navigation. Draft denotes that the author does not endorse the intended
+content yet, not that CI is pending; content-ready PRs may still have
+technical integration blockers. If a newly authored dependency closure
+covers all the new intents and has one terminal intent, ordinary CI emits
+one complete direct candidate under that terminal UUID, including all
+native archives and the final baseline. No temporary workflow change is
+needed. Unrelated drafts retain individual review. The existing explicit
+local ordered-chain command remains available.
 
 Existing submitted intents may be filed directly using their exact original
 bytes and removing only the integrated submissions. Incompatible or blocked

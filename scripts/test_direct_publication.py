@@ -31,7 +31,8 @@ def mechanisms():
         before=files(base)
         rejected(lambda:prepare(base,[pb,pa],root/"wrong-order"))
         assert not (root/"wrong-order").exists() and files(base)==before
-        with patch("publish_record.report",side_effect=AssertionError("unexpected advisory work")):
+        with patch("publish_record.report",side_effect=AssertionError("unexpected advisory work")), \
+                patch("direct_publication.validate_pr",side_effect=AssertionError("redundant preparation replay")):
             result=prepare(base,[pa,pb],root/"candidate")
         candidate=root/"candidate"
         assert result["generation"]==desc["generation"]+2 and result["head"]==b["id"]
@@ -41,6 +42,10 @@ def mechanisms():
         assert not (candidate/"contributions"/a["id"]/"authorization.json").exists()
         log=quiet(lambda:validate_pr(base,candidate,root/"independent"))
         assert "PUBLICATION_DIRECT_REPLAY_VERIFIED" in log
+        diagnostic=root/"diagnostic"
+        log=quiet(lambda:prepare(base,[pa,pb],diagnostic,replay=True))
+        assert "PUBLICATION_DIRECT_REPLAY_VERIFIED" in log
+        assert files(candidate)==files(diagnostic)
         # Verify fresh direct single and reject reuse against advanced state.
         single=root/"single";prepare(base,[pa],single)
         rejected(lambda:validate_pr(candidate,single,root/"backwards"),"existing receipt archive changed")
@@ -82,6 +87,9 @@ def compare_live():
         direct=root/"direct";prepare(base,[path],direct)
         direct_seconds=perf_counter()-start
         start=perf_counter()
+        quiet(lambda:validate_pr(base,direct,root/"direct-replay"))
+        direct_replay_seconds=perf_counter()-start
+        start=perf_counter()
         submitted=root/"submitted";shutil.copytree(base,submitted)
         submit(submitted,c)
         quiet(lambda:validate_pr(base,submitted,root/"legacy-artifact"))
@@ -97,7 +105,7 @@ def compare_live():
         assert files(direct/"baseline")==files(candidate/"baseline")
         assert files(direct/"contributions"/c["id"])=={k:v for k,v in files(arc).items() if k!="authorization.json"}
         assert files(base)==original
-        print("DIRECT_PUBLICATION_TIMING "+json.dumps({"generation":desc["generation"],"snapshot_bytes":len(original["baseline/base.nq"]),"direct_seconds":round(direct_seconds,3),"legacy_seconds":round(legacy_seconds,3),"identical_native_result":True,"note":"One local run per path; excludes Git and human waiting; legacy reuses submission candidate."},sort_keys=True),flush=True)
+        print("DIRECT_PUBLICATION_TIMING "+json.dumps({"generation":desc["generation"],"snapshot_bytes":len(original["baseline/base.nq"]),"direct_seconds":round(direct_seconds+direct_replay_seconds,3),"direct_prepare_seconds":round(direct_seconds,3),"direct_replay_seconds":round(direct_replay_seconds,3),"legacy_seconds":round(legacy_seconds,3),"identical_native_result":True,"note":"One local run per path; direct includes final independent replay, legacy reuses submission candidate; excludes Git and human waiting."},sort_keys=True),flush=True)
 
 
 if __name__=="__main__":

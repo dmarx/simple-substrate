@@ -1,6 +1,6 @@
 # Project context
 
-Generation 75. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 76. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -229,6 +229,57 @@ The owner explained that the original batching suggestion was to limit the size 
 
 Inspection of scripts/authorization.py, scripts/batch_publication.py and scripts/publish_record.py at 98d5af6f3e239c1e9956562a62f8b6a8b06bb094 shows MAX_BATCH=8 restricts authorization, suggested/explicit review and dependent submission closure. Each generate/apply step is already a separate native generation/transaction on a disposable record. PR #70 introduced the number without a recorded measurement or correctness argument; no rationale found in the inspected PR, code or documentation. The two G35–G43 and G43–G50 batches show real extra coordination, not a measured WAL improvement. See https://github.com/dmarx/simple-substrate/issues/101 and https://github.com/dmarx/simple-substrate/pull/102. #102 is a candidate correction, not verified adoption or proof of unbounded execution capacity. Measure transaction resource costs independently, and keep exact authorization and replay.
 Reference: 910958d6-3153-5980-ade6-9bb839d7a939
+
+# Observed implementation at G71
+
+Pinned repository commit 53984c1f699479d2c6fc7f54feac7e56350d1f11. Source file scripts/direct_publication.py, blob 4ba634cd6e76e2ff91a6e6feaf08ce3b084fc69c, lines 91–97. This selection is the evidence for the problem, not code written to remedy it.
+
+```python
+            dest=root/("step-"+str(n))
+            generate(baseline,config,source,dest)
+            shutil.copytree(dest/"contributions",head/"contributions",dirs_exist_ok=True)
+            baseline=dest/"baseline"
+        shutil.copytree(baseline,head/"baseline",dirs_exist_ok=True)
+        validate_pr(record,head,root/"replay")
+        shutil.copytree(head,out)
+```
+
+https://github.com/dmarx/simple-substrate/blob/53984c1f699479d2c6fc7f54feac7e56350d1f11/scripts/direct_publication.py#L91-L97
+
+The loop calls generate for each authored intent, using the preceding successor as the next base. Immediately after the final baseline is copied, line 96 calls validate_pr on that same prepared chain. In the direct path, validate_pr dispatches to replay_direct (https://github.com/dmarx/simple-substrate/blob/53984c1f699479d2c6fc7f54feac7e56350d1f11/scripts/publish_record.py#L278-L284), which calls generate again for every receipt-chain member and compares the complete re-created archives and final baseline (https://github.com/dmarx/simple-substrate/blob/53984c1f699479d2c6fc7f54feac7e56350d1f11/scripts/direct_publication.py#L52-L68). generate itself performs native review, checked application, committed checks, serialization, and a separate restore/verification of the successor (https://github.com/dmarx/simple-substrate/blob/53984c1f699479d2c6fc7f54feac7e56350d1f11/scripts/publish_record.py#L155-L202; source blob eb9ac9e9ef4b0883a1fdc9a23bf634dd163c368d). The actual-target publication PR uses validate_pr again when a contributor supplies the prepared snapshot and archives. Thus for a chain of N successful transitions following this specific prepare-and-publish route, the source control flow contains N initial generate calls, N additional preparation replay generate calls, and N final actual-target replay generate calls. This is a static call-path count, not measured kernel operations or a timing estimate. It does not say every contribution route invokes all three.
+
+# Observed operational consequence
+
+In #121, ordinary candidate CI did not export a complete composed dependent-chain artifact; a temporary change to project-publication.yml was made to invoke the ordered direct preparation command and emit its exact files. The normal selector treated the workflow edit as an implementation change:
+
+```python
+    result = dict.fromkeys(ALL, False)
+    for p in paths:
+        if p == SCHEME_FIXTURE:
+            result["live"] = True
+        elif SUBMISSION.fullmatch(p):
+            # Candidate review handles these authored bytes, including
+            # profile amendments. The installed module has not changed.
+            continue
+        elif p.startswith(("project-record/baseline/", "project-record/contributions/")) or p == "project-record/publication.json":
+            result["live"] = result["pages"] = True
+        elif p == "project-record/README.md" or (p.startswith(("docs/", "reports/")) and p.endswith(".md")):
+            continue
+        else:
+            # Includes kernel, SDK, wrappers, tests, fixtures, workflow,
+            # dependency/package inputs, and any unclassified new path.
+            # Fail safe rather than maintain a fragile code extension list.
+            return ALL.copy()
+```
+
+https://github.com/dmarx/simple-substrate/blob/53984c1f699479d2c6fc7f54feac7e56350d1f11/scripts/ci_regression_scope.py#L20-L36 (blob 202c0d038f20c6e2b3be2b1dafea2dffe5f48730). Its conservative fallback is intentional; the problem is the need for a temporary workflow edit to prepare ordinary knowledge, not the fallback itself.
+
+In successful run 49927776872 job 153883025633, the exact-tree CI_REGRESSION_SCOPE marker at 23:05:48.812 UTC named the workflow and four intent paths and selected mechanism=true, live=true, pages=true. The direct preparation command began at 23:05:48.825 and reported PUBLICATION_DIRECT_REPLAY_VERIFIED for all four members at 23:06:51.861 (~63.04 seconds including preparation and its replay). Candidate artifact 17059848119 was uploaded at 23:13:45.323 (224,795 compressed bytes; ~6m53s after replay success). The ordered batch regression alone began 23:10:08.994; the subsequent schema regression began 23:13:27.046 (~198s interval). These are UTC log-marker wall times, not instrumented component timings; intervening work and artifact serialization may contribute. This establishes an actual extra mechanism-regression/handoff cost on #121, not a causal estimate of the benefit of deleting line 96.
+
+# Scope and questions
+
+Two separable problems: repeated generation of freshly prepared artifacts, and the need to alter a workflow for dependent knowledge filing. The initial review/application, successor restoration, and actual-target replay have distinguishable assurance purposes. Whether the preparation replay catches a distinct counterexample, whether final replay can be replaced by trusted generation, and whether source-only transport can eliminate the snapshot handoff remain questions, not established findings. No verification requirement is withdrawn, no new policy adopted, and no remedy is deemed correct by filing this observation. Measure each phase and test independent counterfeit/stale/altered-input witnesses before changing it. Relates #80/#87/#120 and #121; separate later explanation and design rationale from this pinned observation.
+Reference: 93bddbc4-d235-5272-9330-728736482edd
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
