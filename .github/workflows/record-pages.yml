@@ -22,7 +22,23 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install '.[sdk]'
+      - name: Checkout comparison base for regression selection
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000')
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: review-base
+          persist-credentials: false
+      - name: Determine affected regression suites
+        id: regression
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python -I scripts/ci_regression_scope.py --base-dir review-base --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --output "$GITHUB_OUTPUT"
       - name: Test read-only publication
+        if: steps.regression.outputs.pages != 'false'
         run: python -I scripts/test_record_site.py
       - name: Generate verified human record
         env:

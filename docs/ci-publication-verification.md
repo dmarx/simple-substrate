@@ -72,3 +72,36 @@ No cross-run result reuse or cache, no change to authorization.
 Salsa experiments are intentionally outside this normal CI improvement.
 The actual-inbox readiness experiment (49764835888) supports a simple direct
 dependency check here; no experimental library is added to production.
+
+
+## Change-scoped normal regression execution
+
+Separate implementation regression from verification of current authored
+data. On pull_request and merge_group, compare the complete Git trees of
+the actual target commit and the evaluated checkout, checking both exact
+SHAs. No capped PR changed-files API, rename inference, or cached green
+result. Skip only for explicitly classified paths; unknown paths and an
+unavailable comparison run all suites. The native candidate review,
+actual-target publication replay, main authoritative inbox review, and
+verified Pages generation/deployment still execute.
+
+- Ordinary submitted/<UUID>.json changes (including withdrawal or
+  profile-amendment drafts) do not run the nine publication regressions
+  or Pages regression suite. They still receive native review.
+- Changes to the accepted baseline, archives or publication configuration
+  run live-record conformance and Pages regression, but not pinned
+  mechanism tests. The historical scheme-adoption submission explicitly
+  read by the live test is an exception.
+- Kernel, SDK, wrapper, fixture, test, dependency and workflow changes
+  run affected publication suites (conservatively all nine). The
+  standalone kernel workflow already has path gating. The installed SDK
+  workflow now also triggers on its kernel dependency and package README.
+- Markdown in docs/reports and the record README does not trigger these
+  regressions. All other unclassified changes run all suites.
+- Manual main publication dispatch supports run_regressions=true;
+  the existing compare_live_fixture diagnostic remains independent.
+  Manual Pages dispatch always runs its regression suite.
+
+This is a scope rule, not proof of compatibility of previous test results
+or a substitute for branch protection. The live acceptance tests still
+depend on the live record and should run when it changes.
