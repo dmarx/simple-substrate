@@ -1,0 +1,31 @@
+{
+  "format": 3,
+  "id": "bc834019-fb61-45d7-846f-256425cc5c32",
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Owner requested proceeding with the reviewed carry-forward recommendation; submit a locally adapted commitment for exact native review, not publication authorization or a standing transition.",
+  "action": {
+    "name": "propose-guideline",
+    "inputs": {
+      "title": "Keep the working repository navigable and easy to change",
+      "condition": "During ordinary implementation, consolidation, documentation and maintenance work.",
+      "evidence": [
+        "e79ee7aa-9245-405f-a060-08b616d08f70",
+        "f4cb0ce2-4786-5133-88c3-070c6f069c7b"
+      ],
+      "body": "# Keep the working repository navigable and easy to change\n\nTreat maintainability and navigability as substantive development concerns. Consolidate redundant scaffolding, remove or reorganize obsolete implementation artifacts when their purpose is no longer justified, and update maintained references, tests and entry points. Preserve authoritative record material, exact historical evidence and reproducibility through their appropriate historical mechanisms. Distinguish maintained documentation, exploratory experiments and measured reports; do not impose a particular directory layout or delete historical fixtures just because they are old. Prefer a coherent working tree over compatibility arrangements without an identified consumer.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-012@2; GL-017@1.\n\nOBS-004 is prior workflow evidence and OBS-006 illustrates the cost of fixtures assuming an obsolete grammar; neither establishes a general repository-footprint problem. P2 already addresses consolidation; this is guidance for everyday maintenance, not authorization for bulk deletion.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n"
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

@@ -1,0 +1,32 @@
+{
+  "format": 3,
+  "id": "812e1a9c-faf2-49c6-904a-dd22a663d13e",
+  "base": {
+    "format": 1,
+    "generation": 35,
+    "head": "c7798c2c-5f48-4566-bcc7-9b6680bf875a",
+    "profile": "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "86240ae74a1b37ba69b33d7adef5720c64a1dd499abaecc4c6cdea4a32002619"
+  },
+  "actor": "Assistant (project-record contribution)",
+  "reason": "Owner requested proceeding with the reviewed carry-forward recommendation; submit a locally adapted commitment for exact native review, not publication authorization or a standing transition.",
+  "action": {
+    "name": "propose-policy",
+    "inputs": {
+      "title": "Give consequential knowledge discoverable addresses",
+      "condition": "When independent reference, revision, review, reuse, challenge or reliance is consequential.",
+      "evidence": [
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d"
+      ],
+      "body": "# Give consequential knowledge discoverable addresses\n\nGive consequential knowledge stable, resolvable and discoverable addresses at the granularity at which later inquiry needs to distinguish it. An address may identify an enduring object, exact revision, assertion, occurrence or selection; do not equate addresses with display codes or insist that every passage become a separate entity. Preserve distinct meanings that could require independent correction. Assess retrieval and practical discoverability as well as storage identity. A known source pin is not proof that a collaborator can locate it. Reuse existing identifiers and selection affordances before creating new ones.\n\n## Grounding and adaptation\n\nPredecessor source: Luria Substrate journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; verified publication build https://github.com/dmarx/luria-substrate/actions/runs/49214851100 (human-record artifact 16718935034), https://dmarx.github.io/luria-substrate/onboarding.html and https://dmarx.github.io/luria-substrate/style-guide.html. Verification commitments also appear at https://dmarx.github.io/luria-substrate/verification-stewardship.html. Source addresses below refer to the pinned publication, not standing transferred automatically.\n\nSource commitments: DP-014@2; DP-005@2.\n\nOBS-007/008 demonstrate stable identities through reconciliation, and OBS-011 demonstrates pinned external selections. These are relevant positive capability evidence, not an audit of discoverability. G1, K1–K2, A1 and U2 already protect technical identity; this policy concerns meaningful granularity and discoverability.\n\nLocal standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.\n"
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
