@@ -17,12 +17,86 @@ from simple_substrate import Conflict
 import submissions
 
 
+def label_conflicts(view, parsed):
+    """Find exact impending collisions in the installed native grammar.
+
+    Explicit-only create actions may claim the same scalar text field that
+    another create action allocates. Ask the actual allocator, not the
+    display index or a hardcoded code/prefix convention. A claim is only a
+    scheduling hint; eligibility and uniqueness still require native review.
+    """
+    from luria_sdk import load
+    from luria_sdk.runtime import allocate_label
+    profile = load(view)
+    actions = profile["actions"]
+    schemes = profile["catalog"]["schemes"]
+    automatic = {}
+    explicit = {}
+    for id, contribution in parsed.items():
+        invocation = contribution.get("action")
+        if not isinstance(invocation, dict):
+            continue
+        name = invocation.get("name")
+        inputs = invocation.get("inputs")
+        if not isinstance(name, str) or not isinstance(inputs, dict):
+            continue
+        action = actions.get(name)
+        if not action or action["operation"] != "create":
+            continue
+        spec = action.get("allocate_label")
+        if spec is not None:
+            automatic[id] = spec
+        else:
+            fields = schemes[action["scheme"]]["fields"]
+            raw = {**action.get("fixed", {}),
+                   **{k: inputs[k] for k in action["inputs"] if k in inputs}}
+            for k, value in raw.items():
+                field = fields[k]
+                if field["kind"] == "text" and not field["many"] and isinstance(value, str):
+                    explicit.setdefault((k, value), []).append(id)
+    predicted = {}
+    conflicts = {}
+    for id, spec in automatic.items():
+        key = (spec["field"], spec["prefix"], spec["width"])
+        if key not in predicted:
+            predicted[key] = allocate_label(view, spec)
+        value = predicted[key]
+        claims = explicit.get((spec["field"], value), ())
+        if claims:
+            conflicts[id] = (spec["field"], value, frozenset(claims))
+    return conflicts
+
+
+def suggested_candidates(pending, conflicts, deps, committed):
+    """Prefer ready explicit claims only at an exact collision.
+
+    Keep the existing order otherwise. Try competing explicit claims in
+    that order; a failed claim must not reserve a label or prevent trying
+    the automatic candidate. No dependency or authority is inferred.
+    """
+    seen = set()
+    for id in pending:
+        if id in seen:
+            continue
+        if id in conflicts and all(d in committed for d in deps[id]):
+            field, label, claims = conflicts[id]
+            for claimant in pending:
+                if (claimant in claims and claimant not in seen
+                        and all(d in committed for d in deps[claimant])):
+                    seen.add(claimant)
+                    yield claimant, {"automatic": id, "claimant": claimant,
+                                     "field": field, "label": label}
+        seen.add(id)
+        yield id, None
+
+
 def review_order(record, git_head, out, ids=None):
     """Prepare an exact ordered chain; default considers the entire inbox.
 
     Prefer ordinary intents before profile amendments, break ties by UUID,
-    retry blocked submissions after successful steps. Explicit orders fail
-    closed on any ineligible member. Never rewrite submitted bytes.
+    and let ready explicit label claims precede a conflicting automatic
+    allocation. Retry blocked submissions after successful steps. Explicit
+    orders fail closed on any ineligible member. Never rewrite submitted bytes.
     """
     from publish_record import generate, read, write, require, inspect_baseline, CandidateChecksFailed
     from time import perf_counter
@@ -38,8 +112,13 @@ def review_order(record, git_head, out, ids=None):
     parsed = {id:json.loads(data) for id,data in raw.items()}
     deps = {id:c.get("depends_on",[]) if c.get("format") in (1,3) else []
             for id,c in parsed.items()}
+    conflicts = {}
+    def inspect_labels(view):
+        nonlocal conflicts
+        conflicts = label_conflicts(view, parsed)
     _,committed = inspect_baseline(record/"baseline",config,
-                                    {d for ds in deps.values() for d in ds} if not explicit else ())
+                                    {d for ds in deps.values() for d in ds} if not explicit else (),
+                                    on_read=None if explicit else inspect_labels)
     if explicit:
         require(len(ids)>=2 and len(ids)==len(set(ids))
                 and all(id in raw for id in ids), "invalid explicit batch order")
@@ -58,9 +137,11 @@ def review_order(record, git_head, out, ids=None):
         deferred = {}
         attempts = 0
         deferrals = 0
+        label_preemptions = []
         while pending:
             progress = False
-            for id in list(pending):
+            candidates = ((id, None) for id in pending) if explicit else suggested_candidates(pending, conflicts, deps, committed)
+            for id, preference in candidates:
                 if not explicit:
                     missing=[d for d in deps[id] if d not in committed]
                     if missing:
@@ -75,7 +156,8 @@ def review_order(record, git_head, out, ids=None):
                 attempts += 1
                 dest = root/str(attempts)
                 try:
-                    result = generate(baseline, config, record/"submitted"/(id+".json"), dest)
+                    result = generate(baseline, config, record/"submitted"/(id+".json"), dest,
+                                      on_successor=None if explicit else inspect_labels)
                 except (Conflict, ValueError) as exc:
                     if explicit:
                         raise
@@ -94,12 +176,15 @@ def review_order(record, git_head, out, ids=None):
                 skipped.pop(id, None)
                 failed_checks.pop(id,None)
                 committed.add(id)
+                if preference is not None:
+                    label_preemptions.append(preference)
                 progress = True
                 break
             if not progress:
                 break
         metrics={"native_review_attempts":attempts,"dependency_deferrals":deferrals,
                  "selected":len(steps),"remaining":len(pending),
+                 "label_preemptions":len(label_preemptions),
                  "elapsed_seconds":round(perf_counter()-started,3)}
         print("BATCH_REVIEW_METRICS "+json.dumps(metrics,sort_keys=True),flush=True)
         if len(steps) < 2:
@@ -118,6 +203,7 @@ def review_order(record, git_head, out, ids=None):
                        for s in steps],
               "not_selected":{id:skipped[id] for id in pending},
               "dependency_deferred":{id:deferred[id] for id in pending if id in deferred},
+              "label_preemptions":label_preemptions,
               "failed_checks":{id:failed_checks[id] for id in pending if id in failed_checks},
               "metrics":metrics})
         return p
