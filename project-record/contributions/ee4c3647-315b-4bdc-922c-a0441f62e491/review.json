@@ -1,0 +1,177 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Preferred workflow\n\nUse GitHub pull requests as navigable human–agent workspaces. Keep content the author does not yet endorse in a draft PR; carry the same PR through candidate generation, exact artifact staging and independent replay. Author readiness is a separate signal and can precede completion of those technical steps. Merge the actual native transition, then confirm authoritative publication. Review the knowledge in the native record rather than a persistent admission queue.\n\n## Constituent roles\n\nThe readiness convention distinguishes whether the author personally endorses the intended substantive content for merging from both technical mergeability and what standing the native knowledge has or ought to have. It is recorded as Proposed, not imposed as a new mandatory authorization policy. The filing procedure describes the operational activities, inputs, outputs and failure handling. The two are related but independently revisable; description of the procedure is not an obligation to use it for every operation.\n\n## Boundaries\n\n- Draft versus ready is the author's content endorsement signal, not native standing or technical mergeability. Pending or failing CI and mechanical integration blockers may coexist with readiness. Ready versus merged is also distinct from actually published native state. Content readiness never waives validation or repository controls.\n- Filing a Proposed entry neither endorses nor adopts it. A separate native action is needed for any subsequent change of standing.\n- Retain native validation, immutable attributed intent/receipt history, actual-target replay, conflict refusal and ordinary repository permissions. POL-001 remains Withdrawn; the previous authorization-centric protocol and procedure remain historical descriptions, not prerequisites.\n- No separate authorization artifact, mandatory prepublication main inbox, branch-only authoring convention, or privileged automation is introduced.\n- Keep preparation and publication distinguishable to humans. Avoid requiring extra interaction solely to satisfy a redundant transport convention.\n\n## Iteration and evidence\n\nRecord actual observations, concerns and candidate revisions against this protocol or its individual constituents. The real #122/#123 and #124/#125 sequences showed that computation was brief compared with elapsed coordination and that a preparation-only merge is not native publication. They motivate this workflow but do not establish its optimality. Compare future genuine one-PR filings: authored draft to ready, ready to merge, native replay duration, artifact handoff cost, number of PRs and human interactions, recovery/refusal outcomes. Keep record-size effects separate from human waiting. Where friction remains, investigate the need before imposing new machinery. This Described entry is a concrete working protocol, not a declaration that its Proposed policy constituent is Active.",
+      "observations": [
+        "4dc1455e-ad43-5d15-8890-9b7ae6312a7e"
+      ],
+      "policies": [
+        "228aeb17-2ad3-5159-a5aa-caef84bd0616"
+      ],
+      "procedures": [
+        "3e7f6905-65be-5c0a-aac1-d1f8088c5d8f"
+      ],
+      "scope": "Working collaboration protocol for ordinary Git-mediated native filing after POL-001 retirement. The proposed readiness convention supplies the intended interpretation of PR status; the described filing procedure implements the current practical path. Neither constituent is a blanket authorization or a new adoption rule.",
+      "source": "Owner's clarification of preferred collaboration workflow, 2026-12-16 (recorded in #120); actual filing evidence #122–#125 and #87. https://github.com/dmarx/simple-substrate/issues/120 ; https://github.com/dmarx/simple-substrate/issues/87",
+      "title": "Navigable draft PRs and direct native knowledge filing"
+    },
+    "name": "describe-protocol"
+  },
+  "actor": "ChatGPT (documenting owner-described collaboration preference)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 71,
+    "head": "5245c90f-65cb-4f2b-a9df-20a1e9c6d1d8",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "dfec7bc532f5d6304dfc63dbdd73e833254b44ef3a7dc194e81c8584cb1bc152"
+  },
+  "base": {
+    "format": 1,
+    "generation": 74,
+    "head": "bd6407a1-833c-47f1-b090-60d117fb8567",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f3b821fffa0528da4d1de1f4f4d890a58cd492a9cbd314d87ce5cb697be1c3ee"
+  },
+  "candidate_generation": 75,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "7165578f279b638ceec639fab75ad0a1a8e87f273fae6c38224ee8a6ca55888b",
+  "delta": {
+    "added": 33,
+    "removed": 0,
+    "sha256": "d9ab1339ee6689414156cbbeda7a3bbbb93b7fcfc62d916b77cda92f59d69516"
+  },
+  "depends_on": [
+    "a18dcb60-3d65-4e55-9b28-e0e65b831c2c",
+    "a774f1dd-cc11-47d4-b884-6d8b73e5c711",
+    "bd6407a1-833c-47f1-b090-60d117fb8567"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "8f85162d-b8d5-5776-9658-977e1ec3f206",
+  "reason": "Compose the readiness convention and operational procedure into a concrete independently addressable protocol with linked measured evidence.",
+  "rebased": true,
+  "requires": []
+}
