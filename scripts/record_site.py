@@ -138,7 +138,7 @@ def build(record,out,source_sha,*,preview_build=False):
     pages={};entries={};views={};references={};outgoing=defaultdict(list);incoming=defaultdict(list)
     root_url=REPO+"/blob/"+source_sha+"/"
     source_kind="PR preview — not an authoritative publication" if preview_build else "Read-only snapshot of the accepted record"
-    nav=[("index.html","Overview"),("browse.html","Browse by scheme"),("history.html","Changes"),("schema.html","Schema"),("captures.html","Captures")]
+    nav=[("index.html","Overview"),("browse.html","Browse by scheme"),("review.html","Review"),("history.html","Changes"),("schema.html","Schema"),("captures.html","Captures")]
     view_nav=[("view-"+str(i)+".html",v.get("label",v["name"])) for i,v in enumerate(config["views"])]
     def page(name,title,body):
         require(name not in pages,"duplicate page")
@@ -231,6 +231,26 @@ def build(record,out,source_sha,*,preview_build=False):
                 page(name,v.get("label",v["name"]),"<p>Configured view, not a scheme. Native view: <code>"+e(actual_view)+"</code>. Evaluated at this snapshot. Parameters: <code>"+e(json.dumps(v["parameters"],sort_keys=True))+
                      "</code></p>"+prose(realized["text"])+"<h2>Selected source references (in view order)</h2>"+
                      listing(link(filename(references[ref]["owner"])+"#"+anchor(ref),label(references[ref]["owner"],entries)+" · "+ref) for ref in members))
+            # A project-defined human review surface over already filed knowledge.
+            # Reuse installed native views, without replaying candidate intents.
+            review_views=[
+                ("proposed-knowledge","Open proposals","Consider standing and supporting evidence; inclusion is not a requirement to adopt."),
+                ("inquiries","Inquiries","Recorded lines of inquiry, not a queue of required tasks."),
+                ("hypotheses","Hypotheses","Conjectures available for investigation."),
+                ("requirements","Requirements","Review recorded commitments and their evidence; membership does not establish fulfillment."),
+                ("evaluation-evidence","Evaluation evidence","Observations linked to decision evaluation.")
+            ]
+            review_body="<p>Review knowledge already in this record. These are advisory selections, not an admission queue or an approval interface. No candidate generation is performed.</p>"
+            for name,title,description in review_views:
+                if name not in profile["views"]:continue
+                params={"role":"contributor"}
+                realized=preview(r,name,params)
+                refs=[item["reference"] for item in realized["entries"]]
+                require(all(ref in references for ref in refs),"review view references unindexed material")
+                review_body+="<h2>"+e(title)+" ("+str(len(refs))+")</h2><p>"+e(description)+"</p>"
+                review_body+=listing(link(filename(references[ref]["owner"])+"#"+anchor(ref),label(references[ref]["owner"],entries)) for ref in refs)
+            review_body+="<h2>Recently changed record</h2><p>"+link("history.html","Native commit history")+" · "+link("browse.html","Browse all schemes and standing")+"</p>"
+            page("review.html","Review published knowledge",review_body)
             captures=""
             for key in sorted(config.get("captures",{})):
                 c=index[key];status=index.get("capture_status",{}).get(key,{})

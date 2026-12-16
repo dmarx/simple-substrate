@@ -17,6 +17,18 @@ comparison; a historical capture is not asserted to be current. Every
 page identifies the source Git revision and native snapshot/profile
 digests. The site omits the submission inbox and candidate artifacts.
 
+## Review published knowledge
+
+The Review page provides an advisory work surface from installed native
+views: open proposals, inquiries, hypotheses, requirements and evaluation
+evidence, where the corresponding view exists. Links resolve to attributed
+native material rather than unpublished mutation envelopes. The selected
+views are project-specific presentation choices, not SDK semantics. An
+empty view is shown as empty; a missing view is not synthesized. Inclusion
+does not imply required action, endorsement, deficiency or fulfillment.
+The page does not inspect submissions, generate candidates, or create
+another durable queue. Review of recent changes links to native history.
+
 ## Local preview
 
 From a clean trusted checkout with the SDK extra installed (stock
