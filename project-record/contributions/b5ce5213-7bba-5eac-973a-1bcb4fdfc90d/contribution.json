@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "cfbc1100-f1d2-579c-933d-d0c85b916636",
+      "value": "Owner direction: \"this is an example of workflow friction being a kind of code smell we should look out for.\""
+    },
+    "name": "record-guideline-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 210,
+    "head": "59c76fa7-c06d-59ba-aad4-f98061d4bb9f",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "68a036877b8fa4530bb559897dc680c59ec2a8e3e91f0c06d198d00f447e9de4"
+  },
+  "format": 1,
+  "id": "b5ce5213-7bba-5eac-973a-1bcb4fdfc90d",
+  "profile": null,
+  "reason": "Record the owner's direction as the guideline's basis."
+}

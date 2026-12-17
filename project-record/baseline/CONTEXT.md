@@ -1,6 +1,6 @@
 # Project context
 
-Generation 206. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 213. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -878,6 +878,21 @@ Two findings bearing on nucleation's QUESTION-541 (Open): what must stay invaria
 Weaker: replay verification demands byte-identical reproduction of the whole record, a third and strictest identity criterion; whether it says anything about individual objects is open.
 Reference: 425d6aa0-f79f-5b6a-ba9d-08dc8302c882
 
+The handoff is deliberately a runbook, not state, with state generated elsewhere. Even so, within one session of development:
+
+1. Its hand-maintained module map omitted the two SDK modules added that day (native_checks.py, nativize.py) and seven support scripts.
+2. Its prose cites record labels and states their standing ("POL-001 is Withdrawn"); both break silently on a relabel or a standing change, the same failure as PROP-001 left in workstream bodies.
+3. Its contributing steps did not mention native checks, `luria-record check` or CLI-first filing.
+4. There is no short agent entry point: an agent onboards through README, the handoff and a 1,500-line generated CONTEXT.md.
+
+This is the third occurrence of one pattern, after OBS-018 (orientation documents 56 generations behind) and OBS-020 (the front-page README). Each fix moved one kind of content to generation (state and roadmap; the README as a verified mirror), but the runbook stayed hand-written prose and keeps absorbing derivable facts. Its contributing section restates PROC-002/PROT-002 "in brief", so every procedural change is authored twice, once in the record and once in prose; the handoff was edited alongside the GL-006 and GL-007 filings for exactly that reason. The friction of that double write was the signal, and it went unread.
+
+A stopgap guard now exists: tests/test_handoff.py fails when a module is missing from the map or a cited label no longer exists. A guard catches drift; it does not remove the double write.
+Reference: 44dd2e6e-cd11-5883-adc2-1f4b9a40484f
+
+Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\n\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-009).
+Reference: 4d28bd58-93dd-50ef-9a63-a32b68b0ff33
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1144,6 +1159,11 @@ OBS-009 measures handoff intervals; OBS-005/007/008 show actual reviewed integra
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 616338a0-3635-5f2a-a11c-2895297b3407
+
+Everything in the kernel is already addressable (entries, assertions, material references), so addressability alone does not make something knowledge. Represent it as an entry when the record needs to refer to it, give it standing (Proposed, Active, Superseded, Retired), and change it over time with recorded grounds. Checks meet all three, which is why they moved out of the profile (DEC-003).
+
+Commits, delta graphs and the profile digest are addressable but are the mechanism's own bookkeeping: nothing argues with or revises them, so they stay mechanism. Body text stays material, what an entry says; when prose must point at something it cites an identity rather than becoming an entry. Compare nucleation's SYNTHESIS-013, "Addressability, not storage, nucleates argument", where identity criteria are stipulated by the record's decision.
+Reference: 267d9524-b9a2-5cd9-9ad6-86ad53d3c0de
 
 # Perspectives coupled as an apparatus of inquiry
 
@@ -1565,3 +1585,6 @@ Reference: a88d23de-3fe3-5444-9268-84322b705faf
 
 A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.
 Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
+
+Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.
+Reference: e8f44030-da97-52fd-8281-fb426cb9fc44

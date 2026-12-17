@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Everything in the kernel is already addressable (entries, assertions, material references), so addressability alone does not make something knowledge. Represent it as an entry when the record needs to refer to it, give it standing (Proposed, Active, Superseded, Retired), and change it over time with recorded grounds. Checks meet all three, which is why they moved out of the profile (DEC-003).\n\nCommits, delta graphs and the profile digest are addressable but are the mechanism's own bookkeeping: nothing argues with or revises them, so they stay mechanism. Body text stays material, what an entry says; when prose must point at something it cites an identity rather than becoming an entry. Compare nucleation's SYNTHESIS-013, \"Addressability, not storage, nucleates argument\", where identity criteria are stipulated by the record's decision.",
+      "condition": "Deciding whether to represent something as a record entry rather than as mechanism or material.",
+      "evidence": [
+        "478f4f31-fa85-5bcd-8f17-242314eb78af",
+        "a917381c-69c5-5672-9678-d570805fb165"
+      ],
+      "title": "Make something an entry when the record must refer to it, give it standing and revise it"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 205,
+    "head": "3b8de355-736b-52f6-a432-510986196e0f",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3d0590f731ae4a7f776c594d7424597c7a01a1d8f6ad12d2d0237be07f921e54"
+  },
+  "format": 1,
+  "id": "131321c7-7eb3-5676-ad36-e8cf4068b371",
+  "profile": null,
+  "reason": "Owner agreed to record the entry criterion as a Proposed guideline."
+}

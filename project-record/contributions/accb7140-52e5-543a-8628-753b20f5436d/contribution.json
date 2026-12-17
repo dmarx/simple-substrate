@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.",
+      "evidence": [
+        "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
+        "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
+        "0477359d-c67a-5a3d-b7ea-15510e98bba8"
+      ],
+      "exit": "Nothing in onboarding material is authored twice. The contributing procedure is rendered from the native procedure, protocol and guideline entries rather than restated; the module map is generated from module docstrings; entry standing is linked to generated documents, never restated; cited labels become identity tokens (WS-016). What cannot be generated is guarded (tests/test_handoff.py; CLI commands named in the runbook checked against the parser). A short generated agent briefing, mirrored to a root AGENTS.md through publication.json, lists Active guidelines and policies and current priorities with links into the generated documents. Experiment READMEs that describe superseded interfaces are marked historical.",
+      "priority": "P1",
+      "source": "Owner direction: \"revisit our onboarding material and look for opportunities to make it more robust to ongoing development\".",
+      "title": "Onboarding that stays correct under ongoing development"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 208,
+    "head": "863303ca-c76f-54a9-9146-499978d29849",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "022722784b83fe52ff49abe40a37216303b91f74b05d36535c680fc0cb80723c"
+  },
+  "format": 1,
+  "id": "accb7140-52e5-543a-8628-753b20f5436d",
+  "profile": null,
+  "reason": "Owner direction to make onboarding robust; held Proposed for scoping."
+}

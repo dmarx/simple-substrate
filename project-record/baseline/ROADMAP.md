@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 206 (head 3da9a443-1677-5081-8057-2f8d58c9d9a1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 213 (head b294cb5d-cbe0-566a-b4a7-476d71416a17). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -242,6 +242,12 @@ Labels are optional data. When an entry has none, its display label resolves acc
 *P1 · WS-016 · Proposed.* **Exit criteria:** A record or scheme configures how a null label resolves: identity (default), empty, warn or error; views and publications use the resolved label; the configured warn/error behaviour is enforced through native checks; a resolved identity is never treated as a meaningful label (the counterfeit DP-4 warns about). Body prose cites entries by identity token (for example `[[<uuid>]]`), rendered as the current resolved label in views and publications, so a relabel needs no text edit; drafting through the CLI converts a typed label into a token. Relabelling keeps the old label in a `formerly` field, and one advisory native check reports any current body that still mentions a former label (current body references only, not superseded fragments); the PROP-001/PROP-002 mentions in existing workstream bodies are resolved.
 
 Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
+
+Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.
+
+*P1 · WS-019 · Proposed.* **Exit criteria:** Nothing in onboarding material is authored twice. The contributing procedure is rendered from the native procedure, protocol and guideline entries rather than restated; the module map is generated from module docstrings; entry standing is linked to generated documents, never restated; cited labels become identity tokens (WS-016). What cannot be generated is guarded (tests/test_handoff.py; CLI commands named in the runbook checked against the parser). A short generated agent briefing, mirrored to a root AGENTS.md through publication.json, lists Active guidelines and policies and current priorities with links into the generated documents. Experiment READMEs that describe superseded interfaces are marked historical.
+
+Reference: e8f44030-da97-52fd-8281-fb426cb9fc44
 
 # Deferred expansions: only after evidence
 

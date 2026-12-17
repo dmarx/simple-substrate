@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 206 (head 3da9a443-1677-5081-8057-2f8d58c9d9a1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 213 (head b294cb5d-cbe0-566a-b4a7-476d71416a17). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 206 |
-| Head | 3da9a443-1677-5081-8057-2f8d58c9d9a1 |
-| Snapshot SHA-256 | 8e2a9f9ff276e9e285d0d476d034a65741db47b6cc75b42f5ae30cbab11fee32 |
+| Generation | 213 |
+| Head | b294cb5d-cbe0-566a-b4a7-476d71416a17 |
+| Snapshot SHA-256 | 808171cc95f64652f7a0e7dc975348b902161bcfb103e73d6f018c1ff2c9b8ff |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 123 |
+| Indexed entries | 128 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -22,10 +22,10 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DECISION | Active | 10 |
 | DECISION | Proposed | 4 |
 | GOAL | Active | 1 |
-| GUIDELINE | Active | 7 |
-| GUIDELINE | Proposed | 1 |
+| GUIDELINE | Active | 8 |
+| GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 36 |
+| OBSERVATION | Observed | 38 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -36,7 +36,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 6 |
-| WORKSTREAM | Proposed | 12 |
+| WORKSTREAM | Proposed | 13 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
@@ -47,6 +47,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
+| GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |
 | HYP-001 | HYPOTHESIS | Proposed | Neighbor perspectives can participate as sensors in a primary inquiry | 3b0b53a5-2c02-590f-b35c-55caf0a052bb |
 | HYP-002 | HYPOTHESIS | Proposed | A successful intervention can conceal the evidence of its own necessity | 3936dff6-9a73-5e9a-9bc6-75433ba795cd |
 | HYP-003 | HYPOTHESIS | Proposed | Collaboration friction can reveal a misplaced division of labor between contributor and substrate | be067fbf-b43b-5207-a13d-2b580c3d2058 |
@@ -65,6 +66,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-016 | WORKSTREAM | Proposed | Resolve missing display labels by configured logic | 04af3433-80d1-573f-8408-8fbe14010daa |
 | WS-017 | WORKSTREAM | Proposed | Agent toolkit mediating access to the record | b91d27e2-e870-5b1f-8d06-6378a5964f05 |
 | WS-018 | WORKSTREAM | Proposed | Reciprocal relay between this record and the nucleation inquiry | a9721e71-3243-50d0-9668-c2411ec6c4d2 |
+| WS-019 | WORKSTREAM | Proposed | Onboarding that stays correct under ongoing development | 05230a07-3467-59d9-a0d7-44205a3f5854 |
 
 ## Adopted commitments
 
@@ -105,6 +107,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GL-006 | GUIDELINE | Active | File knowledge in its intended standing | d083f41e-0892-5123-b88b-2c0d8114d339 |
 | GL-007 | GUIDELINE | Active | Combine filings with the code they justify; separate verification-path changes | 13dd265e-5b88-5999-8409-32f18b01cb36 |
 | GL-008 | GUIDELINE | Active | Agents file through the luria-record CLI and SDK, and record the gaps | 5b4e692a-728e-50db-95c1-1059b5576a17 |
+| GL-010 | GUIDELINE | Active | Derive what is authored twice; a double write is the friction to look for | cfbc1100-f1d2-579c-933d-d0c85b916636 |
 | GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |

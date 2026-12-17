@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "cfbc1100-f1d2-579c-933d-d0c85b916636"
+    },
+    "name": "adopt-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 211,
+    "head": "b5ce5213-7bba-5eac-973a-1bcb4fdfc90d",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fb79b8c488416f61679a1794601a99e20f27ef0643e0f92eb32cc6796b84cf9f"
+  },
+  "format": 1,
+  "id": "29995475-fd02-5df5-b7da-9da12b5111ed",
+  "profile": null,
+  "reason": "Adopt per the owner's direction."
+}

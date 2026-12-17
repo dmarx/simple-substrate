@@ -17,13 +17,13 @@
   "amendment": null,
   "base": {
     "format": 1,
-    "generation": 205,
-    "head": "3b8de355-736b-52f6-a432-510986196e0f",
+    "generation": 206,
+    "head": "131321c7-7eb3-5676-ad36-e8cf4068b371",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "3d0590f731ae4a7f776c594d7424597c7a01a1d8f6ad12d2d0237be07f921e54"
+    "sha256": "3d595a060e11fa75ce7ef57132013c3b28ddd392a29de298cd89deb83a140b5f"
   },
-  "candidate_generation": 206,
+  "candidate_generation": 207,
   "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
   "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
   "checks": [
@@ -183,7 +183,7 @@
       "severity": "advisory"
     }
   ],
-  "contribution_sha256": "9c02724d7b3149080ba68d4ed4a2c95b37bc054732a0e4793d0ae5786f01e91e",
+  "contribution_sha256": "53338fd8b168c9b730e9c72ff99f9d2ccb752c8356e46e837c0319ce7fa76b9c",
   "delta": {
     "added": 28,
     "removed": 0,

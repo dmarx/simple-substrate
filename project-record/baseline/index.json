@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 206,
-    "head": "3da9a443-1677-5081-8057-2f8d58c9d9a1",
+    "generation": 213,
+    "head": "b294cb5d-cbe0-566a-b4a7-476d71416a17",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "8e2a9f9ff276e9e285d0d476d034a65741db47b6cc75b42f5ae30cbab11fee32"
+    "sha256": "808171cc95f64652f7a0e7dc975348b902161bcfb103e73d6f018c1ff2c9b8ff"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "d9563ab1de4610f6083f88ac053d7dcdd1124a90321f311cf1c5e4d896da1ce3",
-    "ROADMAP.md": "edea53ce4b7aa90de575c4974b5039a81872cc9e5ac99869a9682e602129482c",
-    "STATE.md": "920748d90e28bdcfcded833a772fb066d7ed9efacebfca882375e75f1d79a8b5"
+    "README.md": "84261f4478a981f59a79543ae53c6a7a5943efe18e5b86d45a08b061a3ca5487",
+    "ROADMAP.md": "90cd4102bb3b342135f27e88f2289d81a77338b2eaca4e95de0e1acc87a45a0d",
+    "STATE.md": "9241427402f9f5002cada34f503d182da7573545f728eaee32e1b28168e87dcb"
   },
   "entries": [
     {
@@ -310,6 +310,20 @@
       "title": "\"Agents file through the luria-record CLI and SDK, and record the gaps\""
     },
     {
+      "code": "\"GL-009\"",
+      "id": "<urn:simple-substrate:v3:entity/f0fd7459-d4da-5b35-9f2f-27ec78c552b9>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make something an entry when the record must refer to it, give it standing and revise it\""
+    },
+    {
+      "code": "\"GL-010\"",
+      "id": "<urn:simple-substrate:v3:entity/cfbc1100-f1d2-579c-933d-d0c85b916636>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Derive what is authored twice; a double write is the friction to look for\""
+    },
+    {
       "code": "\"GOAL-001\"",
       "id": "<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166>",
       "scheme": "\"GOAL\"",
@@ -525,6 +539,20 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Where identity lives decides whether a stale label is an identity error\""
+    },
+    {
+      "code": "\"OBS-027\"",
+      "id": "<urn:simple-substrate:v3:entity/2c50ae98-1b54-5d22-aa3a-d31eb3bcb349>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Onboarding material drifts as the code and record change\""
+    },
+    {
+      "code": "\"OBS-028\"",
+      "id": "<urn:simple-substrate:v3:entity/21efffaa-e7ff-56b3-a6b3-2749ac5dd292>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Titles are frozen like identity although they are presentation like labels\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -882,6 +910,13 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Reciprocal relay between this record and the nucleation inquiry\""
+    },
+    {
+      "code": "\"WS-019\"",
+      "id": "<urn:simple-substrate:v3:entity/05230a07-3467-59d9-a0d7-44205a3f5854>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Onboarding that stays correct under ongoing development\""
     }
   ],
   "governing_capture": {
@@ -931,6 +966,8 @@
     "GL-006": "d083f41e-0892-5123-b88b-2c0d8114d339",
     "GL-007": "13dd265e-5b88-5999-8409-32f18b01cb36",
     "GL-008": "5b4e692a-728e-50db-95c1-1059b5576a17",
+    "GL-009": "f0fd7459-d4da-5b35-9f2f-27ec78c552b9",
+    "GL-010": "cfbc1100-f1d2-579c-933d-d0c85b916636",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -962,6 +999,8 @@
     "OBS-024": "c05dc7d4-b265-55f4-80f4-8f4072fd1677",
     "OBS-025": "145aadc7-176d-57f2-92b8-2c024f81ceac",
     "OBS-026": "478f4f31-fa85-5bcd-8f17-242314eb78af",
+    "OBS-027": "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
+    "OBS-028": "21efffaa-e7ff-56b3-a6b3-2749ac5dd292",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -1012,6 +1051,7 @@
     "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb",
     "WS-016": "04af3433-80d1-573f-8408-8fbe14010daa",
     "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05",
-    "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2"
+    "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2",
+    "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854"
   }
 }
