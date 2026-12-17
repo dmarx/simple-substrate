@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 200 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,22 +8,24 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 173 |
-| Head | 68f60772-8e33-5916-b533-2aea1b5e949d |
-| Snapshot SHA-256 | 22116a324262f698da68c984d13a9c9a6c1b67208c9cd7dccbb463480d6e959c |
-| Profile SHA-256 | 1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f |
-| Indexed entries | 102 |
+| Generation | 200 |
+| Head | b23cb152-e4fd-575a-aa7c-5d4385f898b1 |
+| Snapshot SHA-256 | 45f378d630eb89d35b5197809b6aab9059afd93b410e464b7498cfc58b590043 |
+| Profile SHA-256 | 4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3 |
+| Indexed entries | 120 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
+| CHECK | Active | 9 |
+| CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 10 |
-| DECISION | Proposed | 1 |
+| DECISION | Proposed | 4 |
 | GOAL | Active | 1 |
-| GUIDELINE | Active | 6 |
+| GUIDELINE | Active | 7 |
 | GUIDELINE | Proposed | 1 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 33 |
+| OBSERVATION | Observed | 35 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -34,12 +36,15 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 6 |
-| WORKSTREAM | Proposed | 9 |
+| WORKSTREAM | Proposed | 11 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
+| DEC-006 | DECISION | Proposed | Report Proposed checks as advisory | 34aec13d-912a-5f68-857c-7f1dc989372e |
+| DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
+| DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | HYP-001 | HYPOTHESIS | Proposed | Neighbor perspectives can participate as sensors in a primary inquiry | 3b0b53a5-2c02-590f-b35c-55caf0a052bb |
@@ -57,6 +62,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-011 | WORKSTREAM | Proposed | Material correction, provenance and knowledge lifecycle | 50fcfeb6-8e05-5bde-b744-f17d0d41a1d1 |
 | WS-012 | WORKSTREAM | Proposed | Sensor and perspectival inquiry across records | 39d43e32-137d-5c2c-a77e-9a90b4a6fd4b |
 | WS-014 | WORKSTREAM | Proposed | Deferred expansions: only after evidence | 7997a41b-e8d9-5486-9a60-c0f4b231da5e |
+| WS-016 | WORKSTREAM | Proposed | Resolve missing display labels by configured logic | 04af3433-80d1-573f-8408-8fbe14010daa |
+| WS-017 | WORKSTREAM | Proposed | Agent toolkit mediating access to the record | b91d27e2-e870-5b1f-8d06-6378a5964f05 |
 
 ## Adopted commitments
 
@@ -65,12 +72,23 @@ Orientation for collaborators and agents: the exact published state and what awa
 | ADR-001 | DECISION | Active | Use Oxigraph for Simple Substrate | 9671270e-61f1-41af-8de3-57064aa8d288 |
 | ADR-002 | DECISION | Active | Implement material natively | cab3b5b0-a685-4405-abe9-387443bd049e |
 | ADR-003 | DECISION | Active | Pilot the Luria SDK here | 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7 |
+| CHK-002 | CHECK | Active | Display labels are unique | 93e7944c-c51d-5a79-a856-e011d70342dd |
+| CHK-003 | CHECK | Active | Every labelled entry has a body | 870f966d-da5b-56b2-b4a2-d7f83f010a49 |
+| CHK-004 | CHECK | Active | Every labelled entry has exactly one body | 62d31232-86ab-5f2b-a4b9-a3baf5acdc01 |
+| CHK-005 | CHECK | Active | Observations record their source | 50c75c46-7c42-5cea-b168-e428dcc8e5de |
+| CHK-006 | CHECK | Active | Proposed decisions state their condition | 09ef6c09-c436-5fdc-a51b-1b22d879d921 |
+| CHK-007 | CHECK | Active | Active decisions record their basis | 15fcfc4e-23c6-5f08-b9f1-ab9627785439 |
+| CHK-008 | CHECK | Active | Active decisions cite an observation | 2ae5cbb5-3241-53ea-acee-f9d710c3f54c |
+| CHK-009 | CHECK | Active | Active decisions rely only on Active decisions | 069d7619-7207-5277-be80-f3b99f9ad290 |
+| CHK-010 | CHECK | Active | Entries should carry a display label | 77ce9142-895c-529c-97e8-750956f84353 |
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
 | DEC-001 | DECISION | Active | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
 | DEC-002 | DECISION | Active | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | DEC-003 | DECISION | Active | Treat grammar elements as native knowledge, starting with checks | c3797e0d-d9c8-5f3b-89bb-534e399a4fac |
+| DEC-004 | DECISION | Active | Benchmark affected-subject lookup | 49368207-30f5-41b8-9132-836aa1ca4fdc |
+| DEC-005 | DECISION | Active | Distribute a reproducible checked-update binding | 20c11162-4a13-4b86-91ee-bf6d054cb161 |
 | DP-001 | PRINCIPLE | Active | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Active | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Active | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
@@ -84,10 +102,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GL-005 | GUIDELINE | Active | Avoid magic numbers and arbitrary limits | d009886f-4f14-5901-b14f-7eeede232fd9 |
 | GL-006 | GUIDELINE | Active | File knowledge in its intended standing | d083f41e-0892-5123-b88b-2c0d8114d339 |
 | GL-007 | GUIDELINE | Active | Combine filings with the code they justify; separate verification-path changes | 13dd265e-5b88-5999-8409-32f18b01cb36 |
+| GL-008 | GUIDELINE | Active | Agents file through the luria-record CLI and SDK, and record the gaps | 5b4e692a-728e-50db-95c1-1059b5576a17 |
 | GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
-| PROP-001 | DECISION | Active | Benchmark affected-subject lookup | 49368207-30f5-41b8-9132-836aa1ca4fdc |
-| PROP-002 | DECISION | Active | Distribute a reproducible checked-update binding | 20c11162-4a13-4b86-91ee-bf6d054cb161 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |
 | PROP-004 | DECISION | Active | Extend reconciliation to explicitly opted-in create intents across additive profiles | 95acacc8-1fae-5293-9346-7dd7a151b0b7 |
 | REQ-001 | REQUIREMENT | Active | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
@@ -114,4 +131,5 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
+| CHK-001 | CHECK | Superseded | Every entry carries a display label | c289e103-dd2f-5744-a450-35ba2e0ae1f6 |
 | POL-001 | POLICY | Withdrawn | Applicability and authority of native record publication | e6413584-aee4-5ba0-a8f2-b032163f1c37 |

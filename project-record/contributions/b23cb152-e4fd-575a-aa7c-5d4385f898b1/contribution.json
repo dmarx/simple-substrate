@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.",
+      "evidence": [
+        "c05dc7d4-b265-55f4-80f4-8f4072fd1677"
+      ],
+      "exit": "An MCP server or toolkit exposes read, draft, review and publication-preparation operations over the CLI/SDK; agents file without hand-written payloads or temporary files; the gaps in OBS-024 are closed or recorded as declined.",
+      "priority": "P2",
+      "source": "Owner idea in the Claude Code session that filed DEC-003 (\"maybe we should add a MCP/toolkit\").",
+      "title": "Agent toolkit mediating access to the record"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 199,
+    "head": "cbe57689-57c3-56d2-bcc7-10a63112a177",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "7625c0c865da8040820f24558dd6aa7a9d0692709876b09201a53479853726ac"
+  },
+  "format": 1,
+  "id": "b23cb152-e4fd-575a-aa7c-5d4385f898b1",
+  "profile": null,
+  "reason": "Owner idea, held as a Proposed workstream."
+}

@@ -1,0 +1,23 @@
+{
+  "base": {
+    "format": 1,
+    "generation": 188,
+    "head": "f439d068-1854-51d9-a19d-a75bbd845f32",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "5d291adfcf4d8e6f06529c7ae8346f88a92a2bbcc3a31844da560a0a2c65649e"
+  },
+  "native_receipt": {
+    "commit": "34ecaeb4-e759-55ca-9cc8-794358d10147",
+    "generation": 189,
+    "identity": "49368207-30f5-41b8-9132-836aa1ca4fdc"
+  },
+  "result": {
+    "format": 1,
+    "generation": 189,
+    "head": "34ecaeb4-e759-55ca-9cc8-794358d10147",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "94ffb7e946ab16e60bb7daff6e3069ab64475e111493c606537b99553666ea9b"
+  }
+}

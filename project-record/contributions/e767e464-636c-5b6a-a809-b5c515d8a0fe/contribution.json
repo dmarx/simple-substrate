@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `proposal-condition`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects a Proposed decision without a nonempty `condition`.\n\nConverted unchanged from the profile check `proposal-condition`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/condition> ?c . FILTER(STRLEN(STR(?c))>0) } }",
+      "severity": "blocking",
+      "title": "Proposed decisions state their condition"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 179,
+    "head": "2e3f8e88-3121-58c5-869a-7846bac95fe2",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "39e334c770cdf054c00edcb555e3bde0ebe424c769c9ce34bf10e2d6dea810fb"
+  },
+  "format": 1,
+  "id": "e767e464-636c-5b6a-a809-b5c515d8a0fe",
+  "profile": null,
+  "reason": "Convert profile check proposal-condition to a native check entry."
+}

@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 200 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -237,6 +237,12 @@ Related: WS-010 (schema lifecycle) would extend the pattern to fields, actions a
 
 Reference: b3be2ee1-8260-593c-b0d3-d7de61d1a989
 
+Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
+
+*P1 · WS-016 · Proposed.* **Exit criteria:** A record or scheme configures how a null label resolves: identity (default), empty, warn or error; views and publications use the resolved label; the configured warn/error behaviour is enforced through native checks; a resolved identity is never treated as a meaningful label (the counterfeit DP-4 warns about).
+
+Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
+
 # Deferred expansions: only after evidence
 
 Consider automated authorized publication, checkpoint/incremental transport, broader SHACL
@@ -251,6 +257,12 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 *P2 · WS-014 · Proposed.* **Exit criteria:** A specific expansion is proposed as its own workstream with the workload evidence that motivates it.
 
 Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
+
+Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.
+
+*P2 · WS-017 · Proposed.* **Exit criteria:** An MCP server or toolkit exposes read, draft, review and publication-preparation operations over the CLI/SDK; agents file without hand-written payloads or temporary files; the gaps in OBS-024 are closed or recorded as declined.
+
+Reference: a88d23de-3fe3-5444-9268-84322b705faf
 
 ## Goals
 

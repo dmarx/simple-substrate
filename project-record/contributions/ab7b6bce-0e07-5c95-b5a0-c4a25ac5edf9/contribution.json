@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `missing-body`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects a labelled entry with no body material reference.\n\nConverted unchanged from the profile check `missing-body`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }",
+      "severity": "blocking",
+      "title": "Every labelled entry has a body"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 176,
+    "head": "40f7e57e-5617-59c3-b89e-f43eee343df7",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d3fe46fe2333bf23981d5535ee0bf1c072e3f0a74fc21fa42275376b9e2952a2"
+  },
+  "format": 1,
+  "id": "ab7b6bce-0e07-5c95-b5a0-c4a25ac5edf9",
+  "profile": null,
+  "reason": "Convert profile check missing-body to a native check entry."
+}

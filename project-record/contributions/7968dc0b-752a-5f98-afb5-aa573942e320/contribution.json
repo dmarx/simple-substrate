@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `ambiguous-body`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects a labelled entry with more than one body material reference.\n\nConverted unchanged from the profile check `ambiguous-body`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }",
+      "severity": "blocking",
+      "title": "Every labelled entry has exactly one body"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 177,
+    "head": "ab7b6bce-0e07-5c95-b5a0-c4a25ac5edf9",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "931e18f28a071579976383c4e563e15065beeb481a795b09808d933839b13ff3"
+  },
+  "format": 1,
+  "id": "7968dc0b-752a-5f98-afb5-aa573942e320",
+  "profile": null,
+  "reason": "Convert profile check ambiguous-body to a native check entry."
+}

@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Evaluate Proposed check entries on every candidate and report them as advisory, so a proposed constraint is visible before adoption instead of having no effect. Adoption still makes it blocking (or advisory) as defined. Nucleation follows Proposed rules in practice (OBS-025).",
+      "condition": "When a check entry is Proposed rather than Active.",
+      "evidence": [
+        "145aadc7-176d-57f2-92b8-2c024f81ceac"
+      ],
+      "title": "Report Proposed checks as advisory"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 195,
+    "head": "37c8561f-285d-5499-b2e8-766abca09f8d",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8c45e78ad67202956c3ba305548ab990c1e70720cb50ca620bb0d330d02b7ef8"
+  },
+  "format": 1,
+  "id": "58fa1261-1af1-50e0-9c0e-07c9185504bf",
+  "profile": null,
+  "reason": "Proposed from the nucleation survey; left Proposed for owner review."
+}

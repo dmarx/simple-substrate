@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "5b4e692a-728e-50db-95c1-1059b5576a17"
+    },
+    "name": "adopt-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 194,
+    "head": "385abe6d-a746-520c-80af-add361b6a4f6",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bbcce0f5bbd1d218052da34b33d3a72f30d330e79d78032bf8c628bd4ab3f231"
+  },
+  "format": 1,
+  "id": "37c8561f-285d-5499-b2e8-766abca09f8d",
+  "profile": null,
+  "reason": "Adopt the CLI filing guideline per the owner's direction."
+}

@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Add a severity between blocking and advisory: the number of violations may fall but not rise. This lets a constraint govern new work while legacy violations are repaired, as nucleation does with a falling baseline (OBS-025). Its counterfeit is resolving one violation while adding another; compare violation sets, not only counts.",
+      "condition": "When adopting a check over a record that already violates it.",
+      "evidence": [
+        "145aadc7-176d-57f2-92b8-2c024f81ceac"
+      ],
+      "title": "Add a no-new-violations tier for checks"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 196,
+    "head": "58fa1261-1af1-50e0-9c0e-07c9185504bf",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "5eb6bc4bb6920ed36b1ae76793b043fcd51c31baaee19f583a0877272ef0ceee"
+  },
+  "format": 1,
+  "id": "46e07af7-b7ef-5df4-81e6-ecbd3f2f02a2",
+  "profile": null,
+  "reason": "Proposed from the nucleation survey; left Proposed for owner review."
+}

@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `active-basis`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects an Active decision without a nonempty `basis`.\n\nConverted unchanged from the profile check `active-basis`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/basis> ?b . FILTER(STRLEN(STR(?b))>0) } }",
+      "severity": "blocking",
+      "title": "Active decisions record their basis"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 180,
+    "head": "e767e464-636c-5b6a-a809-b5c515d8a0fe",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "80eb59e92cbdb1d7308ec610c7df6af57947bba8cb648dbe238c4d0062e424fa"
+  },
+  "format": 1,
+  "id": "64208882-9416-512e-9c8c-3cc1fcc164b2",
+  "profile": null,
+  "reason": "Convert profile check active-basis to a native check entry."
+}

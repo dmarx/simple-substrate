@@ -1,6 +1,6 @@
 # Project context
 
-Generation 173. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 200. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -151,6 +151,14 @@ be retired and superseded by an ordinary filing.
 Display-label policy (resolve, warn, refuse) can then be configured with ordinary filings.
 The change is on the verification path and lands in its own pull request.
 Reference: 8f95601b-a3d5-58af-a5df-030d13d96690
+
+Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
+
+Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
+
+Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
+
+Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
 
 # Establish the need before designing an intervention
 
@@ -314,14 +322,6 @@ OBS-003 is checked-update evidence, OBS-006 a real regression/correct refusal an
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 451e0b3d-eac7-500b-892d-ae56dde8a49a
-
-Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
-
-Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
-
-Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
-
-Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
 
 # MVP acceptance and requirements
 
@@ -850,6 +850,26 @@ concern coordinated grammar-and-data changes. This observation records the const
 direction; it does not adopt a design.
 Reference: e536ecc1-473e-553c-8c26-1d96e156f8e3
 
+The first CLI-only filings (OBS-023, DEC-003, WS-015, then the check conversion) worked, and exposed these gaps:
+
+1. `query --sparql`, `draft --inputs`, `--profile`, `--migration` and `--requires` take file paths only, so even a one-line query or guard needs a temporary file.
+2. Rebasing field guards (`--requires`) are written by hand; nothing derives `{entry, scheme, field, equals}` from an entry's current value (a `guard ENTRY FIELD` helper would).
+3. Drafting does not validate reference targets; a mis-parsed identity reached a draft's evidence and was caught only on review.
+4. Publishing a chain still goes through `scripts/direct_publication.py`; the CLI has no command for it.
+5. A development environment with an editable install runs whatever branch is checked out, so `python -I` verification can silently use the wrong code.
+Reference: 89e1c837-79ae-5a44-af55-dd47efd9e701
+
+Surveyed at the owner's request while converting checks to native entries (DEC-003).
+
+- Agrees: blocking checks are adopted only when the record already passes them (ADR-069, luria.yaml `fail_on` "at zero when adopted"); rules change by supersession and are cited by label so reliance can be found (ADR-182, ADR-183).
+- Standing down is where constraints are weakened: "Constraints may not govern their own authority" (CLAIM-086); optimizers have an instrumental incentive to weaken constraints (CLAIM-1598); "Lost grounds let a constraint be wrongly dropped or wrongly kept" (CLAIM-1699).
+- A tier between blocking and advisory lets a check be adopted over existing violations: a count held under a falling baseline (luria.yaml, ADR-057).
+- Per-entry excuses without an end date "silenced the one finding" that mattered; they now carry `until <date>` (ADR-057).
+- Retroactivity is stated per rule (ADR-082); correcting the present differs from reconstructing history (CLAIM-1979). State-scoped checks cannot express history constraints.
+- Tolerances are negotiable, normative constraints are not (CLAIM-1336); norms climb from prose to convention to mechanism to guarantee (DP-3); state each rule with its counterfeit (DP-4).
+- Nucleation follows Proposed rules in practice before adoption; here Proposed checks have no effect at all.
+Reference: 5714c8ac-11f7-5fbf-82ab-c4b268c9487a
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1068,6 +1088,15 @@ Reference: e161eb20-0737-5986-9bb7-13e5f598d70e
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
+
+Evaluate Proposed check entries on every candidate and report them as advisory, so a proposed constraint is visible before adoption instead of having no effect. Adoption still makes it blocking (or advisory) as defined. Nucleation follows Proposed rules in practice (OBS-025).
+Reference: 79295e95-ffbb-5b0a-b010-187b3731f294
+
+Add a severity between blocking and advisory: the number of violations may fall but not rise. This lets a constraint govern new work while legacy violations are repaired, as nucleation does with a falling baseline (OBS-025). Its counterfeit is resolving one violation while adding another; compare violation sets, not only counts.
+Reference: bcc4159f-10b3-5402-a636-3545f71ebe05
+
+Every exemption names the check it answers, why, and an expiry date; an unbounded exemption is itself a violation. Nucleation found unbounded excuses silenced the finding that mattered (OBS-025).
+Reference: d33176a5-c1af-5ffb-a9e1-e77fd627d9ef
 
 # Origin, evidence, and implementation are different
 
@@ -1519,3 +1548,9 @@ architecture merely because they are possible.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
+
+Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
+Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
+
+Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.
+Reference: a88d23de-3fe3-5444-9268-84322b705faf

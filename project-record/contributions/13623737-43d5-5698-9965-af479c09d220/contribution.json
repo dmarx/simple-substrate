@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `active-evidence`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects an Active decision with no `evidence` link to an observation.\n\nConverted unchanged from the profile check `active-evidence`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?e . ?e sf:scheme \"OBSERVATION\" } }",
+      "severity": "blocking",
+      "title": "Active decisions cite an observation"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 181,
+    "head": "64208882-9416-512e-9c8c-3cc1fcc164b2",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b15ec0a2cfe3c9ecf50915864152a4f3c52129d3d878622573cdccab59e3c0b8"
+  },
+  "format": 1,
+  "id": "13623737-43d5-5698-9965-af479c09d220",
+  "profile": null,
+  "reason": "Convert profile check active-evidence to a native check entry."
+}

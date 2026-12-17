@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "5b4e692a-728e-50db-95c1-1059b5576a17",
+      "value": "Owner direction: \"definitely at least switch to the cli moving forward\", and file what we think should be filed (\"prioritize getting it in\")."
+    },
+    "name": "record-guideline-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 193,
+    "head": "c4e2fef9-85a3-51e1-b318-14b740b5c5fa",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "12a2fd672267f7bb4d751a601b286d77d04f8a3a33fc1e313f5959287842b155"
+  },
+  "format": 1,
+  "id": "385abe6d-a746-520c-80af-add361b6a4f6",
+  "profile": null,
+  "reason": "Record the owner's direction as the guideline's basis."
+}

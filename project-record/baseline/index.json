@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 173,
-    "head": "68f60772-8e33-5916-b533-2aea1b5e949d",
-    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "generation": 200,
+    "head": "b23cb152-e4fd-575a-aa7c-5d4385f898b1",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "22116a324262f698da68c984d13a9c9a6c1b67208c9cd7dccbb463480d6e959c"
+    "sha256": "45f378d630eb89d35b5197809b6aab9059afd93b410e464b7498cfc58b590043"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "a69b75638362ce5fb6e49e3798296d9d43fc218ba9bb5d2e8df8fe0754352298",
-    "ROADMAP.md": "c3210d5ce3d082e293546abac36573ad06fc0610a170ee8f05a0f73c4a613327",
-    "STATE.md": "a5f64f516e770edf9cede364406515838eb9d4a5fe334b4673cd25889e925316"
+    "README.md": "9f79d6f4ec7793be5ca1f35f387d93823361e106e01acc3858454776bc94b549",
+    "ROADMAP.md": "1e75b8078b3aeddfc0f63bbaba05464c45606a3dabf18eecc424339b4885579a",
+    "STATE.md": "7bf4474ee5bfd04d91f946de1c96302d68c8a5dce3cbd58dc7f78268440a9ef4"
   },
   "entries": [
     {
@@ -42,6 +42,76 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Pilot the Luria SDK here\""
+    },
+    {
+      "code": "\"CHK-001\"",
+      "id": "<urn:simple-substrate:v3:entity/c289e103-dd2f-5744-a450-35ba2e0ae1f6>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Superseded\"",
+      "title": "\"Every entry carries a display label\""
+    },
+    {
+      "code": "\"CHK-002\"",
+      "id": "<urn:simple-substrate:v3:entity/93e7944c-c51d-5a79-a856-e011d70342dd>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Display labels are unique\""
+    },
+    {
+      "code": "\"CHK-003\"",
+      "id": "<urn:simple-substrate:v3:entity/870f966d-da5b-56b2-b4a2-d7f83f010a49>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Every labelled entry has a body\""
+    },
+    {
+      "code": "\"CHK-004\"",
+      "id": "<urn:simple-substrate:v3:entity/62d31232-86ab-5f2b-a4b9-a3baf5acdc01>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Every labelled entry has exactly one body\""
+    },
+    {
+      "code": "\"CHK-005\"",
+      "id": "<urn:simple-substrate:v3:entity/50c75c46-7c42-5cea-b168-e428dcc8e5de>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Observations record their source\""
+    },
+    {
+      "code": "\"CHK-006\"",
+      "id": "<urn:simple-substrate:v3:entity/09ef6c09-c436-5fdc-a51b-1b22d879d921>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Proposed decisions state their condition\""
+    },
+    {
+      "code": "\"CHK-007\"",
+      "id": "<urn:simple-substrate:v3:entity/15fcfc4e-23c6-5f08-b9f1-ab9627785439>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions record their basis\""
+    },
+    {
+      "code": "\"CHK-008\"",
+      "id": "<urn:simple-substrate:v3:entity/2ae5cbb5-3241-53ea-acee-f9d710c3f54c>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions cite an observation\""
+    },
+    {
+      "code": "\"CHK-009\"",
+      "id": "<urn:simple-substrate:v3:entity/069d7619-7207-5277-be80-f3b99f9ad290>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions rely only on Active decisions\""
+    },
+    {
+      "code": "\"CHK-010\"",
+      "id": "<urn:simple-substrate:v3:entity/77ce9142-895c-529c-97e8-750956f84353>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Entries should carry a display label\""
     },
     {
       "code": "\"CON-001\"",
@@ -84,6 +154,41 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Treat grammar elements as native knowledge, starting with checks\""
+    },
+    {
+      "code": "\"DEC-004\"",
+      "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Benchmark affected-subject lookup\""
+    },
+    {
+      "code": "\"DEC-005\"",
+      "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Distribute a reproducible checked-update binding\""
+    },
+    {
+      "code": "\"DEC-006\"",
+      "id": "<urn:simple-substrate:v3:entity/34aec13d-912a-5f68-857c-7f1dc989372e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Report Proposed checks as advisory\""
+    },
+    {
+      "code": "\"DEC-007\"",
+      "id": "<urn:simple-substrate:v3:entity/dccc428a-c680-525f-ad13-50c49abc3bae>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Add a no-new-violations tier for checks\""
+    },
+    {
+      "code": "\"DEC-008\"",
+      "id": "<urn:simple-substrate:v3:entity/321bf979-a271-5ae5-8e4d-f8441e2c9779>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Exemptions from checks must expire\""
     },
     {
       "code": "\"DP-001\"",
@@ -189,6 +294,13 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Active\"",
       "title": "\"Combine filings with the code they justify; separate verification-path changes\""
+    },
+    {
+      "code": "\"GL-008\"",
+      "id": "<urn:simple-substrate:v3:entity/5b4e692a-728e-50db-95c1-1059b5576a17>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Agents file through the luria-record CLI and SDK, and record the gaps\""
     },
     {
       "code": "\"GOAL-001\"",
@@ -387,6 +499,20 @@
       "title": "\"Grammar elements have no identity or lifecycle, so retiring a check requires a migration\""
     },
     {
+      "code": "\"OBS-024\"",
+      "id": "<urn:simple-substrate:v3:entity/c05dc7d4-b265-55f4-80f4-8f4072fd1677>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Filing through the luria-record CLI exposes five gaps\""
+    },
+    {
+      "code": "\"OBS-025\"",
+      "id": "<urn:simple-substrate:v3:entity/145aadc7-176d-57f2-92b8-2c024f81ceac>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The nucleation record's guidance on invariants bears on native checks\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -497,20 +623,6 @@
       "scheme": "\"PROCEDURE\"",
       "status": "\"Described\"",
       "title": "\"File as you go — proactive knowledge participation mode\""
-    },
-    {
-      "code": "\"PROP-001\"",
-      "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
-      "scheme": "\"DECISION\"",
-      "status": "\"Active\"",
-      "title": "\"Benchmark affected-subject lookup\""
-    },
-    {
-      "code": "\"PROP-002\"",
-      "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
-      "scheme": "\"DECISION\"",
-      "status": "\"Active\"",
-      "title": "\"Distribute a reproducible checked-update binding\""
     },
     {
       "code": "\"PROP-003\"",
@@ -735,6 +847,20 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Active\"",
       "title": "\"Checks as native entries with standing and lifecycle\""
+    },
+    {
+      "code": "\"WS-016\"",
+      "id": "<urn:simple-substrate:v3:entity/04af3433-80d1-573f-8408-8fbe14010daa>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Resolve missing display labels by configured logic\""
+    },
+    {
+      "code": "\"WS-017\"",
+      "id": "<urn:simple-substrate:v3:entity/b91d27e2-e870-5b1f-8d06-6378a5964f05>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Agent toolkit mediating access to the record\""
     }
   ],
   "governing_capture": {
@@ -746,12 +872,27 @@
     "ADR-001": "9671270e-61f1-41af-8de3-57064aa8d288",
     "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+    "CHK-001": "c289e103-dd2f-5744-a450-35ba2e0ae1f6",
+    "CHK-002": "93e7944c-c51d-5a79-a856-e011d70342dd",
+    "CHK-003": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+    "CHK-004": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+    "CHK-005": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+    "CHK-006": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+    "CHK-007": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+    "CHK-008": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+    "CHK-009": "069d7619-7207-5277-be80-f3b99f9ad290",
+    "CHK-010": "77ce9142-895c-529c-97e8-750956f84353",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
     "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
     "DEC-002": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
     "DEC-003": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+    "DEC-004": "49368207-30f5-41b8-9132-836aa1ca4fdc",
+    "DEC-005": "20c11162-4a13-4b86-91ee-bf6d054cb161",
+    "DEC-006": "34aec13d-912a-5f68-857c-7f1dc989372e",
+    "DEC-007": "dccc428a-c680-525f-ad13-50c49abc3bae",
+    "DEC-008": "321bf979-a271-5ae5-8e4d-f8441e2c9779",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -767,6 +908,7 @@
     "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
     "GL-006": "d083f41e-0892-5123-b88b-2c0d8114d339",
     "GL-007": "13dd265e-5b88-5999-8409-32f18b01cb36",
+    "GL-008": "5b4e692a-728e-50db-95c1-1059b5576a17",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -795,6 +937,8 @@
     "OBS-021": "0491ae2f-0d04-50e6-9ef2-6df58a1bf85f",
     "OBS-022": "49e817d3-1193-5d31-bb9e-97f6389f5609",
     "OBS-023": "a917381c-69c5-5672-9678-d570805fb165",
+    "OBS-024": "c05dc7d4-b265-55f4-80f4-8f4072fd1677",
+    "OBS-025": "145aadc7-176d-57f2-92b8-2c024f81ceac",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -811,8 +955,6 @@
     "PROC-001": "4c6564e3-c582-5123-999b-3dc708e48d97",
     "PROC-002": "3e7f6905-65be-5c0a-aac1-d1f8088c5d8f",
     "PROC-003": "e69bd878-48a3-54c5-9415-4a7fe9a81103",
-    "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
-    "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
     "PROP-004": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
     "PROP-005": "b8b6e5b3-cf5f-5431-9492-a905d03ea198",
@@ -844,6 +986,8 @@
     "WS-012": "39d43e32-137d-5c2c-a77e-9a90b4a6fd4b",
     "WS-013": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
     "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e",
-    "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb"
+    "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb",
+    "WS-016": "04af3433-80d1-573f-8408-8fbe14010daa",
+    "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05"
   }
 }

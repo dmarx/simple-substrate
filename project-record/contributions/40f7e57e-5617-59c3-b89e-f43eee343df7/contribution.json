@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `duplicate-code`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects two distinct entries sharing a display label.\n\nConverted unchanged from the profile check `duplicate-code`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }",
+      "severity": "blocking",
+      "title": "Display labels are unique"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 175,
+    "head": "a209a91c-0f9b-5140-8728-13ca0029b4db",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "bcddcb0f8728ae9ee8f7e3459c9ed40eed2b570dffd0e9f26a4248da4b8e4a3a"
+  },
+  "format": 1,
+  "id": "40f7e57e-5617-59c3-b89e-f43eee343df7",
+  "profile": null,
+  "reason": "Convert profile check duplicate-code to a native check entry."
+}
