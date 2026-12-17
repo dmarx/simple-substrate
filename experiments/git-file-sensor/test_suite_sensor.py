@@ -1,13 +1,10 @@
 # experiments/git-file-sensor/test_suite_sensor.py
 """Test-suite sensor: computed identities, in-source predicates, base/head changes.
 
-Part one uses a small disposable Git repository. Part two persists scans to
-a disposable native test-sensor record. Part three links a real document
-clause to a real test on a disposable clone of this repository at the
-justification manifest's anchor.
+Part one uses a small disposable Git repository; part two persists scans to
+a disposable native test-sensor record. Citing tests from documentation is
+exercised in test_span_sensor.py.
 """
-from copy import deepcopy
-import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -89,11 +86,8 @@ def kinds(report):
 
 
 def citing(*locators):
-    """A minimal justification manifest: only clauses citing test sources matter here."""
-    return {"sources": {"T" + str(n): {"kind": "test", "locator": loc} for n, loc in enumerate(locators)},
-            "clauses": [{"id": "doc/clause-" + str(n),
-                         "justifications": [{"source": "T" + str(n), "relation": "specified-by"}]}
-                        for n in range(len(locators))]}
+    """Test locator -> citing span ids, as span_sensor.test_citations returns it."""
+    return {loc: ["doc/clause-" + str(n)] for n, loc in enumerate(locators)}
 
 
 A, W, R, S = ("tests/test_alpha.py::test_alpha", "tests/test_alpha.py::StoreTests::test_write",
@@ -159,7 +153,7 @@ def scanning(work):
     assert units[A]["id"] == ss.identity(A) == str(UUID(units[A]["id"]))
     assert units[A]["line"] == 8
 
-    report = ss.scan(repo, {"sources": {}, "clauses": []}, head, suites=SUITES)
+    report = ss.scan(repo, {}, head, suites=SUITES)
     assert kinds(report) == sorted([("undocumented", A), ("undocumented", R), ("undocumented", W)]), kinds(report)
     assert report["counts"] == {"tests": 4, "sensitive": 3, "documented": 0}
     assert ss.enforced(report) == [] and report["tests"][ss.identity(S)]["reason"]
@@ -226,85 +220,12 @@ def native(work, repo, head, head2):
         assert "wrong test-sensor record" in str(exc)
 
 
-def document_links(work):
-    """A real clause specified by a real test, on a clone at the manifest anchor."""
-    from document_sensor import HERE, ROOT, checked_manifest, scan
-    from enforcement import repin
-    from test_document_sensor import reject
-    m = json.loads((HERE/"document-justifications.json").read_text())
-    anchor, ref = m["anchor_commit"], "refs/heads/test-suite-sensor"
-    repo = work/"clone"
-    git(ROOT, "clone", "-q", "--no-hardlinks", "--no-checkout", str(ROOT), str(repo))
-    git(repo, "checkout", "-q", "-b", "test-suite-sensor", anchor)
-    git(repo, "config", "user.name", "Disposable suite fixture")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-
-    locator, clause_id = "tests/test_store.py::StoreTests::test_reopen_empty_and_noop", "acceptance/Q3-engine"
-    path, name = locator.split("::", 1)
-    linked = deepcopy(m)
-    linked["sources"]["test-fixture"] = {"kind": "test", "locator": locator}
-    clause = next(c for c in linked["clauses"] if c["id"] == clause_id)
-    clause["justifications"].append({"source": "test-fixture", "relation": "specified-by",
-                                     "reason": "Fixture: the clause describes what this test pins down."})
-    checked_manifest(repo, linked)
-    wrong = deepcopy(linked)
-    next(c for c in wrong["clauses"] if c["id"] == clause_id)["justifications"][-1]["source"] = "ADR-001"
-    reject(repo, wrong)
-    wrong = deepcopy(linked)
-    wrong["sources"]["test-fixture"]["locator"] = path + "::StoreTests::test_nope"
-    reject(repo, wrong)
-
-    clean = scan(repo, linked, anchor, ref, "fixture", work/"clean")
-    assert clean["sources"]["test-fixture"]["state"] == "unchanged"
-    assert not next(c for c in clean["clauses"] if c["id"] == clause_id)["review_required"]
-
-    text = (repo/path).read_text(encoding="utf-8")
-    a, b = ss.discover(text)[name]
-    edited = text[:a] + text[a:b].replace("):", "):  # behaviour changed", 1) + text[b:]
-    head = commit(repo, "Change the specifying test", {path: edited})
-    drift = scan(repo, linked, head, ref, "fixture", work/"drift")
-    assert drift["sources"]["test-fixture"]["state"] == "changed"
-    flagged = next(c for c in drift["clauses"] if c["id"] == clause_id)
-    assert flagged["review_required"] and flagged["sources_needing_review"] == ["test-fixture"]
-
-    # The predicate, declared in the test, decides whether documentation follows it.
-    quiet = edited[:a] + "    # docs-insensitive: fixture declares it insensitive\n" + edited[a:]
-    head_q = commit(repo, "Declare the test insensitive", {path: quiet})
-    calm = scan(repo, linked, head_q, ref, "fixture", work/"calm")
-    assert calm["sources"]["test-fixture"]["state"] == "insensitive"
-    commit(repo, "Restore sensitivity", {path: edited})
-
-    # A rename is detected from the unchanged implementation; re-pinning
-    # after review records the new locator.
-    renamed = text.replace("def " + name.split("::")[1] + "(", "def test_reopen_renamed(")
-    head = commit(repo, "Rename the specifying test", {path: renamed})
-    report = scan(repo, linked, head, ref, "fixture", work/"renamed")
-    state = report["sources"]["test-fixture"]
-    assert state["state"] == "renamed", state
-    assert state["observed"]["locator"] == path + "::StoreTests::test_reopen_renamed"
-    flagged = {c["id"] for c in report["clauses"] if c["review_required"]}
-    located = {c["id"]: c["observation"]["correspondence"]["mapped_intervals"][0]
-               for c in report["clauses"] if c["review_required"]}
-    new = repin(repo, linked, report, acknowledge=flagged, intervals=located)
-    assert new["sources"]["test-fixture"]["locator"] == path + "::StoreTests::test_reopen_renamed"
-    again = scan(repo, new, head, ref, "fixture", work/"again")
-    assert again["sources"]["test-fixture"]["state"] == "unchanged"
-
-    # Edited and renamed at once: no implementation to match, so unknown, never fresh.
-    both = edited.replace("def " + name.split("::")[1] + "(", "def test_reopen_again(")
-    head = commit(repo, "Rename and edit", {path: both})
-    lost = scan(repo, new, head, ref, "fixture", work/"lost")
-    assert lost["sources"]["test-fixture"]["state"] == "unknown"
-
-
 def main():
     discovery()
     with TemporaryDirectory() as tmp:
         repo, head, head2 = scanning(Path(tmp)/"scan")
         native(Path(tmp), repo, head, head2)
-    with TemporaryDirectory() as tmp:
-        document_links(Path(tmp))
-    print("SUITE_SENSOR_OK discovery=true directives=true changes=true native_record=true document_links=true")
+    print("SUITE_SENSOR_OK discovery=true directives=true changes=true native_record=true")
 
 
 if __name__ == "__main__":

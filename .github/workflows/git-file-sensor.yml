@@ -43,5 +43,9 @@ jobs:
         run: python -I experiments/git-file-sensor/test_enforcement.py
       - name: Exercise source fingerprints against scheme growth
         run: python -I experiments/git-file-sensor/test_fingerprint.py
-      - name: Exercise test identities and test-specified clauses
+      - name: Exercise test identities, predicates and the native test-sensor record
         run: python -I experiments/git-file-sensor/test_suite_sensor.py
+      - name: Exercise citation span markers
+        run: python -I experiments/git-file-sensor/test_span_markers.py
+      - name: Exercise citation spans against tests and native entries
+        run: python -I experiments/git-file-sensor/test_span_sensor.py

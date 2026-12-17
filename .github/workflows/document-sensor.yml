@@ -60,6 +60,15 @@ jobs:
             ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
           cat results/document-sensor/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Observe citation spans (read-only)
+        if: always()
+        run: |
+          status=0
+          python -I experiments/git-file-sensor/span_sensor.py scan \
+            --head "$GITHUB_SHA" --output results/document-sensor/spans \
+            ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
+          cat results/document-sensor/spans/summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Archive advisory report and separate observation batch
         if: always()
         uses: actions/upload-artifact@v4

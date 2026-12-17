@@ -278,7 +278,7 @@ relative links and refuses a stale-ground flag.
   composition editing. Capture selected material and rendered text
   separately.
 - Graph, material, commit metadata and net add/remove history commit in
-  one native update. Missing checked-update capability fails closed.
+  one native update. <!-- cite native-checks: evidence OBS-003 #06971dd2ed78, specified-by tests/test_checks.py::StockBoundary::test_missing_capability_poisons_transaction #1a6609350a25 — Native checked-update capability verification; the test asserts that a check without checked_update raises CapabilityUnavailable and commits nothing. -->Missing checked-update capability fails closed.<!-- /cite native-checks -->
   Checked candidates see final staged state; no interactive candidate
   query API. Native acknowledgement errors may be ambiguous: reopen and
   reconcile commit UUID; never assume rollback.

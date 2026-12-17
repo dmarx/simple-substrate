@@ -167,16 +167,6 @@
       ],
       "url": "https://github.com/dmarx/simple-substrate/actions/runs/49646762823/job/152908242690"
     },
-    "sensor": {
-      "kind": "ci-observation",
-      "run": 49664236418,
-      "job": 152970820812,
-      "markers": [
-        "GIT_FILE_SENSOR_OK",
-        "GIT_SELECTION_CORRESPONDENCE_OK"
-      ],
-      "url": "https://github.com/dmarx/simple-substrate/actions/runs/49664236418/job/152970820812"
-    },
     "attribution": {
       "kind": "ci-observation",
       "run": 49664236418,
@@ -185,14 +175,6 @@
         "CODE_RATIONALE_ATTRIBUTION_OK"
       ],
       "url": "https://github.com/dmarx/simple-substrate/actions/runs/49664236418/job/152970820812"
-    },
-    "test:source-sensor": {
-      "kind": "test",
-      "locator": "experiments/git-file-sensor/test_sensor.py"
-    },
-    "test:missing-capability": {
-      "kind": "test",
-      "locator": "tests/test_checks.py::StockBoundary::test_missing_capability_poisons_transaction"
     }
   },
   "clauses": [
@@ -260,58 +242,6 @@
           "source": "parity",
           "relation": "evidence",
           "reason": "Exact native query results at the new timing; comparison across runs, not a universal benchmark."
-        }
-      ],
-      "enforcement": "warn"
-    },
-    {
-      "id": "acceptance/I1-explicit-reliance",
-      "document": "docs/acceptance.md",
-      "interval": [
-        2873,
-        2931
-      ],
-      "lines": [
-        43,
-        43
-      ],
-      "scope": "slice",
-      "justifications": [
-        {
-          "source": "sensor",
-          "relation": "evidence",
-          "reason": "Bounded transitive live-reliance closure, not general automatic invalidation."
-        },
-        {
-          "source": "test:source-sensor",
-          "relation": "specified-by",
-          "reason": "The regression asserts reverse transitive closure over declared reliance edges from a changed pin, including cycles and retired edges."
-        }
-      ],
-      "enforcement": "warn"
-    },
-    {
-      "id": "acceptance/I3-boundary",
-      "document": "docs/acceptance.md",
-      "interval": [
-        3381,
-        3504
-      ],
-      "lines": [
-        45,
-        45
-      ],
-      "scope": "slice",
-      "justifications": [
-        {
-          "source": "sensor",
-          "relation": "evidence",
-          "reason": "Exact explicit reliance and conservative uncertainty handling."
-        },
-        {
-          "source": "test:source-sensor",
-          "relation": "specified-by",
-          "reason": "The regression asserts that missing, mismatched or ambiguous observations are unknown and review-required, never fresh."
         }
       ],
       "enforcement": "warn"
@@ -708,32 +638,6 @@
           "source": "G19",
           "relation": "executed-by",
           "reason": "Native amendment introduced no-code label allocation."
-        }
-      ],
-      "enforcement": "warn"
-    },
-    {
-      "id": "developer-handoff/native-checks",
-      "document": "docs/developer-handoff.md",
-      "interval": [
-        16486,
-        16533
-      ],
-      "lines": [
-        281,
-        281
-      ],
-      "scope": "slice",
-      "justifications": [
-        {
-          "source": "OBS-003",
-          "relation": "evidence",
-          "reason": "Native checked-update capability verification."
-        },
-        {
-          "source": "test:missing-capability",
-          "relation": "specified-by",
-          "reason": "The test asserts that registering a check without checked_update raises CapabilityUnavailable and the transaction commits nothing."
         }
       ],
       "enforcement": "warn"

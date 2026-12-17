@@ -22,14 +22,12 @@ from sensor import (git, commit_id, blob_at, blob_text, make_pin, observe,
 from simple_substrate import Store, Conflict, Missing, entity_iri
 from luria_sdk import restore, snapshot, load
 from luria_sdk.runtime import PREFIX, SCHEME, field, canonical
-from suite_sensor import resolve, unit_in, units_at
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 from repository import REPOSITORY_ID
 SENSOR_ID = str(uuid5(UUID(REPOSITORY_ID), "document-justification-sensor"))
-RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by",
-             "specified-by"}
+RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by"}
 LEVELS = ("advisory", "warn", "blocking")
 
 
@@ -118,12 +116,6 @@ def checked_manifest(repo, manifest):
                         "interpretation must cite a native concept")
             if relation == "executed-by":
                 require(source["kind"] == "executed-action", "not an executed action")
-            # A test specifies behaviour; it is neither evidence nor governance.
-            require((relation == "specified-by") == (source["kind"] == "test"),
-                    "specified-by cites a test, and a test is cited only as specified-by")
-            if source["kind"] == "test":
-                require(unit_in(repo, anchor, source["locator"]) is not None,
-                        "cited test absent at the anchor: " + source["locator"])
         clauses.append((clause, pin))
     require(bool(clauses), "no selected clauses")
     return docs, clauses
@@ -184,32 +176,9 @@ def executed_action(repo, commit, view, source):
             "generation": source["generation"], "action": source["action"]}
 
 
-def test_state(repo, anchor, observed_units, source):
-    """A cited test at the anchor against the observed suite.
-
-    Found by locator, or, failing that, as the one unit with the same
-    implementation (a rename: review, then re-pin to its new locator). The
-    test's own docs-insensitive directive decides whether documentation
-    follows it at all. A test found neither way is unknown, never fresh.
-    """
-    unit = unit_in(repo, anchor, source["locator"])
-    old = {"locator": source["locator"], "implementation": unit["implementation"]}
-    found, now = resolve(observed_units, source["locator"], old["implementation"])
-    if now is None:
-        return {"state": "unknown", "review_required": True, "pinned": old, "error": "test not found"}
-    new = {"locator": now["locator"], "implementation": now["implementation"]}
-    if not now["docs_sensitive"]:
-        return {"state": "insensitive", "review_required": False, "pinned": old, "observed": new,
-                "reason": now["reason"]}
-    state = "renamed" if found == "renamed" else "unchanged" if new == old else "changed"
-    return {"state": state, "review_required": state != "unchanged", "pinned": old, "observed": new}
-
-
-def source_state(repo, manifest, observed, prior, current, source, observed_units=None):
+def source_state(repo, manifest, observed, prior, current, source):
     kind = source["kind"]
     anchor = manifest["anchor_commit"]
-    if kind == "test":
-        return test_state(repo, anchor, observed_units, source)
     if kind == "ci-observation":
         require(type(source["run"]) is int and type(source["job"]) is int
                 and bool(source["markers"]), "incomplete CI observation pointer")
@@ -239,8 +208,6 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
             "sensor DB and explicit record identity must be supplied together")
     observed = commit_id(repo, observed)
     docs, clauses = checked_manifest(repo, manifest)
-    cites_tests = any(source["kind"] == "test" for source in manifest["sources"].values())
-    observed_units = units_at(repo, observed) if cites_tests else {}
     anchor = manifest["anchor_commit"]
     ancestry = git(repo, "merge-base", "--is-ancestor", anchor, observed, allow_failure=True).returncode == 0
     with TemporaryDirectory() as temp:
@@ -249,7 +216,7 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
         new_base = restore_at(repo, observed, current_path)
         with Store(prior_path) as prior, Store(current_path) as current:
             with prior.read() as p, current.read() as c:
-                states = {key: source_state(repo, manifest, observed, p, c, source, observed_units)
+                states = {key: source_state(repo, manifest, observed, p, c, source)
                           for key, source in manifest["sources"].items()}
     document_results = []
     clause_results = []

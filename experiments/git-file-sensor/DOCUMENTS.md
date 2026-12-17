@@ -1,5 +1,9 @@
 # Git document sensor: selected clause justifications
 
+[Citation spans](SPANS.md) tag a clause in the document itself, with a
+stamp per citation instead of one anchor for the whole manifest. Clauses
+move there one at a time; three have moved, and the rest are still here.
+
 The Markdown remains authoritative *as external text in Git*; this is not
 a decision to manage it as native material or derive published documents
 from the record. The native record remains the authority for adopted
@@ -29,7 +33,6 @@ Justification relations are deliberately distinct:
 | standing-of | Native entry whose standing is reported |
 | interpreted-by | Native concept grounding the interpretation |
 | executed-by | Actual archived contribution and native commit, with receipt generation and exact action name (null for a profile-only amendment) |
-| specified-by | A test unit, by locator, whose implementation is compared at each scan and followed through renames ([test-suite sensor](TESTS.md)) |
 
 Native entry UUIDs identify the sources; labels are display hints only.
 The exact pinned native descriptor and historical Git objects, not the

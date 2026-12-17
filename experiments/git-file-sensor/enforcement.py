@@ -28,7 +28,6 @@ from document_sensor import HERE, ROOT, LEVELS, checked_manifest, descriptor, di
 from sensor import blob_at, blob_text, commit_id, git
 from simple_substrate import Store
 from luria_sdk.runtime import field
-from suite_sensor import unit_in
 
 
 def _current_text(repo, commit, path):
@@ -63,20 +62,9 @@ def blocking(report):
     return [c["id"] for c in report["clauses"] if c["review_required"] and c["enforcement"] == "blocking"]
 
 
-def _sources_at(repo, commit, sources, states):
-    """Refresh native sources' standing and labels, and cited tests' locators, at the new anchor.
-
-    A test the report found under a new locator (renamed) is re-cited there;
-    one it could not find must be dropped or re-cited by hand.
-    """
+def _sources_at(repo, commit, sources):
+    """Refresh recorded standing and labels of native sources at the new anchor."""
     result = deepcopy(sources)
-    for key, source in result.items():
-        if source["kind"] == "test":
-            observed = states.get(key, {}).get("observed")
-            require(observed is not None, "cited test not found; drop or re-cite it: " + source["locator"])
-            require(unit_in(repo, commit, observed["locator"]) is not None,
-                    "cited test absent at the new anchor: " + observed["locator"])
-            source["locator"] = observed["locator"]
     with TemporaryDirectory() as tmp:
         restore_at(repo, commit, Path(tmp)/"db")
         with Store(Path(tmp)/"db") as db, db.read() as view:
@@ -124,7 +112,7 @@ def repin(repo, manifest, report, *, acknowledge, intervals=None, drop=()):
         clause["lines"] = display_lines(texts[clause["document"]], clause["interval"])
         kept.append(clause)
     new["clauses"] = kept
-    new["sources"] = _sources_at(repo, head, new["sources"], report["sources"])
+    new["sources"] = _sources_at(repo, head, new["sources"])
     checked_manifest(repo, new)
     return new
 

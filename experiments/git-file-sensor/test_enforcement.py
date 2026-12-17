@@ -14,7 +14,7 @@ from simple_substrate import Conflict
 from test_document_sensor import commit, reject
 
 BLOCK, WARN, QUIET, MOVED = ("acceptance/Q3-engine", "acceptance/Q2-witnesses",
-                             "acceptance/I1-explicit-reliance", "roadmap/sdk-boundary")
+                             "acceptance/S1-floor", "roadmap/sdk-boundary")
 NEIGHBOUR = "acceptance/Q3-query"  # same line as BLOCK
 
 

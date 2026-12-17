@@ -18,8 +18,8 @@ inside it:
 Findings: directive and parse problems (mechanical, enforced); added,
 removed, renamed and changed units between a base and the observed
 commit; sensitive units no clause cites; citations of insensitive or
-absent units. A clause cites a test through the justification manifest
-(relation specified-by, source kind test, by locator).
+absent units. Documentation cites a test with a span marker
+(span_sensor.py, relation specified-by, by locator).
 
     python -I suite_sensor.py --head SHA [--base SHA] --output DIR [--enforce] \
         [--sensor-db PATH --sensor-record-id UUID]
@@ -38,12 +38,12 @@ from uuid import UUID, uuid5
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from repository import REPOSITORY_ID
-from sensor import blob_at, blob_text, commit_id, git
+from sensor import commit_id
+import tree
 from simple_substrate import Conflict
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MANIFEST = HERE/"document-justifications.json"
 SUITES = ("tests/test_*.py", "scripts/test_*.py", "experiments/*/test_*.py")
 DIRECTIVES = {"docs-insensitive"}
 ENFORCED = ("unreadable", "malformed-directive", "orphan-directive", "unknown-directive")
@@ -139,17 +139,14 @@ def _locator(path, name):
 
 
 def suite_files(repo, commit, suites=SUITES):
-    rows = git(repo, "ls-tree", "-r", "-z", "--name-only", "--full-tree", commit).stdout.split(b"\0")
-    return sorted(p for p in (r.decode("utf-8") for r in rows if r)
-                  if any(fnmatchcase(p, pattern) for pattern in suites))
+    return [p for p in tree.files(repo, commit) if any(fnmatchcase(p, pattern) for pattern in suites)]
 
 
 def _file_units(repo, commit, path, problems=None):
-    blob = blob_at(repo, commit, path)
-    if blob is None:
-        return {}
     try:
-        text = blob_text(repo, blob)
+        text = tree.text(repo, commit, path)
+        if text is None:
+            return {}
         units, found = _analyse(text)
     except Conflict as exc:
         if problems is None:
@@ -164,8 +161,7 @@ def _file_units(repo, commit, path, problems=None):
 
 
 def units_at(repo, commit, suites=SUITES, problems=None):
-    """Every test unit at commit, by locator. Unreadable files go to problems if given."""
-    commit_id(repo, commit)
+    """Every test unit at commit (None: the working tree), by locator. Unreadable files go to problems."""
     result = {}
     for path in suite_files(repo, commit, suites):
         result.update(_file_units(repo, commit, path, problems))
@@ -174,7 +170,7 @@ def units_at(repo, commit, suites=SUITES, problems=None):
 
 def unit_in(repo, commit, locator):
     """One unit at commit, or None if its file or the unit is not there."""
-    return _file_units(repo, commit_id(repo, commit), locator.partition("::")[0]).get(locator)
+    return _file_units(repo, commit, locator.partition("::")[0]).get(locator)
 
 
 def resolve(units, locator, implementation):
@@ -185,18 +181,6 @@ def resolve(units, locator, implementation):
     if len(same) == 1:
         return "renamed", same[0]
     return "absent", None
-
-
-def citations(manifest):
-    """Cited test locator -> ids of the clauses it specifies."""
-    sources = manifest["sources"]
-    result = {}
-    for clause in manifest["clauses"]:
-        for link in clause["justifications"]:
-            source = sources.get(link["source"], {})
-            if source.get("kind") == "test":
-                result.setdefault(source["locator"], set()).add(clause["id"])
-    return {k: sorted(v) for k, v in result.items()}
 
 
 def changes(before, after, cited):
@@ -221,11 +205,11 @@ def changes(before, after, cited):
     return findings
 
 
-def scan(repo, manifest, observed, base=None, suites=SUITES):
+def scan(repo, cited, observed, base=None, suites=SUITES):
+    """cited: test locator -> ids of the spans that cite it (span_sensor.test_citations)."""
     observed = commit_id(repo, observed)
     problems = []
     units = units_at(repo, observed, suites, problems)
-    cited = citations(manifest)
     findings = [{**p, "locator": p["path"]} for p in problems]
     if base is not None:
         findings += changes(units_at(repo, base, suites), units, cited)
@@ -299,7 +283,6 @@ def summary(report):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--repo", type=Path, default=ROOT)
-    p.add_argument("--manifest", type=Path, default=MANIFEST)
     p.add_argument("--head", required=True, help="exact observed Git commit")
     p.add_argument("--base", help="exact commit to compare against (the PR base, or the previous push)")
     p.add_argument("--output", type=Path, required=True)
@@ -309,7 +292,8 @@ def main():
     a = p.parse_args()
     if (a.sensor_db is None) != (a.sensor_record_id is None):
         sys.exit("--sensor-db and --sensor-record-id go together")
-    report = scan(a.repo, json.loads(a.manifest.read_text(encoding="utf-8")), a.head, a.base)
+    from span_sensor import test_citations
+    report = scan(a.repo, test_citations(a.repo, a.head), a.head, a.base)
     a.output.mkdir(parents=True, exist_ok=True)
     if a.sensor_db is not None:
         from suite_record import persist, export

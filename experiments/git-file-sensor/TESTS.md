@@ -57,25 +57,14 @@ coverage, not a failure.
 
 ## Citing a test from documentation
 
-The [justification manifest](document-justifications.json) has a source
-kind `test` (`locator`: the unit at the manifest's anchor) and a relation
-`specified-by`. Each requires the other: a test is not evidence or
-governance, and only a test specifies. The document sensor looks the unit
-up at the observed commit by locator, or else as the one unit with the
-same implementation:
-
-| State | When |
-| --- | --- |
-| `unchanged` | Same locator, same implementation |
-| `changed` | Same locator, different implementation: the citing clauses need review |
-| `renamed` | A new locator with the same implementation: review, and re-pinning records the new locator |
-| `insensitive` | The test declares itself insensitive; its changes do not reach documentation |
-| `unknown` | Neither found (removed, or renamed and edited at once): never fresh |
-
-First citations: `acceptance/I1-explicit-reliance` and
-`acceptance/I3-boundary` are specified by the source sensor's regression,
-and `developer-handoff/native-checks` by
-`test_missing_capability_poisons_transaction`.
+Documentation cites a test with a [citation span](SPANS.md):
+`specified-by` and the test's locator, stamped with its implementation.
+The span is flagged when the test changes, and a rename is followed by
+the stamp. A test that declares itself insensitive never flags its
+spans. The sensor counts a test as documented when a span cites it by its
+current locator. First citations: the I1 and I3 rows of the acceptance
+ledger cite the source sensor's regression, and the developer handoff's
+fail-closed sentence cites `test_missing_capability_poisons_transaction`.
 
 ## The sensor's native record
 
@@ -112,8 +101,5 @@ its base), and enforces on pull requests.
 - Parametrised cases and tests nested in functions are not separate units.
   Discovery follows naming conventions (`test*`), not pytest or unittest
   configuration.
-- Next: tag cited spans in the text itself (a citation marker in a
-  document, `# specifies:` in a test) and pin them with the Git source
-  sensor, instead of keeping codepoint intervals in a manifest with one
-  anchor for every clause. Then attribute those citations natively on
-  the primary record.
+- A test can't cite documentation from its own side (`# specifies:`):
+  every citation is written in the span, so each relation has one writer.
