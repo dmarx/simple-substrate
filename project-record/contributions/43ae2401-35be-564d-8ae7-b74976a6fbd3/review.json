@@ -1,0 +1,196 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Workflow events are admitted to a separate telemetry record, not to the project record, by an automated collector without a reviewed PR per event. The authority is limited to this purpose:\n\n- Scope: create-only WORKFLOW_EVENT entries from provider records of completed runs (Actions REST jobs and steps) and the suites' timing lines. No other scheme, no edits, no authority over project knowledge.\n- Integrity: entry and commit identities derive from the provider key (run, attempt, job, step); re-importing an identical payload is a no-op and a conflicting payload is refused, as the workflow-observability rehearsal already verifies. Provenance keeps the source URL and payload digest. Corrections are new events, never rewrites.\n- Storage: the telemetry record lives outside the project record's publication path (a dedicated branch or directory with its own history), so per-event admission does not touch main's verification. Where it lives can change without changing this authority.\n- Reliance: the project record never imports raw events. Findings come back as observations filed through the normal flow, citing pinned telemetry snapshots (DEC-009's citation form when it lands).\n\nThe collector itself is code and goes in a separate PR (GL-007). Downgrade to Proposed if the admission rules prove wrong in practice.",
+      "condition": "Collecting CI workflow events for measurement (INQ-001, WS-013).",
+      "evidence": [
+        "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+      ],
+      "title": "Telemetry events enter a separate record under a purpose-limited append authority"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 226,
+    "head": "57c24bb1-17bb-5ee8-8dbb-f093b1b855b2",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e05a373967625896c0f36b5bebc684b7add033dc73d00b58c19216f104752c27"
+  },
+  "candidate_generation": 227,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [
+          [
+            "<urn:simple-substrate:v3:entity/118046a3-53fe-5552-8990-f6174ee7f2ff>"
+          ],
+          [
+            "<urn:simple-substrate:v3:entity/478f4f31-fa85-5bcd-8f17-242314eb78af>"
+          ]
+        ],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": false,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "bb727b7a4dea7e219dfed169c6c939db583e00785a17cabb821b362996e6df08",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "935e675c8dfad83d2449e4a52a0b862d01ebd8dcd0e81bf7d76bdf59dd7d950c"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "049e7eeb-6555-586a-851c-6f90df29d9bb",
+  "reason": "Owner direction: decide how telemetry events are admitted; adopted because we are acting on it."
+}

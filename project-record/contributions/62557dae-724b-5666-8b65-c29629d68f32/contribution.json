@@ -1,0 +1,32 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Findings derived from telemetry queries are filed in the project record as observations citing pinned telemetry snapshots.",
+      "condition": "Findings derived from telemetry queries are filed in the project record as observations citing pinned telemetry snapshots.",
+      "evidence": [
+        "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+      ],
+      "from_perspective": "90c7a219-efe8-5ff5-895a-324720a11322",
+      "inquiry": "8f4eeb00-b0eb-5041-b722-b33647b30bb7",
+      "role": "sensory-access",
+      "scope": "Routine CI verification cost (WS-013)",
+      "source": "Owner formulation of 2026-12-15, preserved verbatim in the context note \"Perspectives coupled as an apparatus of inquiry\"; filed at the owner's direction on 2026-12-17",
+      "title": "Sensory access between the telemetry and project records",
+      "to_perspective": "753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1"
+    },
+    "name": "propose-perspectival-coupling"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 223,
+    "head": "9ec19006-4b2c-5281-aa5d-4ca00d68d391",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "189a056121b33be6aef594f7d74efcb96cceea2bc91a394fcdc9ca13b1436c82"
+  },
+  "format": 1,
+  "id": "62557dae-724b-5666-8b65-c29629d68f32",
+  "profile": null,
+  "reason": "Owner direction: record the couplings in the owner's formulation."
+}

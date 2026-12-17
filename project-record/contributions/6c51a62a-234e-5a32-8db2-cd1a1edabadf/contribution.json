@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "049e7eeb-6555-586a-851c-6f90df29d9bb",
+      "value": "Owner direction, 2026-12-17: \"set the decision active since we're acting on it, if we want to downgrade it later we can.\""
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 227,
+    "head": "43ae2401-35be-564d-8ae7-b74976a6fbd3",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "6bcf4072408912ea69e6c36a9c56a8815485587ac411b7896dcad9f61f047e58"
+  },
+  "format": 1,
+  "id": "6c51a62a-234e-5a32-8db2-cd1a1edabadf",
+  "profile": null,
+  "reason": "Record the owner's direction as the basis."
+}

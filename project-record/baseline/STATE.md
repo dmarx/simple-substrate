@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 217 (head 2d140ff8-4426-5d37-8fe5-c0f8a77fc637). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 234 (head 014d797a-d07c-53f1-a63c-2ef55c755424). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,24 +8,27 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 217 |
-| Head | 2d140ff8-4426-5d37-8fe5-c0f8a77fc637 |
-| Snapshot SHA-256 | fa1b0b3e6f3393b31f2212689344ba2478b322e0fb2d6d5c30c9cca019c50393 |
+| Generation | 234 |
+| Head | 014d797a-d07c-53f1-a63c-2ef55c755424 |
+| Snapshot SHA-256 | 399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 130 |
+| Indexed entries | 139 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
-| DECISION | Active | 10 |
+| DECISION | Active | 11 |
 | DECISION | Proposed | 5 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 8 |
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 39 |
+| INQUIRY | Specified | 1 |
+| OBSERVATION | Observed | 41 |
+| PERSPECTIVAL_COUPLING | Proposed | 3 |
+| PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -42,6 +45,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
+| CPL-001 | PERSPECTIVAL_COUPLING | Proposed | Sensory access between the telemetry and project records | ca12a50a-5803-5bd9-af3e-63000254ec51 |
+| CPL-002 | PERSPECTIVAL_COUPLING | Proposed | Salience specification between the telemetry and project records | 6d6241da-6bcf-50c0-81b1-794553a0dd95 |
+| CPL-003 | PERSPECTIVAL_COUPLING | Proposed | Functional subjugation between the telemetry and project records | b17ae812-0a22-57cb-a6af-ffb4afa62b20 |
 | DEC-006 | DECISION | Proposed | Report Proposed checks as advisory | 34aec13d-912a-5f68-857c-7f1dc989372e |
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
@@ -94,6 +100,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-003 | DECISION | Active | Treat grammar elements as native knowledge, starting with checks | c3797e0d-d9c8-5f3b-89bb-534e399a4fac |
 | DEC-004 | DECISION | Active | Benchmark affected-subject lookup | 49368207-30f5-41b8-9132-836aa1ca4fdc |
 | DEC-005 | DECISION | Active | Distribute a reproducible checked-update binding | 20c11162-4a13-4b86-91ee-bf6d054cb161 |
+| DEC-010 | DECISION | Active | Telemetry events enter a separate record under a purpose-limited append authority | 049e7eeb-6555-586a-851c-6f90df29d9bb |
 | DP-001 | PRINCIPLE | Active | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Active | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Active | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
@@ -127,6 +134,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
+| PER-001 | PERSPECTIVE | Described | The project knowledge record | 753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1 |
+| PER-002 | PERSPECTIVE | Described | The CI telemetry record | 90c7a219-efe8-5ff5-895a-324720a11322 |
 | PROC-001 | PROCEDURE | Described | Authorization and authoritative native publication procedure | 4c6564e3-c582-5123-999b-3dc708e48d97 |
 | PROC-002 | PROCEDURE | Described | File native knowledge through one navigable draft pull request | 3e7f6905-65be-5c0a-aac1-d1f8088c5d8f |
 | PROC-003 | PROCEDURE | Described | File as you go — proactive knowledge participation mode | e69bd878-48a3-54c5-9415-4a7fe9a81103 |

@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 217,
-    "head": "2d140ff8-4426-5d37-8fe5-c0f8a77fc637",
+    "generation": 234,
+    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "fa1b0b3e6f3393b31f2212689344ba2478b322e0fb2d6d5c30c9cca019c50393"
+    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "9f1891f88d894be24d0d68dde50509b666ec7922d560fe56240178d7d8e680ee",
-    "ROADMAP.md": "e6812fc31c3fed396a50040455332167b9c70b3945715a01f43cf59aac1cc22c",
-    "STATE.md": "22a81af9d34598e0ac1a5ef807b18fa5194c7a0a0e1fda7606484085a709fa67"
+    "README.md": "27317f1d76570f3bf0c5107312da48370b5bc88d70c636a825ef86137c20d3e8",
+    "ROADMAP.md": "16a6d5ee60788b40b3eec025f41888b0f93094b66494fd817b3b5afb798a756b",
+    "STATE.md": "abf1749abe9f55d86ac24536a6a3a5bbb592935a0a3b43afe36a58c3a8ffc526"
   },
   "entries": [
     {
@@ -142,6 +142,27 @@
       "title": "\"Standing\""
     },
     {
+      "code": "\"CPL-001\"",
+      "id": "<urn:simple-substrate:v3:entity/ca12a50a-5803-5bd9-af3e-63000254ec51>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Sensory access between the telemetry and project records\""
+    },
+    {
+      "code": "\"CPL-002\"",
+      "id": "<urn:simple-substrate:v3:entity/6d6241da-6bcf-50c0-81b1-794553a0dd95>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Salience specification between the telemetry and project records\""
+    },
+    {
+      "code": "\"CPL-003\"",
+      "id": "<urn:simple-substrate:v3:entity/b17ae812-0a22-57cb-a6af-ffb4afa62b20>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Functional subjugation between the telemetry and project records\""
+    },
+    {
       "code": "\"DEC-001\"",
       "id": "<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4>",
       "scheme": "\"DECISION\"",
@@ -203,6 +224,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"Citations are data: record, identity and pin\""
+    },
+    {
+      "code": "\"DEC-010\"",
+      "id": "<urn:simple-substrate:v3:entity/049e7eeb-6555-586a-851c-6f90df29d9bb>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Telemetry events enter a separate record under a purpose-limited append authority\""
     },
     {
       "code": "\"DP-001\"",
@@ -364,6 +392,13 @@
       "scheme": "\"HYPOTHESIS\"",
       "status": "\"Proposed\"",
       "title": "\"Epistemic reconfiguration can connect viable states inaccessible through elementary changes\""
+    },
+    {
+      "code": "\"INQ-001\"",
+      "id": "<urn:simple-substrate:v3:entity/8f4eeb00-b0eb-5041-b722-b33647b30bb7>",
+      "scheme": "\"INQUIRY\"",
+      "status": "\"Specified\"",
+      "title": "\"What does routine verification cost, and where does the time go?\""
     },
     {
       "code": "\"OBS-001\"",
@@ -569,6 +604,20 @@
       "title": "\"The ladder runs both ways, and friction says which way\""
     },
     {
+      "code": "\"OBS-030\"",
+      "id": "<urn:simple-substrate:v3:entity/98d63e11-cf81-5e27-bd1f-bb309d9f2652>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"CI verification cost is visible per run but nothing keeps it\""
+    },
+    {
+      "code": "\"OBS-031\"",
+      "id": "<urn:simple-substrate:v3:entity/fb640923-9424-56c5-9666-482afa77eb7f>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The telemetry sensor is an engineered case of nucleation's measurement ladder\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -637,6 +686,20 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Metatype classification is distinct but its governance is deferred\""
+    },
+    {
+      "code": "\"PER-001\"",
+      "id": "<urn:simple-substrate:v3:entity/753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1>",
+      "scheme": "\"PERSPECTIVE\"",
+      "status": "\"Described\"",
+      "title": "\"The project knowledge record\""
+    },
+    {
+      "code": "\"PER-002\"",
+      "id": "<urn:simple-substrate:v3:entity/90c7a219-efe8-5ff5-895a-324720a11322>",
+      "scheme": "\"PERSPECTIVE\"",
+      "status": "\"Described\"",
+      "title": "\"The CI telemetry record\""
     },
     {
       "code": "\"POL-001\"",
@@ -956,6 +1019,9 @@
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+    "CPL-001": "ca12a50a-5803-5bd9-af3e-63000254ec51",
+    "CPL-002": "6d6241da-6bcf-50c0-81b1-794553a0dd95",
+    "CPL-003": "b17ae812-0a22-57cb-a6af-ffb4afa62b20",
     "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
     "DEC-002": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
     "DEC-003": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
@@ -965,6 +1031,7 @@
     "DEC-007": "dccc428a-c680-525f-ad13-50c49abc3bae",
     "DEC-008": "321bf979-a271-5ae5-8e4d-f8441e2c9779",
     "DEC-009": "106f7d01-30f6-5f8e-80f0-81339109b95f",
+    "DEC-010": "049e7eeb-6555-586a-851c-6f90df29d9bb",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -988,6 +1055,7 @@
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
     "HYP-003": "be067fbf-b43b-5207-a13d-2b580c3d2058",
     "HYP-004": "02a9bffc-cc59-50c7-9200-c84971319798",
+    "INQ-001": "8f4eeb00-b0eb-5041-b722-b33647b30bb7",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
@@ -1017,6 +1085,8 @@
     "OBS-027": "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
     "OBS-028": "21efffaa-e7ff-56b3-a6b3-2749ac5dd292",
     "OBS-029": "118046a3-53fe-5552-8990-f6174ee7f2ff",
+    "OBS-030": "98d63e11-cf81-5e27-bd1f-bb309d9f2652",
+    "OBS-031": "fb640923-9424-56c5-9666-482afa77eb7f",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -1027,6 +1097,8 @@
     "OBS-LURIA-065": "a2ed21e4-aaeb-554f-83be-46361cb2c102",
     "OBS-LURIA-072": "cfd9795a-e722-59e1-a04b-8f28b491f457",
     "OBS-LURIA-074": "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
+    "PER-001": "753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1",
+    "PER-002": "90c7a219-efe8-5ff5-895a-324720a11322",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
     "POL-002": "5713c05e-8af6-50a3-b337-92b330595778",
     "POL-003": "228aeb17-2ad3-5159-a5aa-caef84bd0616",

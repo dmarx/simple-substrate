@@ -1,6 +1,6 @@
 # Project context
 
-Generation 217. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 234. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -159,6 +159,16 @@ Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
 Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
 
 Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
+
+Workflow events are admitted to a separate telemetry record, not to the project record, by an automated collector without a reviewed PR per event. The authority is limited to this purpose:
+
+- Scope: create-only WORKFLOW_EVENT entries from provider records of completed runs (Actions REST jobs and steps) and the suites' timing lines. No other scheme, no edits, no authority over project knowledge.
+- Integrity: entry and commit identities derive from the provider key (run, attempt, job, step); re-importing an identical payload is a no-op and a conflicting payload is refused, as the workflow-observability rehearsal already verifies. Provenance keeps the source URL and payload digest. Corrections are new events, never rewrites.
+- Storage: the telemetry record lives outside the project record's publication path (a dedicated branch or directory with its own history), so per-event admission does not touch main's verification. Where it lives can change without changing this authority.
+- Reliance: the project record never imports raw events. Findings come back as observations filed through the normal flow, citing pinned telemetry snapshots (DEC-009's citation form when it lands).
+
+The collector itself is code and goes in a separate PR (GL-007). Downgrade to Proposed if the admission rules prove wrong in practice.
+Reference: 811f4f18-d177-5789-8b41-cd8d40258e2f
 
 # Establish the need before designing an intervention
 
@@ -909,6 +919,19 @@ Findings from revising DP-004, offered to the nucleation inquiry:
 6. Labels cited in prose collide across records: DP-004's grounding cites the predecessor journal's "GL-008@2", while this record now has an unrelated GL-008. Version-pinned labels from another record read as local ones; citing by identity (WS-016) avoids it.
 Reference: a8da3c09-960b-50fc-9410-2a2fbb31d0b0
 
+Run 50026872282 spent 472 s (10:02:23 to 10:10:15 UTC) in "Verify publication or generate candidate", then about 5 minutes in regression suites (direct publication 94 s, concurrent authoring 30 s, serialized integration 29 s, create intents 29 s, profile reconciliation 23 s, others under 20 s each) before it was cancelled at 13 minutes, during "Verify ordered batch publication and recovery". The eight latest successful runs on the same branch took from 1.5 to 13 minutes end to end. Locally, rebuilding and verifying a 44-contribution chain took about 7 minutes, consistent with OBS-013's doubled preparation.
+
+None of this is retained. MECHANISM_TIMING reaches the job summary only in the manual --compare-live diagnostic; DIRECT_PUBLICATION_TIMING and BATCH_REVIEW_METRICS stay in logs and artifacts. The workflow-observability experiment already models these events (WORKFLOW_EVENT, per job and step, with provider times and run attempts) as a separate telemetry record, but it only replays a fixed sample of 98 events from 2026-12-15, is rebuilt in a temporary directory, and its CI rehearsal runs only when its own files change. WS-013's exit asks that routine CI cost be measured; it is not.
+Reference: b0e09308-3b6a-5222-b5f7-7f33caee9f3a
+
+Read against INQ-001 and DEC-010, offered both ways.
+
+1. QUESTION-285 asks what turns an interaction into a measurement, a measurement into a record that something uses, and observation into inquiry, as achievements that can come apart: relational event, measurement, stable record, use, inquiry (the criteria of discrimination change). Our CI has them apart, each built or missing separately: runs are the events; the Actions record measures (per-step durations); the stable record rung is the one missing (OBS-030: nothing outlives the run's logs); use is WS-013's bound; inquiry is INQ-001 with the salience coupling, which lets the project record change what the collector measures. QUESTION-285 notes that no source it holds shows the stable-record rung; this is a small engineered instance where that rung is added on purpose and its effect on use can be observed.
+2. Its second half asks what keeps an apparatus that revises its own discriminations answerable to what it did not produce. Our candidate answer: the subjugation coupling lets the project record revise what is measured, but admission stays keyed to the provider's record (DEC-010: identities from run, attempt, job and step; conflicting payloads refused; corrections are new events), which neither record produced. The note on LEAD-048 and CASE-332 found recovery needed a self-test of each operation on known inputs; CI verification is exactly that self-test here, which is why WS-013 may cut its cost but not weaken it (HYP-002).
+3. Governing by CI duration invites measurement naivety (TERM-173) in both of DISTINCTION-003's forms: Goodhart, if duration stops tracking the cost that matters (cancelled and retried runs averaged in); Campbell, if verification reorganizes around the timer, dropping or skipping checks to look faster. WS-013's "no check is weakened" guards the second; DISTINCTION-003's test (compare with an independent measure of what verification protects, such as counterfeit-rejection cases, DP-008) would guard it observably rather than by promise.
+4. QUESTION-097 keeps observable distinctions apart from feasible interventions. Here the telemetry record only observes; interventions are code PRs (GL-007) evaluated against its baseline, so a finding never acts by itself.
+Reference: 7600d4ad-523d-5236-a96c-e4dd5a1b2633
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1127,6 +1150,15 @@ Reference: e161eb20-0737-5986-9bb7-13e5f598d70e
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
+
+Findings derived from telemetry queries are filed in the project record as observations citing pinned telemetry snapshots.
+Reference: 10455c16-2d95-507d-b9c5-c0fb29f353fd
+
+The project record's workstreams (WS-013) and this inquiry state which measurements matter; the collector's scope and the queries follow them.
+Reference: 2f27fa2d-6319-5f8a-909e-77da7998b129
+
+The telemetry record's purpose and admission scope are set by DEC-010, a project decision; it holds no authority over project knowledge, while its evidence admission and history stay its own.
+Reference: a0cd18d7-a7c0-56f6-a000-3dfe6fa25244
 
 Evaluate Proposed check entries on every candidate and report them as advisory, so a proposed constraint is visible before adoption instead of having no effect. Adoption still makes it blocking (or advisory) as defined. Nucleation follows Proposed rules in practice (OBS-025).
 Reference: 79295e95-ffbb-5b0a-b010-187b3731f294

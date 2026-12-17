@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The primary perspective: the record of what this project knows, intends and has decided. Relative to the telemetry record it supplies meaning and salience: which measurements matter, and against which commitments (WS-013's bound on routine CI cost). Describing it here asserts nothing about subjecthood or agency.",
+      "carrier": "project-record/ in dmarx/simple-substrate",
+      "evidence": [
+        "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+      ],
+      "organization": "Selects what counts as consequential for the project (requirements, decisions, workstreams with exit criteria), evaluates findings against them, and revises its own commitments through recorded actions with standing.",
+      "sense": "organizational",
+      "source": "Owner formulation of 2026-12-15, preserved verbatim in the context note \"Perspectives coupled as an apparatus of inquiry\"; filed at the owner's direction on 2026-12-17",
+      "title": "The project knowledge record"
+    },
+    "name": "describe-perspective"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 220,
+    "head": "9a7384b6-cea6-59a4-8077-386a3d8893b3",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "31c4b72eb47d91ce53f717bf5d5ab0ca160632577ab3af39bd7b0720b0a8b20a"
+  },
+  "format": 1,
+  "id": "ef8e2a56-934c-5303-9214-71fb6eb5a3c0",
+  "profile": null,
+  "reason": "Owner direction: describe the primary perspective named in HYP-001."
+}

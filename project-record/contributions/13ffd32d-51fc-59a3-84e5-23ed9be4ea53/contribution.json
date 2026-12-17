@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "8f4eeb00-b0eb-5041-b722-b33647b30bb7",
+      "target": "fb640923-9424-56c5-9666-482afa77eb7f"
+    },
+    "name": "record-inquiry-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 231,
+    "head": "f233c755-343f-5d2c-a29b-b94b312c028c",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "98ddca75354fad77b6ff1a31ea19ddf8d5a8b2dc0c098b8159b115cb0a1e435c"
+  },
+  "format": 1,
+  "id": "13ffd32d-51fc-59a3-84e5-23ed9be4ea53",
+  "profile": null,
+  "reason": "The ladder reading bears on the inquiry's evaluation."
+}
