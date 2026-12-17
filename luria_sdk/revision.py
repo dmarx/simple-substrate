@@ -10,10 +10,15 @@ from pyoxigraph import Literal
 from simple_substrate import Conflict
 from .runtime import (load, validate_profile, digest, field, uid, PREFIX, scalar)
 from .relabel import label_profile, plan_relabel, stage_relabel
+from .mediate import mediation_profile, plan_mediation, stage_mediation, offer_mediation_profile, plan_offer_mediation
 from .reclassify import reclassification_profile, plan_reclassification, stage_reclassification
 
 
 def expected_profile(old,migration):
+    if migration.get("kind")=="offer-reference-mediation":
+        return offer_mediation_profile(old,migration)
+    if migration.get("kind")=="mediate-reference":
+        return mediation_profile(old,migration)
     if migration.get("kind")=="reclassify-entry":
         return reclassification_profile(old,migration)
     if migration.get("kind")=="reallocate-labels":
@@ -58,6 +63,10 @@ def expected_profile(old,migration):
 
 
 def plan_revision(view,new,migration):
+    if migration.get("kind")=="offer-reference-mediation":
+        return plan_offer_mediation(view,new,migration)
+    if migration.get("kind")=="mediate-reference":
+        return plan_mediation(view,new,migration)
     if migration.get("kind")=="reclassify-entry":
         return plan_reclassification(view,new,migration)
     if migration.get("kind")=="reallocate-labels":
@@ -85,7 +94,11 @@ def plan_revision(view,new,migration):
             "dependency_limit":"Direct text screening only; reviewer must assess indirect semantic dependencies."}
 
 
-def stage_revision(tx,plan):
+def stage_revision(tx,plan,actor=None):
+    if plan["kind"]=="offer-reference-mediation":
+        return
+    if plan["kind"]=="mediate-reference":
+        return stage_mediation(tx,plan,actor)
     if plan["kind"]=="reclassify-entry":
         return stage_reclassification(tx,plan)
     if plan["kind"]=="reallocate-labels":

@@ -52,6 +52,10 @@ def validate_profile(p):
         elif a["operation"] in ("link","retire-link","replace-link"):
             selected={a["field"]}
             if fields[a["field"]]["kind"]!="reference":raise ValueError("link action needs reference")
+        elif a["operation"]=="insert-intermediary":
+            from .insertion import validate_insertion
+            validate_insertion(p,a)
+            selected=set()
         elif a["operation"]=="set-field":
             selected={a["field"]}
             spec=fields[a["field"]]
@@ -202,6 +206,9 @@ def plan_action(r,p,name,inputs):
     """Validate an invocation against a coherent base and chosen profile."""
     if name not in p["actions"]:raise ValueError("unknown action: "+name)
     a=p["actions"][name];scheme=a["scheme"];fields=p["catalog"]["schemes"][scheme]["fields"]
+    if a["operation"]=="insert-intermediary":
+        from .insertion import plan_insertion
+        return plan_insertion(r,p,a,inputs)
     if a["operation"]=="create":
         supplied=set(inputs)
         if not {"title","body"}<=supplied or not set(a.get("required",[]))<=supplied:
@@ -284,7 +291,11 @@ def plan_action(r,p,name,inputs):
 
 def stage_action(tx,p,plan,actor,allocate=uuid4):
     """Stage one planned action; caller owns policy and transaction."""
-    a=plan["action"];scheme=plan["scheme"];fields=plan["fields"];inputs=plan["inputs"]
+    a=plan["action"]
+    if a["operation"]=="insert-intermediary":
+        from .insertion import stage_insertion
+        return stage_insertion(tx,p,plan,actor,allocate)
+    scheme=plan["scheme"];fields=plan["fields"];inputs=plan["inputs"]
     op=a["operation"]
     if op=="create":
         id=tx.create(id=allocate())

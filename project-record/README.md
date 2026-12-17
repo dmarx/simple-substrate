@@ -310,3 +310,29 @@ to enforce the boundary.
 See the [human record publication guide](../docs/human-record.md) for the
 read-only Pages site and downloadable previews. Publication of HTML is a
 projection only; it does not authorize or integrate native changes.
+
+## Atomic reference mediation
+
+The exact-base `mediate-reference` v2 migration replaces a required plural
+reference with a new typed grounding field and one explicitly authored
+intermediary per existing source entry. It requires exact coverage of live
+source assertions; preserves source identity, material and standing; retires
+old assertions with replacement provenance; and stages profile and data in
+one checked transaction. Endpoint and requiredness checks are derived from
+the new field types and remain installed. It is not a general schema migration
+or an automatic interpretation of observation material. Unrelated profile
+changes are rejected. Existing portable intents are not silently rewritten.
+
+## Optional mediation and configured insertion
+
+`offer-reference-mediation` is a bounded exact-base profile transition. Unlike
+`mediate-reference`, it preserves all existing direct assertions; both typed
+paths are allowed, at least one ground is mandatory, and a named check with
+`expect: null` returns exact direct-assertion witnesses without vetoing. Inspect
+with `luria-record check` or native review. `insert-intermediary` actions bind
+a source scheme/field, incoming field, outgoing field and an installed create
+action. Invocation supplies `{assertion, intermediary}`; the outgoing target
+is derived from the exact selected live assertion. Retirement, new material,
+new typed links and replacement provenance are staged together. Current scope:
+one selected indexed assertion, distinct source fields, fresh intermediary;
+no invented interpretation, arbitrary rewrite DSL or implicit adoption.

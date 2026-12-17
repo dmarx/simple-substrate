@@ -160,7 +160,7 @@ def stage(tx,c,p,amendment,plan):
         tx.set_values(PROFILE,DEFINITION,[canonical(p)])
         tx.set_values(PROFILE,DIGEST,[digest(p)])
     if c["format"]==2:
-        stage_revision(tx,amendment)
+        stage_revision(tx,amendment,c["actor"])
     if plan is None:return None
     # Allocation order is stable, including plural reference occurrence order.
     namespace=UUID(c["id"])
