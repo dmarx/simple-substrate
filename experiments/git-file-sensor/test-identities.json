@@ -520,6 +520,11 @@
       "id": "9e799e0a-1efb-42ea-b63c-961f659261a5",
       "locator": "tests/test_submissions.py::SubmissionId::test_valid",
       "docs_sensitive": true
+    },
+    {
+      "id": "df47e9b1-8dfd-4147-8c6a-5ae786ab9622",
+      "locator": "experiments/git-file-sensor/test_suite_sensor.py",
+      "docs_sensitive": true
     }
   ]
 }

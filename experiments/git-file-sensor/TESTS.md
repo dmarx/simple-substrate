@@ -46,8 +46,10 @@ The identity findings are mechanical, with one correct fix each, so pull
 requests enforce them. The coverage findings need a person to decide
 what a test means for the documentation, so they are reported and never
 block. The first scan, at `a4a32d3`, found 103 units across `tests/`,
-`scripts/` and `experiments/`. All were registered as sensitive, and 101
-remain undocumented. That gap is the measured coverage, not a failure.
+`scripts/` and `experiments/`. All were registered as sensitive, and the
+first links left 101 undocumented. That gap is the measured coverage, not a
+failure. The next scan caught this sensor's own regression as
+`unregistered` before it was given an identity.
 
 ## Citing a test from documentation
 
