@@ -1,6 +1,6 @@
 # Project context
 
-Generation 234. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 238. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -931,6 +931,17 @@ Read against INQ-001 and DEC-010, offered both ways.
 3. Governing by CI duration invites measurement naivety (TERM-173) in both of DISTINCTION-003's forms: Goodhart, if duration stops tracking the cost that matters (cancelled and retried runs averaged in); Campbell, if verification reorganizes around the timer, dropping or skipping checks to look faster. WS-013's "no check is weakened" guards the second; DISTINCTION-003's test (compare with an independent measure of what verification protects, such as counterfeit-rejection cases, DP-008) would guard it observably rather than by promise.
 4. QUESTION-097 keeps observable distinctions apart from feasible interventions. Here the telemetry record only observes; interventions are code PRs (GL-007) evaluated against its baseline, so a finding never acts by itself.
 Reference: 7600d4ad-523d-5236-a96c-e4dd5a1b2633
+
+Verification cost of a filing chain grows with chain length times record size; most of each step was overhead, not review.
+
+**Scaling.** Sixteen CI publication runs whose base could be recovered, verify step time against contributions in the chain: 1 contribution 5 s; 5: 27-32 s; 11: 83 s; 17: 67-108 s; 27-28: 129-206 s; 44-49: 440-635 s. Per contribution this rose from about 5 s near G80 to about 12 s near G200; a log-log fit gives time proportional to chain^1.18, the excess over linear tracking record growth (snapshot 3.4 MB at G234), not anything quadratic in the chain. Runs whose base was mis-inferred were excluded. Separately, runs that change code pay a fixed 3-8 minutes of regression suites.
+
+**Where a step went.** One profiled step at G234 took 10.3 s: restoring the full snapshot into a fresh replica about 3 s, rendering projections before and after about 2.5 s, eight full snapshot serializations about 5 s (partly nested in the former), native review and apply about 3 s. About 7 s re-derived what the previous step had just produced; intermediate projections were never kept.
+
+**Intervention.** PR #152 replays a chain in one native replica: one restore, per-step review, apply and serialization for the receipt digest, projections once for the final state, and a final restore and re-verification of the written baseline. Same machine, PR #151's 61-contribution chain: replay 464 s before, 160 s after; preparation 145 s with output byte-identical to the chain CI had verified with the earlier code. One run each, not a controlled benchmark. No check was weakened (WS-013).
+
+**Options weighed.** Capping chain length would not reduce total cost: per-contribution cost is unchanged and each extra PR pays the fixed suite cost again; a cap only bounds one PR's wait and a failure's reach. Several operations per generation (WS-009) would cut the remaining per-step overhead further and compounds with the replay change. Per-step cost still grows with record size.
+Reference: cb4f6df7-d1f3-5d0f-8f5e-ff7310b4d535
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

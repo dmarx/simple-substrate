@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "ade003ea-95e3-586b-8004-b66256ab2a0e",
+      "target": "f3f4cacf-daf5-5e01-ac28-80e379a65ed9"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 237,
+    "head": "4c09ab17-caab-5404-b0f6-ffe443ebd460",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3dcc0c91176d503a6b8464aee65c414bb1dd40cf4dbf15ff0dda1392f1db76d7"
+  },
+  "format": 1,
+  "id": "8852d258-fb44-56db-a535-40a314390bea",
+  "profile": null,
+  "reason": "Per-generation overhead motivates multi-operation commits."
+}
