@@ -21,7 +21,7 @@ class ScopeTests(unittest.TestCase):
     def test_implementation_and_unknown_inputs(self):
         for path in ("simple_substrate/store.py", "luria_sdk/runtime.py", "scripts/publish_record.py",
                      "scripts/test_ci_regression_scope.py", "tests/fixtures/profile-reconciliation/baseline/base.nq",
-                     "pyproject.toml", "README.md", ".github/workflows/project-publication.yml",
+                     "pyproject.toml", ".github/workflows/project-publication.yml",
                      "new_dependency.lock", "project-record/submitted/unexpected.py", "burn/unexpected.py"):
             with self.subTest(path=path):
                 self.assertEqual(scope([SUB, path]), ALL)
@@ -29,7 +29,7 @@ class ScopeTests(unittest.TestCase):
     def test_live_inputs(self):
         expected = {"mechanism":False,"live":True,"pages":True}
         for path in ("project-record/baseline/base.nq","project-record/publication.json",
-                     "project-record/contributions/a/receipt.json"):
+                     "project-record/contributions/a/receipt.json", "README.md"):
             self.assertEqual(scope([SUB,path]), expected)
 
     def test_tree_diff(self):

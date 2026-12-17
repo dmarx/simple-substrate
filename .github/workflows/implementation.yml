@@ -5,6 +5,7 @@ on:
       - simple_substrate/**
       - tests/**
       - pyproject.toml
+      - README.md
       - .github/workflows/implementation.yml
   workflow_dispatch:
 permissions:

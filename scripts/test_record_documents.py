@@ -75,6 +75,11 @@ def rendering(tmp):
         ([{"path": "A.md", "title": "x", "sections": []}], "sections"),
         ([{"path": "A.md", "title": "x", "sections": [{"kind": "other"}]}], "unknown section"),
         (DOCUMENTS + DOCUMENTS[:1], "duplicate document"),
+        ([{"path": "A.md", "title": "x", "mirror": "../README.md", "sections": [{"kind": "descriptor"}]}], "invalid document mirror"),
+        ([{"path": "A.md", "title": "x", "mirror": "/README.md", "sections": [{"kind": "descriptor"}]}], "invalid document mirror"),
+        ([{"path": "A.md", "title": "x", "mirror": "README.txt", "sections": [{"kind": "descriptor"}]}], "invalid document mirror"),
+        ([{"path": "A.md", "title": "x", "mirror": "README.md", "sections": [{"kind": "descriptor"}]},
+          {"path": "B.md", "title": "x", "mirror": "README.md", "sections": [{"kind": "descriptor"}]}], "duplicate document mirror"),
     ]:
         rejected(lambda: check_documents(bad), expect)
     print("RECORD_DOCUMENTS_RENDER_OK")
@@ -156,6 +161,33 @@ def projection_refresh(tmp):
     print("RECORD_DOCUMENTS_REFRESH_OK")
 
 
+def mirrors(tmp):
+    """A document may be mirrored to a repository path; CI requires an exact copy."""
+    from refresh_projections import refresh as refresh_record
+    root = tmp / "mirror-repo"
+    base = copy_record(root / "base" / "project-record")
+    head = copy_record(root / "head" / "project-record")
+    config = read(head / "publication.json")
+    config["documents"] = deepcopy(DOCUMENTS)
+    config["documents"][0]["mirror"] = "docs/STATE-COPY.md"
+    write(head / "publication.json", config)
+    mirror = head.parent / "docs/STATE-COPY.md"
+    # The refresh tool regenerates the baseline and writes the mirror.
+    quiet(lambda: refresh_record(head))
+    assert mirror.read_bytes() == (head / "baseline/STATE.md").read_bytes()
+    out = quiet(lambda: validate_pr(base, head, tmp / "mirror-out"))
+    assert "PROJECTION_REFRESH_VERIFIED" in out, out
+    # A hand edit or a missing mirror is refused on any publication path.
+    mirror.write_text("hand edited\n", encoding="utf-8")
+    rejected(lambda: quiet(lambda: validate_pr(base, head, tmp / "mirror-t1")), "document mirror differs: docs/STATE-COPY.md")
+    mirror.unlink()
+    rejected(lambda: quiet(lambda: validate_pr(base, head, tmp / "mirror-t2")), "document mirror missing: docs/STATE-COPY.md")
+    quiet(lambda: refresh_record(head))
+    out = quiet(lambda: validate_pr(head, head, tmp / "mirror-noop"))
+    assert "BASELINE_UNCHANGED" in out, out
+    print("RECORD_DOCUMENTS_MIRROR_OK")
+
+
 def view_fields(tmp):
     """Extra projected view variables reach templates as plain e.fields."""
     from luria_sdk import install, invoke
@@ -195,6 +227,7 @@ def main():
         rendering(tmp)
         publication(tmp)
         projection_refresh(tmp)
+        mirrors(tmp)
     print("RECORD_DOCUMENTS_OK")
 
 

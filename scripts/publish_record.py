@@ -256,6 +256,20 @@ def projected_files(baseline,config,previous_index):
     return result
 
 
+def mirrors(config):
+    """{repository path: baseline document} for configured document mirrors."""
+    return {d["mirror"]:d["path"] for d in config.get("documents",[]) if "mirror" in d}
+
+
+def verify_mirrors(record,config):
+    """Each mirror, relative to the record's parent, equals its baseline document."""
+    for mirror,name in sorted(mirrors(config).items()):
+        path=record.parent/mirror
+        require(path.is_file(),"document mirror missing: "+mirror)
+        require(path.read_bytes()==(record/"baseline"/name).read_bytes(),
+                "document mirror differs: "+mirror+" (run scripts/refresh_projections.py)")
+
+
 def refresh_projections(base,head,config,*,extra,changes):
     """Regenerated derived files over an unchanged native snapshot.
 
@@ -279,6 +293,8 @@ def refresh_projections(base,head,config,*,extra,changes):
 def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
     """Base and head directories must come from actual Git trees."""
     config=read(head/"publication.json")
+    # The head baseline itself is verified by the path below; its mirrors must copy it.
+    verify_mirrors(head,config)
     old=files(base/"baseline");new=files(head/"baseline")
     old_archive=files(base/"contributions");new_archive=files(head/"contributions")
     require(all(new_archive.get(k)==v for k,v in old_archive.items()),"existing receipt archive changed")

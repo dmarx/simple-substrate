@@ -186,8 +186,10 @@ generated state for their current standing). In brief:
    UUID is distinct from the entry UUID it creates (`luria-record identity`).
 3. Generate the complete checked candidate with
    `python -I scripts/direct_publication.py --record project-record --output DIR --contribution INTENT.json`
-   (repeat `--contribution` in dependency order), copy it into one branch
-   and open one PR. GitHub-only authors can instead add temporary
+   (repeat `--contribution` in dependency order), copy it into one branch,
+   run `python -I scripts/refresh_projections.py --record project-record`
+   to write configured document mirrors (the root `README.md`), and open
+   one PR. GitHub-only authors can instead add temporary
    `submitted/<id>.json` files and use the PR's candidate-integration
    artifact, replacing them with the generated baseline and archives on the
    same PR before merge.
@@ -216,7 +218,11 @@ PRs: the verifier refuses a config change combined with a native transition.
 `project-record/publication.json` may declare `documents`: named Markdown
 files written next to `CONTEXT.md` on every publication and hashed in
 `index.json`. Each document has a `path` (`UPPER.md`), `title`, optional
-`intro` and ordered `sections`:
+`intro`, optional `mirror` and ordered `sections`. A `mirror` is a
+repository path (relative to the directory holding the record, e.g.
+`README.md`) that must hold an exact copy of the document: publication
+verification refuses any PR whose mirror differs, and
+`scripts/refresh_projections.py` writes it.
 
 | Kind | Fields | Renders |
 | --- | --- | --- |
@@ -231,6 +237,16 @@ verifies it as a *projection refresh*: the native snapshot must be
 unchanged and every derived file must equal what the new configuration
 produces. To change *content*, file native knowledge instead; the
 documents follow at the next publication.
+
+The repository README is such a document. Its text is native `SECTION`
+entries (`document` README, four-digit `position`, `source`, optional
+`verification`, `grounds` links to the knowledge each part relies on),
+rendered in order by the `readme` view; each part's footer lists its
+grounds with their current standing and flags any that are Withdrawn or
+Superseded. Change it with `add-section`, `revise-section`, `move-section`,
+`retire-section`, `ground-section` and `unground-section`.
+`tests/test_readme.py` runs its Python examples in order, resolves its
+relative links and refuses a stale-ground flag.
 
 ## Contracts to preserve
 

@@ -8,13 +8,14 @@ verified exactly and regenerated on every publication.
 """
 import re
 from collections import Counter
+from pathlib import PurePosixPath
 
 from .runtime import load, preview
 
 KINDS = {"descriptor", "entries", "view"}
 RESERVED = {"CONTEXT.md"}
 PATH = re.compile(r"[A-Z][A-Z0-9_-]*\.md\Z")
-FIELDS = {"path", "title", "intro", "sections"}
+FIELDS = {"path", "title", "intro", "sections", "mirror"}
 SECTION_FIELDS = {
     "descriptor": {"kind", "label"},
     "entries": {"kind", "label", "status", "schemes", "empty"},
@@ -32,10 +33,25 @@ def _names(value, what):
              and len(set(value)) == len(value), "invalid " + what)
 
 
+def _mirror(value):
+    """A repository-relative Markdown path, outside the record's own baseline."""
+    path = PurePosixPath(value) if isinstance(value, str) and value else None
+    _require(path is not None and not path.is_absolute() and path.suffix == ".md"
+             and all(part not in ("", ".", "..") for part in value.split("/")),
+             "invalid document mirror: " + str(value))
+    return value
+
+
 def check_documents(documents):
-    """Validate a document specification list without reading a record."""
+    """Validate a document specification list without reading a record.
+
+    mirror, when given, names a repository path (relative to the directory
+    holding the record) that must hold an exact copy of the document, so a
+    front page can be a verified projection rather than a hand-kept file.
+    """
     _require(isinstance(documents, list), "documents must be a list")
     seen = set()
+    mirrors = set()
     for d in documents:
         _require(isinstance(d, dict) and not set(d) - FIELDS, "unknown document field")
         path = d.get("path")
@@ -43,6 +59,9 @@ def check_documents(documents):
         _require(bool(PATH.fullmatch(path)), "invalid document path: " + path)
         _require(path not in seen, "duplicate document: " + path)
         seen.add(path)
+        if "mirror" in d:
+            _require(_mirror(d["mirror"]) not in mirrors, "duplicate document mirror: " + d["mirror"])
+            mirrors.add(d["mirror"])
         _require(isinstance(d.get("title"), str) and d["title"], "document title required")
         _require(isinstance(d.get("intro", ""), str), "invalid document intro")
         sections = d.get("sections")
