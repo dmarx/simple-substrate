@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "db4781ec-562b-575d-9dd7-c98b970bf0bb"
+    },
+    "name": "complete-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 253,
+    "head": "2e7c250c-60ba-58b0-b7e8-64f368a67326",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3ac6c49ec7c533ea6f04c893024e278a0aa30fa7c6e40455315eb7b75a1d60e0"
+  },
+  "format": 1,
+  "id": "c2373730-fe07-5932-bc36-a0ea5f779c2c",
+  "profile": null,
+  "reason": "Owner accepted WS-015 as complete on OBS-034's evidence (2026-12-17: \"I'm satisfied to mark WS-015 complete\"), including the two partly met criteria."
+}

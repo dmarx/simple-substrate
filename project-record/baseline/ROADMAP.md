@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 249 (head b9b00664-4fb4-509b-86c1-6b1b52b520e5). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 254 (head c2373730-fe07-5932-bc36-a0ea5f779c2c). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -50,7 +50,7 @@ Reference: 12e964c3-3308-51a1-9328-4a959d253dd2
 
 # Reproducible developer baseline and checked-update distribution
 
-Requirements P1–P2; PROP-002 (Proposed). The patched PyOxigraph binding has the same
+Requirements P1–P2; DEC-005. The patched PyOxigraph binding has the same
 version string as stock 0.5.14. Publication CI pins a verified Linux wheel artifact (run
 49430898424, manylinux_2_38, expiring 2027-03-15); there is no supported release, no
 non-Linux build and no upgrade path. The developer handoff now documents installing that
@@ -64,7 +64,7 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 
 *P0 · WS-003 · Active.* **Exit criteria:** A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.
 
-Reference: 632d68f6-332a-5be6-a8f4-246b7b8ffc84
+Reference: fd84fe07-9d4c-50a8-b49c-7ef0fc0fa56d
 
 # Publish the requirement specification as native knowledge
 
@@ -86,7 +86,7 @@ Reference: 3f6ed055-d0fe-5ac5-96c0-1c33ec4fd0c3
 
 # Incremental validation with differential correctness
 
-Requirements I1–I5; PROP-001 (Proposed). Full native candidate checks remain the
+Requirements I1–I5; DEC-004. Full native candidate checks remain the
 correctness oracle. Start with measured affected-root discovery over representative
 constraints; reuse the Git sensor's explicit reverse-reliance closure and conservative
 evaluated-state findings as a bounded comparison case, not as proof of general invalidation.
@@ -100,7 +100,7 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 
 *P1 · WS-005 · Proposed.* **Exit criteria:** Localized evaluation equals fresh evaluation across the listed change classes on representative constraints, with discovery/evaluation/update costs reported separately and a sound fallback when coverage is unknown.
 
-Reference: 9aef12a7-1c06-5b21-8ee8-0db7a9c4df29
+Reference: 0fdeb11e-6b5b-5f0b-978f-a3027383c56a
 
 # Scale and contention envelope
 
@@ -220,22 +220,6 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 *P1 · WS-013 · Active.* **Exit criteria:** Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay.
 
 Reference: e7ae395b-b8b6-59cf-996a-57caf130096d
-
-# Checks as native entries with standing and lifecycle
-
-Implements the decision to treat grammar elements as native knowledge, starting with checks.
-
-Scope: a CHECK scheme (query, severity, standing, basis, supersedes); runtime evaluation of
-Active checks; the rule for filings that change checks; profile identity covering the Active
-check set; one-time conversion of the existing project checks; tests including a counterfeit
-filing that retires a check while violating it. Then use it: make the missing-label check
-advisory and add configurable display-label resolution (identity by default) in publication.
-
-Related: WS-010 (schema lifecycle) would extend the pattern to fields, actions and views.
-
-*P1 · WS-015 · Active.* **Exit criteria:** A record's checks are native entries evaluated by the runtime; a check is made advisory, retired and superseded by ordinary filings on a disposable record and on the project record; reviews and concurrent intents detect an intervening check change; earlier generations still replay.
-
-Reference: b3be2ee1-8260-593c-b0d3-d7de61d1a989
 
 Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
 

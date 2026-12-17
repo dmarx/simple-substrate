@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 249 (head b9b00664-4fb4-509b-86c1-6b1b52b520e5). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 254 (head c2373730-fe07-5932-bc36-a0ea5f779c2c). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 249 |
-| Head | b9b00664-4fb4-509b-86c1-6b1b52b520e5 |
-| Snapshot SHA-256 | 5598e828dcb4ab330c394e39e672a4194f4142365adc021f7b9dabc0f3e78ae6 |
+| Generation | 254 |
+| Head | c2373730-fe07-5932-bc36-a0ea5f779c2c |
+| Snapshot SHA-256 | 9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 143 |
+| Indexed entries | 144 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 43 |
+| OBSERVATION | Observed | 44 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -38,7 +38,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 7 |
+| WORKSTREAM | Active | 6 |
+| WORKSTREAM | Completed | 1 |
 | WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
@@ -129,7 +130,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-003 | WORKSTREAM | Active | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
 | WS-004 | WORKSTREAM | Active | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
-| WS-015 | WORKSTREAM | Active | Checks as native entries with standing and lifecycle | db4781ec-562b-575d-9dd7-c98b970bf0bb |
 | WS-020 | WORKSTREAM | Active | Remote records cited by identity, pinned and resolved offline | d466bb2e-d292-524e-9f10-c5f00bb91389 |
 
 ## Operative descriptions (procedures, protocols)

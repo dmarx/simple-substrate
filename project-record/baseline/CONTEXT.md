@@ -1,6 +1,6 @@
 # Project context
 
-Generation 249. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 254. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -962,6 +962,16 @@ Beyond features: shadow operation and cutover (M3-M4), scale beyond about 456K t
 Compared against the luria 2.0.0 command surface that nucleation's CI pins and nucleation's own use of it, not a full reading of upstream's source; the list is firm on the large gaps and rougher on detail.
 Reference: deac7701-5374-5383-adac-d6fde879b59b
 
+Evidence against WS-015's exit criteria, gathered before deciding whether to record it completed.
+
+1. **Checks are native entries evaluated by the runtime.** CHECK entries carry query, expectation, severity and status (8dff7cf, luria_sdk/native_checks.py). The nine profile checks were filed unchanged as CHK-001..009 and moved off the profile by the nativize-checks migration (5ba2b38, b06f2bd); the profile now holds none.
+2. **Made advisory, retired and superseded by ordinary filings.** On a disposable record, scripts/test_native_checks.py files an advisory check, retires one, supersedes one with a successor, and refuses a retirement that violates the check it retires. On the project record, CHK-001 was superseded by the advisory CHK-010 (b06f2bd). No project-record check has been retired other than by supersession.
+3. **Intervening check changes.** A review binds a `check_set` digest of the governing checks, and apply must match it, so a review taken under one check set cannot be applied under another. Rebased intents are not refused when checks change: they are re-evaluated against the current check set. docs/native-checks.md records this as a deliberate revision of DEC-003's initial design, which would have blocked every rebasing intent in flight on any check change.
+4. **Earlier generations replay.** The project record's full history replays with identical results; the publication workflow verifies this on every record PR.
+
+So criteria 1 and 4 are met as written; 2 is met with retirement shown only on the disposable record on its own; 3 is met for reviews and replaced by re-evaluation for intents.
+Reference: 1d00bd40-9d6a-5355-95fb-e1d1ff2380fe
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1553,7 +1563,7 @@ Reference: f3f9e287-4a80-5c9c-a0f4-fb12690b0976
 
 # Incremental validation with differential correctness
 
-Requirements I1–I5; PROP-001 (Proposed). Full native candidate checks remain the
+Requirements I1–I5; DEC-004. Full native candidate checks remain the
 correctness oracle. Start with measured affected-root discovery over representative
 constraints; reuse the Git sensor's explicit reverse-reliance closure and conservative
 evaluated-state findings as a bounded comparison case, not as proof of general invalidation.
@@ -1564,7 +1574,7 @@ valid. Measure discovery, evaluation and update cost separately; authors write c
 not invalidation rules.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
-Reference: 9aef12a7-1c06-5b21-8ee8-0db7a9c4df29
+Reference: 0fdeb11e-6b5b-5f0b-978f-a3027383c56a
 
 # Scale and contention envelope
 
