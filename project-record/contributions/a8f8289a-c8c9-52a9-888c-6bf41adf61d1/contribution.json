@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Incremental validation with differential correctness\n\nRequirements I1–I5; DEC-004. Full native candidate checks remain the\ncorrectness oracle. Start with measured affected-root discovery over representative\nconstraints; reuse the Git sensor's explicit reverse-reliance closure and conservative\nevaluated-state findings as a bounded comparison case, not as proof of general invalidation.\nCompare localized results to fresh evaluation at each state, including insertions, removals,\nabsence/negation, degree spikes, dynamic domains, schema changes, missed events and rebuild. A\nfull fallback is appropriate when dependency coverage is unknown; never equate unknown with\nvalid. Measure discovery, evaluation and update cost separately; authors write constraints,\nnot invalidation rules.\n\n_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._",
+      "entry": "6056f4d0-f251-5044-a3cb-1e5c862c1ec2",
+      "reference": "9aef12a7-1c06-5b21-8ee8-0db7a9c4df29"
+    },
+    "name": "correct-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 250,
+    "head": "60315163-a289-5745-8682-3720581918d2",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1fd05efe8be142d52418a483e44cffdeab6fdbbed3dbf186b5df7291d8e18992"
+  },
+  "format": 1,
+  "id": "a8f8289a-c8c9-52a9-888c-6bf41adf61d1",
+  "profile": null,
+  "reason": "Replace the former label PROP-001 with the current DEC-004; the parenthesised standing was stale (it is Active) and is dropped rather than restated."
+}

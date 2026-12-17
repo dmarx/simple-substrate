@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 249,
-    "head": "b9b00664-4fb4-509b-86c1-6b1b52b520e5",
+    "generation": 253,
+    "head": "2e7c250c-60ba-58b0-b7e8-64f368a67326",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "5598e828dcb4ab330c394e39e672a4194f4142365adc021f7b9dabc0f3e78ae6"
+    "sha256": "3ac6c49ec7c533ea6f04c893024e278a0aa30fa7c6e40455315eb7b75a1d60e0"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "6a01412911354225ff74240a0feaf4d63db937099f0648815cd6a88dc896295e",
-    "ROADMAP.md": "3bf5f54478e4b8df0fa4ed53975783897ec51fa232f8ebfa254619d348ec68b1",
-    "STATE.md": "693de1fea4d1fb1909ec70408000d946ed3eb157985d93b85917719f012b2d73"
+    "README.md": "4ce01ee5e8734518bd75335263f7b8ac6baba50bfbcfe0fadfd0329aa9b01b65",
+    "ROADMAP.md": "f550697ad1abe664265f3ab2f5a203f58eb50de54dc32c60b2ca91d78e00f9d5",
+    "STATE.md": "fdf8e649ad1c121389e785720bd1753f5c944b659a329a3a41f7474d912938b6"
   },
   "entries": [
     {
@@ -632,6 +632,13 @@
       "title": "\"Gaps to parity with upstream Luria as nucleation uses it\""
     },
     {
+      "code": "\"OBS-034\"",
+      "id": "<urn:simple-substrate:v3:entity/9825b229-adc6-517b-a4e4-323af9ccf85a>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"WS-015 exit criteria checked against what was built\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1117,6 +1124,7 @@
     "OBS-031": "fb640923-9424-56c5-9666-482afa77eb7f",
     "OBS-032": "f3f4cacf-daf5-5e01-ac28-80e379a65ed9",
     "OBS-033": "2ccdd2d7-7afb-54b0-9f03-b19ae2f3c7ca",
+    "OBS-034": "9825b229-adc6-517b-a4e4-323af9ccf85a",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",

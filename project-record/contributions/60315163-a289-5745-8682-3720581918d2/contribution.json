@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Reproducible developer baseline and checked-update distribution\n\nRequirements P1–P2; DEC-005. The patched PyOxigraph binding has the same\nversion string as stock 0.5.14. Publication CI pins a verified Linux wheel artifact (run\n49430898424, manylinux_2_38, expiring 2027-03-15); there is no supported release, no\nnon-Linux build and no upgrade path. The developer handoff now documents installing that\nprebuilt wheel and running every regression.\n\nNext: decide supported platforms, fork distribution or an upstream checked-update path, wheel\nintegrity and provenance, and artifact longevity beyond CI retention. Resolve any legacy\nexperiment wrapper regressions rather than adding another runtime.\n\n_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._",
+      "entry": "6b033051-22ab-52f4-b667-cc36b61edd02",
+      "reference": "632d68f6-332a-5be6-a8f4-246b7b8ffc84"
+    },
+    "name": "correct-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 249,
+    "head": "b9b00664-4fb4-509b-86c1-6b1b52b520e5",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "5598e828dcb4ab330c394e39e672a4194f4142365adc021f7b9dabc0f3e78ae6"
+  },
+  "format": 1,
+  "id": "60315163-a289-5745-8682-3720581918d2",
+  "profile": null,
+  "reason": "Replace the former label PROP-002 with the current DEC-005; the parenthesised standing was stale (it is Active) and is dropped rather than restated."
+}

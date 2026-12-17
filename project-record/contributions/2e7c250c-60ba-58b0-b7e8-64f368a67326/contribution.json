@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "db4781ec-562b-575d-9dd7-c98b970bf0bb",
+      "target": "9825b229-adc6-517b-a4e4-323af9ccf85a"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 252,
+    "head": "4f0d1925-b48f-518d-a8c2-caa58a1180f2",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "13f9fbb52aeadf9a375618d80103360f7e9ec38c13c71bfef0a725bbe331f6ad"
+  },
+  "format": 1,
+  "id": "2e7c250c-60ba-58b0-b7e8-64f368a67326",
+  "profile": null,
+  "reason": "OBS-034 is the completion evidence for WS-015."
+}

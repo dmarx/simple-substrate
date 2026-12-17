@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Evidence against WS-015's exit criteria, gathered before deciding whether to record it completed.\n\n1. **Checks are native entries evaluated by the runtime.** CHECK entries carry query, expectation, severity and status (8dff7cf, luria_sdk/native_checks.py). The nine profile checks were filed unchanged as CHK-001..009 and moved off the profile by the nativize-checks migration (5ba2b38, b06f2bd); the profile now holds none.\n2. **Made advisory, retired and superseded by ordinary filings.** On a disposable record, scripts/test_native_checks.py files an advisory check, retires one, supersedes one with a successor, and refuses a retirement that violates the check it retires. On the project record, CHK-001 was superseded by the advisory CHK-010 (b06f2bd). No project-record check has been retired other than by supersession.\n3. **Intervening check changes.** A review binds a `check_set` digest of the governing checks, and apply must match it, so a review taken under one check set cannot be applied under another. Rebased intents are not refused when checks change: they are re-evaluated against the current check set. docs/native-checks.md records this as a deliberate revision of DEC-003's initial design, which would have blocked every rebasing intent in flight on any check change.\n4. **Earlier generations replay.** The project record's full history replays with identical results; the publication workflow verifies this on every record PR.\n\nSo criteria 1 and 4 are met as written; 2 is met with retirement shown only on the disposable record on its own; 3 is met for reviews and replaced by re-evaluation for intents.",
+      "code": "OBS-034",
+      "source": "simple-substrate commits 8dff7cf, 5ba2b38 and b06f2bd; docs/native-checks.md and scripts/test_native_checks.py at e6c7db6; project-record STATE at G249",
+      "title": "WS-015 exit criteria checked against what was built"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 251,
+    "head": "a8f8289a-c8c9-52a9-888c-6bf41adf61d1",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3abb2747029f08d4e85e1f637b532fdd910b22b068fc0243bf74ce3b47ad4d9d"
+  },
+  "candidate_generation": 252,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "b9f604f95a0e76eaed40b29a983efc1761d6b796461f11f70e6e685cc49d9b8c",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "203035aba1f5bcdee90963825b9eb66e4187e6bb10c3cdfec3728e3d7b67f44a"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "9825b229-adc6-517b-a4e4-323af9ccf85a",
+  "reason": "Record WS-015's exit evidence so its completion can be decided."
+}
