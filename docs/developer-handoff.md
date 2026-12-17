@@ -195,8 +195,12 @@ generated state for their current standing). In brief:
    same PR before merge.
 4. CI replays the transition against the actual target and verifies every
    derived file, including the generated documents. Publication is the
-   receipt reachable from main, not a green check or a ready PR. Filing a
-   Proposed entry does not adopt it; standing changes are separate actions.
+   receipt reachable from main, not a green check or a ready PR. File each
+   entry in its intended standing (GL-006): when it is being adopted, put
+   the create action and the adopting action with its recorded basis in the
+   same chain. Keep an entry Proposed only deliberately, and say why.
+   Adopting actions with `rebase` need an exact `requires` precondition
+   (e.g. status equals Proposed).
 
 No explicit authorization artifact is required for direct filing; POL-001
 is Withdrawn and the persistent inbox is being retired
