@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "79da7526-bf0a-599e-8ced-b834c150ca30",
+  "base": {
+    "format": 1,
+    "generation": 112,
+    "head": "4160f486-6944-50b3-93f6-7b0c6663afc0",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner explicitly adopted DEC-002.",
+  "action": {
+    "name": "approve",
+    "inputs": {
+      "entry": "ed389756-4c87-5477-a97b-ec0d03b34a2b"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "4b18de53-1139-5536-914f-07c476630881"
+  ],
+  "requires": [
+    {
+      "entry": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

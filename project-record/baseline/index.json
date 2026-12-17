@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 112,
-    "head": "4160f486-6944-50b3-93f6-7b0c6663afc0",
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849"
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "7e32513fa8b31800b18926dca57ea3d5079c51b2a1ae450d8037429a024146ff",
-    "ROADMAP.md": "a055c93afbbf653720164d7f4771e16610f1835ac1c9b1cfecafa8ebb6f572f5",
-    "STATE.md": "70cf381c492307bed38ba46f4297e2572d3e90b1b2cadefd532b08a75ec65167"
+    "README.md": "0694cc4bdee41990dd60351073d384c120f8a11c539c63eb60652535dc30fa33",
+    "ROADMAP.md": "6c7bc557fa09ef0dabb275ed9246ae4c099adb47c548a8193ce99be333fd2a31",
+    "STATE.md": "50644c957c243a4087eed75503db7b87da0b2f5db9d1e39c4b9a836f3b3d7b41"
   },
   "entries": [
     {
@@ -75,7 +75,7 @@
       "code": "\"DEC-002\"",
       "id": "<urn:simple-substrate:v3:entity/ed389756-4c87-5477-a97b-ec0d03b34a2b>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Publish the repository README from grounded native sections\""
     },
     {
@@ -168,6 +168,13 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Proposed\"",
       "title": "\"Avoid magic numbers and arbitrary limits\""
+    },
+    {
+      "code": "\"GL-006\"",
+      "id": "<urn:simple-substrate:v3:entity/d083f41e-0892-5123-b88b-2c0d8114d339>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"File knowledge in its intended standing\""
     },
     {
       "code": "\"GOAL-001\"",
@@ -343,6 +350,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"The front-page README had drifted from the code and the record\""
+    },
+    {
+      "code": "\"OBS-021\"",
+      "id": "<urn:simple-substrate:v3:entity/0491ae2f-0d04-50e6-9ef2-6df58a1bf85f>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Proposed standing has functioned as limbo rather than as a pending decision\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -715,6 +729,7 @@
     "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
     "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
     "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
+    "GL-006": "d083f41e-0892-5123-b88b-2c0d8114d339",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -740,6 +755,7 @@
     "OBS-018": "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
     "OBS-019": "aa329af5-0eba-5456-8079-7a4899f4d978",
     "OBS-020": "0477359d-c67a-5a3d-b7ea-15510e98bba8",
+    "OBS-021": "0491ae2f-0d04-50e6-9ef2-6df58a1bf85f",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",

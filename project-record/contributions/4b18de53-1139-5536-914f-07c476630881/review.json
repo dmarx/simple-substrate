@@ -1,0 +1,171 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
+      "value": "Owner adopted it explicitly on 2026-12-17 (\"adopt DEC-002\"), after the mechanism it proposes merged and ran: PR #143 (SECTION grammar, sections, mirror verification, README tests) and PR #144 (README.md published as a verified mirror at generation 112)."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 112,
+    "head": "4160f486-6944-50b3-93f6-7b0c6663afc0",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849"
+  },
+  "base": {
+    "format": 1,
+    "generation": 113,
+    "head": "c8b88f2b-6c93-5d40-ab05-7cb7a3e6f761",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "141e81858742346536c00646c19051b227b5f416782d46dd6efa58fe62a34aa7"
+  },
+  "candidate_generation": 114,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "bc054d7ed5780f68199b57075b399a98381b38f17ead938971d406176082d640",
+  "delta": {
+    "added": 1,
+    "removed": 0,
+    "sha256": "a74436ca0b1f8404ebee30e66d609b10aa3ff04405d346e8e898c06231bf0a7b"
+  },
+  "depends_on": [
+    "c8b88f2b-6c93-5d40-ab05-7cb7a3e6f761"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
+  "reason": "Record the owner's basis before adopting DEC-002.",
+  "rebased": true,
+  "requires": [
+    {
+      "entry": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
+      "equals": null,
+      "field": "basis",
+      "scheme": "DECISION"
+    }
+  ]
+}

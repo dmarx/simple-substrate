@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "generation": 112,
-  "head": "4160f486-6944-50b3-93f6-7b0c6663afc0",
+  "generation": 117,
+  "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
   "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
   "schema": "urn:simple-substrate:v3:",
-  "sha256": "b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849"
+  "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
 }

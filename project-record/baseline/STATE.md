@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 112 (head 4160f486-6944-50b3-93f6-7b0c6663afc0). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 117 (head ff9e54a0-4c0f-5ec4-b373-5db164d9decc). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,22 +8,22 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 112 |
-| Head | 4160f486-6944-50b3-93f6-7b0c6663afc0 |
-| Snapshot SHA-256 | b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849 |
+| Generation | 117 |
+| Head | ff9e54a0-4c0f-5ec4-b373-5db164d9decc |
+| Snapshot SHA-256 | aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4 |
 | Profile SHA-256 | 1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f |
-| Indexed entries | 95 |
+| Indexed entries | 97 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CONCEPT | Defined | 3 |
-| DECISION | Active | 5 |
-| DECISION | Proposed | 5 |
+| DECISION | Active | 6 |
+| DECISION | Proposed | 4 |
 | GOAL | Proposed | 1 |
-| GUIDELINE | Active | 1 |
+| GUIDELINE | Active | 2 |
 | GUIDELINE | Proposed | 4 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 30 |
+| OBSERVATION | Observed | 31 |
 | POLICY | Proposed | 2 |
 | POLICY | Withdrawn | 1 |
 | PRINCIPLE | Proposed | 8 |
@@ -38,7 +38,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
 | DEC-001 | DECISION | Proposed | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
-| DEC-002 | DECISION | Proposed | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | DP-001 | PRINCIPLE | Proposed | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Proposed | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Proposed | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
@@ -89,7 +88,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
+| DEC-002 | DECISION | Active | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | GL-001 | GUIDELINE | Active | Convention: allocate collision-free names for test-only declarations | fd884767-da53-55fc-b37a-642042dba745 |
+| GL-006 | GUIDELINE | Active | File knowledge in its intended standing | d083f41e-0892-5123-b88b-2c0d8114d339 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |
 | PROP-004 | DECISION | Active | Extend reconciliation to explicitly opted-in create intents across additive profiles | 95acacc8-1fae-5293-9346-7dd7a151b0b7 |
 
