@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Journal — implemented change\n\n#127 merged at 23:40:48 UTC on 2026-12-16, merge commit 3784bb14591167f4db2f0791825ae8f8dd99ed42, implementation head 22057cf113c0890e3aad02488c398624e1927aec. The motivating pre-change observation is #128, candidate OBS-013, UUID aca05702-d0d6-58a4-876d-dd8722c69151 (not yet published at this note's authorship); it pins the earlier unconditional prepare/replay call and measures #121's workflow-edit overhead.\n\nThe merged direct_publication.py (blob e0d34aeadad8d9281e569c5a8455716f77283674, lines 72–115) changes the function signature to prepare(record,sources,out,*,replay=False) and the final replay call to:\n\n```python\n        if replay:\n            validate_pr(record,head,root/\"replay\")\n```\n\nCLI --replay remains a diagnostic. Each generate retains its native checked application, review and separate successor restore. Final actual-target replay is not changed.\n\nThe merged publish_record.py (blob 343de8d7428206e084ecae87df91216d8e5b057e, lines 245–277) identifies a newly authored composition whose single terminal covers all newly added intents by declared dependency closure. It prepares the closure once and exports the complete successor baseline and all exact native archives under the terminal UUID. It retains optional advisory review, and falls back to legacy individual diagnostics for cases outside that bounded shape. No privileged CI writer or temporary workflow change is required for this supported case.\n\n# Evidence and limits\n\nAll three workflows for the final implementation revision passed. Publication job 153892679783, run 49930539136, logged DIRECT_PUBLICATION_TIMING at 23:22:32.795 UTC: G71, 1,463,283 snapshot bytes, direct preparation 4.010 s, final replay 4.997 s, total 9.007 s, legacy 10.530 s, identical_native_result true. The two paths are measured once on one runner, not a controlled old-vs-new speedup. The same job passed the direct mechanisms suite (including a mock that rejects redundant prepare replay, byte equality against --replay diagnostics and adverse actual-target witnesses), DEPENDENT_AMENDMENT_BATCH_OK and UNBOUNDED_BATCH_REVIEW_OK, including explicit advisory review. These are exercised checks, not a proof of every possible workload.\n\nThe change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements.\n\nTelemetry, by identity through REM-001 (added 2026-12-17; the source URLs above are unchanged): [[TEL:09f17ff5-f2bf-5856-8b01-0bb97bd448ad]] (run 49930539136, job 153892679783). These are the provider's records of the cited jobs as imported into the telemetry record; they carry no standing here.",
+      "entry": "cf47cfa9-932f-5801-bc8f-18bf6427d523",
+      "reference": "4640d78c-fcd1-5ab3-912f-5606b69be071"
+    },
+    "name": "correct-observation"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 283,
+    "head": "ef371026-16d0-512d-b271-b216706ac16d",
+    "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c503fad7abe4348bd2da1bce4b1e0fa054a811b027d3eb8c1a6fec1d11cf8147"
+  },
+  "format": 1,
+  "id": "8418a9e6-3a79-5209-a2fa-16a780d4427e",
+  "profile": null,
+  "reason": "Cite OBS-015's workflow jobs by identity in the telemetry record."
+}

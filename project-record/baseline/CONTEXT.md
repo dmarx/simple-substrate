@@ -1,6 +1,6 @@
 # Project context
 
-Generation 281. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 285. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -659,7 +659,9 @@ In successful run 49927776872 job 153883025633, the exact-tree CI_REGRESSION_SCO
 # Scope and questions
 
 Two separable problems: repeated generation of freshly prepared artifacts, and the need to alter a workflow for dependent knowledge filing. The initial review/application, successor restoration, and actual-target replay have distinguishable assurance purposes. Whether the preparation replay catches a distinct counterexample, whether final replay can be replaced by trusted generation, and whether source-only transport can eliminate the snapshot handoff remain questions, not established findings. No verification requirement is withdrawn, no new policy adopted, and no remedy is deemed correct by filing this observation. Measure each phase and test independent counterfeit/stale/altered-input witnesses before changing it. Relates #80/#87/#120 and #121; separate later explanation and design rationale from this pinned observation.
-Reference: 93bddbc4-d235-5272-9330-728736482edd
+
+Telemetry, by identity through REM-001 (added 2026-12-17; the source URLs above are unchanged): [[TEL:694de254-4ebb-5cc8-853b-cd441851356b]] (run 49927776872, job 153883025633). These are the provider's records of the cited jobs as imported into the telemetry record; they carry no standing here.
+Reference: 72b16e26-320b-58c7-86ac-3c0aec2a9b35
 
 # Owner's direction (verbatim)
 
@@ -698,7 +700,9 @@ The merged publish_record.py (blob 343de8d7428206e084ecae87df91216d8e5b057e, lin
 All three workflows for the final implementation revision passed. Publication job 153892679783, run 49930539136, logged DIRECT_PUBLICATION_TIMING at 23:22:32.795 UTC: G71, 1,463,283 snapshot bytes, direct preparation 4.010 s, final replay 4.997 s, total 9.007 s, legacy 10.530 s, identical_native_result true. The two paths are measured once on one runner, not a controlled old-vs-new speedup. The same job passed the direct mechanisms suite (including a mock that rejects redundant prepare replay, byte equality against --replay diagnostics and adverse actual-target witnesses), DEPENDENT_AMENDMENT_BATCH_OK and UNBOUNDED_BATCH_REVIEW_OK, including explicit advisory review. These are exercised checks, not a proof of every possible workload.
 
 The change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements.
-Reference: 4640d78c-fcd1-5ab3-912f-5606b69be071
+
+Telemetry, by identity through REM-001 (added 2026-12-17; the source URLs above are unchanged): [[TEL:09f17ff5-f2bf-5856-8b01-0bb97bd448ad]] (run 49930539136, job 153892679783). These are the provider's records of the cited jobs as imported into the telemetry record; they carry no standing here.
+Reference: 77d7e5ae-16ff-5a25-b40e-70ad553f4e59
 
 # Comparative observation
 
@@ -1131,7 +1135,9 @@ The successful #118 publication job 153843017184 (run 49916361992) reported G69 
 # Interpretation and implications
 
 The real workload establishes bounded feasibility of exact authored-intent reconciliation and replay without a separate authorization artifact; it also exposes an operational bottleneck in candidate transport and merge readiness, not evidence that the native kernel is slow. A single PR is not sufficient if the PR can be merged while it contains only preparation machinery. Use a targeted, non-speculative PR-local candidate-generation path, using draft status only while the author withholds endorsement of the intended content; track native artifact staging and independent replay separately. Test the workflow without adding another mandatory persistent queue. Measure actual publication latency and interaction counts only for completed native transitions; record generation, replay, upload, reconstruction and human waiting separately. Both mechanisms still perform full snapshot work; investigate #73/#74/#75 as independent problems. This observation establishes neither adoption nor requirement fulfillment.
-Reference: 98a26ec1-1c68-5ee9-a00d-82c88239d6f4
+
+Telemetry, by identity through REM-001 (added 2026-12-17; the source URLs above are unchanged): [[TEL:31f6f515-7145-5263-95e7-1f2f81cf6668]] (run 49916361992, job 153843017184); [[TEL:7e7e1d91-0913-5123-9a04-a280fa7eb88e]] (run 49921305336, job 153860405821); [[TEL:08b76008-c7f8-5b34-baa9-49c4eee0c9ec]] (run 49923005480, job 153866356334); [[TEL:75a1214a-14c4-54d2-8f26-d501a13992d4]] (run 49924365899, job 153871124764); [[TEL:ed6f9f64-a30c-581e-af83-20ea3a246102]] (run 49924663290, job 153872171465). These are the provider's records of the cited jobs as imported into the telemetry record; they carry no standing here.
+Reference: ff183e92-5b85-58f7-980a-540bcdd1eaee
 
 # Independent oracle detects a counterfeit shared evaluator
 
