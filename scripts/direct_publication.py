@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 from uuid import UUID
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from publish_record import files, generate, read, require, validate_pr
+from publish_record import files, read, require, validate_pr
+from chain import Chain
 import submissions
 
 NAMES=("contribution.json","review.json","receipt.json")
@@ -48,32 +49,30 @@ def replay_direct(base,head,out,*,config,extra,changes,base_subs,new_archive):
         by_base[k]=id
     out.mkdir(parents=True,exist_ok=False)
     order=[]
-    with TemporaryDirectory() as tmp:
-        baseline=base/"baseline"
+    with TemporaryDirectory() as tmp,Chain(base/"baseline",config) as chain:
         for n in range(len(ids)):
-            id=by_base.pop(key(read(baseline/"base.json")),None)
+            id=by_base.pop(key(chain.desc),None)
             require(id is not None,"discontinuous direct receipt chain")
             arc=head/"contributions"/id
             dest=Path(tmp)/str(n)
-            result=generate(baseline,config,arc/"contribution.json",dest,
-                            review_file=arc/"review.json")
-            replayed=dest/"contributions"/id
+            result=chain.step(arc/"contribution.json",dest,review_file=arc/"review.json")
+            replayed=dest/id
             require(files(replayed)==files(arc),"direct receipt differs from replay")
             shutil.copytree(replayed,out/"contributions"/id)
-            baseline=dest/"baseline"
             order.append(id)
         require(not by_base,"surplus direct receipt members")
-        require(files(baseline)==files(head/"baseline"),"direct final snapshot or projections differ")
-        shutil.copytree(baseline,out/"baseline")
+        final=Path(tmp)/"baseline";chain.write_baseline(final)
+        require(files(final)==files(head/"baseline"),"direct final snapshot or projections differ")
+        shutil.copytree(final,out/"baseline")
     print("PUBLICATION_DIRECT_REPLAY_VERIFIED "+json.dumps({"order":order,"result":result},sort_keys=True),flush=True)
     return result
 
 
 def prepare(record,sources,out,*,replay=False):
-    """Generate a checked candidate once; optional diagnostic full replay.
+    """Generate a checked candidate once, in one replica; optional diagnostic full replay.
 
-    Each generate() still checks native effects and restores its written
-    successor. Final publication verification must replay against actual main.
+    Each step is still reviewed, applied and serialized natively (chain.py).
+    Final publication verification must replay against actual main.
     """
     require(bool(sources),"at least one contribution required")
     require(not out.exists(),"output already exists")
@@ -84,20 +83,18 @@ def prepare(record,sources,out,*,replay=False):
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
         head=root/"head";shutil.copytree(record,head)
-        baseline=record/"baseline"
-        for n,source in enumerate(sources):
-            id=canonical(read(source)["id"])
-            require(id not in seen,"duplicate direct contribution")
-            require(not (head/"contributions"/id).exists(),"contribution already archived")
-            seen.add(id)
-            if id in base_subs:
-                require(source.read_bytes()==base_subs[id],"direct archive differs from submitted bytes")
-                (head/"submitted"/(id+".json")).unlink()
-            dest=root/("step-"+str(n))
-            generate(baseline,config,source,dest)
-            shutil.copytree(dest/"contributions",head/"contributions",dirs_exist_ok=True)
-            baseline=dest/"baseline"
-        shutil.copytree(baseline,head/"baseline",dirs_exist_ok=True)
+        with Chain(record/"baseline",config) as chain:
+            for source in sources:
+                id=canonical(read(source)["id"])
+                require(id not in seen,"duplicate direct contribution")
+                require(not (head/"contributions"/id).exists(),"contribution already archived")
+                seen.add(id)
+                if id in base_subs:
+                    require(source.read_bytes()==base_subs[id],"direct archive differs from submitted bytes")
+                    (head/"submitted"/(id+".json")).unlink()
+                chain.step(source,head/"contributions")
+            chain.write_baseline(root/"final")
+        shutil.copytree(root/"final",head/"baseline",dirs_exist_ok=True)
         if replay:
             validate_pr(record,head,root/"replay")
         shutil.copytree(head,out)

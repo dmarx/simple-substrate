@@ -128,3 +128,17 @@ transaction. Compare exact output bytes and adverse cases. This is not a
 claim that full replay is intrinsically required: a different trusted
 publication transport may discharge integrity/continuity obligations
 without executing an identical transition twice. See #87/#120.
+
+## Chain replay in one replica
+
+Direct preparation and replay (`scripts/chain.py`) restore the trusted base
+once per chain instead of once per contribution, render projections once for
+the final state, and still restore and re-verify the written final baseline.
+Each step is still natively reviewed, re-evaluated on apply against its exact
+base and serialized for its receipt digest.
+
+Same machine, PR #151's 61-contribution chain from G173 to G234: replay
+464 s before, 160 s after (2.6 s per contribution); preparation 145 s, its
+output byte-identical to the chain CI had verified with the earlier code. One
+run each, not a controlled benchmark. Per-step cost still grows with record
+size; the remaining native review, apply and serialization dominate.
