@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 200 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 201 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -239,7 +239,7 @@ Reference: b3be2ee1-8260-593c-b0d3-d7de61d1a989
 
 Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
 
-*P1 · WS-016 · Proposed.* **Exit criteria:** A record or scheme configures how a null label resolves: identity (default), empty, warn or error; views and publications use the resolved label; the configured warn/error behaviour is enforced through native checks; a resolved identity is never treated as a meaningful label (the counterfeit DP-4 warns about).
+*P1 · WS-016 · Proposed.* **Exit criteria:** A record or scheme configures how a null label resolves: identity (default), empty, warn or error; views and publications use the resolved label; the configured warn/error behaviour is enforced through native checks; a resolved identity is never treated as a meaningful label (the counterfeit DP-4 warns about). Body prose cites entries by identity token (for example `[[<uuid>]]`), rendered as the current resolved label in views and publications, so a relabel needs no text edit; drafting through the CLI converts a typed label into a token. Relabelling keeps the old label in a `formerly` field, and one advisory native check reports any current body that still mentions a former label (current body references only, not superseded fragments); the PROP-001/PROP-002 mentions in existing workstream bodies are resolved.
 
 Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
 
