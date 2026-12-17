@@ -1,6 +1,6 @@
 # Project context
 
-Generation 81. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 84. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -336,6 +336,27 @@ Related implementation inquiries: #73 (incremental validation), #84 (reusable pr
 
 Limits: source/profile inspection only; no native restore, lint execution, candidate mutation, or coverage claim. No change to installed checks, profile or governing standing is proposed in this filing.
 Reference: 3b7f94c4-3fc2-5d44-a30d-73794b6a7ef3
+
+The owner reviewed the observation-to-guideline composition in PR #135 and proposed: "the connection between an observation and a guideline needs ot be mediated by some insight that was distilled from the experience observed. the criterion is fine as a guideline, but there should be some kind of judgement mediating its interaction with the motivating observation."
+
+The installed G80 profile confirms the representational gap: GUIDELINE.evidence is a required plural reference targeting OBSERVATION directly; propose-guideline requires condition and evidence, and there is no JUDGEMENT or INSIGHT scheme. HYPOTHESIS represents a conjecture with a test/defeater; INQUIRY specifies a question-pursuing process; DECISION represents a proposed or adopted choice. None is expressly the interpretation distilled from experience that grounds a recommendation. Reusing one would need a justified change of meaning.
+
+The #135 guideline proposal "Preserve semantic identity in human-facing knowledge projections" links directly to the observation "A readable filing preview concealed the entry's scheme." The observation reports the owner's inability to see the scheme; the guideline recommends preserving semantic identity. The interpretation that omission transfers classification work to the reviewer and that material readability differs from epistemic legibility is not a separately addressable entry. This is an inspectable gap in the submitted artifacts, not a claim about whether the guideline is true or adopted. At the inspected Git main, #135 is merged as submitted envelopes and burn previews; its native publication is still absent (G80). The relevant original observation and guideline have predicted entry UUIDs 01b5b004-1ba6-5cd4-9278-07416442d0fd and 7ed47e40-4548-519c-bc20-f599fa14fb4e, respectively; these are not yet authoritative entries.
+
+Related existing proposed commitments: DP-002 (grounds), DP-004 (learn from friction), DP-005 (ontology pressure), DP-006 (distinctions that can disagree), DP-007 (origin, evidence and implementation). The owner's proposal is a normative/ontological suggestion, not evidence of its universal necessity.
+
+## Subsequent correction of the proposed remedy
+
+The owner rejected the redundant per-observation path condition as unnecessary: "we just enforce that the relation kind which grounds a GUIDELINE can't accept an OBSERVATION as an input." They directed attention to Nucleation's luria.yaml. At pinned commit 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c (https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/luria.yaml), relations.rests_on.between declares ARG, CLAIM and DISTINCTION as sources and CLAIM as target; relations.grounds.between allows ARG and CLAIM to target CASE, LIT or THEORY. Relation-specific admissible endpoints carry the distinction, without having to maintain another direct edge and assert path equivalence.
+
+The current Simple Substrate SDK already validates per-scheme reference target lists in runtime.check_target and source scheme in entry_scheme; create and link actions invoke that validation. This corroborates the owner's simpler mechanism. The existing GUIDELINE.evidence field is required and targets OBSERVATION; changing that installed field and its population is nonadditive. runtime.review_amendment rejects changes to existing field declarations, and revision.py's bounded migration forms do not include relation retargeting. This is a migration limitation, not absence of endpoint typing. No live migration or validation test was run.
+
+## Atomic schema and data transition
+
+The owner further corrected the implementation framing: "we can make multiple changes in a single transaction, we're enforcing constraints before and after." Source inspection confirms that the kernel Transaction accumulates graph/material changes and registers checks against the final candidate, then uses checked_update to accept or veto the entire update. The existing publication generate path checks the old committed state before native review and the new committed state after apply. transport.stage already stages profile definition and digest together with bounded revision operations in a transaction; evaluate observes the candidate and vetoes unconditionally, and apply checks the fresh reviewed delta. There is no requirement that transient staging states satisfy each profile or that profile and data changes be individually published.
+
+The earlier assistant framing confused a limitation of the SDK's presently exposed portable contribution grammar with an underlying transactional limitation. The precise open implementation question is how to express and review the composed schema/data transition in the portable SDK path, not whether an additive intermediate profile is necessary. Existing action target checking is action-local; the transaction must register any final-state checks necessary for the revised profile's required fields and endpoint typing. No actual migration was executed in this exchange.
+Reference: 3ac94e3d-b3f2-5034-8518-c034c09990a8
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
@@ -1005,6 +1026,35 @@ Treat workflow observations, including the assistant's own overengineering and t
 The implementation journal observation cf47cfa9-932f-5801-bc8f-18bf6427d523 documents #127's merged remedy and exercised checks. It bears on the conjecture but does not establish an actual operational speedup.
 Reference: dc60f14b-78cd-5a28-ada2-38df20243857
 
+# Owner's insight and formal distinction
+
+A configuration can be viable in its own right without being reachable from the current configuration by a sequence of permitted elementary changes. Epistemic reconfiguration is a candidate name for a coordinated change that crosses such a reachability boundary, by changing the arrangement of mutually dependent commitments, relations, or distinctions together.
+
+Let a state s = (P, D) pair operative grammar P with knowledge data D. Let V(s) mean D satisfies P. A declared elementary move set M induces directed edges between viable states when a single move takes one to another. Viability V(t) does not imply reachability t in Reach_M(s). A composed transformation can map s to t with both endpoints valid even though no sequence of elementary moves preserving validity at each committed boundary reaches t. This is a relative statement about M; enlarging the move set can change reachability without changing which states are viable. An atomic composed move need not be decomposable into admissible elementary committed moves.
+
+# Concrete candidate
+
+The old profile requires guideline grounding in observations. The proposed profile requires grounding in judgements, which have observation evidence. Changing the profile alone while old grounding edges remain, or replacing grounding edges alone under the old profile, need not produce a valid successor. Coordinated introduction of the judgement scheme and authored judgements, retirement of the old relations, creation of new typed relations, and profile replacement can be staged and checked as one atomic transition.
+
+The epistemic change concerns the organization of justification, not merely a change in database values. Transactionality permits a reorganization without licensing invalid committed intermediate states. The staged construction may contain transient inconsistencies, but these are not published states. The original and revised profiles govern their respective endpoints.
+
+# Epistemic significance of transaction granularity
+
+Further elaboration in the owner–ChatGPT exchange, 2026-12-16: the unit of revision and evaluation need not be an individual proposition or edge. When the grounds, meaning, or admissibility of one change depend on other changes, the proper unit of evaluation may be a composed reorganization. Evaluating each constituent against the unchanged remainder can reject a coherent joint successor; this is distinct from finding the successor inadequate on its own terms. A transaction boundary chooses which changes must independently clear the publication conditions and which can be assessed jointly. It thereby affects the reachable space of committed understandings, relative to the operative grammar and transformation repertoire. Granularity of physical computation, authoring/criticism, semantic justification, and committed transition need not coincide.
+
+A minimal structural witness: states (x,y) with x,y in {0,1}, viability x=y, and elementary operations flipping exactly one coordinate. Both (0,0) and (1,1) satisfy the invariant, but the one-coordinate moves leave no viable successor of (0,0); a joint flip connects them. This establishes the abstract possibility, not the empirical claim about the actual guideline population. The guideline example additionally changes the operative grammar and the organization of its justificatory relations. Any claim that it is disconnected must declare the elementary repertoire, including whether temporary grammar weakening, auxiliary entities or alternative transitions are allowed.
+
+An important design qualification is that atomicity is not epistemic warrant. Joint coherence does not show that the new claims are true, well motivated, or legitimate; a coordinated error can be internally consistent. When grammar itself changes, reasons for the transition, retained commitments, scope, evidence and consequences must be assessable across the two profiles, not just by each profile judging its own state. Nor should unrelated revisions be bundled to shield them from criticism. A useful transaction boundary is the smallest adequately grounded set of coupled changes that realizes the intended coherent transition under the declared constraints, not necessarily the smallest physical write set. Individually inspectable changes and a jointly evaluated transition remain compatible. Treat this as proposed interpretation and design guidance to investigate, not a new invariant, proof of rationality, or authorization rule.
+
+# Standing and boundaries
+
+The state/reachability distinction is analytic given the definitions. The hypothesis is that this is a useful characterization of epistemic reconfiguration and that the proposed migration supplies a discriminating local witness. Neither viability of the complete target population nor absence of all elementary paths has yet been established. In particular, the old additive SDK planner's inability to express a move is not by itself proof of disconnectedness under every incremental regime. Do not equate incremental computation with sequentially committed elementary semantic changes: efficient incremental evaluation of an atomic reconfiguration remains possible in principle.
+
+Record the insight separately from the implementation proposal and from the motivating observation. Its standing here is Proposed; HYPOTHESIS is the available scheme for the testable application because the proposed JUDGEMENT scheme is not installed. This choice is not a claim that the owner's analytic distinction is itself merely a conjecture.
+
+Related DP-005 (ontology pressure), DP-006 (distinctions that can disagree), and the #136 atomic migration decision. The portable dependency on that decision keeps the authored PR closure ordered; it is not an asserted epistemic reliance or adoption.
+Reference: 5f6450f3-048e-5230-8e65-13d540fa1366
+
 # Steward verification capability independently of utilization
 
 Distinguish the capability to detect consequential faults from the tests, tools and schedule that implement it. In a candidate reduction identify protected behavior, rare consequential failures, independence, recovery and scope; establish adequate replacement, obsolete purpose or explicitly reviewed residual risk before retiring protection. Retain proportionate evidence of actual detection, challenged expectations, controls, redundancy and unexercised scope; do not treat a passing run, absence of failures or high cost as proof of dispensability. Measurements inform judgment and do not automatically authorize retirement. Compare lifecycle cost, detection latency, replacement effort and restoration; preserve negative and inconclusive results. Seek short reliable feedback without unexamined loss of confidence. This neither mandates retaining every test nor prescribes a test-inventory system.
@@ -1037,6 +1087,63 @@ Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
 Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
 
 Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
+
+# Proposed distinction
+
+An observation records experience; a judgement (provisional scheme name JUDGEMENT) articulates what is learned, inferred, evaluated or understood from that experience, in a specified context; a guideline recommends future conduct in light of that judgement. These can disagree independently. A judgement need not be a predictive hypothesis, a decision to act, or an adoption basis. Its epistemic standing and the guideline's normative adoption are distinct. This is the owner's proposed mediation, not an adopted ontology.
+
+Worked example from #135:
+
+- OBSERVATION: the reviewer could not identify the scheme of a Markdown preview without inferring it from its prose.
+- JUDGEMENT: material readability does not imply epistemic legibility; omitting classification transfers interpretive work from the substrate to the reviewer. In this entry-oriented review task that undermines the intended attention-saving function of the projection. This is an interpretation, not an additional observed event, and may be challenged or scoped differently.
+- GUIDELINE: preserve semantic identity in human-facing knowledge projections.
+
+A reviewer could accept the observation while disputing the interpretation, accept the interpretation but prefer another response, or retain the guideline on other grounds. Preserve these possibilities. An insight can motivate several guidelines and a guideline can rest on several insights. Grounding is not automatic entailment.
+
+# Revised mechanism: type the relations
+
+The owner corrected the assistant's original per-observation path-check proposal. The admissible target of the relation kind grounding a guideline should exclude OBSERVATION. The mediation should emerge from the declared relation grammar, not an additional graph invariant over redundant direct edges.
+
+Nucleation precedent: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/luria.yaml. Its relations.rests_on.between maps ARG, CLAIM and DISTINCTION to CLAIM, while grounds.between maps ARG and CLAIM to CASE, LIT and THEORY. The local analogue in that notation is:
+
+```yaml
+grounds:
+  between:
+    GUIDELINE: JUDGEMENT
+evidence:
+  between:
+    JUDGEMENT: OBSERVATION
+```
+
+This is scoped to the source scheme, not a universal restriction on every evidence relation. The local SDK already expresses the equivalent in per-scheme field declarations:
+
+```json
+{
+  "GUIDELINE": {
+    "grounds": {"kind": "reference", "many": true, "required": true, "targets": ["JUDGEMENT"]}
+  },
+  "JUDGEMENT": {
+    "evidence": {"kind": "reference", "many": true, "required": true, "targets": ["OBSERVATION"]}
+  }
+}
+```
+
+This is an illustrative field fragment, not a complete profile or an executable amendment. The exact naming is provisional. Prefer grounds for the guideline relation to distinguish its semantics from observation evidence. Require the new grounding field in the new guideline authoring action; use SDK check_target to reject a mistyped target. JUDGEMENT should carry attributed material, scope and initial offered/proposed standing, with a correction path. The pilot concerns experience-grounded judgements; do not invent observations for a judgement with another kind of warrant. Whether further warrant types are needed remains open.
+
+Retain historical direct links as historical evidence, not as the current grounding grammar. If direct observations are independently useful for provenance, a separately named optional provenance relation would be a different semantic role, not a second required grounding edge. The earlier proposal to require a redundant direct link and detect each uncovered observation path is withdrawn in favor of endpoint typing. Structural typing does not establish adequacy, truth or relevance of the interpretation.
+
+# Atomic migration and validation
+
+The owner clarified that multiple schema and data changes can be made in one transaction, with constraints enforced before and after. The desired change is a single transition from a valid committed state under the original profile to a valid committed state under the revised profile. No additive intermediate profile permitting both meanings, temporarily incomplete guideline, or separately committed judgement is required.
+
+At G80 GUIDELINE.evidence is a required OBSERVATION reference and propose-guideline requires it. For the affected population, explicitly author the judgements (or reuse a suitable existing one), link their evidence, retire old guideline grounding assertions, establish judgement-only grounds, and stage the revised scheme/field/action declarations and profile digest together. Preserve guideline identities, existing standing, attributable interpretation and exact history; do not manufacture retrospective rationale to fill a mandatory field. If a legitimate existing case cannot be interpreted responsibly, the proposed complete migration is not ready and its unresolved grounds should be exposed rather than hidden. #135 is still submitted as envelopes at G80; account for pending intents separately from committed state, never silently rewrite their historical authored bytes.
+
+Mechanism: Transaction already stages multiple operations and registers checks against the final candidate; checked_update atomically accepts or vetoes. The existing publication path checks committed base and successor, and transport.stage already combines profile replacement with bounded migration operations. Native review can observe the complete candidate and veto unconditionally, then apply the exact reviewed delta against the inspected generation. The old profile's constraints govern the base; the new profile's constraints govern the successor. Do not require each intermediate staging step to satisfy both. The current portable SDK revision planner lacks this particular composed relation/schema migration, and the action planner validates references against its planning view. Extend the existing migration expression/staging path as needed for explicit authored operations and their dependencies; this is a surface limitation, not a kernel limitation or a reason to split the commit. Where low-level staging bypasses ordinary action validation, register final-state checks for required grounds and correct relation endpoint schemes, not a redundant per-observation path rule.
+
+Discriminating tests: valid original and valid successor under their respective profiles; one native generation advance for the complete change; rejected final candidate for missing grounds, an OBSERVATION target, an invalid judgement evidence target, or unresolved required data; unchanged base/history on rejection; retained retired assertions and original profile through historical access; exact reviewed delta and deterministic replay. Also test ordinary new guideline creation/link validation under the revised profile. No tests have yet been run for this migration.
+
+Related #132/#135, #84 (profile evolution), #94 (grounds/assessments), DP-002, DP-004, DP-005 and DP-006. This decision records a revised proposal, not approval or implementation of a profile amendment.
+Reference: f3f9e287-4a80-5c9c-a0f4-fb12690b0976
 
 # C3 — Reviewed grammar extension and historical interpretation
 

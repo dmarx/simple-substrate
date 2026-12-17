@@ -1,0 +1,171 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Owner's insight and formal distinction\n\nA configuration can be viable in its own right without being reachable from the current configuration by a sequence of permitted elementary changes. Epistemic reconfiguration is a candidate name for a coordinated change that crosses such a reachability boundary, by changing the arrangement of mutually dependent commitments, relations, or distinctions together.\n\nLet a state s = (P, D) pair operative grammar P with knowledge data D. Let V(s) mean D satisfies P. A declared elementary move set M induces directed edges between viable states when a single move takes one to another. Viability V(t) does not imply reachability t in Reach_M(s). A composed transformation can map s to t with both endpoints valid even though no sequence of elementary moves preserving validity at each committed boundary reaches t. This is a relative statement about M; enlarging the move set can change reachability without changing which states are viable. An atomic composed move need not be decomposable into admissible elementary committed moves.\n\n# Concrete candidate\n\nThe old profile requires guideline grounding in observations. The proposed profile requires grounding in judgements, which have observation evidence. Changing the profile alone while old grounding edges remain, or replacing grounding edges alone under the old profile, need not produce a valid successor. Coordinated introduction of the judgement scheme and authored judgements, retirement of the old relations, creation of new typed relations, and profile replacement can be staged and checked as one atomic transition.\n\nThe epistemic change concerns the organization of justification, not merely a change in database values. Transactionality permits a reorganization without licensing invalid committed intermediate states. The staged construction may contain transient inconsistencies, but these are not published states. The original and revised profiles govern their respective endpoints.\n\n# Epistemic significance of transaction granularity\n\nFurther elaboration in the owner–ChatGPT exchange, 2026-12-16: the unit of revision and evaluation need not be an individual proposition or edge. When the grounds, meaning, or admissibility of one change depend on other changes, the proper unit of evaluation may be a composed reorganization. Evaluating each constituent against the unchanged remainder can reject a coherent joint successor; this is distinct from finding the successor inadequate on its own terms. A transaction boundary chooses which changes must independently clear the publication conditions and which can be assessed jointly. It thereby affects the reachable space of committed understandings, relative to the operative grammar and transformation repertoire. Granularity of physical computation, authoring/criticism, semantic justification, and committed transition need not coincide.\n\nA minimal structural witness: states (x,y) with x,y in {0,1}, viability x=y, and elementary operations flipping exactly one coordinate. Both (0,0) and (1,1) satisfy the invariant, but the one-coordinate moves leave no viable successor of (0,0); a joint flip connects them. This establishes the abstract possibility, not the empirical claim about the actual guideline population. The guideline example additionally changes the operative grammar and the organization of its justificatory relations. Any claim that it is disconnected must declare the elementary repertoire, including whether temporary grammar weakening, auxiliary entities or alternative transitions are allowed.\n\nAn important design qualification is that atomicity is not epistemic warrant. Joint coherence does not show that the new claims are true, well motivated, or legitimate; a coordinated error can be internally consistent. When grammar itself changes, reasons for the transition, retained commitments, scope, evidence and consequences must be assessable across the two profiles, not just by each profile judging its own state. Nor should unrelated revisions be bundled to shield them from criticism. A useful transaction boundary is the smallest adequately grounded set of coupled changes that realizes the intended coherent transition under the declared constraints, not necessarily the smallest physical write set. Individually inspectable changes and a jointly evaluated transition remain compatible. Treat this as proposed interpretation and design guidance to investigate, not a new invariant, proof of rationality, or authorization rule.\n\n# Standing and boundaries\n\nThe state/reachability distinction is analytic given the definitions. The hypothesis is that this is a useful characterization of epistemic reconfiguration and that the proposed migration supplies a discriminating local witness. Neither viability of the complete target population nor absence of all elementary paths has yet been established. In particular, the old additive SDK planner's inability to express a move is not by itself proof of disconnectedness under every incremental regime. Do not equate incremental computation with sequentially committed elementary semantic changes: efficient incremental evaluation of an atomic reconfiguration remains possible in principle.\n\nRecord the insight separately from the implementation proposal and from the motivating observation. Its standing here is Proposed; HYPOTHESIS is the available scheme for the testable application because the proposed JUDGEMENT scheme is not installed. This choice is not a claim that the owner's analytic distinction is itself merely a conjecture.\n\nRelated DP-005 (ontology pressure), DP-006 (distinctions that can disagree), and the #136 atomic migration decision. The portable dependency on that decision keeps the authored PR closure ordered; it is not an asserted epistemic reliance or adoption.",
+      "evidence": [
+        "c3d55301-e93e-52b1-9120-7f9bad261c7b"
+      ],
+      "scope": "Constraint-bearing knowledge states, including their operative grammar, and explicitly declared elementary transformations that must leave a valid committed state after each move. Applies relative to a chosen move set, not all possible incremental or schema-evolution operations. Proposed demonstration: the judgement-mediated guideline migration; not a claim of general disconnectedness or completed migration.",
+      "source": "Owner–ChatGPT exchange, 2026-12-16. Owner: \"this is also a great demonstration of an epistemic 'reconfiguration' event, where the achievable states available from incremental changes didn't include the target state, even though that state was an independently viable state once in it.\" Concrete motivation: #136, pinned https://github.com/dmarx/simple-substrate/blob/01c345ae7cd47b4ac7de078b5de3d9ec3d6a1056/project-record/submitted/6ea7485f-76ed-436f-a0b2-f0a6ab842ed3.json.",
+      "test": "Declare the elementary moves and validity predicates; construct or enumerate a bounded witness where source and target are independently valid but no path exists through viable committed states using those moves. Then stage the composed schema-and-data transformation in one native transaction and check both endpoint validity, exact delta and rejection of incomplete successors. A valid elementary path under the same declared repertoire refutes the claimed inaccessibility of that witness; a rejected composed candidate refutes that proposed demonstration. Distinguish a planner/tool limitation from a semantic obstruction. No experiment has been run.",
+      "title": "Epistemic reconfiguration can connect viable states inaccessible through elementary changes"
+    },
+    "name": "propose-hypothesis"
+  },
+  "actor": "ChatGPT",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 80,
+    "head": "3d16c3d6-c21e-40da-b46b-f45b5b9f5382",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e38c36446287e28af2bffbc4c233e3604d68ca71365c376b82acf9a14f230a1b"
+  },
+  "base": {
+    "format": 1,
+    "generation": 83,
+    "head": "6ea7485f-76ed-436f-a0b2-f0a6ab842ed3",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "4990a5940f33c490673b096fddb8478861a8561fd6b57c138cbb0e5767179027"
+  },
+  "candidate_generation": 84,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "1a37a149f95542eddf0f142347d606df6b7f3a0c431d90ccefb74b8fa0b3f5ae",
+  "delta": {
+    "added": 22,
+    "removed": 0,
+    "sha256": "ca625d815c390108b929ae816fc7999de480fc99e434cae86804e6b17b56bb14"
+  },
+  "depends_on": [
+    "7e70ffaa-bda2-46cb-91ec-24129a1a967c",
+    "6ea7485f-76ed-436f-a0b2-f0a6ab842ed3"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "02a9bffc-cc59-50c7-9200-c84971319798",
+  "reason": "Preserve the owner's independently addressable insight about epistemic reconfiguration and make the proposed substrate example discriminating.",
+  "rebased": true,
+  "requires": []
+}
