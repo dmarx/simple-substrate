@@ -65,10 +65,18 @@ def validate_profile(p):
                     raise ValueError("from requires nonempty scalar transition list")
                 for old in a["from"]:scalar(spec,old)
             if "to" in a:values(spec,a["to"])
+            if "allocate_label" in a:
+                # Reallocation: the value comes from the allocator, never an input.
+                alloc=a["allocate_label"]
+                if (set(alloc)!={"field","prefix","width"} or alloc["field"]!=a["field"] or "to" in a
+                    or not isinstance(alloc["prefix"],str) or not alloc["prefix"]
+                    or type(alloc["width"]) is not int or not 1<=alloc["width"]<=12
+                    or spec["kind"]!="text" or spec["many"]):
+                    raise ValueError("invalid label allocation: reallocation sets its own scalar text label field")
         elif a["operation"]=="revise-body":
             selected=set()
         else:raise ValueError("unknown operation")
-        if "allocate_label" in a and a["operation"]!="create":raise ValueError("label allocation requires create")
+        if "allocate_label" in a and a["operation"] not in ("create","set-field"):raise ValueError("label allocation requires create or set-field")
         for f in selected:
             if fields[f].get("derived") or fields[f].get("source"):
                 raise ValueError("derived or sourced field not writable: "+f)
@@ -259,11 +267,13 @@ def plan_action(r,p,name,inputs):
             if spec.get("required"):raise ValueError("required relation cannot be withdrawn")
         check_conditions(fields,raw)
     elif a["operation"]=="set-field":
-        if set(inputs)!=({"entry"} if "to" in a else {"entry","value"}):raise ValueError("invalid field edit inputs")
+        fixed="to" in a or "allocate_label" in a
+        if set(inputs)!=({"entry"} if fixed else {"entry","value"}):raise ValueError("invalid field edit inputs")
         id=UUID(inputs["entry"]);entry_scheme(r,id,scheme)
         key=a["field"];spec=fields[key];raw=effective_fields(r,id,fields)
         if "from" in a and raw.get(key) not in a["from"]:raise Conflict("transition source not allowed")
-        value=a["to"] if "to" in a else inputs["value"]
+        # Allocated against the current base like create, so replay is deterministic.
+        value=a["to"] if "to" in a else allocate_label(r,a["allocate_label"]) if "allocate_label" in a else inputs["value"]
         prepared=values(spec,value)
         if raw.get(key)==value:raise Conflict("unchanged field")
         raw[key]=value;check_conditions(fields,raw)
