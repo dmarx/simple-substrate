@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "6467c06a-d846-56c9-9bce-65bbdf14951b",
+  "base": {
+    "format": 1,
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner asked for the README to be published by the Luria SDK from grounded units; propose the decision for explicit review.",
+  "action": {
+    "name": "propose-decision",
+    "inputs": {
+      "title": "Publish the repository README from grounded native sections",
+      "condition": "The repository front page (README.md) of the Simple Substrate project; does not change the standing of any entry a section cites.",
+      "evidence": [
+        "0477359d-c67a-5a3d-b7ea-15510e98bba8",
+        "a55b6ec3-9fac-5bf8-9013-e2d04488e308"
+      ],
+      "body": "# Publish the repository README from grounded native sections\n\n## Context\n\nThe README drifted from the code and the record (see the linked observations), as other\nhand-maintained orientation documents had. The owner asked for the README to live on the\nsubstrate and be published by the Luria SDK, decomposed into units tied to the knowledge that\njustifies them. DEC-001 (Proposed) already generates STATE.md and ROADMAP.md as publication\nprojections.\n\n## Proposed decision\n\n1. A project-local SECTION scheme holds published text as units with a document name, a\n   four-digit position, a source address, an optional verification note and typed `grounds`\n   links to the decisions, concepts, requirements, observations and other entries the text\n   relies on. Sections are Current or Retired; lifecycle actions add, revise, move, retire,\n   restore, ground and unground them.\n2. The `readme` view renders Current README sections in position order. Each section ends with\n   its label and its grounds with their current standing; a ground that is Withdrawn or\n   Superseded is flagged in the rendered page itself.\n3. Publication configuration renders README.md from that view and mirrors it to the repository\n   root. Publication verification refuses any pull request whose root README.md differs from the\n   verified projection, so the README changes only through a native filing (or a projection\n   refresh), and `scripts/refresh_projections.py` writes the mirror.\n4. tests/test_readme.py runs the README's Python examples in order and resolves its relative\n   links, so text that is correctly published but no longer true of the code fails CI.\n\n## Alternatives considered\n\n- A CI check that compares a hand-written README with fragments: keeps two copies of the text.\n- Generating only a \"current state\" README block: leaves most claims unexamined.\n- One native entry for the whole README: one ground list for every claim, and any edit\n  revises everything.\n- A blocking native check on stale grounds: profile checks cannot be added by an additive\n  amendment, and blocking a withdrawal on documentation is a separate policy question; the\n  rendered flag and review make the dependency visible instead.\n\n## Consequences and limits\n\nThe README states its native generation and changes on every publication. Relative links are\nwritten for the repository root, so they do not resolve in the baseline copy. Grounding is a\nclaim of reliance, not of verification: a section can cite an Active decision and still be\nwrong, which is why concrete claims also have an automated check. Standing of this decision is\nProposed."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "b6e9883c-649a-5c2a-bfe3-293d86f308d4"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

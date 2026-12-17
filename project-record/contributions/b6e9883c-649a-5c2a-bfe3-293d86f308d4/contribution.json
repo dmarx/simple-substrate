@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "id": "b6e9883c-649a-5c2a-bfe3-293d86f308d4",
+  "base": {
+    "format": 1,
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner asked for the README to live on the substrate; record the drift found while preparing it.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "The front-page README had drifted from the code and the record",
+      "source": "https://github.com/dmarx/simple-substrate/blob/f2f4a00/README.md (main f2f4a00, native generation 101); tests/test_readme.py run in a Claude Code session, 2026-12-17; owner request in the same session.",
+      "body": "# The front-page README had drifted from the code and the record\n\nAt main f2f4a00 (native generation 101) the repository README was hand-maintained prose and\nnothing exercised it:\n\n- Run in order, its second and third Python examples fail with \"store closed\": the first\n  example opens the store in a `with` block that has closed before the later examples reuse\n  `store`. Each block is plausible alone; the sequence the page presents does not work.\n- It sends readers to docs/roadmap.md to see work ordered and to docs/acceptance.md for evidence\n  against each requirement. The roadmap is now a generated projection (ROADMAP.md) and the\n  acceptance ledger was last reconciled at native generation 28.\n- It names no source for its claims, so a reader cannot tell which still rest on adopted\n  decisions (ADR-001, ADR-002, ADR-003, PROP-003) and which are unexamined.\n\nThe owner asked that the README \"live on the substrate and be published via the luria sdk\",\ndecomposed into logical units associated with the knowledge and justifications they rely on,\n\"to make it harder for the README to go stale on us.\" This observation records the drift;\nit does not adopt a remedy."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

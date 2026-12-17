@@ -1,0 +1,350 @@
+{
+  "action": {
+    "inputs": {
+      "body": "## Start here\n\n- [Product vision and requirements](docs/requirements.md) describes what we are building and\n  how to judge it. Native transcription of the requirements is in progress.\n- [Record state](project-record/baseline/STATE.md) and the [roadmap](project-record/baseline/ROADMAP.md)\n  are generated from the native project record on every publication: adopted commitments,\n  entries awaiting a standing decision, and open workstreams by priority.\n- [Developer handoff](docs/developer-handoff.md) explains how to install, test and file knowledge.\n- [Acceptance and implementation gaps](docs/acceptance.md) records evidence against each\n  requirement. It is hand-maintained; check the generation it states before relying on it.",
+      "document": "README",
+      "grounds": [
+        "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+        "26a12058-8d53-5819-8432-9c3be99bffb4",
+        "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
+        "d21172d6-1f80-5da3-99e0-ae3d56901510"
+      ],
+      "position": "0200",
+      "source": "https://github.com/dmarx/simple-substrate/blob/f2f4a00/README.md",
+      "title": "README: where to start",
+      "verification": "tests/test_readme.py: python examples run in order on the installed binding; relative links resolve."
+    },
+    "name": "add-section"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [],
+    "added_views": [],
+    "base_digest": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "base_generation": 104,
+    "candidate_digest": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "reconciliation": {
+      "authored_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "add-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "ground-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "move-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "restore-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "revise-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-section-source"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-section-verification"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "unground-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "SECTION"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "sections"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "sections"
+          ]
+        }
+      ],
+      "incoming_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "integration_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "intervening": [
+        [
+          "actions",
+          "add-section"
+        ],
+        [
+          "actions",
+          "ground-section"
+        ],
+        [
+          "actions",
+          "move-section"
+        ],
+        [
+          "actions",
+          "restore-section"
+        ],
+        [
+          "actions",
+          "retire-section"
+        ],
+        [
+          "actions",
+          "revise-section"
+        ],
+        [
+          "actions",
+          "set-section-source"
+        ],
+        [
+          "actions",
+          "set-section-verification"
+        ],
+        [
+          "actions",
+          "unground-section"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "SECTION"
+        ],
+        [
+          "templates",
+          "readme"
+        ],
+        [
+          "templates",
+          "sections"
+        ],
+        [
+          "views",
+          "readme"
+        ],
+        [
+          "views",
+          "sections"
+        ]
+      ]
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+  },
+  "base": {
+    "format": 1,
+    "generation": 104,
+    "head": "36ab038e-9c38-5868-9e9e-4a6f1c35d3f4",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "69539aea389b52c4eb56ae3604673677050382ca52166e81df1b55097ea8024d"
+  },
+  "candidate_generation": 105,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "278ece7609c8f405ff1b505888b8187828b48110f6e743f3ac816c4d4b316549",
+  "delta": {
+    "added": 41,
+    "removed": 0,
+    "sha256": "0fea95655a0ccff9d2ac2acf13f4880e7f68a271c782e4a0e1b375d1d59f9c04"
+  },
+  "depends_on": [
+    "36ab038e-9c38-5868-9e9e-4a6f1c35d3f4"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "c8b50a1a-64bd-5f9d-89fd-11afd8b2b3a5",
+  "reason": "Transcribe a further README section with its grounds.",
+  "rebased": true,
+  "reconciled": true
+}

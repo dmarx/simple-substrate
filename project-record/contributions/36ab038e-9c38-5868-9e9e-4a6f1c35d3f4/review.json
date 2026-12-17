@@ -1,0 +1,310 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Simple Substrate is the embedded graph and attributed-material foundation\nfor a configurable Luria knowledge environment for people and agents.\nThe intended system supports project-defined knowledge and collaboration,\nstandard graph inquiry, sound incremental validation and reproducible\nhistory at collaborative scale. The present implementation is an early\nworking substrate and SDK, not the complete end state.",
+      "document": "README",
+      "grounds": [
+        "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
+        "9671270e-61f1-41af-8de3-57064aa8d288",
+        "cab3b5b0-a685-4405-abe9-387443bd049e",
+        "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+        "f795e183-69c2-5c8a-842d-921f72e14166"
+      ],
+      "position": "0100",
+      "source": "https://github.com/dmarx/simple-substrate/blob/f2f4a00/README.md",
+      "title": "README: what Simple Substrate is"
+    },
+    "name": "add-section"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": {
+    "added_actions": [
+      "add-section",
+      "ground-section",
+      "move-section",
+      "restore-section",
+      "retire-section",
+      "revise-section",
+      "set-section-source",
+      "set-section-verification",
+      "unground-section"
+    ],
+    "added_fields": {},
+    "added_schemes": [
+      "SECTION"
+    ],
+    "added_templates": [
+      "readme",
+      "sections"
+    ],
+    "added_views": [
+      "readme",
+      "sections"
+    ],
+    "base_digest": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "base_generation": 103,
+    "candidate_digest": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "reconciliation": {
+      "authored_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "add-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "ground-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "move-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "restore-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "retire-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "revise-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "set-section-source"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "set-section-verification"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "actions",
+            "unground-section"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "catalog",
+            "schemes",
+            "SECTION"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "templates",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "templates",
+            "sections"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "views",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "add",
+          "path": [
+            "views",
+            "sections"
+          ]
+        }
+      ],
+      "incoming_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "integration_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "intervening": []
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+  },
+  "base": {
+    "format": 1,
+    "generation": 103,
+    "head": "6467c06a-d846-56c9-9bce-65bbdf14951b",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "212da5f6f8bdfbe46e09c3f7b1f84f77e0dc42288918b35b42cb837810e97b67"
+  },
+  "candidate_generation": 104,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "ec4c9b5d4190a812273eb964737810a5e9bd1ebc07d3dfe589d4bd8b0f6735e8",
+  "delta": {
+    "added": 48,
+    "removed": 2,
+    "sha256": "348a705a4d3089ebd2b5bd865ef65408e27dc425eda487ec912ca260cbc6df27"
+  },
+  "depends_on": [
+    "6467c06a-d846-56c9-9bce-65bbdf14951b"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "3b74196f-4a9f-51ca-9e5b-4e3575f6134c",
+  "reason": "Owner asked for the README to live on the substrate as grounded units; introduce the SECTION grammar with its first use.",
+  "rebased": true,
+  "reconciled": true
+}

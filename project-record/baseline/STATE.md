@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 101 (head c50abea8-57fb-508c-83f3-5c1bbcd7feeb). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 112 (head 4160f486-6944-50b3-93f6-7b0c6663afc0). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,28 +8,29 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 101 |
-| Head | c50abea8-57fb-508c-83f3-5c1bbcd7feeb |
-| Snapshot SHA-256 | d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22 |
-| Profile SHA-256 | 879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3 |
-| Indexed entries | 84 |
+| Generation | 112 |
+| Head | 4160f486-6944-50b3-93f6-7b0c6663afc0 |
+| Snapshot SHA-256 | b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849 |
+| Profile SHA-256 | 1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f |
+| Indexed entries | 95 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 5 |
-| DECISION | Proposed | 4 |
+| DECISION | Proposed | 5 |
 | GOAL | Proposed | 1 |
 | GUIDELINE | Active | 1 |
 | GUIDELINE | Proposed | 4 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 29 |
+| OBSERVATION | Observed | 30 |
 | POLICY | Proposed | 2 |
 | POLICY | Withdrawn | 1 |
 | PRINCIPLE | Proposed | 8 |
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Proposed | 3 |
+| SECTION | Current | 9 |
 | WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
@@ -37,6 +38,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
 | DEC-001 | DECISION | Proposed | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
+| DEC-002 | DECISION | Proposed | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | DP-001 | PRINCIPLE | Proposed | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Proposed | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Proposed | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
