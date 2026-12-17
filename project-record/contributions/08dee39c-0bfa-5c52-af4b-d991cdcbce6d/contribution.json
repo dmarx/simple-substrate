@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Legacy Luria marks some statuses of each scheme as \"in force\" (`active` in `luria.yaml`, with `also_citable`, `retires_on` and `successor` beside it). The linter uses that to decide when citing or relying on an entry is a finding, and acknowledgements (`inactive-ok`, with reasons and `until` dates) excuse individual findings.\n\nConverting a legacy record does not carry \"in force\" over as an attribute of statuses. Instead, each lint class that in-force drives is converted into a native check on the converted record: a query over its own schemes and statuses, configured locally, with the record's own severity (blocking or advisory), standing and lifecycle (DEC-003). A legacy acknowledgement becomes data that check reads, not an exception built into the runtime.\n\nConsequences:\n- A record decides locally what standing means for each of its schemes, and can change it by ordinary filings, as with any check.\n- No generic profile-level standing attribute is added. The assistant's earlier suggestion that vocabulary terms declare a standing is not adopted.\n- For a remote, \"is this citation still sound?\" becomes a question for checks in the citing record over what the lock records (status at the pin), not a property imported from the remote.",
+      "condition": "Adopt when a conversion of nucleation's in-force configuration, run on a pinned corpus, reproduces the legacy linter's in-force findings and acknowledgements finding for finding as native checks on the converted record, with every difference explained.",
+      "evidence": [
+        "abb8c197-0c8e-563f-b085-d461bc4abfb2"
+      ],
+      "title": "Convert legacy in-force semantics into locally configured native checks"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 255,
+    "head": "ee1e3515-daf7-51e5-bf5b-f029fedbeb47",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a2ee58768e610c5b38767cc68835abcaabd325bc241ae4f80426c0d95bb66fc8"
+  },
+  "format": 1,
+  "id": "08dee39c-0bfa-5c52-af4b-d991cdcbce6d",
+  "profile": null,
+  "reason": "Owner direction; held Proposed until a conversion demonstrates it."
+}

@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "59201fb8-3ea5-513a-a86c-829761792588",
+      "target": "a850691b-9e69-5cce-bf6c-d43467ffcb6b"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 272,
+    "head": "df636313-201c-5514-89c0-3a70f0210b86",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0c3b4e84ec695ab102d2d267367c7c972d777fa3aebe8684cc3b81fe7eb7a327"
+  },
+  "format": 1,
+  "id": "9adba170-ba2a-5e9b-8d42-f3ecb5e9c716",
+  "profile": null,
+  "reason": "OBS-038 is why DEC-011's finding-for-finding condition is withdrawn."
+}

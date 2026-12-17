@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "f694ed1d-fcdc-5295-8a30-38dd5b5408e3",
+      "value": "The owner directed (2026-12-17) treating nucleation as the customer for translating legacy representations into native form, ahead of interfacing the two records directly (OBS-035)."
+    },
+    "name": "record-workstream-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 256,
+    "head": "08dee39c-0bfa-5c52-af4b-d991cdcbce6d",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "350236dd17f42cbe57928356b0a91765a65ee10231932e489b4cbb6a27326db6"
+  },
+  "format": 1,
+  "id": "49e5e303-7387-517f-b241-6197a3a9fccd",
+  "profile": null,
+  "reason": "Owner direction makes nucleation conversion current work."
+}

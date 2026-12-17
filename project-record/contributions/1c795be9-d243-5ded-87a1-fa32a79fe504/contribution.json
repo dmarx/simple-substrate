@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "59201fb8-3ea5-513a-a86c-829761792588",
+      "target": "820f65b0-3198-56cc-a1da-f550e1791c28"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 264,
+    "head": "098c92ec-2875-596d-9361-85ef04484f07",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "729522304ead1fa7a7930e37a15b2383608003fdcc5749e263fe91d308193998"
+  },
+  "format": 1,
+  "id": "1c795be9-d243-5ded-87a1-fa32a79fe504",
+  "profile": null,
+  "reason": "OBS-036 is the inventory DEC-011's conversion is measured against."
+}

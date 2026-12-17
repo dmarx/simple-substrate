@@ -1,0 +1,192 @@
+{
+  "action": {
+    "inputs": {
+      "body": "When a legacy Luria record is converted, the importing machinery does not translate the linter's in-force findings, or the acknowledgements that excuse them, into native form. It implements the checks the converted record should have: queries over the converted record's own schemes, statuses and citations, configured locally, with their own severity (blocking or advisory), standing and lifecycle (DEC-003). Legacy finding volumes inform which checks not to import.\n\nFor nucleation (OBS-038):\n- The working-documents gate is imported as a blocking check: an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document. Whether an entry is a working document is a property of the converted entry, not a path prefix.\n- `retired-citations` is not imported. Citing a pending (Proposed, Deferred, Draft) entry is not a finding.\n- Acknowledgements are not converted, and `stale-directives`, `expired-directives` and `unbounded-acknowledgements` are not imported; they exist to manage the noise of the check not imported.\n- An advisory check about retired entries, if any, reports once per retired entry, and only where a successor is recorded.\n\nThis replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.",
+      "condition": "Adopt when the converted nucleation record carries the working-documents gate as a blocking native check whose findings equal nucleation's gate, finding for finding, on a pinned corpus and on planted retired citations, and every legacy in-force finding class is either imported as a designed check or listed as not imported, with its measured volume and the reason.",
+      "evidence": [
+        "abb8c197-0c8e-563f-b085-d461bc4abfb2",
+        "820f65b0-3198-56cc-a1da-f550e1791c28",
+        "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
+        "a850691b-9e69-5cce-bf6c-d43467ffcb6b"
+      ],
+      "title": "Import designed checks from legacy records, not the linter's in-force findings"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 274,
+    "head": "87895c50-a832-5b85-ab39-9ef9ad707c95",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "565bead16f2acccaeed9c9ca1af603ede06db01f0edd8982fde493b6664646f1"
+  },
+  "candidate_generation": 275,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "bd63d2da75d6c943e743cfd5d254186d0784522341c5ed84b9d7092e44c06e62",
+  "delta": {
+    "added": 38,
+    "removed": 0,
+    "sha256": "54d9af099951dc1d2248207df8f69fbe0f68f60155e94855276bf6b8c1f4840f"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+  "reason": "Owner direction (OBS-038); held Proposed until the conversion demonstrates it."
+}

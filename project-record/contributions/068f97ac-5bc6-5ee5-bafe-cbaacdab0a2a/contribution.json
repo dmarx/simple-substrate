@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "body": "When a legacy Luria record is converted, the importing machinery does not translate the linter's in-force findings, or the acknowledgements that excuse them, into native form. It implements the checks the converted record should have: queries over the converted record's own schemes, statuses and citations, configured locally, with their own severity (blocking or advisory), standing and lifecycle (DEC-003). Legacy finding volumes inform which checks not to import.\n\nFor nucleation (OBS-038):\n- The working-documents gate is imported as a blocking check: an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document. Whether an entry is a working document is a property of the converted entry, not a path prefix.\n- `retired-citations` is not imported. Citing a pending (Proposed, Deferred, Draft) entry is not a finding.\n- Acknowledgements are not converted, and `stale-directives`, `expired-directives` and `unbounded-acknowledgements` are not imported; they exist to manage the noise of the check not imported.\n- An advisory check about retired entries, if any, reports once per retired entry, and only where a successor is recorded.\n\nThis replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.",
+      "condition": "Adopt when the converted nucleation record carries the working-documents gate as a blocking native check whose findings equal nucleation's gate, finding for finding, on a pinned corpus and on planted retired citations, and every legacy in-force finding class is either imported as a designed check or listed as not imported, with its measured volume and the reason.",
+      "evidence": [
+        "abb8c197-0c8e-563f-b085-d461bc4abfb2",
+        "820f65b0-3198-56cc-a1da-f550e1791c28",
+        "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
+        "a850691b-9e69-5cce-bf6c-d43467ffcb6b"
+      ],
+      "title": "Import designed checks from legacy records, not the linter's in-force findings"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 274,
+    "head": "87895c50-a832-5b85-ab39-9ef9ad707c95",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "565bead16f2acccaeed9c9ca1af603ede06db01f0edd8982fde493b6664646f1"
+  },
+  "format": 1,
+  "id": "068f97ac-5bc6-5ee5-bafe-cbaacdab0a2a",
+  "profile": null,
+  "reason": "Owner direction (OBS-038); held Proposed until the conversion demonstrates it."
+}
