@@ -1,5 +1,16 @@
 # Roadmap
 
+> **Migrating to the native record.** Priorities are being filed as native
+> entries and rendered into the generated
+> [ROADMAP.md](../project-record/baseline/ROADMAP.md) on every publication.
+> Until those entries are published, the narrative below is the working
+> plan, but its status statements were last reconciled at native G28 and
+> are stale: for current state use the generated
+> [record state](../project-record/baseline/STATE.md). Since G28, POL-001 was
+> withdrawn and direct filing replaced the submission inbox ([#120](https://github.com/dmarx/simple-substrate/issues/120));
+> PROP-003 and PROP-004 are Active; the independent SDK journal
+> (`sdk-record/`) was established.
+
 **Working plan, not governing policy.** This document records a proposed
 development sequence and acceptance gates as of the inspected
 [main commit](https://github.com/dmarx/simple-substrate/tree/ea82008b0ca8564171982b99e995d8c47aa0ab1f)
