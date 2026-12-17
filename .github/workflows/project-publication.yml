@@ -96,6 +96,10 @@ jobs:
       - name: Verify regression selection
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: python -I scripts/test_ci_regression_scope.py
+      - name: Exercise disposable filing projection
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_burn_preview.py
       - name: Exercise reusable publication
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |

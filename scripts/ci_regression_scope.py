@@ -27,7 +27,7 @@ def scope(paths):
             continue
         elif p.startswith(("project-record/baseline/", "project-record/contributions/")) or p == "project-record/publication.json":
             result["live"] = result["pages"] = True
-        elif p == "project-record/README.md" or (p.startswith(("docs/", "reports/")) and p.endswith(".md")):
+        elif p == "project-record/README.md" or (p.startswith(("docs/", "reports/", "burn/")) and p.endswith(".md")):
             continue
         else:
             # Includes kernel, SDK, wrappers, tests, fixtures, workflow,
