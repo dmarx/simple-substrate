@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 234,
-    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
+    "generation": 238,
+    "head": "8852d258-fb44-56db-a535-40a314390bea",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
+    "sha256": "c3e92df10d2d0ef0e8ae616fecdfdda19a4882bf84692900898de0f80aa1b482"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "27317f1d76570f3bf0c5107312da48370b5bc88d70c636a825ef86137c20d3e8",
-    "ROADMAP.md": "16a6d5ee60788b40b3eec025f41888b0f93094b66494fd817b3b5afb798a756b",
-    "STATE.md": "abf1749abe9f55d86ac24536a6a3a5bbb592935a0a3b43afe36a58c3a8ffc526"
+    "README.md": "580896bc70c86e0d0d06a4a574c0fd502ceee7bc5cac06aa1cd71c1b8e727f4c",
+    "ROADMAP.md": "5152ee85af6b1227d1e8da8b87e436831529d478bd6626c8ec7de0c7c42e6a8f",
+    "STATE.md": "dd8a6b34145f23f01b74e46486213e2313a018ec053ddb1798b88f05d27776c8"
   },
   "entries": [
     {
@@ -618,6 +618,13 @@
       "title": "\"The telemetry sensor is an engineered case of nucleation's measurement ladder\""
     },
     {
+      "code": "\"OBS-032\"",
+      "id": "<urn:simple-substrate:v3:entity/f3f4cacf-daf5-5e01-ac28-80e379a65ed9>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Verification cost scales with chain length times record size\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1087,6 +1094,7 @@
     "OBS-029": "118046a3-53fe-5552-8990-f6174ee7f2ff",
     "OBS-030": "98d63e11-cf81-5e27-bd1f-bb309d9f2652",
     "OBS-031": "fb640923-9424-56c5-9666-482afa77eb7f",
+    "OBS-032": "f3f4cacf-daf5-5e01-ac28-80e379a65ed9",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",

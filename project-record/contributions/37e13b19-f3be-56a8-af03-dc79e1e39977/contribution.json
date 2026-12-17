@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Verification cost of a filing chain grows with chain length times record size; most of each step was overhead, not review.\n\n**Scaling.** Sixteen CI publication runs whose base could be recovered, verify step time against contributions in the chain: 1 contribution 5 s; 5: 27-32 s; 11: 83 s; 17: 67-108 s; 27-28: 129-206 s; 44-49: 440-635 s. Per contribution this rose from about 5 s near G80 to about 12 s near G200; a log-log fit gives time proportional to chain^1.18, the excess over linear tracking record growth (snapshot 3.4 MB at G234), not anything quadratic in the chain. Runs whose base was mis-inferred were excluded. Separately, runs that change code pay a fixed 3-8 minutes of regression suites.\n\n**Where a step went.** One profiled step at G234 took 10.3 s: restoring the full snapshot into a fresh replica about 3 s, rendering projections before and after about 2.5 s, eight full snapshot serializations about 5 s (partly nested in the former), native review and apply about 3 s. About 7 s re-derived what the previous step had just produced; intermediate projections were never kept.\n\n**Intervention.** PR #152 replays a chain in one native replica: one restore, per-step review, apply and serialization for the receipt digest, projections once for the final state, and a final restore and re-verification of the written baseline. Same machine, PR #151's 61-contribution chain: replay 464 s before, 160 s after; preparation 145 s with output byte-identical to the chain CI had verified with the earlier code. One run each, not a controlled benchmark. No check was weakened (WS-013).\n\n**Options weighed.** Capping chain length would not reduce total cost: per-contribution cost is unchanged and each extra PR pays the fixed suite cost again; a cap only bounds one PR's wait and a failure's reach. Several operations per generation (WS-009) would cut the remaining per-step overhead further and compounds with the replay change. Per-step cost still grows with record size.",
+      "code": "OBS-032",
+      "source": "GitHub Actions REST step records of project-publication runs on claude/eloquent-hawking-hickog, cProfile of publish_record.generate at G234; same-machine replay of PR #151's chain before and after PR #152",
+      "title": "Verification cost scales with chain length times record size"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 234,
+    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
+  },
+  "format": 1,
+  "id": "37e13b19-f3be-56a8-af03-dc79e1e39977",
+  "profile": null,
+  "reason": "Owner asked to investigate the scaling of verification and to file the findings."
+}

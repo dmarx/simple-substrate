@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
+      "target": "f3f4cacf-daf5-5e01-ac28-80e379a65ed9"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 236,
+    "head": "c4c40b2d-4d88-5151-9d2c-b8fa6d161448",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d573f8bd5249c78c291b8cad93bdda22d9fca28c2e782cc79c97d338cfd19272"
+  },
+  "format": 1,
+  "id": "4c09ab17-caab-5404-b0f6-ffe443ebd460",
+  "profile": null,
+  "reason": "The findings and PR #152 bear on WS-013's bound."
+}
