@@ -11,7 +11,7 @@ from uuid import UUID
 
 from simple_substrate import Store
 from luria_sdk import load, restore
-from luria_sdk.runtime import PREFIX, effective_fields, uid
+from luria_sdk.runtime import PREFIX, effective_fields, uid, digest
 
 
 def read(path):
@@ -82,12 +82,58 @@ def write(path, text):
     path.write_text(text.rstrip() + "\n", encoding="utf-8")
 
 
-def intent_text(c):
+def intent_metadata(c, authored_profile):
+    """Declared meaning, not an assertion of eligibility."""
+    action = c.get("action")
+    if action is None:
+        return ["- **Scheme:** not applicable (profile-only contribution)"]
+    profile = c.get("profile")
+    if profile is not None:
+        origin = "proposed profile (not installed or validated)"
+    else:
+        profile = authored_profile
+        origin = "installed profile at authored digest"
+        if profile is not None and digest(profile) != c["base"]["profile"]:
+            profile = None
+    spec = (profile or {}).get("actions", {}).get(action["name"])
+    if spec is None:
+        return ["- **Scheme:** unresolved (authored action definition unavailable)",
+                "- **Intended standing:** unresolved"]
+    scheme, op = spec["scheme"], spec["operation"]
+    inputs = action["inputs"]
+    lines = [f"- **Scheme:** {line(scheme)}", f"- **Operation:** {line(op)}"]
+    if op == "create":
+        fields = profile["catalog"]["schemes"][scheme]["fields"]
+        raw = {**inputs, **spec.get("fixed", {})}
+        status = raw.get("status", fields.get("status", {}).get("default"))
+        lines.append(f"- **Intended standing:** {line(status) if status is not None else 'not specified'}")
+        allocator = spec.get("allocate_label")
+        if allocator and allocator["field"] == "code":
+            lines.append(f"- **Display code:** allocated during native review ({line(allocator['prefix'])}…)")
+        elif "code" in raw:
+            lines.append(f"- **Display code:** {line(raw['code'])} (authored)")
+    elif op == "set-field" and spec.get("field") == "status":
+        status = spec.get("to", inputs.get("value"))
+        lines.append(f"- **Intended standing:** {line(status) if status is not None else 'not specified'}")
+        if "from" in spec:
+            lines.append("- **Permitted prior standing:** " + ", ".join(map(line, spec["from"])))
+    else:
+        lines.append("- **Standing:** not set by this action")
+    if op != "create":
+        target = inputs.get("entry", inputs.get("source"))
+        if target:
+            lines.append(f"- **Subject identity:** {line(target)}")
+    lines.append(f"- **Metadata source:** {origin}; profile SHA-256 {digest(profile)}")
+    return lines
+
+
+def intent_text(c, authored_profile=None):
     a = c.get("action") or {}
     inputs = dict(a.get("inputs", {}))
     title = inputs.pop("title", a.get("name", "Profile amendment"))
     body = inputs.pop("body", None)
     lines = [f"# {line(title)}", "", "**Authored intent only — not reviewed, applied or adopted by this projection.**", "",
+             *intent_metadata(c, authored_profile),
              f"- Contribution: {c['id']}", f"- Authored against: {stamp(c['base'])}",
              f"- Actor: {line(c['actor'])}", f"- Action: {line(a.get('name', 'profile amendment'))}",
              f"- Reason: {line(c['reason'])}", "", "## Inputs", "", data(inputs)]
@@ -106,7 +152,10 @@ def entry_text(id, old, new):
     entry = new or old
     kind = "Added" if old is None else "Removed" if new is None else "Changed"
     lines = [f"# {kind}: {line(entry['fields'].get('code', id))} — {line(entry['title'])}", "",
-             "**Disposable snapshot comparison — not publication or approval.**", "", f"Native identity: {id}"]
+             "**Disposable snapshot comparison — not publication or approval.**", "",
+             f"- **Scheme:** {line(entry['scheme'])}",
+             f"- **Standing ({'after' if new is not None else 'before'}):** {line(entry['fields'].get('status', 'not specified'))}",
+             f"- Native identity: {id}"]
     for name, version in (("Before", old), ("After", new)):
         if version is None:
             continue
@@ -161,6 +210,8 @@ def generate(base, record, out, candidates=None, authored_base=None):
              "Generated, disposable Markdown. Never cite this folder as the native record.",
              "Authored material, candidate state, and adopted standing are distinct.",
              "", f"Comparison base: {stamp(bd)}", ""]
+    profiles = {}
+    before = None
     submitted = record / "submitted"
     for path in sorted(submitted.glob("*.json")):
         old = authored_base / "submitted" / path.name
@@ -170,11 +221,21 @@ def generate(base, record, out, candidates=None, authored_base=None):
         id = entry_id(c["id"])
         if path.stem != id:
             raise ValueError("submission filename differs from identity")
-        write(out / "intents" / f"{id}.md", intent_text(c))
+        wanted = c["base"]["profile"]
+        if c.get("action") and c.get("profile") is None and wanted not in profiles:
+            profiles[wanted] = None
+            for path_to_record, desc in ((base, bd), (authored_base, fd), (record, hd)):
+                if desc["profile"] == wanted:
+                    snapshot = collect(path_to_record / "baseline")
+                    profiles[wanted] = snapshot[1]
+                    if path_to_record == base:
+                        before = snapshot
+                    break
+        write(out / "intents" / f"{id}.md", intent_text(c, profiles.get(wanted)))
         lines.append(f"- [Authored intent: {id}](intents/{id}.md)")
-    before = None
     if hd != fd:
-        before = collect(base / "baseline")
+        if before is None:
+            before = collect(base / "baseline")
         changes(out / "branch", before, collect(record / "baseline", bd), "Branch native state")
         lines.append("- [Branch snapshot changes](branch/README.md)")
     if candidates is not None:

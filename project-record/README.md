@@ -71,7 +71,11 @@ state. A changed base or mismatched run is refused.
 The projection uses the installed SDK to resolve native body material,
 effective fields, live outgoing assertions and profile differences. It is
 not a second publication format, a complete RDF delta, a validation result,
-or approval. Intent-only pages are explicitly identified as such. Source
+or approval. Intent-only pages are explicitly identified as such. Their headers resolve
+scheme, operation, intended standing and code allocation from the matching
+authored profile (or label an accompanying proposed profile as unvalidated).
+An unavailable authored grammar is shown as unresolved, never guessed
+from an action name. Native snapshot pages expose actual scheme and standing. Source
 envelopes, native checks and archive receipts remain authoritative. Markdown
 is derived and must not be used to reconstruct the database.
 
