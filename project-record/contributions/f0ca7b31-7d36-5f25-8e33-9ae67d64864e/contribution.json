@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "59201fb8-3ea5-513a-a86c-829761792588",
+      "target": "17a155e0-61c1-5d20-98c2-f72ab487e5e4"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 267,
+    "head": "3e9975d0-5973-58a1-b3c3-e6d51930ffd1",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0cc5e134cba75cda81e83d85bb9e28a807fe96c90ab2c9c7be343cb7d25dc868"
+  },
+  "format": 1,
+  "id": "f0ca7b31-7d36-5f25-8e33-9ae67d64864e",
+  "profile": null,
+  "reason": "Every DEC-011 conversion is a check of this kind."
+}

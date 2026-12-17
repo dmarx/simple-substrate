@@ -1,6 +1,6 @@
 # Project context
 
-Generation 266. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 271. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1012,6 +1012,34 @@ A Deferred LIT is both citable and undecided. `also_citable` was added late (nuc
 
 **For the conversion.** Each class is a condition over statuses, relations and directive data, so each maps to a native check the converted record configures. The four notions become four explicit, locally owned queries rather than one attribute read four ways. Acknowledgements become data those checks read, with reason and expiry. Uses that are not checks (template filters, status rendering, promotion defaults, the `superseded_by` contract) are views, defaults or field conditions, not checks.
 Reference: 209f1a8e-f2c4-5b5f-b967-a7bed36ca8a0
+
+While converting nucleation's `retired-citations` rule into a native check (dmarx/simple-substrate#162), four formulations with the same intended result performed very differently. The converted record held 14,380 entries, 123,881 citation assertions carrying 210,603 cited lines, and 11,560 acknowledgements; development container, stock pyoxigraph 0.5.14.
+
+| Formulation | Outcome |
+| --- | --- |
+| Citations joined first, then a correlated `FILTER NOT EXISTS` for acknowledgements | Killed by the kernel at 13 GB resident |
+| Cited entry and its status filter first, then citations, then the same correlated `FILTER NOT EXISTS` | Stopped after 10 minutes, about 2.1 GB, no result |
+| `MINUS` over acknowledgements, with a `UNION` inside for file versus line scope | The coverage group alone did not finish in 4 minutes |
+| Two self-contained `MINUS` blocks, one per scope, each starting from the acknowledgements | 6.1 s; findings equal to luria's, 5,841 of 5,841 |
+
+Parts measured alone in the last shape: the candidate citations of non-citable entries, 42,843 rows in 2.9 s; the acknowledged (file, entry, line) set, 36,564 rows in 4.5 s.
+
+**What explains it** (inferred from these timings and the shapes that failed, not from reading Oxigraph's planner):
+- Patterns run in the order written; a status filter placed right after the cited entry prunes before the large join, and placed after it does not.
+- A correlated `FILTER NOT EXISTS` is evaluated again for every candidate row.
+- A `UNION` or `MINUS` group is evaluated on its own before it is joined, so variables bound outside it do not narrow it; a `UNION` inside a group whose join variables are bound only outside enumerates everything.
+
+**This has happened before.** The nucleation migration's first full held-relation query took 1,149.55 s and was rewritten assertion-first (docs/nucleation-migration.md, run 49493243310). Two independent conversions have now hit the same cause.
+
+**Insights.**
+1. Semantically equal checks differ by orders of magnitude, so authoring a native check currently needs knowledge of the engine's evaluation order. DEC-003 makes checks ordinary filings anyone can propose; a correct but badly shaped check is a cost or availability risk to every review it governs, not only a style problem.
+2. Shape is a correctness hazard too. SPARQL `MINUS` removes nothing when the two sides share no variable, so reshaping a check for speed can silently change what it finds. Here, site-for-site parity with luria's verdict and fixture tests that exercise each exclusion showed the reshaped check still meant the same; without an oracle, a reshape needs such tests.
+3. Candidate remedies, none adopted:
+   - measure a proposed check at realistic scale and record its cost in review, with a budget;
+   - a small set of known-good check shapes, or a restricted check form compiled to them (the migration's hop helpers are a start);
+   - an upstream optimizer improvement in Oxigraph.
+4. Bears on WS-005 (incremental evaluation reuses these queries), WS-006 (scale envelope), WS-013 (bounded publication cost), and on DEC-011, whose conversions will all be checks of this kind.
+Reference: b3bbd45a-6526-5d47-88d6-b741bf0559ac
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

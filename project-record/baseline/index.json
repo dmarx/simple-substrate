@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 266,
-    "head": "ba50aab9-25cd-58be-b1f0-dc830cc7d9ff",
+    "generation": 271,
+    "head": "eb5ab396-24c3-522c-8ba3-0156e028af80",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "af31daafecda2f5fd531a5f18ca1a04cb363227522fc99c9a75e941eab04f273"
+    "sha256": "7d263b94f6a763dcf31972861b78467af35d8ed0e2034f72bfca7d7517d5963b"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "a4b97d3b9bd63307cfff6fb98060ba7d9c5cb4ffdeb9f8f1cb4ec4c0a5e00254",
-    "ROADMAP.md": "0294ce39891191cce70896bb306e2500896224f26cfa43658e1989145e2dfa6a",
-    "STATE.md": "7040e2e2bc0f14179dd097ab8cd5f5d559ed49ed359502d357c8d1297566f94b"
+    "README.md": "bcbd0d71dddc5b61dc7381a236cfc63eb43d9232710cef16e329c3ff3d7af1e9",
+    "ROADMAP.md": "ff04d1a5da867cb44ea4fbc6f2dc5d39764fc93dc0571b1434b5e7e9d14fc954",
+    "STATE.md": "6c65278f5c57c8722e74deaf13a0115c9420ec3ad7a2dbeaf66efbd802a15b57"
   },
   "entries": [
     {
@@ -660,6 +660,13 @@
       "title": "\"How legacy Luria uses \\\"in force\\\": four notions behind one setting\""
     },
     {
+      "code": "\"OBS-037\"",
+      "id": "<urn:simple-substrate:v3:entity/17a155e0-61c1-5d20-98c2-f72ab487e5e4>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Equivalent check queries differ by orders of magnitude on Oxigraph\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1149,6 +1156,7 @@
     "OBS-034": "9825b229-adc6-517b-a4e4-323af9ccf85a",
     "OBS-035": "abb8c197-0c8e-563f-b085-d461bc4abfb2",
     "OBS-036": "820f65b0-3198-56cc-a1da-f550e1791c28",
+    "OBS-037": "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
