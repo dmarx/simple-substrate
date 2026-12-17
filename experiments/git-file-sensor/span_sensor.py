@@ -5,10 +5,12 @@ Each citation in a span marker (span_markers.py) carries a stamp: a hex
 prefix of the digest of its target when the citation was last affirmed.
 A scan at an exact commit recomputes each digest:
 
-    test (specified-by)      the unit's implementation (suite_sensor.py), found
-                             by locator or, after a rename, by its stamp
-    native entry (by label)  the entry's fingerprint in the published record
-    ci:RUN/JOB (evidence)    a historical pointer: never stamped, never re-fetched
+    test (specified-by)        the unit's implementation (suite_sensor.py), found
+                               by locator or, after a rename, by its stamp
+    native entry (by label)    the entry's fingerprint in the published record
+    contribution:UUID          the archived contribution and the native commit
+      (executed-by)            it produced (native_sources.py)
+    ci:RUN/JOB (evidence)      a historical pointer: never stamped, never re-fetched
 
 A stamp is the anchor, per citation, so a new span never waits on anyone
 else's review. `affirm` computes stamps from the working tree: write the
@@ -30,6 +32,7 @@ from uuid import UUID
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sensor import commit_id
 from simple_substrate import Conflict, Store
+import native_sources
 import span_markers
 import suite_sensor
 import tree
@@ -40,6 +43,7 @@ BASE = "project-record/baseline/"
 STAMP_LENGTH = 12
 NATIVE = {"governed-by", "evidence", "proposed-scope", "standing-of", "interpreted-by"}
 CI = re.compile(r"ci:(\d+)/(\d+)\Z")
+CONTRIBUTION = re.compile(r"contribution:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\Z")
 REVIEW = ("changed", "renamed", "unknown", "invalid-relation")
 ENFORCED = ("malformed-marker", "unclosed-span", "unopened-close", "duplicate-span", "unstamped")
 
@@ -67,8 +71,8 @@ class Sources:
                            for r in rows if r.get("code")}
         return self._index
 
-    def fingerprint(self, entry):
-        """An entry's fingerprint; the record is restored once, on first use, and kept until close()."""
+    def _view(self):
+        """The published record at this commit, restored once on first use and kept until close()."""
         if self._fingerprints is None:
             from luria_sdk import restore
             base = json.loads(tree.text(self.repo, self.commit, BASE + "base.json"))
@@ -77,11 +81,21 @@ class Sources:
             restore(Path(self._tmp.name)/"record", base, data, trusted_sha256=base["sha256"])
             self._store = Store(Path(self._tmp.name)/"record")
             self._fingerprints = {}
-        if entry not in self._fingerprints:
-            from document_sensor import native_entry
-            with self._store.read() as view:
-                self._fingerprints[entry] = native_entry(view, {"entry": entry})["fingerprint"]
+        return self._store.read()
+
+    def fingerprint(self, entry):
+        if self._fingerprints is None or entry not in self._fingerprints:
+            with self._view() as view:
+                self._fingerprints[entry] = native_sources.native_entry(view, {"entry": entry})["fingerprint"]
         return self._fingerprints[entry]
+
+    def executed(self, contribution):
+        """Fingerprint of an archived contribution and its native commit; Conflict if it cannot be bound."""
+        folder = native_sources.CONTRIBUTIONS + contribution + "/"
+        receipt = tree.text(self.repo, self.commit, folder + "receipt.json")
+        body = tree.text(self.repo, self.commit, folder + "contribution.json")
+        with self._view() as view:
+            return native_sources.executed_contribution(view, contribution, receipt, body)
 
     def close(self):
         if self._fingerprints is not None:
@@ -113,6 +127,13 @@ def resolve(sources, citation):
             return {**result, "state": "insensitive", "reason": unit["reason"]}
         if unit["locator"] != target:
             return {**result, "state": "renamed"}
+    elif (c := CONTRIBUTION.match(target)) or relation == "executed-by":
+        if not (c and relation == "executed-by"):
+            return {**result, "kind": "executed-action", "state": "invalid-relation"}
+        try:
+            result.update(kind="executed-action", digest=sources.executed(c.group(1)))
+        except Conflict as exc:
+            return {**result, "kind": "executed-action", "state": "unknown", "error": str(exc)}
     elif CI.match(target):
         state = "historical-reference" if relation == "evidence" else "invalid-relation"
         return {**result, "kind": "ci-observation", "state": state}

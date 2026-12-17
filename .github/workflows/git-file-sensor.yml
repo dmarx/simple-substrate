@@ -37,10 +37,6 @@ jobs:
       - name: Exercise exact code-to-rationale attribution on disposable record
         run: python -I experiments/git-file-sensor/attribution.py rehearse
 
-      - name: Exercise document clause and native justification invalidation
-        run: python -I experiments/git-file-sensor/test_document_sensor.py
-      - name: Exercise clause enforcement and re-pinning
-        run: python -I experiments/git-file-sensor/test_enforcement.py
       - name: Exercise source fingerprints against scheme growth
         run: python -I experiments/git-file-sensor/test_fingerprint.py
       - name: Exercise test identities, predicates and the native test-sensor record

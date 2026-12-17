@@ -1,8 +1,7 @@
 # Git file sensor: externally retained material and invalidation
 
-Uses: [document clause justifications](DOCUMENTS.md), [code rationale
-attribution](ATTRIBUTION.md), the [test-suite sensor](TESTS.md) and
-[citation spans](SPANS.md).
+Uses: [citation spans](SPANS.md) in the documentation, [code rationale
+attribution](ATTRIBUTION.md) and the [test-suite sensor](TESTS.md).
 
 Owner suggestion, 2026-12-15: add a sensor that monitors Git for file changes
 so knowledge can reference slices of external files without ingesting

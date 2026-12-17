@@ -14,7 +14,8 @@ the syntax. Pure text: no Git, no record.
 """
 import re
 
-RELATIONS = {"specified-by", "governed-by", "evidence", "proposed-scope", "standing-of", "interpreted-by"}
+RELATIONS = {"specified-by", "governed-by", "evidence", "proposed-scope", "standing-of", "interpreted-by",
+             "executed-by"}
 COMMENT = re.compile(r"<!--(.*?)-->", re.S)
 OPEN = re.compile(r"\s*cite\s+([A-Za-z0-9][\w./-]*)\s*:(.*)\Z", re.S)
 CLOSE = re.compile(r"\s*/cite\s+([A-Za-z0-9][\w./-]*)\s*\Z")

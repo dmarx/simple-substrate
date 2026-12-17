@@ -6,7 +6,7 @@ cites the test that specifies it, any change to that test asks for the
 clause to be reviewed. With test-first development a new feature arrives
 as a new test, so the sensor shows it as a finding before any
 documentation exists. This is the third use of the
-[Git source sensor](README.md), after the [document sensor](DOCUMENTS.md).
+[Git source sensor](README.md), alongside [citation spans](SPANS.md).
 It is not a test runner, and it is not a claim that a clause follows from
 its test.
 

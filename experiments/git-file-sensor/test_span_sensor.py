@@ -16,7 +16,7 @@ from sensor import git
 from simple_substrate import Conflict, Store
 from luria_sdk import snapshot
 from luria_sdk.runtime import TITLE
-from document_sensor import ROOT, restore_at
+from native_sources import ROOT, restore_at
 import span_sensor as sp
 import suite_sensor as ss
 from test_suite_sensor import commit
@@ -33,6 +33,10 @@ is a no-op<!-- /cite reopen --> | end
 <!-- cite quiet: specified-by {QUIET} — fixture -->Scopes do not transfer.<!-- /cite quiet -->
 
 <!-- cite wrong-kind: governed-by OBS-002 — an observation never governs -->x<!-- /cite wrong-kind -->
+
+<!-- cite executed: executed-by contribution:5ba28774-cdb0-4cf9-b6bd-f88d7a84df41 — G19 applied it -->y<!-- /cite executed -->
+
+<!-- cite lost: executed-by contribution:00000000-0000-4000-8000-000000000000, governed-by ci:1/2 — never published; a run governs nothing -->z<!-- /cite lost -->
 """
 
 
@@ -64,10 +68,10 @@ def main():
         draft = commit(repo, "Draft without stamps", {DOC: TEXT})
         report = sp.scan(repo, draft)
         # Unstamped citations are enforced; an invalid relation is a review finding instead.
-        assert sp.enforced(report) == [DOC + ":3", DOC + ":3", DOC + ":5"], sp.enforced(report)
+        assert sp.enforced(report) == [DOC + ":3", DOC + ":3", DOC + ":5", DOC + ":9"], sp.enforced(report)
         git(repo, "reset", "-q", "--soft", "HEAD~1")
         affirmed = sp.affirm(repo, unstamped=True)
-        assert affirmed == [DOC + "#quiet", DOC + "#reopen"], affirmed
+        assert affirmed == [DOC + "#executed", DOC + "#quiet", DOC + "#reopen"], affirmed
         text = (repo/DOC).read_text(encoding="utf-8")
         assert "evidence ci:49664236418/152970820812 —" in text, "CI pointers take no stamp"
         assert "#" + ss.unit_in(repo, None, TEST)["implementation"][:12] in text
@@ -76,6 +80,9 @@ def main():
         assert sp.enforced(report) == [], sp.enforced(report)
         assert states(report, "reopen") == (["unchanged", "unchanged", "historical-reference"], False)
         assert states(report, "wrong-kind") == (["invalid-relation"], True)
+        assert states(report, "executed") == (["unchanged"], False)
+        assert states(report, "lost") == (["unknown", "invalid-relation"], True)
+        refused(lambda: sp.affirm(repo, spans=[DOC + "#lost"]), "cannot affirm")
         assert sp.test_citations(repo, head)[TEST] == [DOC + "#reopen"]
         line = next(f for f in report["findings"] if f["kind"] == "invalid-relation")["line"]
         assert line == 7

@@ -1,14 +1,15 @@
 # experiments/git-file-sensor/test_fingerprint.py
 """A source fingerprint tracks the entry and the scheme parts it relies on, not unrelated scheme growth."""
 from copy import deepcopy
-import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from document_sensor import HERE, ROOT, native_entry, restore_at
+from native_sources import ROOT, native_entry, restore_at
+from sensor import git
+from span_sensor import Sources
 from simple_substrate import Store
 from luria_sdk import load
 from luria_sdk.runtime import PROFILE, DEFINITION, DIGEST, canonical, digest, field
@@ -24,11 +25,11 @@ def amend(db, change):
 
 
 def main():
-    m = json.loads((HERE/"document-justifications.json").read_text())
-    source = m["sources"]["OBS-002"]
+    head = git(ROOT, "rev-parse", "HEAD").stdout.decode().strip()
+    source = {"entry": Sources(ROOT, head).index()["OBS-002"]["entry"]}
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/"db"
-        restore_at(ROOT, m["anchor_commit"], path, m["native_base"])
+        restore_at(ROOT, head, path)
         with Store(path) as db:
             def fingerprint():
                 with db.read() as view:

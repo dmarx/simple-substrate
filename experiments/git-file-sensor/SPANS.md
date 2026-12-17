@@ -1,13 +1,11 @@
 # Citation spans: tagging documentation with what it relies on
 
 Owner direction, 2026-12-17: tag cited spans of text in the documents
-themselves, and monitor what they cite with the Git sensor pattern. Until
-now, a clause's justification lived in a [manifest](DOCUMENTS.md) of
-codepoint intervals with one anchor commit for all of them. A new clause
-could not be cited until the whole manifest was re-pinned, and re-pinning
-needed every flagged clause reviewed first. A span marker carries its
-citations and its anchors with it, so a new clause costs nothing but
-itself.
+themselves, and monitor what they cite with the Git sensor pattern. A
+span marker carries its citations, and each citation carries its own
+anchor (a stamp), so citing a new clause never waits on reviewing any
+other. Spans replace the earlier clause manifest, which kept codepoint
+intervals with one anchor commit for all clauses (see Migration).
 
 ## Marking a span
 
@@ -26,7 +24,8 @@ relation, a target and, once affirmed, a stamp:
 | Relation | Target | Stamp: hex prefix of |
 | --- | --- | --- |
 | `specified-by` | a test locator (`path::Class::method`, or a script-style `path`) | the test's implementation, its text without its own name ([test-suite sensor](TESTS.md)) |
-| `governed-by`, `evidence`, `proposed-scope`, `standing-of`, `interpreted-by` | a native record label (`ADR-001`) | the entry's fingerprint in the published record (the document sensor's, covering the scheme parts it uses) |
+| `governed-by`, `evidence`, `proposed-scope`, `standing-of`, `interpreted-by` | a native record label (`ADR-001`) | the entry's fingerprint in the published record: its triples, material and the scheme parts it uses |
+| `executed-by` | `contribution:UUID`, an archived contribution | the native commit it produced, with its archived receipt and contribution bytes; the receipt must bind them |
 | `evidence` | `ci:RUN/JOB`, a historical CI execution | none: a pointer is not re-fetched, so it cannot change |
 
 Relation rules are checked against the record each scan: `governed-by`
@@ -53,7 +52,7 @@ finding, and it shows in the diff.
 | `changed` | It doesn't: the test or the entry changed since it was affirmed | yes |
 | `renamed` | The test's locator is gone, and exactly one test has the stamped implementation | yes |
 | `insensitive` | The test declares `# docs-insensitive:`; its changes do not reach documentation | no |
-| `unknown` | Nothing found by locator, stamp or label (removed, or renamed and edited at once) | yes |
+| `unknown` | Nothing found by locator, stamp or label (removed, or renamed and edited at once), or a contribution not archived or not bound to a native commit | yes |
 | `invalid-relation` | The relation does not hold for the target as the record now stands | yes |
 | `historical-reference` | A CI pointer | no |
 | `unstamped` | Never affirmed | enforced |
@@ -68,19 +67,26 @@ cites it.
 
 ## Migration
 
-The acceptance ledger's I1 and I3 rows and the developer handoff's
-fail-closed sentence moved out of the manifest. Their CI and native
-evidence moved with them, and each gained the test that specifies it. The
-other 23 clauses stay in the manifest until they are moved the same way,
-one at a time. Marking a span inline changes its line, so a manifest
-clause on the same line (here `acceptance/I3-target`) needs one reviewed
-re-pin. That cost goes away as clauses move.
+All 26 clauses of the former justification manifest are now spans: 15 in
+the acceptance ledger plus its I1 and I3 rows, 4 more in the developer
+handoff plus its fail-closed sentence, and 4 in the roadmap. Each clause
+was moved only after a scan showed it and its sources unchanged since its
+last reviewed re-pin, so stamping the current state records what was
+reviewed. Every native label was checked to still name the entry UUID
+the manifest recorded. Per-source reasons were merged into the span's
+reason, and the CI output markers each pointer relied on are kept there
+too. The manifest, its scanner (`document_sensor.py`), its re-pinning
+tool (`enforcement.py`) and their tests were then removed. The native
+fingerprint they defined lives on in [native_sources.py](native_sources.py).
 
 ## Limits
 
 - A span watches what it cites, not its own text: editing the text inside
-  a span is the author's decision and is not flagged. The document sensor
-  still watches whole documents.
+  a span is the author's decision and is not flagged. Whole documents are
+  no longer watched either: the manifest flagged any edit anywhere in a
+  monitored document until it was re-pinned, and that went with it.
+- A CI pointer is not re-fetched: whether its run, logs or artifacts are
+  still available is not checked.
 - A stamp is a 12-digit prefix, enough to detect a change. It is not a
   security boundary.
 - Spans are found in Markdown only. Citations from code (a docstring, a
