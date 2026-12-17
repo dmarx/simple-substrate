@@ -1,6 +1,6 @@
 # Project context
 
-Generation 254. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 266. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -972,6 +972,47 @@ Evidence against WS-015's exit criteria, gathered before deciding whether to rec
 So criteria 1 and 4 are met as written; 2 is met with retirement shown only on the disposable record on its own; 3 is met for reviews and replaced by re-evaluation for intents.
 Reference: 1d00bd40-9d6a-5355-95fb-e1d1ff2380fe
 
+The owner's direction, given while reviewing the first remotes slice (dmarx/simple-substrate#157):
+
+> I think what we might need is actually some conversion logic that respects how legacy remotes use "in force", and converts that into appropriate native checks (since "in force" is essentially a semantic attribute that the linter uses to determine whether or not it should treat something as a finding). the "in force" semantics were useful to an extent but also resulted in a bit of awkwardness and should probably be the kind of thing we let a record configure locally. we should probably be less concerned with how simple-substrate and nucleation interface directly right now and instead treat nucleation as a customer to motivate translating legacy representations into simple substrate's native form. once that conversion is satisfactory, simple substrate can invoke the converted nucleation record as a native remote instead of a legacy remote.
+
+**Context.** The first slice resolves file-based Luria remotes by reading each scheme's `active` statuses from the remote's `luria.yaml`, so it can say whether a cited entry is "in force". Native remotes cannot: a native profile has no generic notion of standing. Status is an ordinary per-scheme vocabulary (DECISION: Active/Proposed/Superseded/Withdrawn; WORKSTREAM adds Completed and Deferred; OBSERVATION: Observed; CONCEPT: Defined), and where this record does rely on standing it is spelled out in checks (CHK-009) or hard-coded (native checks require "Active"). The assistant had proposed letting vocabulary terms declare a standing in the profile; the owner's direction replaces that.
+
+**What it changes.**
+1. In nucleation, "in force" is an input to the linter: it decides when a citation or reliance is a finding, with `also_citable` and `inactive-ok` acknowledgements softening it. Converted, it becomes ordinary native checks that the converted record configures locally, not a profile-level attribute.
+2. The priority is converting nucleation's legacy representation into native form (WS-007), with nucleation as the customer, rather than interfacing the two records directly.
+3. Once the conversion is satisfactory, this record cites the converted nucleation record as a native remote. The file-layout resolver is interim migration machinery.
+Reference: 754830e6-f45b-5f0d-8f39-ac795228dcd3
+
+Inventory of how legacy Luria uses "in force", gathered to scope the conversion DEC-011 proposes. Sources: the luria 2.0.0 package that nucleation's CI pins, and nucleation's luria.yaml.
+
+**Two booleans per document.** `active` (status equals the scheme's single `active` word; a list is not supported) and `citable` (`active`, or a status listed under `also_citable`). The code's own rule: the citation check reads `citable`; anything asking "in force?" reads `active`.
+
+**Finding classes it drives.**
+- `retired-citations`: a scanned site cites a local document that is not `citable`. Excused by `inactive-ok[-block|-file]: CODE [until DATE] [— reason]`, or by `mention-ok`.
+- `stale-directives`: an `inactive-ok` for a document that is now `citable`, or that answers for nothing.
+- `expired-directives`: a directive past its `until` date; the finding it excused returns. Always printed.
+- `unbounded-acknowledgements` (nucleation fails on it): an `inactive-ok` without `until` excusing reliance, through `rests_on`/`grounds`/`uses`/`presupposes`, on a premise that is neither `active` nor in a hard-coded `("Proposed", "Deferred")`.
+- `load-bearing`, `pending-documents`: counts over the same hard-coded pair.
+- `retired-transclusions`: a view transcludes a document whose status equals `retires_on`, with its own looser `inactive-ok` match.
+- `inert-status` (nucleation mutes it): a scheme whose documents all share one status, because then nothing is being judged.
+- Config errors and contracts: `also_citable` must not name the `active` or `retires_on` word; `superseded_by` is required at `retires_on` and forbidden at `active`.
+
+Patterns do not read `active`; nucleation's failing patterns spell in-force statuses literally in each match, for example `SYNTHESIS {status: 'Current'}` integrating `CLAIM {status: 'Superseded'}`.
+
+**Nucleation's values.** Sixteen schemes. The `active` word varies: Active; Read (NOTE); Open (QUESTION, LEAD); Accepted (POSTMORTEM, RETRO); Current (SYNTHESIS, EXEC). `retires_on` is Superseded everywhere. `also_citable` is set for LIT (Deferred, Unavailable, Unfetched), NOTE (Skimmed), QUESTION (Answered) and LEAD (Done).
+
+**The awkwardness.** There are four different notions of "out of force":
+- not `citable` (citations);
+- equal to `retires_on` (transclusions);
+- not `active` and not in the hard-coded undecided pair (reliance);
+- the undecided pair alone (pending, load-bearing).
+
+A Deferred LIT is both citable and undecided. `also_citable` was added late (nucleation ADR-192, 2026-12-07): the citation warning treated every status but the `active` word as retired, leaving 9,321 unacknowledged sites, about 1,700 of them settled rather than replaced.
+
+**For the conversion.** Each class is a condition over statuses, relations and directive data, so each maps to a native check the converted record configures. The four notions become four explicit, locally owned queries rather than one attribute read four ways. Acknowledgements become data those checks read, with reason and expiry. Uses that are not checks (template filters, status rendering, promotion defaults, the `superseded_by` contract) are views, defaults or field conditions, not checks.
+Reference: 209f1a8e-f2c4-5b5f-b967-a7bed36ca8a0
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1215,6 +1256,16 @@ Make a citation a primitive: (record, identity, pin). Record is a stable record 
 
 Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
 Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
+
+Legacy Luria marks some statuses of each scheme as "in force" (`active` in `luria.yaml`, with `also_citable`, `retires_on` and `successor` beside it). The linter uses that to decide when citing or relying on an entry is a finding, and acknowledgements (`inactive-ok`, with reasons and `until` dates) excuse individual findings.
+
+Converting a legacy record does not carry "in force" over as an attribute of statuses. Instead, each lint class that in-force drives is converted into a native check on the converted record: a query over its own schemes and statuses, configured locally, with the record's own severity (blocking or advisory), standing and lifecycle (DEC-003). A legacy acknowledgement becomes data that check reads, not an exception built into the runtime.
+
+Consequences:
+- A record decides locally what standing means for each of its schemes, and can change it by ordinary filings, as with any check.
+- No generic profile-level standing attribute is added. The assistant's earlier suggestion that vocabulary terms declare a standing is not adopted.
+- For a remote, "is this citation still sound?" becomes a question for checks in the citing record over what the lock records (status at the pin), not a property imported from the remote.
+Reference: a6286efb-85b0-50de-b8c9-043c52df3b6c
 
 # Origin, evidence, and implementation are different
 
@@ -1591,17 +1642,6 @@ service or multi-process write contract.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 Reference: eb793309-c6ad-506e-ae4a-62adfd9bc8f6
-
-# Nucleation migration: semantic, changed-state and workflow parity
-
-Requirements M0–M4, Q1–Q2, U3. Use Nucleation as the primary integration workload. Exact
-held/support and pattern parity and storage evidence exist for the pinned corpus; do not
-repeat them. Extend to effective semantics and changed-state parity, then actual workflow
-parity, shadow operation and a controlled cutover plan. This does not authorize switching
-authority or dropping incremental and scale requirements.
-
-_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
-Reference: 92ef8867-fc5e-5b91-91b5-5de654262c39
 
 # Intrinsic record verification and receipt-chain audit
 

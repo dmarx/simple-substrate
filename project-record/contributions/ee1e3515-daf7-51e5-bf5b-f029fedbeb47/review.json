@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The owner's direction, given while reviewing the first remotes slice (dmarx/simple-substrate#157):\n\n> I think what we might need is actually some conversion logic that respects how legacy remotes use \"in force\", and converts that into appropriate native checks (since \"in force\" is essentially a semantic attribute that the linter uses to determine whether or not it should treat something as a finding). the \"in force\" semantics were useful to an extent but also resulted in a bit of awkwardness and should probably be the kind of thing we let a record configure locally. we should probably be less concerned with how simple-substrate and nucleation interface directly right now and instead treat nucleation as a customer to motivate translating legacy representations into simple substrate's native form. once that conversion is satisfactory, simple substrate can invoke the converted nucleation record as a native remote instead of a legacy remote.\n\n**Context.** The first slice resolves file-based Luria remotes by reading each scheme's `active` statuses from the remote's `luria.yaml`, so it can say whether a cited entry is \"in force\". Native remotes cannot: a native profile has no generic notion of standing. Status is an ordinary per-scheme vocabulary (DECISION: Active/Proposed/Superseded/Withdrawn; WORKSTREAM adds Completed and Deferred; OBSERVATION: Observed; CONCEPT: Defined), and where this record does rely on standing it is spelled out in checks (CHK-009) or hard-coded (native checks require \"Active\"). The assistant had proposed letting vocabulary terms declare a standing in the profile; the owner's direction replaces that.\n\n**What it changes.**\n1. In nucleation, \"in force\" is an input to the linter: it decides when a citation or reliance is a finding, with `also_citable` and `inactive-ok` acknowledgements softening it. Converted, it becomes ordinary native checks that the converted record configures locally, not a profile-level attribute.\n2. The priority is converting nucleation's legacy representation into native form (WS-007), with nucleation as the customer, rather than interfacing the two records directly.\n3. Once the conversion is satisfactory, this record cites the converted nucleation record as a native remote. The file-layout resolver is interim migration machinery.",
+      "code": "OBS-035",
+      "source": "Claude Code session of 2026-12-17; review of dmarx/simple-substrate#157 (remotes first slice).",
+      "title": "Convert legacy semantics to native form first, then cite nucleation as a native remote"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 254,
+    "head": "c2373730-fe07-5932-bc36-a0ea5f779c2c",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550"
+  },
+  "candidate_generation": 255,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "f149cc88899fa9d6636c76984308b7dd90fe051a00cf1eac45da38ad25bffdde",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "b31ce93ed07972ddbf5e0b8f953a89049ccb8d5601b1f735fdcf142566a1eb62"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "abb8c197-0c8e-563f-b085-d461bc4abfb2",
+  "reason": "Record the owner's direction on legacy in-force semantics and nucleation."
+}

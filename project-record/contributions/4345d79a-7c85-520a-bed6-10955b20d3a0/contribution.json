@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "d466bb2e-d292-524e-9f10-c5f00bb91389",
+      "value": "A record registers each remote as a native entry with standing: where it lives, the pin (commit, and generation and digest for a native record) and how its entries are addressed. Material and fields cite a foreign entry by remote and identity, rendered with the foreign label at the pin. A committed lock records each pin and resolution, so CI and offline checkouts resolve the same way without network access. Moving a pin is an ordinary, reviewed filing that reports which cited targets changed, were relabelled, changed standing or disappeared. Unresolved or stale foreign citations are advisory native findings. It works for a published native record. Nucleation is cited as a native remote once converted (WS-007); the file-layout resolver is interim migration machinery, and OBSERVATION's upstream tag and relay record cite nucleation through whichever is current."
+    },
+    "name": "set-workstream-exit"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 259,
+    "head": "67c2e83a-840e-5c1e-b2c4-7c06ae01fc98",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "9e13b4fb4081c273485ebd1af31834175aedbef2e8b7a4f4ccd4ea1914dee47e"
+  },
+  "format": 1,
+  "id": "4345d79a-7c85-520a-bed6-10955b20d3a0",
+  "profile": null,
+  "reason": "Remotes are registered natively; nucleation is cited natively once converted."
+}
