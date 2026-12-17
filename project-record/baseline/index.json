@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 253,
-    "head": "2e7c250c-60ba-58b0-b7e8-64f368a67326",
+    "generation": 254,
+    "head": "c2373730-fe07-5932-bc36-a0ea5f779c2c",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "3ac6c49ec7c533ea6f04c893024e278a0aa30fa7c6e40455315eb7b75a1d60e0"
+    "sha256": "9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "4ce01ee5e8734518bd75335263f7b8ac6baba50bfbcfe0fadfd0329aa9b01b65",
-    "ROADMAP.md": "f550697ad1abe664265f3ab2f5a203f58eb50de54dc32c60b2ca91d78e00f9d5",
-    "STATE.md": "fdf8e649ad1c121389e785720bd1753f5c944b659a329a3a41f7474d912938b6"
+    "README.md": "92d8f6afbeb460e433fd093477f2e530450edbf724bf0d914c7f46e2a1a7627a",
+    "ROADMAP.md": "f92f15226e96b95f4605cbedd5ea0445adc39a951adc3d3f112b7863ce8e5610",
+    "STATE.md": "700d4926ab4d659f747f2d22330bf3c2439c8a4ee47f4645e62badff010aef32"
   },
   "entries": [
     {
@@ -985,7 +985,7 @@
       "code": "\"WS-015\"",
       "id": "<urn:simple-substrate:v3:entity/db4781ec-562b-575d-9dd7-c98b970bf0bb>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Active\"",
+      "status": "\"Completed\"",
       "title": "\"Checks as native entries with standing and lifecycle\""
     },
     {
