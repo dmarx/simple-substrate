@@ -9,7 +9,7 @@ cannot violate it, and a new check governs its own filing.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from luria_sdk import install, invoke, contribution, review, apply, snapshot
+from luria_sdk import install, invoke, contribution, revision_contribution, review, apply, snapshot, load
 from luria_sdk.runtime import validate_profile, PREFIX, field
 from simple_substrate import Store
 
@@ -147,6 +147,39 @@ def cli(path, ids):
     assert ids["successor"] in native and report["eligible"], report
 
 
+def nativize(tmp):
+    """Profile checks move onto native entries only with an exact Active match."""
+    p = {**PROFILE, "checks": [{"name": "tagged", "expect": "empty", "query": UNTAGGED},
+                               {"name": "observed", "expect": None, "query": RETIRED}]}
+    with Store(Path(tmp) / "nativize") as db:
+        install(db, p, actor=ACTOR)
+        item(db, tag="x")
+        exact = check(db, UNTAGGED)
+        observed = check(db, RETIRED, severity="advisory")
+        wrong = check(db, UNTAGGED + " LIMIT 1")
+
+        def attempt(mapping, profile=None):
+            with db.read() as r:
+                base, old = snapshot(r)[0], load(r)
+            new = profile or {**old, "checks": [c for c in old["checks"] if c["name"] not in mapping]}
+            c = revision_contribution(base, actor=ACTOR, reason="nativize", profile=new,
+                                      migration={"kind": "nativize-checks", "checks": mapping})
+            return c, review(db, c)
+
+        rejected(lambda: attempt({"tagged": wrong}), "does not match")
+        rejected(lambda: attempt({"observed": exact}), "does not match")
+        rejected(lambda: attempt({"missing": exact}), "unknown profile check")
+        rejected(lambda: attempt({"tagged": exact}, profile={**p, "checks": []}), "differs from bounded migration")
+        act(db, "retire-check", {"entry": wrong})
+        rejected(lambda: attempt({"tagged": wrong}), "not an Active native check")
+        c, summary = attempt({"tagged": exact, "observed": observed})
+        assert summary["eligible"] and summary["amendment"]["retired_profile_checks"] == ["observed", "tagged"], summary
+        apply(db, c, summary)
+        with db.read() as r:
+            assert load(r)["checks"] == []
+        rejected(lambda: item(db), "candidate check failed")  # still governed, now natively
+
+
 def main():
     profile_validation()
     with TemporaryDirectory() as tmp:
@@ -155,6 +188,7 @@ def main():
             ids = lifecycle(db)
             transport(db, ids)
         cli(Path(tmp) / "db", ids)
+        nativize(tmp)
     print("NATIVE_CHECKS_OK")
 
 

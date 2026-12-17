@@ -86,12 +86,23 @@ review keys and an unchanged eligibility rule. The project record's full
 history replays with identical results. Like profile checks, native
 checks need the patched `checked_update` binding.
 
+## Moving profile checks onto entries
+
+The format 2 migration `{"kind": "nativize-checks", "checks": {NAME: ENTRY, ...}}`
+removes the named profile checks. Each named check must be matched by an
+Active native check entry in the base with the identical query and
+expectation. An enforced check needs a blocking entry, and an observed one
+(`expect: null`) needs an advisory entry. The governing constraint set is
+therefore unchanged; only where each check lives changes. The migration
+writes nothing but the profile. Afterwards, the native entries can be
+superseded or retired like any other entry.
+
 ## Known limits
 
 - A format 2 migration that renames the `Active` term, or removes the
   `native_checks` flag, would silently stop checks from governing. Such a
   migration is explicit and reviewed, but nothing yet refuses it.
 - The project record's existing profile checks are not converted yet.
-  Removing them from the profile is a one-time migration. A later filing
-  will add the check scheme and actions, file the converted checks as
-  entries, and then supersede `missing-code` with an advisory successor.
+  The conversion filing adds the check scheme and actions, files the
+  converted checks as entries, runs `nativize-checks`, and then
+  supersedes `missing-code` with an advisory successor.

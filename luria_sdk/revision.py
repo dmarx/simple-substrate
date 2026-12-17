@@ -1,4 +1,4 @@
-"""Bounded schema evolution: closed scalar term rename, label reallocation or compatible entry reclassification.
+"""Bounded schema evolution: closed scalar term rename, label reallocation, compatible entry reclassification or check nativization.
 
 This is not general schema migration. Existing meaning is not inferred.
 The reviewer asserts that the new name is the intended replacement.
@@ -15,6 +15,9 @@ from .reclassify import reclassification_profile, plan_reclassification, stage_r
 
 
 def expected_profile(old,migration):
+    if migration.get("kind")=="nativize-checks":
+        from .nativize import nativize_profile
+        return nativize_profile(old,migration),[]
     if migration.get("kind")=="offer-reference-mediation":
         return offer_mediation_profile(old,migration)
     if migration.get("kind")=="mediate-reference":
@@ -63,6 +66,9 @@ def expected_profile(old,migration):
 
 
 def plan_revision(view,new,migration):
+    if migration.get("kind")=="nativize-checks":
+        from .nativize import plan_nativize
+        return plan_nativize(view,new,migration)
     if migration.get("kind")=="offer-reference-mediation":
         return plan_offer_mediation(view,new,migration)
     if migration.get("kind")=="mediate-reference":
@@ -95,7 +101,7 @@ def plan_revision(view,new,migration):
 
 
 def stage_revision(tx,plan,actor=None):
-    if plan["kind"]=="offer-reference-mediation":
+    if plan["kind"] in ("offer-reference-mediation","nativize-checks"):
         return
     if plan["kind"]=="mediate-reference":
         return stage_mediation(tx,plan,actor)
