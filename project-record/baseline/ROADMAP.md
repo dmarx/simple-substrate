@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 271 (head eb5ab396-24c3-522c-8ba3-0156e028af80). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -131,7 +131,7 @@ authority or dropping incremental and scale requirements.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P1 · WS-007 · Active.* **Exit criteria:** Effective-semantics and changed-state parity on the pinned corpus, including the linter semantics that legacy configuration drives: in-force statuses, also-citable statuses and acknowledgements are converted into locally configured native checks whose findings match the legacy linter's, finding for finding, with every difference explained. The converted record is published so another record can cite it as a native remote (WS-020). Then a shadow-operation period on real workflows with recorded discrepancies, before any cutover decision.
+*P1 · WS-007 · Active.* **Exit criteria:** Effective-semantics and changed-state parity on the pinned corpus. The checks legacy configuration drives are not translated finding for finding: the converted record carries designed native checks, at least nucleation's working-documents gate with findings equal to the legacy gate's, and every legacy in-force finding class is either imported as a designed check or listed as not imported with its measured volume and the reason. The converted record is published so another record can cite it as a native remote (WS-020). Then a shadow-operation period on real workflows with recorded discrepancies, before any cutover decision.
 
 Reference: 92ef8867-fc5e-5b91-91b5-5de654262c39
 

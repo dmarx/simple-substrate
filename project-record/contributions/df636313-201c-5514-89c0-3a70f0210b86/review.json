@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Profile of the findings and acknowledgements that legacy \"in force\" produces in nucleation, measured to decide which checks a conversion should import. dmarx/nucleation staging 85ec15fd, luria 2.0.0, as of 2026-12-17, using the inventory and oracle from dmarx/simple-substrate#162.\n\n**The owner's direction.** Discussing how to convert acknowledgements, the owner first proposed:\n\n> \"unbounded acknowledgements\" and \"stale directives\" are both consequences of the old implementation using a linter. an \"acknowledgement\" on simple substrate could just be an arbitrary predicate we assign to objects subject to a given check that signals to the check that they are exceptions. a \"stale directives\" finding is then just another configurable check that looks at that predicate and checks if it has an associated date. this should also make querying significantly more light weight since each \"stale directive\"-equivalent ss check could be scoped to a particular exception class of a particular check.\n\nand then, after the assistant raised expiry semantics:\n\n> I think we're looking at this upside down. a lot of the linter acknowledgements are consequences of the \"in force\" logic. rather than tossing exceptions around everywhere, the importing machinery can just implement cleaner, more appropriate checks. the thousands of repeated identical findings that we ultimately ignore in nucleation's CI should inform the kinds of checks we should actively avoid importing.\n\n**Citations the legacy rule calls non-citable** (cited entry's status is neither the scheme's `active` word nor `also_citable`): 42,843 of 210,603 citation sites.\n\n| Cited entry's status | Sites | (file, entry) pairs |\n| --- | --- | --- |\n| Pending: Proposed 38,530; Deferred 380; Draft 72 | 38,982 (91%) | 23,944 |\n| Retired: Superseded, Rejected, Dissolved | 3,861 | 1,957, citing 254 entries |\n\nThe citing side is ordinary: the most common pairs are a Proposed entry cited from another Proposed entry (15,204 sites) or from an Active one (9,896).\n\n**Acknowledgements.** 11,560 `inactive-ok` directives; no `mention-ok`. 11,262 are whole-file, undated and well-formed; 267 cover lines; 15 carry an `until` date; 17 are defective. Of the codes they name, 20,248 are Proposed, 959 Superseded, 591 Rejected, 172 Deferred, 14 Draft. Their most common reasons say why the citation is sound: \"Proposed; filed from the same exchange\", \"cited as open\", \"cited as the term of its time\". They excuse 37,002 sites.\n\n**Findings left over.** `retired-citations` (advisory) reports 5,841 sites over 3,991 (file, entry) pairs and 1,254 entries; 5,079 (87%) cite a Proposed entry. The most repeated cites one Proposed claim 85 times. Nucleation's CI does not act on these.\n\n**What nucleation enforces.** A separate blocking gate (`.github/scripts/retired_citations.py`): an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document (paths under `.claude/briefs/`, `.claude/skills/`, `record/views.d/`). 0 findings at this commit; the planted-mutation run in #162 found 3 of 3.\n\n**Insights.**\n1. The legacy rule conflates \"not yet decided\" with \"no longer in force\". 91% of what it considers and 87% of what it reports is a citation of a pending entry, which in a research record is normal. Acknowledgements exist mostly to say so, file by file.\n2. So the acknowledgement machinery, and the checks over it (`stale-directives`, `unbounded-acknowledgements`, `expired-directives`), are artefacts of importing the wrong check. With 15 dated acknowledgements, a stale-directive check has almost nothing to do.\n3. The check worth importing is the one nucleation enforces: retired entries cited from working documents. Natively, \"working document\" is better a property of the citing entry than a path prefix.\n4. Advisory signal about retired entries, if kept, is about the retired entry (254 of them), not each of its 3,861 citing lines, and is only actionable where the record names a successor.\n5. Measured on one record at one commit; it says what not to import from nucleation, not a general rule.",
+      "code": "OBS-038",
+      "source": "dmarx/nucleation staging 85ec15fd with luria 2.0.0, as of 2026-12-17, profiled with the inventory and oracle of dmarx/simple-substrate#162; owner direction in the Claude Code session of 2026-12-17",
+      "title": "Nucleation's in-force findings are mostly citations of pending entries"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 271,
+    "head": "eb5ab396-24c3-522c-8ba3-0156e028af80",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "7d263b94f6a763dcf31972861b78467af35d8ed0e2034f72bfca7d7517d5963b"
+  },
+  "candidate_generation": 272,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "7bb9a9e087617cfc9b10fefd302a9c7d6909b9c5073c1a374474f2a5f46f0122",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "5525403716a1b7375b9c1fe9ca476a4c9f1c5371c7d69fc37b341f1fe132dbed"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "a850691b-9e69-5cce-bf6c-d43467ffcb6b",
+  "reason": "Owner asked to file the noise profile that motivates which checks to import."
+}

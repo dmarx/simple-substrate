@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 271 (head eb5ab396-24c3-522c-8ba3-0156e028af80). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 271 |
-| Head | eb5ab396-24c3-522c-8ba3-0156e028af80 |
-| Snapshot SHA-256 | 7d263b94f6a763dcf31972861b78467af35d8ed0e2034f72bfca7d7517d5963b |
+| Generation | 277 |
+| Head | 391ddccd-befb-5b4f-898b-a49ddcbf2130 |
+| Snapshot SHA-256 | e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 148 |
+| Indexed entries | 150 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -21,12 +21,13 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 11 |
 | DECISION | Proposed | 6 |
+| DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 8 |
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 47 |
+| OBSERVATION | Observed | 48 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -53,7 +54,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
-| DEC-011 | DECISION | Proposed | Convert legacy in-force semantics into locally configured native checks | 59201fb8-3ea5-513a-a86c-829761792588 |
+| DEC-012 | DECISION | Proposed | Import designed checks from legacy records, not the linter's in-force findings | ee19c8bf-a46f-5dd3-a3cd-032275dddbe0 |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |
@@ -150,4 +151,5 @@ Orientation for collaborators and agents: the exact published state and what awa
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
 | CHK-001 | CHECK | Superseded | Every entry carries a display label | c289e103-dd2f-5744-a450-35ba2e0ae1f6 |
+| DEC-011 | DECISION | Withdrawn | Convert legacy in-force semantics into locally configured native checks | 59201fb8-3ea5-513a-a86c-829761792588 |
 | POL-001 | POLICY | Withdrawn | Applicability and authority of native record publication | e6413584-aee4-5ba0-a8f2-b032163f1c37 |

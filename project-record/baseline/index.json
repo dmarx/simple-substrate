@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 271,
-    "head": "eb5ab396-24c3-522c-8ba3-0156e028af80",
+    "generation": 277,
+    "head": "391ddccd-befb-5b4f-898b-a49ddcbf2130",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "7d263b94f6a763dcf31972861b78467af35d8ed0e2034f72bfca7d7517d5963b"
+    "sha256": "e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "bcbd0d71dddc5b61dc7381a236cfc63eb43d9232710cef16e329c3ff3d7af1e9",
-    "ROADMAP.md": "ff04d1a5da867cb44ea4fbc6f2dc5d39764fc93dc0571b1434b5e7e9d14fc954",
-    "STATE.md": "6c65278f5c57c8722e74deaf13a0115c9420ec3ad7a2dbeaf66efbd802a15b57"
+    "README.md": "fdc19d91080659b2d2eb051d71463003ba1dd46df497237a464ba500a4a64b6f",
+    "ROADMAP.md": "843c529bd977b24ab522f3444a2d0540e36cef249bd690e58ab6833a8104ba36",
+    "STATE.md": "8681a39dad63ba309a1575722bbe892c5364023079c0d6c89d9a1a9264fd5168"
   },
   "entries": [
     {
@@ -236,8 +236,15 @@
       "code": "\"DEC-011\"",
       "id": "<urn:simple-substrate:v3:entity/59201fb8-3ea5-513a-a86c-829761792588>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Withdrawn\"",
       "title": "\"Convert legacy in-force semantics into locally configured native checks\""
+    },
+    {
+      "code": "\"DEC-012\"",
+      "id": "<urn:simple-substrate:v3:entity/ee19c8bf-a46f-5dd3-a3cd-032275dddbe0>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Import designed checks from legacy records, not the linter's in-force findings\""
     },
     {
       "code": "\"DP-001\"",
@@ -665,6 +672,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Equivalent check queries differ by orders of magnitude on Oxigraph\""
+    },
+    {
+      "code": "\"OBS-038\"",
+      "id": "<urn:simple-substrate:v3:entity/a850691b-9e69-5cce-bf6c-d43467ffcb6b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Nucleation's in-force findings are mostly citations of pending entries\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -1096,6 +1110,7 @@
     "DEC-009": "106f7d01-30f6-5f8e-80f0-81339109b95f",
     "DEC-010": "049e7eeb-6555-586a-851c-6f90df29d9bb",
     "DEC-011": "59201fb8-3ea5-513a-a86c-829761792588",
+    "DEC-012": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -1157,6 +1172,7 @@
     "OBS-035": "abb8c197-0c8e-563f-b085-d461bc4abfb2",
     "OBS-036": "820f65b0-3198-56cc-a1da-f550e1791c28",
     "OBS-037": "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
+    "OBS-038": "a850691b-9e69-5cce-bf6c-d43467ffcb6b",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
