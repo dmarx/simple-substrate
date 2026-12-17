@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 277,
-    "head": "391ddccd-befb-5b4f-898b-a49ddcbf2130",
+    "generation": 280,
+    "head": "22dfde46-bfca-57d2-b1f7-cbd85d8ab7db",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01"
+    "sha256": "849f12947c734c24316eef384384d86199ddaa4843289b0a63afa73397eb9e41"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "fdc19d91080659b2d2eb051d71463003ba1dd46df497237a464ba500a4a64b6f",
-    "ROADMAP.md": "843c529bd977b24ab522f3444a2d0540e36cef249bd690e58ab6833a8104ba36",
-    "STATE.md": "8681a39dad63ba309a1575722bbe892c5364023079c0d6c89d9a1a9264fd5168"
+    "README.md": "41b9f7c810cd2d5004cb7a907f71b1e6e0e5b97695d268e0e129593626ee013a",
+    "ROADMAP.md": "1426d41ccea4687ac6374a51bf41cc9068d521f4f1680e933d72d4292d627bf8",
+    "STATE.md": "1a3b6886a652022fd8fb82ebf77408e61dcf1385982fcb685f21981b0fecc36d"
   },
   "entries": [
     {
@@ -681,6 +681,13 @@
       "title": "\"Nucleation's in-force findings are mostly citations of pending entries\""
     },
     {
+      "code": "\"OBS-039\"",
+      "id": "<urn:simple-substrate:v3:entity/59901a3c-a39a-5c35-875d-cffdb7b0cb45>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Relations stored as assertions are out of reach of SPARQL property paths\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1071,6 +1078,13 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Citation status for references in material\""
+    },
+    {
+      "code": "\"WS-022\"",
+      "id": "<urn:simple-substrate:v3:entity/c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Path queries over relations stored as assertions\""
     }
   ],
   "governing_capture": {
@@ -1173,6 +1187,7 @@
     "OBS-036": "820f65b0-3198-56cc-a1da-f550e1791c28",
     "OBS-037": "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
     "OBS-038": "a850691b-9e69-5cce-bf6c-d43467ffcb6b",
+    "OBS-039": "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -1228,6 +1243,7 @@
     "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2",
     "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854",
     "WS-020": "d466bb2e-d292-524e-9f10-c5f00bb91389",
-    "WS-021": "ead6afb5-3b03-53ac-921f-774c5827856c"
+    "WS-021": "ead6afb5-3b03-53ac-921f-774c5827856c",
+    "WS-022": "c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b"
   }
 }

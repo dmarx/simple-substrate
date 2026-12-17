@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 280 (head 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 277 |
-| Head | 391ddccd-befb-5b4f-898b-a49ddcbf2130 |
-| Snapshot SHA-256 | e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01 |
+| Generation | 280 |
+| Head | 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db |
+| Snapshot SHA-256 | 849f12947c734c24316eef384384d86199ddaa4843289b0a63afa73397eb9e41 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 150 |
+| Indexed entries | 152 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 48 |
+| OBSERVATION | Observed | 49 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -41,7 +41,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 7 |
 | WORKSTREAM | Completed | 1 |
-| WORKSTREAM | Proposed | 13 |
+| WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
@@ -77,6 +77,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-018 | WORKSTREAM | Proposed | Reciprocal relay between this record and the nucleation inquiry | a9721e71-3243-50d0-9668-c2411ec6c4d2 |
 | WS-019 | WORKSTREAM | Proposed | Onboarding that stays correct under ongoing development | 05230a07-3467-59d9-a0d7-44205a3f5854 |
 | WS-021 | WORKSTREAM | Proposed | Citation status for references in material | ead6afb5-3b03-53ac-921f-774c5827856c |
+| WS-022 | WORKSTREAM | Proposed | Path queries over relations stored as assertions | c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b |
 
 ## Adopted commitments
 
