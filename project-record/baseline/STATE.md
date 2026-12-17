@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 163 (head a12f236c-337c-5b97-94ba-30cd04b06d9a). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 166 (head 60703449-a9c8-58c7-a5a1-1d927840651b). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 163 |
-| Head | a12f236c-337c-5b97-94ba-30cd04b06d9a |
-| Snapshot SHA-256 | 1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64 |
+| Generation | 166 |
+| Head | 60703449-a9c8-58c7-a5a1-1d927840651b |
+| Snapshot SHA-256 | aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a |
 | Profile SHA-256 | 1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f |
-| Indexed entries | 97 |
+| Indexed entries | 99 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -20,10 +20,10 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DECISION | Active | 9 |
 | DECISION | Proposed | 1 |
 | GOAL | Active | 1 |
-| GUIDELINE | Active | 5 |
+| GUIDELINE | Active | 6 |
 | GUIDELINE | Proposed | 1 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 31 |
+| OBSERVATION | Observed | 32 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -82,6 +82,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GL-004 | GUIDELINE | Active | Keep the working repository navigable and easy to change | 830e4c66-7e01-590f-aa2f-fc953b3ee953 |
 | GL-005 | GUIDELINE | Active | Avoid magic numbers and arbitrary limits | d009886f-4f14-5901-b14f-7eeede232fd9 |
 | GL-006 | GUIDELINE | Active | File knowledge in its intended standing | d083f41e-0892-5123-b88b-2c0d8114d339 |
+| GL-007 | GUIDELINE | Active | Combine filings with the code they justify; separate verification-path changes | 13dd265e-5b88-5999-8409-32f18b01cb36 |
 | GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-001 | DECISION | Active | Benchmark affected-subject lookup | 49368207-30f5-41b8-9132-836aa1ca4fdc |

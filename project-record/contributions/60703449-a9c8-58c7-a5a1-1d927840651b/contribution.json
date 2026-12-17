@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "60703449-a9c8-58c7-a5a1-1d927840651b",
+  "base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner directed this convention; file it Active (GL-006).",
+  "action": {
+    "name": "adopt-guideline",
+    "inputs": {
+      "entry": "13dd265e-5b88-5999-8409-32f18b01cb36"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "89b81dcd-f972-584e-bc32-1c76849d7cfe"
+  ],
+  "requires": [
+    {
+      "entry": "13dd265e-5b88-5999-8409-32f18b01cb36",
+      "scheme": "GUIDELINE",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

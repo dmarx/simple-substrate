@@ -1,6 +1,6 @@
 # Project context
 
-Generation 163. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 166. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -763,6 +763,26 @@ happened.
 This observation records the measured distribution and the direction; the resulting
 convention is filed as a guideline.
 Reference: 6a5fb920-acfe-5d19-9d49-1d2a20fc1426
+
+# Publication CI verifies a pull request with that pull request's own verifier
+
+The "Verify project publication" workflow checks out the pull request's merge commit without
+an explicit ref, installs the SDK from that checkout (`pip install '.[sdk]'`) and runs that
+checkout's `scripts/publish_record.py`. A pull request that changes the verifier, the replay
+code (direct publication, submissions), the SDK runtime or the workflow is therefore checked by
+the code it changes. If the same pull request also advances the native record, the filing is
+verified by code under review. By contrast, the burn-preview workflow deliberately checks out
+main as trusted tooling.
+
+WS-001 already names the risk ("a PR changing the verifier together with record artifacts
+cannot weaken its own check"). The same shape, a change to how things are verified arriving
+with the thing being verified, is a candidate rationale for the rule recorded without
+rationale in OBS-019 (publication configuration may not change together with integration).
+That is the assistant's interpretation, not recorded intent.
+
+Ordinary code outside that path (the kernel, burn tooling, documentation tooling) does not
+verify the record, so a filing in the same pull request is verified by unchanged trusted code.
+Reference: 968a017e-21b8-5290-b91d-e9a6bfb39932
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

@@ -1,0 +1,163 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Publication CI verifies a pull request with that pull request's own verifier\n\nThe \"Verify project publication\" workflow checks out the pull request's merge commit without\nan explicit ref, installs the SDK from that checkout (`pip install '.[sdk]'`) and runs that\ncheckout's `scripts/publish_record.py`. A pull request that changes the verifier, the replay\ncode (direct publication, submissions), the SDK runtime or the workflow is therefore checked by\nthe code it changes. If the same pull request also advances the native record, the filing is\nverified by code under review. By contrast, the burn-preview workflow deliberately checks out\nmain as trusted tooling.\n\nWS-001 already names the risk (\"a PR changing the verifier together with record artifacts\ncannot weaken its own check\"). The same shape, a change to how things are verified arriving\nwith the thing being verified, is a candidate rationale for the rule recorded without\nrationale in OBS-019 (publication configuration may not change together with integration).\nThat is the assistant's interpretation, not recorded intent.\n\nOrdinary code outside that path (the kernel, burn tooling, documentation tooling) does not\nverify the record, so a filing in the same pull request is verified by unchanged trusted code.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/a75de30/.github/workflows/project-publication.yml (first checkout has no ref: the PR merge commit; scripts/publish_record.py and the SDK are run and installed from it); https://github.com/dmarx/simple-substrate/blob/a75de30/.github/workflows/burn-preview.yml (checks out main as trusted tooling); inspected 2026-12-17.",
+      "title": "Publication CI verifies a pull request with that pull request's own verifier"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "candidate_generation": 164,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "db3dc14446056b12a4976f756932c681c3b12db96b5e923e034118fac5b5a68f",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "5a954c65d09a6ef27db0bf23e5084b8e5a7b28258c037d601f30e2527d425e23"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "49e817d3-1193-5d31-bb9e-97f6389f5609",
+  "reason": "Record how publication CI chooses its verifier; it bounds when code and filings can share a PR.",
+  "rebased": false,
+  "requires": []
+}

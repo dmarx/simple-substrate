@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 163,
-    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "1b30713b1919f4feecf88cd50f21074f9d641846f86309c09bb0e8ac30463d22",
-    "ROADMAP.md": "858d1315bd9e58c8cb8190a20a5f74a4320bc98fb04d13b8d61b1087f0da19f8",
-    "STATE.md": "c4ef485d93e88114863217de0b6812bca5518c4bd3b3c4c92039b89f09f5b07e"
+    "README.md": "d74cc56da7b58577e68685324101fccf7e5b42facee3a7602a6a71b7593fd261",
+    "ROADMAP.md": "bd31c24f5b8efd0266ddca77bcc20f00f610aced07a80af239b4a7b3eae9f828",
+    "STATE.md": "547b5fda77be1a9bb4ff298f0bd2a30db74a15e4420de5358fbabbf1d55734ca"
   },
   "entries": [
     {
@@ -175,6 +175,13 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Active\"",
       "title": "\"File knowledge in its intended standing\""
+    },
+    {
+      "code": "\"GL-007\"",
+      "id": "<urn:simple-substrate:v3:entity/13dd265e-5b88-5999-8409-32f18b01cb36>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Combine filings with the code they justify; separate verification-path changes\""
     },
     {
       "code": "\"GOAL-001\"",
@@ -357,6 +364,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Proposed standing has functioned as limbo rather than as a pending decision\""
+    },
+    {
+      "code": "\"OBS-022\"",
+      "id": "<urn:simple-substrate:v3:entity/49e817d3-1193-5d31-bb9e-97f6389f5609>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Publication CI verifies a pull request with that pull request's own verifier\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -730,6 +744,7 @@
     "GL-004": "830e4c66-7e01-590f-aa2f-fc953b3ee953",
     "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
     "GL-006": "d083f41e-0892-5123-b88b-2c0d8114d339",
+    "GL-007": "13dd265e-5b88-5999-8409-32f18b01cb36",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -756,6 +771,7 @@
     "OBS-019": "aa329af5-0eba-5456-8079-7a4899f4d978",
     "OBS-020": "0477359d-c67a-5a3d-b7ea-15510e98bba8",
     "OBS-021": "0491ae2f-0d04-50e6-9ef2-6df58a1bf85f",
+    "OBS-022": "49e817d3-1193-5d31-bb9e-97f6389f5609",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",

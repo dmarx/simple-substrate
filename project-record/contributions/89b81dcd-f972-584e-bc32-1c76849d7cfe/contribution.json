@@ -1,0 +1,34 @@
+{
+  "format": 3,
+  "id": "89b81dcd-f972-584e-bc32-1c76849d7cfe",
+  "base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner asked to record the convention for combining filings with code.",
+  "action": {
+    "name": "propose-guideline",
+    "inputs": {
+      "title": "Combine filings with the code they justify; separate verification-path changes",
+      "condition": "Pull requests to the Simple Substrate repository that change code and also file native knowledge. Does not relax the verifier's refusal of publication configuration changes with integration.",
+      "basis": "Owner direction of 2026-12-17: separating code from filings \"is generally a good idea for keeping CI approval fast, but we shouldn't let that be a hard and fast rule ... if we want to file justifications alongside new code, that shouldn't require two separate PRs\"; after discussing the trade-offs the owner said to record this convention.",
+      "body": "# Combine filings with the code they justify; separate verification-path changes\n\nWhen a pull request changes code and the reasons for the change belong on the record\n(an observation that motivated it, a decision it implements, a guideline it follows), file\nthem in the same pull request by default. The justification is then reviewed with what it\njustifies and lands with it; nobody has to cite a future pull request or attach rationale\nlater. Cite the pull request number where a source would otherwise need the merge commit.\n\nKeep them in separate pull requests when:\n\n- the code is on the verification path: `scripts/publish_record.py` and the replay modules it\n  uses, the Luria SDK runtime, or the publication workflow. CI verifies a pull request with that\n  pull request's own code (see the linked observation), so a filing must not depend on the\n  verifier it is changing;\n- `publication.json` changes (enforced by the verifier).\n\nOtherwise splitting is the author's call on cost: code changes run every regression suite,\nand a long code review can force an exact-base filing to be regenerated when main moves.\nThis replaces the earlier blanket advice to keep code-only work and native integrations in\nseparate pull requests.",
+      "evidence": [
+        "49e817d3-1193-5d31-bb9e-97f6389f5609",
+        "aa329af5-0eba-5456-8079-7a4899f4d978"
+      ]
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "ae2d4f92-e031-5ea0-b56b-d14ae7ee5b86"
+  ],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}
