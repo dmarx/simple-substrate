@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "index": {
+    "query": "PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?code ?scheme ?status ?title WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/status> ?status ; sf:title ?title } ORDER BY ?code",
+    "key": "code",
+    "identity": "id"
+  },
+  "views": [
+    {
+      "name": "sdk-knowledge",
+      "parameters": {
+        "role": "contributor"
+      },
+      "label": "SDK knowledge"
+    }
+  ],
+  "captures": {}
+}

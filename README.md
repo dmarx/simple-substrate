@@ -13,6 +13,9 @@ gaps](docs/acceptance.md) tracks evidence against each requirement.
 [Roadmap](docs/roadmap.md) orders the work; [developer handoff](docs/developer-handoff.md)
 explains the current implementation and how to operate it.
 
+For SDK-specific design rationale and future extraction work, see the
+[independent Luria SDK journal](sdk-record/README.md).
+
 For projects building on the SDK, see [configuring dependent authoring and
 composition guards](docs/dependent-authoring.md) for prerequisite declarations,
 profile validation and ordered publication.

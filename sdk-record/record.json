@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "928763e1-77aa-49a6-b818-3e52c473db70",
+  "name": "Luria SDK",
+  "scope": "SDK design and collaboration semantics; independent from backend governance",
+  "primary_source": {
+    "repository": "dmarx/simple-substrate",
+    "commit": "0089abb9f817aa004bc624de7a6d1ae7a840ef9b",
+    "generation": 84
+  }
+}
