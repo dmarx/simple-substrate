@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 84,
-    "head": "515d91bb-2d04-43cc-8014-6f5c8b96830f",
-    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2"
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,8 +17,8 @@
     }
   },
   "documents": {
-    "ROADMAP.md": "5c92a984dc548f6d157853fdbac26c680b7c692e9f81a4ef9214c33daf573856",
-    "STATE.md": "2547112949d05cb0478e06632d82f3f62659796977e5c00295a0990057c89cfa"
+    "ROADMAP.md": "b5b1057bdbb7d8167b2383427207c4e85100c16312724d5b5407b51ed07777c1",
+    "STATE.md": "bae5c54d85311ec88896fed0b925c37913cc112643bb3170c88da28af59565ee"
   },
   "entries": [
     {
@@ -62,6 +62,13 @@
       "scheme": "\"CONCEPT\"",
       "status": "\"Defined\"",
       "title": "\"Standing\""
+    },
+    {
+      "code": "\"DEC-001\"",
+      "id": "<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Generate orientation documents from the native record\""
     },
     {
       "code": "\"DP-001\"",
@@ -309,6 +316,20 @@
       "title": "\"Direct guideline evidence links leave the interpretation of experience implicit\""
     },
     {
+      "code": "\"OBS-018\"",
+      "id": "<urn:simple-substrate:v3:entity/a55b6ec3-9fac-5bf8-9013-e2d04488e308>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Hand-maintained orientation documents drifted 56 generations behind the native record\""
+    },
+    {
+      "code": "\"OBS-019\"",
+      "id": "<urn:simple-substrate:v3:entity/aa329af5-0eba-5456-8079-7a4899f4d978>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Separating publication-config changes from integration has no recorded rationale\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -489,6 +510,104 @@
       "scheme": "\"REQUIREMENT\"",
       "status": "\"Proposed\"",
       "title": "\"I2 — Equivalence of incremental and fresh evaluation\""
+    },
+    {
+      "code": "\"WS-001\"",
+      "id": "<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Enforce authoritative publication on the repository host\""
+    },
+    {
+      "code": "\"WS-002\"",
+      "id": "<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Exercise two independent collaborators end to end\""
+    },
+    {
+      "code": "\"WS-003\"",
+      "id": "<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Reproducible developer baseline and checked-update distribution\""
+    },
+    {
+      "code": "\"WS-004\"",
+      "id": "<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Publish the requirement specification as native knowledge\""
+    },
+    {
+      "code": "\"WS-005\"",
+      "id": "<urn:simple-substrate:v3:entity/6056f4d0-f251-5044-a3cb-1e5c862c1ec2>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Incremental validation with differential correctness\""
+    },
+    {
+      "code": "\"WS-006\"",
+      "id": "<urn:simple-substrate:v3:entity/65cd83e4-5ed0-5576-b539-a7a922164834>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Scale and contention envelope\""
+    },
+    {
+      "code": "\"WS-007\"",
+      "id": "<urn:simple-substrate:v3:entity/f694ed1d-fcdc-5295-8a30-38dd5b5408e3>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Nucleation migration: semantic, changed-state and workflow parity\""
+    },
+    {
+      "code": "\"WS-008\"",
+      "id": "<urn:simple-substrate:v3:entity/c12e8514-3b04-533a-9334-7b2a09010307>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Intrinsic record verification and receipt-chain audit\""
+    },
+    {
+      "code": "\"WS-009\"",
+      "id": "<urn:simple-substrate:v3:entity/ade003ea-95e3-586b-8004-b66256ab2a0e>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Atomic multi-operation intents and broader reconciliation\""
+    },
+    {
+      "code": "\"WS-010\"",
+      "id": "<urn:simple-substrate:v3:entity/39e333b2-3caf-5a2a-a783-2f979a8c3ccf>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Schema lifecycle and reusable profile authoring\""
+    },
+    {
+      "code": "\"WS-011\"",
+      "id": "<urn:simple-substrate:v3:entity/50fcfeb6-8e05-5bde-b744-f17d0d41a1d1>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Material correction, provenance and knowledge lifecycle\""
+    },
+    {
+      "code": "\"WS-012\"",
+      "id": "<urn:simple-substrate:v3:entity/39d43e32-137d-5c2c-a77e-9a90b4a6fd4b>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Sensor and perspectival inquiry across records\""
+    },
+    {
+      "code": "\"WS-013\"",
+      "id": "<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Bounded publication cost and inbox retirement\""
+    },
+    {
+      "code": "\"WS-014\"",
+      "id": "<urn:simple-substrate:v3:entity/7997a41b-e8d9-5486-9a60-c0f4b231da5e>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Deferred expansions: only after evidence\""
     }
   ],
   "governing_capture": {
@@ -503,6 +622,7 @@
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+    "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -538,6 +658,8 @@
     "OBS-015": "cf47cfa9-932f-5801-bc8f-18bf6427d523",
     "OBS-016": "92957d61-293d-5d29-b740-d0ca0b017d01",
     "OBS-017": "c3d55301-e93e-52b1-9120-7f9bad261c7b",
+    "OBS-018": "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
+    "OBS-019": "aa329af5-0eba-5456-8079-7a4899f4d978",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -563,6 +685,20 @@
     "PROT-002": "8f85162d-b8d5-5776-9658-977e1ec3f206",
     "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
     "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
-    "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f"
+    "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f",
+    "WS-001": "17a01285-3f78-5fe1-bb01-fb6163c5af32",
+    "WS-002": "ce6f1ee9-2699-53b0-8e82-10f4582f61e3",
+    "WS-003": "6b033051-22ab-52f4-b667-cc36b61edd02",
+    "WS-004": "d21172d6-1f80-5da3-99e0-ae3d56901510",
+    "WS-005": "6056f4d0-f251-5044-a3cb-1e5c862c1ec2",
+    "WS-006": "65cd83e4-5ed0-5576-b539-a7a922164834",
+    "WS-007": "f694ed1d-fcdc-5295-8a30-38dd5b5408e3",
+    "WS-008": "c12e8514-3b04-533a-9334-7b2a09010307",
+    "WS-009": "ade003ea-95e3-586b-8004-b66256ab2a0e",
+    "WS-010": "39e333b2-3caf-5a2a-a783-2f979a8c3ccf",
+    "WS-011": "50fcfeb6-8e05-5bde-b744-f17d0d41a1d1",
+    "WS-012": "39d43e32-137d-5c2c-a77e-9a90b4a6fd4b",
+    "WS-013": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
+    "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e"
   }
 }

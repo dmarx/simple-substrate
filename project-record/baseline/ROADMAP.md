@@ -1,8 +1,240 @@
 # Roadmap
 
-Generated from native generation 84 (head 515d91bb-2d04-43cc-8014-6f5c8b96830f). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 101 (head c50abea8-57fb-508c-83f3-5c1bbcd7feeb). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
+
+Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
+## Open workstreams by priority (Proposed or Active; standing is not adoption)
+
+Requirement IDs such as A3 or I1 refer to docs/requirements.md until native REQUIREMENT entries exist.
+
+# Enforce authoritative publication on the repository host
+
+Requirement A3. The publication adapter checks exact target Git and native heads, replays
+every transition and verifies generated projections in read-only CI. Enforcement of *who* may
+advance main is not established: at 2026-12-17 main has no branch protection, no rulesets and
+no required checks. POL-001 is Withdrawn and direct filing no longer uses authorization
+artifacts, so the earlier authenticated-approval design needs reassessment rather than
+completion.
+
+Next: with the owner, choose required checks, up-to-date or merge-queue integration, review
+requirements and bypass restrictions; verify positive and negative cases on a disposable
+repository first. Decide whether any approval artifact is still needed now that ordinary
+repository review governs merges, and audit that a PR changing the verifier together with
+record artifacts cannot weaken its own check (trusted workflow boundary).
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P0 · WS-001 · Proposed.* **Exit criteria:** An unauthorized, stale, duplicate, wrong-target or divergent integration cannot advance main through the supported path, demonstrated on a disposable repository; a retry distinguishes a staged candidate from a published receipt; what the host enforces versus the SDK is documented.
+
+Reference: 49a1c64b-88f5-5d1a-8cab-6ba39410a099
+
+# Exercise two independent collaborators end to end
+
+Requirements A1–A4 and C4. Live reconciliation and opted-in create evidence (OBS-007,
+OBS-008) came from one author with serialized integration, not independent collaborators.
+
+Two collaborators author independent intents from the same head. One cites the other's
+predicted entry identity and declares the dependency; submit in reverse dependency order.
+Confirm blocked status, publish the prerequisite, refresh review, publish the dependent, and
+check stable identities, distinct labels, unchanged authorship context and consistent replica
+restoration. Include a stale scalar/body correction and an unrelated intervening transaction.
+No SDK edit, concretization sweep or stacked knowledge PR should be needed.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P0 · WS-002 · Proposed.* **Exit criteria:** A real reviewed, owner-integrated exercise (not a fixture) with its evidence and limitations recorded as native observations.
+
+Reference: 12e964c3-3308-51a1-9328-4a959d253dd2
+
+# Reproducible developer baseline and checked-update distribution
+
+Requirements P1–P2; PROP-002 (Proposed). The patched PyOxigraph binding has the same
+version string as stock 0.5.14. Publication CI pins a verified Linux wheel artifact (run
+49430898424, manylinux_2_38, expiring 2027-03-15); there is no supported release, no
+non-Linux build and no upgrade path. The developer handoff now documents installing that
+prebuilt wheel and running every regression.
+
+Next: decide supported platforms, fork distribution or an upstream checked-update path, wheel
+integrity and provenance, and artifact longevity beyond CI retention. Resolve any legacy
+experiment wrapper regressions rather than adding another runtime.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P0 · WS-003 · Proposed.* **Exit criteria:** A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.
+
+Reference: 632d68f6-332a-5be6-a8f4-246b7b8ffc84
+
+# Publish the requirement specification as native knowledge
+
+The product requirements (docs/requirements.md) are mostly Markdown. Only REQ-001 (C3),
+REQ-002 and REQ-003 (I2) are native entries. Twenty-eight further requirement transcriptions,
+plus supporting observation, principle and guideline intents, were authored against G68 and
+remain unpublished under project-record/submitted/; presence there is neither eligibility nor
+publication.
+
+Next: re-review those intents against the current baseline; publish, revise or withdraw each;
+link workstreams to the resulting REQUIREMENT entries; then make the Markdown specification
+defer to native entries, as the roadmap and handoff now do.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-004 · Proposed.* **Exit criteria:** Every requirement ID in docs/requirements.md has a published native REQUIREMENT entry or a recorded reason for omission; no stale requirement intent remains in submitted/; workstreams link the requirements they address.
+
+Reference: 3f6ed055-d0fe-5ac5-96c0-1c33ec4fd0c3
+
+# Incremental validation with differential correctness
+
+Requirements I1–I5; PROP-001 (Proposed). Full native candidate checks remain the
+correctness oracle. Start with measured affected-root discovery over representative
+constraints; reuse the Git sensor's explicit reverse-reliance closure and conservative
+evaluated-state findings as a bounded comparison case, not as proof of general invalidation.
+Compare localized results to fresh evaluation at each state, including insertions, removals,
+absence/negation, degree spikes, dynamic domains, schema changes, missed events and rebuild. A
+full fallback is appropriate when dependency coverage is unknown; never equate unknown with
+valid. Measure discovery, evaluation and update cost separately; authors write constraints,
+not invalidation rules.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-005 · Proposed.* **Exit criteria:** Localized evaluation equals fresh evaluation across the listed change classes on representative constraints, with discovery/evaluation/update costs reported separately and a sound fallback when coverage is unknown.
+
+Reference: 9aef12a7-1c06-5b21-8ee8-0db7a9c4df29
+
+# Scale and contention envelope
+
+Requirements S1–S2. Baseline: a 100K synthetic logical-element single-writer run and the
+real-corpus storage evidence (913,602 quads, verified rebuild, flush cadence). Neither
+substitutes for the 1M arm, representative skew, concurrent readers/writer behaviour or mixed
+checked workloads.
+
+Next: run the existing 1M arm first, recording timeout or OOM as results; then skewed graphs,
+import/update/validation, history depth, material size and contention. Separate storage and
+peak memory from logical counts, cold/warm queries, candidate/committed checks and
+snapshot/rebase/publication costs. Evaluate the single-owner embedded model before choosing a
+service or multi-process write contract.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-006 · Proposed.* **Exit criteria:** Measured 1M logical-element results (including failures) and a characterized contention envelope for representative mixed checked workloads; 10M only with measured budgets.
+
+Reference: eb793309-c6ad-506e-ae4a-62adfd9bc8f6
+
+# Nucleation migration: semantic, changed-state and workflow parity
+
+Requirements M0–M4, Q1–Q2, U3. Use Nucleation as the primary integration workload. Exact
+held/support and pattern parity and storage evidence exist for the pinned corpus; do not
+repeat them. Extend to effective semantics and changed-state parity, then actual workflow
+parity, shadow operation and a controlled cutover plan. This does not authorize switching
+authority or dropping incremental and scale requirements.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-007 · Proposed.* **Exit criteria:** Effective-semantics and changed-state parity on the pinned corpus, then a shadow-operation period on real workflows with recorded discrepancies, before any cutover decision.
+
+Reference: 92ef8867-fc5e-5b91-91b5-5de654262c39
+
+# Intrinsic record verification and receipt-chain audit
+
+Requirement A4. Reconcile the useful receipt-chain design from closed, unmerged #25 with the
+current direct-filing archives, historical authorization archives and configured projections
+(now including generated documents). Verify trusted checkpoints, continuity, absence of forks
+and gaps, archive-to-history correspondence and exact head/projections, without replaying every
+generation for every normal read. Keep target-transition validation independent.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-008 · Proposed.* **Exit criteria:** An audit that detects a fork, gap, altered archive or projection mismatch on a disposable record and verifies the live record from a trusted checkpoint at bounded cost.
+
+Reference: 5c234d5a-a4c9-5d99-a01b-183392ed3ec9
+
+# Atomic multi-operation intents and broader reconciliation
+
+Requirements A2 and C3. An explicit atomic batch contract: permanent per-operation
+identities, ordered internal references, full candidate checks and one receipt. Test
+intra-batch references, partial-failure rollback and deterministic re-evaluation. Extend
+semantic rebase beyond additive amendments and opted-in create only where safe: preserve
+authored versus actual base, compare candidate effects, test incompatible edits, negative facts
+and changed governance. No general scripting engine.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-009 · Proposed.* **Exit criteria:** A batch of dependent operations publishes atomically with stable identities and one receipt, and refuses or reconciles each tested incompatible-change case deterministically.
+
+Reference: 1c979ac0-8f42-53d7-88c1-ff5635459251
+
+# Schema lifecycle and reusable profile authoring
+
+Requirements C1–C3 and U1. Build on bounded term rename, label reallocation, typed edge
+insertion and optional mediation through explicit reviewed migrations with affected
+population and historical profile resolution. Test data conversion, relation semantics,
+cardinality and dependent queries/templates; reject ambiguity and never silently reinterpret
+history. Make profiles easier to author, discover and validate across real Nucleation, Luria
+and Anthology schemes.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-010 · Proposed.* **Exit criteria:** A reviewed nonadditive migration publishes with affected population, historical interpretation and dependent views verified; profile authoring is exercised on at least two real external schemes.
+
+Reference: 72680f85-f339-5e37-90d6-127eda03a42f
+
+# Material correction, provenance and knowledge lifecycle
+
+Requirements K2–K4 and M1. Exercise composition-level provenance in actual correction
+workflows; richer evidence and challenge actions; preserve pinned references and retired
+assertions. Reuse metadata-only Git pins and conservative correspondence; keep historical
+attribution separate from current reliance and object identity separate from text and
+standing.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-011 · Proposed.* **Exit criteria:** A real correction workflow preserves earlier material, pinned references and retired assertions, with exact composition provenance inspectable afterwards.
+
+Reference: d0d50ac6-3bb3-5ff3-afaa-bfe7ea9f4238
+
+# Sensor and perspectival inquiry across records
+
+Requirements U2–U3; HYP-001 (Proposed). Reuse bounded telemetry partitioning, offline
+remote pins and explicit-reliance findings, and the now-separate SDK journal (sdk-record/) as
+a second independently governed record. Test real inquiry across records, stale or missing
+observations and restoration; generalize interfaces only as workloads require. No automatic
+sensor authority or generic cross-record query engine.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-012 · Proposed.* **Exit criteria:** A real inquiry spanning two independently governed records with explicit pinned citations, handling a stale and a missing observation, recorded as native evidence for or against HYP-001.
+
+Reference: e97ba08b-28e4-58b8-8ebb-2aa4e6601361
+
+# Bounded publication cost and inbox retirement
+
+In flight under #120 after POL-001 was withdrawn. Direct filing replaced mandatory
+authorization; make the remaining persistent inbox, speculative advisory review and
+arbitrary staging ceilings opt-in or remove them, and keep per-filing CI cost proportional to
+the change without weakening exact replay. Generated orientation documents (STATE.md,
+ROADMAP.md) remove the hand-maintained state that previously drifted.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P1 · WS-013 · Proposed.* **Exit criteria:** Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay.
+
+Reference: e7ae395b-b8b6-59cf-996a-57caf130096d
+
+# Deferred expansions: only after evidence
+
+Consider automated authorized publication, checkpoint/incremental transport, broader SHACL
+tooling, reusable external material/federation interfaces, multi-process deployment and larger
+schema migration only after earlier workstreams reveal demand. Do not reintroduce the
+experimental custom Git journal, a bespoke query DSL, an independent FancyDoc authority,
+generic CRDT convergence, a branching authoritative history or speculative service
+architecture merely because they are possible.
+
+_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
+
+*P2 · WS-014 · Proposed.* **Exit criteria:** A specific expansion is proposed as its own workstream with the workload evidence that motivates it.
+
+Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
 
 ## Goals
 

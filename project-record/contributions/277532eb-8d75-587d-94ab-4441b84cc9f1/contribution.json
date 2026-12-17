@@ -1,0 +1,2359 @@
+{
+  "format": 1,
+  "id": "277532eb-8d75-587d-94ab-4441b84cc9f1",
+  "base": {
+    "format": 1,
+    "generation": 84,
+    "head": "515d91bb-2d04-43cc-8014-6f5c8b96830f",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Owner chose to file the roadmap as native knowledge; transcribe a further roadmap workstream.",
+  "action": {
+    "name": "propose-workstream",
+    "inputs": {
+      "title": "Reproducible developer baseline and checked-update distribution",
+      "body": "# Reproducible developer baseline and checked-update distribution\n\nRequirements P1–P2; PROP-002 (Proposed). The patched PyOxigraph binding has the same\nversion string as stock 0.5.14. Publication CI pins a verified Linux wheel artifact (run\n49430898424, manylinux_2_38, expiring 2027-03-15); there is no supported release, no\nnon-Linux build and no upgrade path. The developer handoff now documents installing that\nprebuilt wheel and running every regression.\n\nNext: decide supported platforms, fork distribution or an upstream checked-update path, wheel\nintegrity and provenance, and artifact longevity beyond CI retention. Resolve any legacy\nexperiment wrapper regressions rather than adding another runtime.\n\n_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._",
+      "priority": "P0",
+      "exit": "A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.3 and P1 Packaging; reconciled at native G84",
+      "tracking": "https://github.com/dmarx/simple-substrate/issues/82"
+    }
+  },
+  "profile": {
+    "actions": {
+      "add-protocol-policy": {
+        "field": "policies",
+        "label": "Add constituent policy to protocol",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "add-protocol-procedure": {
+        "field": "procedures",
+        "label": "Add constituent procedure to protocol",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "adopt-goal": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly adopt goal",
+        "operation": "set-field",
+        "scheme": "GOAL",
+        "to": "Active"
+      },
+      "adopt-guideline": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly adopt guideline",
+        "operation": "set-field",
+        "scheme": "GUIDELINE",
+        "to": "Active"
+      },
+      "adopt-policy": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly adopt policy",
+        "operation": "set-field",
+        "scheme": "POLICY",
+        "to": "Active"
+      },
+      "adopt-principle": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly adopt principle",
+        "operation": "set-field",
+        "scheme": "PRINCIPLE",
+        "to": "Active"
+      },
+      "adopt-requirement": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly adopt requirement",
+        "operation": "set-field",
+        "scheme": "REQUIREMENT",
+        "to": "Active"
+      },
+      "approve": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Explicitly approve proposal",
+        "operation": "set-field",
+        "scheme": "DECISION",
+        "to": "Active"
+      },
+      "correct-concept": {
+        "label": "Revise a concept definition",
+        "operation": "revise-body",
+        "scheme": "CONCEPT"
+      },
+      "correct-decision": {
+        "label": "Correct decision body",
+        "operation": "revise-body",
+        "scheme": "DECISION"
+      },
+      "correct-goal": {
+        "label": "Correct goal body",
+        "operation": "revise-body",
+        "scheme": "GOAL"
+      },
+      "correct-guideline": {
+        "label": "Correct guideline body",
+        "operation": "revise-body",
+        "scheme": "GUIDELINE"
+      },
+      "correct-hypothesis": {
+        "label": "Correct hypothesis material",
+        "operation": "revise-body",
+        "scheme": "HYPOTHESIS"
+      },
+      "correct-inquiry": {
+        "label": "Correct inquiry material",
+        "operation": "revise-body",
+        "scheme": "INQUIRY"
+      },
+      "correct-observation": {
+        "label": "Correct observation body",
+        "operation": "revise-body",
+        "scheme": "OBSERVATION"
+      },
+      "correct-perspectival-coupling": {
+        "label": "Correct perspectival coupling material",
+        "operation": "revise-body",
+        "scheme": "PERSPECTIVAL_COUPLING"
+      },
+      "correct-perspective": {
+        "label": "Correct perspective material",
+        "operation": "revise-body",
+        "scheme": "PERSPECTIVE"
+      },
+      "correct-policy": {
+        "label": "Correct policy body",
+        "operation": "revise-body",
+        "scheme": "POLICY"
+      },
+      "correct-principle": {
+        "label": "Correct principle body",
+        "operation": "revise-body",
+        "scheme": "PRINCIPLE"
+      },
+      "correct-procedure": {
+        "label": "Correct procedure description (preserve historical material)",
+        "operation": "revise-body",
+        "scheme": "PROCEDURE"
+      },
+      "correct-protocol": {
+        "label": "Correct protocol description (preserve historical material)",
+        "operation": "revise-body",
+        "scheme": "PROTOCOL"
+      },
+      "correct-reliance": {
+        "field": "depends_on",
+        "label": "Correct reliance",
+        "operation": "replace-link",
+        "scheme": "DECISION"
+      },
+      "correct-requirement": {
+        "label": "Correct requirement body",
+        "operation": "revise-body",
+        "scheme": "REQUIREMENT"
+      },
+      "define-concept": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "CON-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Defined"
+        },
+        "inputs": [
+          "aliases",
+          "grounded_in"
+        ],
+        "label": "Define a project concept",
+        "operation": "create",
+        "required": [],
+        "scheme": "CONCEPT"
+      },
+      "describe-perspective": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "PER-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Described"
+        },
+        "inputs": [
+          "sense",
+          "carrier",
+          "organization",
+          "source",
+          "evidence"
+        ],
+        "label": "Record perspective",
+        "operation": "create",
+        "required": [
+          "sense",
+          "carrier",
+          "organization",
+          "source"
+        ],
+        "scheme": "PERSPECTIVE"
+      },
+      "describe-procedure": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "PROC-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Described"
+        },
+        "inputs": [
+          "scope",
+          "source",
+          "observations",
+          "concerns",
+          "related_decisions",
+          "change_proposals"
+        ],
+        "label": "Describe an addressable procedure",
+        "operation": "create",
+        "required": [
+          "scope",
+          "source"
+        ],
+        "scheme": "PROCEDURE"
+      },
+      "describe-protocol": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "PROT-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Described"
+        },
+        "inputs": [
+          "scope",
+          "source",
+          "policies",
+          "procedures",
+          "observations",
+          "concerns",
+          "related_decisions",
+          "change_proposals"
+        ],
+        "label": "Describe protocol composed of policies and procedures",
+        "operation": "create",
+        "required": [
+          "scope",
+          "source",
+          "policies",
+          "procedures"
+        ],
+        "scheme": "PROTOCOL"
+      },
+      "link-requirement-goal": {
+        "field": "goals",
+        "label": "Link requirement to motivating goal",
+        "operation": "link",
+        "scheme": "REQUIREMENT"
+      },
+      "observe": {
+        "fixed": {
+          "status": "Observed"
+        },
+        "inputs": [
+          "code",
+          "source"
+        ],
+        "label": "Record observation",
+        "operation": "create",
+        "required": [
+          "code",
+          "source"
+        ],
+        "scheme": "OBSERVATION"
+      },
+      "observe-auto": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "OBS-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Observed"
+        },
+        "inputs": [
+          "source"
+        ],
+        "label": "Record observation (allocate display label)",
+        "operation": "create",
+        "required": [
+          "source"
+        ],
+        "scheme": "OBSERVATION"
+      },
+      "propose": {
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "code",
+          "basis",
+          "condition",
+          "evidence",
+          "depends_on"
+        ],
+        "label": "Propose decision",
+        "operation": "create",
+        "required": [
+          "code",
+          "condition",
+          "evidence"
+        ],
+        "scheme": "DECISION"
+      },
+      "propose-auto": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "PROP-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence",
+          "depends_on"
+        ],
+        "label": "Propose decision (allocate display label)",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence"
+        ],
+        "scheme": "DECISION"
+      },
+      "propose-decision": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "DEC-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence",
+          "depends_on"
+        ],
+        "label": "Propose decision (scheme-based display label)",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence"
+        ],
+        "scheme": "DECISION"
+      },
+      "propose-goal": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "GOAL-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence",
+          "source"
+        ],
+        "label": "Propose goal",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence",
+          "source"
+        ],
+        "scheme": "GOAL"
+      },
+      "propose-guideline": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "GL-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence"
+        ],
+        "label": "Propose guideline",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence"
+        ],
+        "scheme": "GUIDELINE"
+      },
+      "propose-hypothesis": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "HYP-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "source",
+          "scope",
+          "test",
+          "evidence",
+          "concerns"
+        ],
+        "label": "Record hypothesis",
+        "operation": "create",
+        "required": [
+          "source",
+          "scope",
+          "test"
+        ],
+        "scheme": "HYPOTHESIS"
+      },
+      "propose-perspectival-coupling": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "CPL-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "from_perspective",
+          "to_perspective",
+          "role",
+          "scope",
+          "condition",
+          "inquiry",
+          "evidence",
+          "source"
+        ],
+        "label": "Record perspectival coupling",
+        "operation": "create",
+        "required": [
+          "from_perspective",
+          "to_perspective",
+          "role",
+          "scope",
+          "condition",
+          "source"
+        ],
+        "scheme": "PERSPECTIVAL_COUPLING"
+      },
+      "propose-policy": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "POL-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence"
+        ],
+        "label": "Propose policy",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence"
+        ],
+        "scheme": "POLICY"
+      },
+      "propose-principle": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "DP-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence"
+        ],
+        "label": "Propose principle",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence"
+        ],
+        "scheme": "PRINCIPLE"
+      },
+      "propose-requirement": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "REQ-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "basis",
+          "condition",
+          "evidence",
+          "source",
+          "acceptance",
+          "goals"
+        ],
+        "label": "Propose requirement",
+        "operation": "create",
+        "required": [
+          "condition",
+          "evidence",
+          "source",
+          "acceptance"
+        ],
+        "scheme": "REQUIREMENT"
+      },
+      "record-approval-basis": {
+        "field": "basis",
+        "label": "Record asserted approval basis",
+        "operation": "set-field",
+        "scheme": "DECISION"
+      },
+      "record-coupling-evidence": {
+        "field": "evidence",
+        "label": "Record evidence bearing on perspectival coupling",
+        "operation": "link",
+        "scheme": "PERSPECTIVAL_COUPLING"
+      },
+      "record-evaluation-evidence": {
+        "field": "evaluation_evidence",
+        "label": "Record evidence bearing on evaluation",
+        "operation": "link",
+        "scheme": "DECISION"
+      },
+      "record-goal-basis": {
+        "field": "basis",
+        "label": "Record goal adoption basis",
+        "operation": "set-field",
+        "scheme": "GOAL"
+      },
+      "record-guideline-basis": {
+        "field": "basis",
+        "label": "Record guideline adoption basis",
+        "operation": "set-field",
+        "scheme": "GUIDELINE"
+      },
+      "record-hypothesis-concern": {
+        "field": "concerns",
+        "label": "Relate hypothesis to a described perspective, inquiry or coupling",
+        "operation": "link",
+        "scheme": "HYPOTHESIS"
+      },
+      "record-hypothesis-evidence": {
+        "field": "evidence",
+        "label": "Record evidence bearing on hypothesis",
+        "operation": "link",
+        "scheme": "HYPOTHESIS"
+      },
+      "record-inquiry-evidence": {
+        "field": "evidence",
+        "label": "Record evidence bearing on inquiry",
+        "operation": "link",
+        "scheme": "INQUIRY"
+      },
+      "record-perspective-evidence": {
+        "field": "evidence",
+        "label": "Record evidence bearing on perspective",
+        "operation": "link",
+        "scheme": "PERSPECTIVE"
+      },
+      "record-policy-basis": {
+        "field": "basis",
+        "label": "Record policy adoption basis",
+        "operation": "set-field",
+        "scheme": "POLICY"
+      },
+      "record-principle-basis": {
+        "field": "basis",
+        "label": "Record principle adoption basis",
+        "operation": "set-field",
+        "scheme": "PRINCIPLE"
+      },
+      "record-procedure-change": {
+        "field": "change_proposals",
+        "label": "Relate change to procedure",
+        "operation": "link",
+        "scheme": "PROCEDURE"
+      },
+      "record-procedure-concern": {
+        "field": "concerns",
+        "label": "Relate concern to procedure",
+        "operation": "link",
+        "scheme": "PROCEDURE"
+      },
+      "record-procedure-decision": {
+        "field": "related_decisions",
+        "label": "Relate decision to procedure",
+        "operation": "link",
+        "scheme": "PROCEDURE"
+      },
+      "record-procedure-observation": {
+        "field": "observations",
+        "label": "Relate observation to procedure",
+        "operation": "link",
+        "scheme": "PROCEDURE"
+      },
+      "record-protocol-change": {
+        "field": "change_proposals",
+        "label": "Relate proposed protocol change",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "record-protocol-concern": {
+        "field": "concerns",
+        "label": "Record criticism or concern about protocol",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "record-protocol-decision": {
+        "field": "related_decisions",
+        "label": "Relate decision to protocol",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "record-protocol-observation": {
+        "field": "observations",
+        "label": "Record observation of protocol",
+        "operation": "link",
+        "scheme": "PROTOCOL"
+      },
+      "record-requirement-basis": {
+        "field": "basis",
+        "label": "Record requirement adoption basis",
+        "operation": "set-field",
+        "scheme": "REQUIREMENT"
+      },
+      "replace-protocol-policy": {
+        "field": "policies",
+        "label": "Replace constituent policy link, preserving history",
+        "operation": "replace-link",
+        "scheme": "PROTOCOL"
+      },
+      "replace-protocol-procedure": {
+        "field": "procedures",
+        "label": "Replace constituent procedure link, preserving history",
+        "operation": "replace-link",
+        "scheme": "PROTOCOL"
+      },
+      "replace-requirement-goal": {
+        "field": "goals",
+        "label": "Correct requirement-goal link",
+        "operation": "replace-link",
+        "scheme": "REQUIREMENT"
+      },
+      "retire-policy": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Retire adopted policy without replacement",
+        "operation": "set-field",
+        "scheme": "POLICY",
+        "to": "Withdrawn"
+      },
+      "retire-requirement-goal": {
+        "field": "goals",
+        "label": "Retire requirement-goal link",
+        "operation": "retire-link",
+        "scheme": "REQUIREMENT"
+      },
+      "specify-inquiry": {
+        "allocate_label": {
+          "field": "code",
+          "prefix": "INQ-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Specified"
+        },
+        "inputs": [
+          "question",
+          "language",
+          "answer_space",
+          "interventions",
+          "observations",
+          "evaluation",
+          "resources",
+          "perspective",
+          "evidence",
+          "source"
+        ],
+        "label": "Record inquiry",
+        "operation": "create",
+        "required": [
+          "question",
+          "language",
+          "answer_space",
+          "interventions",
+          "observations",
+          "evaluation",
+          "resources",
+          "source"
+        ],
+        "scheme": "INQUIRY"
+      },
+      "supersede-goal": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Supersede adopted goal",
+        "operation": "set-field",
+        "scheme": "GOAL",
+        "to": "Superseded"
+      },
+      "supersede-guideline": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Supersede adopted guideline",
+        "operation": "set-field",
+        "scheme": "GUIDELINE",
+        "to": "Superseded"
+      },
+      "supersede-policy": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Supersede adopted policy",
+        "operation": "set-field",
+        "scheme": "POLICY",
+        "to": "Superseded"
+      },
+      "supersede-principle": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Supersede adopted principle",
+        "operation": "set-field",
+        "scheme": "PRINCIPLE",
+        "to": "Superseded"
+      },
+      "supersede-requirement": {
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "label": "Supersede adopted requirement",
+        "operation": "set-field",
+        "scheme": "REQUIREMENT",
+        "to": "Superseded"
+      },
+      "withdraw": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposal",
+        "operation": "set-field",
+        "scheme": "DECISION",
+        "to": "Withdrawn"
+      },
+      "withdraw-goal": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposed goal",
+        "operation": "set-field",
+        "scheme": "GOAL",
+        "to": "Withdrawn"
+      },
+      "withdraw-guideline": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposed guideline",
+        "operation": "set-field",
+        "scheme": "GUIDELINE",
+        "to": "Withdrawn"
+      },
+      "withdraw-policy": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposed policy",
+        "operation": "set-field",
+        "scheme": "POLICY",
+        "to": "Withdrawn"
+      },
+      "withdraw-principle": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposed principle",
+        "operation": "set-field",
+        "scheme": "PRINCIPLE",
+        "to": "Withdrawn"
+      },
+      "withdraw-procedure-change": {
+        "field": "change_proposals",
+        "label": "Retire procedure change link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROCEDURE"
+      },
+      "withdraw-procedure-concern": {
+        "field": "concerns",
+        "label": "Retire procedure concern link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROCEDURE"
+      },
+      "withdraw-procedure-decision": {
+        "field": "related_decisions",
+        "label": "Retire procedure decision link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROCEDURE"
+      },
+      "withdraw-procedure-observation": {
+        "field": "observations",
+        "label": "Retire procedure observation link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROCEDURE"
+      },
+      "withdraw-protocol-change": {
+        "field": "change_proposals",
+        "label": "Retire protocol change link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-protocol-concern": {
+        "field": "concerns",
+        "label": "Retire protocol concern link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-protocol-decision": {
+        "field": "related_decisions",
+        "label": "Retire protocol decision link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-protocol-observation": {
+        "field": "observations",
+        "label": "Retire protocol observation link, preserving history",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-protocol-policy": {
+        "field": "policies",
+        "label": "Retire constituent policy link (at least one must remain)",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-protocol-procedure": {
+        "field": "procedures",
+        "label": "Retire constituent procedure link (at least one must remain)",
+        "operation": "retire-link",
+        "scheme": "PROTOCOL"
+      },
+      "withdraw-reliance": {
+        "field": "depends_on",
+        "label": "Withdraw reliance",
+        "operation": "retire-link",
+        "scheme": "DECISION"
+      },
+      "withdraw-requirement": {
+        "field": "status",
+        "from": [
+          "Proposed"
+        ],
+        "label": "Withdraw proposed requirement",
+        "operation": "set-field",
+        "scheme": "REQUIREMENT",
+        "to": "Withdrawn"
+      },
+      "propose-workstream": {
+        "operation": "create",
+        "scheme": "WORKSTREAM",
+        "label": "Propose workstream",
+        "allocate_label": {
+          "field": "code",
+          "prefix": "WS-",
+          "width": 3
+        },
+        "fixed": {
+          "status": "Proposed"
+        },
+        "inputs": [
+          "priority",
+          "exit",
+          "source",
+          "tracking",
+          "requirements",
+          "goals",
+          "evidence"
+        ],
+        "required": [
+          "priority",
+          "exit",
+          "source"
+        ]
+      },
+      "adopt-workstream": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "status",
+        "from": [
+          "Proposed",
+          "Deferred"
+        ],
+        "to": "Active",
+        "label": "Explicitly adopt workstream"
+      },
+      "complete-workstream": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "status",
+        "from": [
+          "Active"
+        ],
+        "to": "Completed",
+        "label": "Record workstream completion"
+      },
+      "defer-workstream": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "status",
+        "from": [
+          "Proposed",
+          "Active"
+        ],
+        "to": "Deferred",
+        "label": "Defer workstream"
+      },
+      "withdraw-workstream": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "status",
+        "from": [
+          "Proposed",
+          "Deferred"
+        ],
+        "to": "Withdrawn",
+        "label": "Withdraw workstream"
+      },
+      "record-workstream-basis": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "basis",
+        "label": "Record workstream adoption basis"
+      },
+      "set-workstream-priority": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "priority",
+        "label": "Change workstream priority"
+      },
+      "set-workstream-exit": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "exit",
+        "label": "Revise workstream exit criteria"
+      },
+      "set-workstream-tracking": {
+        "operation": "set-field",
+        "scheme": "WORKSTREAM",
+        "field": "tracking",
+        "label": "Update workstream tracking"
+      },
+      "correct-workstream": {
+        "operation": "revise-body",
+        "scheme": "WORKSTREAM",
+        "label": "Correct workstream body"
+      },
+      "link-workstream-requirement": {
+        "operation": "link",
+        "scheme": "WORKSTREAM",
+        "field": "requirements",
+        "label": "Link workstream to requirement"
+      },
+      "retire-workstream-requirement": {
+        "operation": "retire-link",
+        "scheme": "WORKSTREAM",
+        "field": "requirements",
+        "label": "Retire workstream-requirement link"
+      },
+      "link-workstream-goal": {
+        "operation": "link",
+        "scheme": "WORKSTREAM",
+        "field": "goals",
+        "label": "Link workstream to goal"
+      },
+      "retire-workstream-goal": {
+        "operation": "retire-link",
+        "scheme": "WORKSTREAM",
+        "field": "goals",
+        "label": "Retire workstream-goal link"
+      },
+      "link-workstream-evidence": {
+        "operation": "link",
+        "scheme": "WORKSTREAM",
+        "field": "evidence",
+        "label": "Link workstream to motivating observation"
+      },
+      "retire-workstream-evidence": {
+        "operation": "retire-link",
+        "scheme": "WORKSTREAM",
+        "field": "evidence",
+        "label": "Retire workstream-observation link"
+      }
+    },
+    "catalog": {
+      "schemes": {
+        "CONCEPT": {
+          "fields": {
+            "aliases": {
+              "kind": "text",
+              "many": true,
+              "required": false
+            },
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "grounded_in": {
+              "blurb": "Decisions that inform this project's interpretation of the concept; not an assertion of approval or reliance.",
+              "kind": "reference",
+              "label": "Grounded in",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Defined": {}
+              }
+            }
+          },
+          "title": "Concept"
+        },
+        "DECISION": {
+          "fields": {
+            "basis": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "depends_on": {
+              "kind": "reference",
+              "many": true,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "evaluation_evidence": {
+              "blurb": "Observations bearing on whether a proposed or adopted decision's acceptance criteria have been met. Distinct from evidence motivating the decision and from reliance on another decision. Does not itself establish satisfaction, endorsement or promotion.",
+              "kind": "reference",
+              "label": "Evaluation evidence",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "evidence": {
+              "kind": "reference",
+              "many": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Decision"
+        },
+        "GOAL": {
+          "blurb": "A desired direction or outcome; Active denotes a locally adopted aim, not achieved outcome.",
+          "fields": {
+            "basis": {
+              "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+              "kind": "text",
+              "label": "Adoption basis",
+              "many": false,
+              "required": false,
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              }
+            },
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "When or where this guidance or rule applies.",
+              "kind": "text",
+              "label": "Scope / adoption condition",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Observations motivating the practice or rule; evidence is not approval.",
+              "kind": "reference",
+              "label": "Grounded in observations",
+              "many": true,
+              "required": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "source": {
+              "blurb": "Pinned source and source-local identifier; not approval or fulfillment.",
+              "kind": "text",
+              "label": "Source address",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Goal"
+        },
+        "GUIDELINE": {
+          "blurb": "A recommended project practice or convention. Active means adopted guidance, not an unconditional governing obligation.",
+          "fields": {
+            "basis": {
+              "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+              "kind": "text",
+              "label": "Adoption basis",
+              "many": false,
+              "required": false,
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              }
+            },
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "When or where this guidance or rule applies.",
+              "kind": "text",
+              "label": "Scope / adoption condition",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Observations motivating the practice or rule; evidence is not approval.",
+              "kind": "reference",
+              "label": "Grounded in observations",
+              "many": true,
+              "required": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Guideline"
+        },
+        "HYPOTHESIS": {
+          "blurb": "An independently addressable conjecture with explicit source, scope and ways of testing or challenging it. Proposed standing is not adoption, executable policy or a verified finding.",
+          "fields": {
+            "code": {
+              "blurb": "Mutable display label; not permanent identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "concerns": {
+              "blurb": "Related descriptions, not implied proof.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "PERSPECTIVE",
+                "INQUIRY",
+                "PERSPECTIVAL_COUPLING"
+              ]
+            },
+            "evidence": {
+              "blurb": "Evidence bearing on conjecture; no automatic promotion.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "scope": {
+              "blurb": "Conditions and senses in which conjecture is intended.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "source": {
+              "blurb": "Attribution and source of conjecture, not a claim of verified authority.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Initial standing only; no adoption or truth certification.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Proposed": {}
+              }
+            },
+            "test": {
+              "blurb": "Discriminating test, counterexample or defeater.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            }
+          },
+          "title": "Hypothesis"
+        },
+        "INQUIRY": {
+          "blurb": "A specification of a question-pursuing process in the Nucleation TERM-095 sense; the record alone is not the process. Descriptions may change through separately recorded revisions.",
+          "fields": {
+            "answer_space": {
+              "blurb": "A: differences that count as an answer.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "code": {
+              "blurb": "Mutable display label; not permanent identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "evaluation": {
+              "blurb": "K: criteria of evaluation.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Findings bearing on this inquiry, distinct from observation operations.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "interventions": {
+              "blurb": "I: admissible interventions.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "language": {
+              "blurb": "Σ: admissible language and distinctions.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "observations": {
+              "blurb": "O: operations exposing distinctions, not simply accumulated results.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "perspective": {
+              "blurb": "Perspective whose question-pursuing process this describes.",
+              "kind": "reference",
+              "many": false,
+              "required": false,
+              "targets": [
+                "PERSPECTIVE"
+              ]
+            },
+            "question": {
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "resources": {
+              "blurb": "B: resource bounds including attention and computation.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "source": {
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Initial standing only; no adoption or truth certification.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Specified": {}
+              }
+            }
+          },
+          "title": "Inquiry"
+        },
+        "OBSERVATION": {
+          "fields": {
+            "code": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "source": {
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Observed": {}
+              }
+            }
+          },
+          "title": "Observation"
+        },
+        "PERSPECTIVAL_COUPLING": {
+          "blurb": "A contextual, directional description of how one perspective participates in another. Sensorhood and functional subordination are relational, not permanent object types. This first experiment uses an independently addressable description with native reference occurrences; it does not add a universal edge or inheritance primitive.",
+          "fields": {
+            "code": {
+              "blurb": "Mutable display label; not permanent identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "How access, salience or authority is actually realized; adjacency alone insufficient.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "from_perspective": {
+              "blurb": "Source of the described influence or subjugation.",
+              "kind": "reference",
+              "many": false,
+              "required": true,
+              "targets": [
+                "PERSPECTIVE"
+              ]
+            },
+            "inquiry": {
+              "kind": "reference",
+              "many": false,
+              "required": false,
+              "targets": [
+                "INQUIRY"
+              ]
+            },
+            "role": {
+              "blurb": "Role relative to the named direction and scope.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "functional-subjugation": {},
+                "other": {},
+                "salience-specification": {},
+                "sensory-access": {}
+              }
+            },
+            "scope": {
+              "blurb": "Inquiry/context in which this coupling operates.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "source": {
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Initial standing only; no adoption or truth certification.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Proposed": {}
+              }
+            },
+            "to_perspective": {
+              "blurb": "Recipient of the described influence or subjugation.",
+              "kind": "reference",
+              "many": false,
+              "required": true,
+              "targets": [
+                "PERSPECTIVE"
+              ]
+            }
+          },
+          "title": "Perspectival coupling"
+        },
+        "PERSPECTIVE": {
+          "blurb": "An addressable description of a candidate perspective, not an assertion that its carrier is a subject, agent or self. Specify the sense and organization rather than infer perspectivehood from adjacency or storage boundaries.",
+          "fields": {
+            "carrier": {
+              "blurb": "Record, process, graph locus or other realization; identity of carrier is distinct from perspective identity.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "code": {
+              "blurb": "Mutable display label; not permanent identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "evidence": {
+              "blurb": "Observed evidence, not automatic establishment of perspectivehood.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "organization": {
+              "blurb": "Contextual selection, significance, evaluation, efficacy and possible revision; stated description not proof.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "sense": {
+              "blurb": "Nucleation TERM-072 senses; current technical experiment concerns organizational sense only.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "organizational": {},
+                "phenomenal": {},
+                "represented": {}
+              }
+            },
+            "source": {
+              "blurb": "Provenance of characterization.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Initial standing only; no adoption or truth certification.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Described": {}
+              }
+            }
+          },
+          "title": "Perspective"
+        },
+        "POLICY": {
+          "blurb": "A governing project rule or obligation. Only explicitly adopted Active policies belong in governing knowledge; executable checks are separately configured.",
+          "fields": {
+            "basis": {
+              "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+              "kind": "text",
+              "label": "Adoption basis",
+              "many": false,
+              "required": false,
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              }
+            },
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "When or where this guidance or rule applies.",
+              "kind": "text",
+              "label": "Scope / adoption condition",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Observations motivating the practice or rule; evidence is not approval.",
+              "kind": "reference",
+              "label": "Grounded in observations",
+              "many": true,
+              "required": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Policy"
+        },
+        "PRINCIPLE": {
+          "blurb": "An enduring design or epistemic commitment orienting judgment across relevant work. Active means adopted; it is neither a procedural trigger nor an automatically executable check. Applicability and qualifications remain explicit.",
+          "fields": {
+            "basis": {
+              "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+              "kind": "text",
+              "label": "Adoption basis",
+              "many": false,
+              "required": false,
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              }
+            },
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "When or where this guidance or rule applies.",
+              "kind": "text",
+              "label": "Scope / adoption condition",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Observations motivating the practice or rule; evidence is not approval.",
+              "kind": "reference",
+              "label": "Grounded in observations",
+              "many": true,
+              "required": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Principle"
+        },
+        "PROCEDURE": {
+          "blurb": "An independently addressable description of how an operation is performed: actors, inputs, ordered activities, checks, outputs, failure handling and implementation sources. Describing a procedure does not specify that it ought to be invoked or grant authority to invoke it.",
+          "fields": {
+            "change_proposals": {
+              "blurb": "Proposed or adopted decisions about revising the protocol. Linking does not adopt or implement them.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "code": {
+              "blurb": "Display label; UUID is identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "concerns": {
+              "blurb": "Recorded observations of criticism, counterexamples, burdens or failures; not a verdict that the protocol is invalid.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "observations": {
+              "blurb": "Observations about the operation or consequences of this protocol.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "related_decisions": {
+              "blurb": "Decisions or proposed decisions bearing on the protocol; standing remains independent.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "scope": {
+              "blurb": "Operation, actors, and implementation boundary; normative applicability belongs to a policy.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "source": {
+              "blurb": "Pinned origin of this description; not proof of authorization.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Described is descriptive standing, not adoption, approval, or permission.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Described": {}
+              }
+            }
+          },
+          "title": "Procedure"
+        },
+        "PROTOCOL": {
+          "blurb": "An independently addressable composition of one or more policies with one or more procedures. Policies characterize conditions and obligations; procedures characterize how operations are performed. The protocol material specifies their scope and coordination, not a new blanket authority or an implicit all-to-all mapping. The composition and its constituents can be observed, challenged and corrected separately.",
+          "fields": {
+            "change_proposals": {
+              "blurb": "Proposed or adopted decisions about revising the protocol. Linking does not adopt or implement them.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "code": {
+              "blurb": "Display label; UUID is identity.",
+              "kind": "text",
+              "many": false,
+              "required": false
+            },
+            "concerns": {
+              "blurb": "Recorded observations of criticism, counterexamples, burdens or failures; not a verdict that the protocol is invalid.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "observations": {
+              "blurb": "Observations about the operation or consequences of this protocol.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "policies": {
+              "blurb": "One or more independently addressable policies specifying when and under what authority procedures apply. Each policy retains its own standing; inclusion does not adopt it.",
+              "kind": "reference",
+              "many": true,
+              "required": true,
+              "targets": [
+                "POLICY"
+              ]
+            },
+            "procedures": {
+              "blurb": "One or more independently addressable procedures describing how the applicable obligations are discharged. Inclusion does not execute a procedure.",
+              "kind": "reference",
+              "many": true,
+              "required": true,
+              "targets": [
+                "PROCEDURE"
+              ]
+            },
+            "related_decisions": {
+              "blurb": "Decisions or proposed decisions bearing on the protocol; standing remains independent.",
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "DECISION"
+              ]
+            },
+            "scope": {
+              "blurb": "Scope and arrangement of the constituent policies and procedures, including which procedures discharge which obligations; no implicit all-to-all applicability.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "source": {
+              "blurb": "Pinned origin of this description; not proof of authorization.",
+              "kind": "text",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "blurb": "Described is a report of an operative or proposed mechanism, not adoption or permission.",
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "required": true,
+              "terms": {
+                "Described": {}
+              }
+            }
+          },
+          "title": "Protocol"
+        },
+        "REQUIREMENT": {
+          "blurb": "A condition undertaken within an explicit scope; Active denotes adoption of the obligation, not satisfaction. Acceptance evidence is independently evaluated.",
+          "fields": {
+            "acceptance": {
+              "blurb": "What evidence would warrant a scoped assessment of fulfillment; not the verdict.",
+              "kind": "text",
+              "label": "Acceptance evidence",
+              "many": false,
+              "required": true
+            },
+            "basis": {
+              "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+              "kind": "text",
+              "label": "Adoption basis",
+              "many": false,
+              "required": false,
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              }
+            },
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "condition": {
+              "blurb": "When or where this guidance or rule applies.",
+              "kind": "text",
+              "label": "Scope / adoption condition",
+              "many": false,
+              "required": true
+            },
+            "evidence": {
+              "blurb": "Observations motivating the practice or rule; evidence is not approval.",
+              "kind": "reference",
+              "label": "Grounded in observations",
+              "many": true,
+              "required": true,
+              "targets": [
+                "OBSERVATION"
+              ]
+            },
+            "goals": {
+              "blurb": "Explicit motivation or contribution to an aim, not evidence of satisfaction or automatic applicability.",
+              "kind": "reference",
+              "label": "Serves goals",
+              "many": true,
+              "required": false,
+              "targets": [
+                "GOAL"
+              ]
+            },
+            "source": {
+              "blurb": "Pinned source and source-local identifier; not approval or fulfillment.",
+              "kind": "text",
+              "label": "Source address",
+              "many": false,
+              "required": true
+            },
+            "status": {
+              "closed": true,
+              "kind": "vocabulary",
+              "many": false,
+              "terms": {
+                "Active": {},
+                "Proposed": {},
+                "Superseded": {},
+                "Withdrawn": {}
+              }
+            }
+          },
+          "title": "Requirement"
+        },
+        "WORKSTREAM": {
+          "title": "Workstream",
+          "blurb": "A bounded line of planned work with an explicit priority and exit criteria. Priority orders working attention; it is not adoption. Active denotes adopted current work, not completion; Completed needs its own recorded evidence.",
+          "fields": {
+            "code": {
+              "kind": "text",
+              "label": "Display label",
+              "many": false,
+              "required": false
+            },
+            "status": {
+              "kind": "vocabulary",
+              "closed": true,
+              "many": false,
+              "terms": {
+                "Proposed": {},
+                "Active": {},
+                "Completed": {},
+                "Deferred": {},
+                "Withdrawn": {}
+              }
+            },
+            "priority": {
+              "kind": "vocabulary",
+              "closed": true,
+              "many": false,
+              "required": true,
+              "label": "Priority",
+              "blurb": "P0 most urgent; ordering of attention, not importance of a requirement.",
+              "terms": {
+                "P0": {},
+                "P1": {},
+                "P2": {}
+              }
+            },
+            "exit": {
+              "kind": "text",
+              "many": false,
+              "required": true,
+              "label": "Exit criteria",
+              "blurb": "Evidence that would warrant closing the workstream; not a verdict."
+            },
+            "source": {
+              "kind": "text",
+              "many": false,
+              "required": true,
+              "label": "Source address",
+              "blurb": "Pinned origin of the plan; not approval or fulfillment."
+            },
+            "tracking": {
+              "kind": "text",
+              "many": false,
+              "required": false,
+              "label": "Tracking",
+              "blurb": "Issues or pull requests coordinating the work; not authority."
+            },
+            "basis": {
+              "kind": "text",
+              "many": false,
+              "required": false,
+              "label": "Adoption basis",
+              "required_when": {
+                "on": "status",
+                "values": [
+                  "Active"
+                ]
+              },
+              "blurb": "Explicitly recorded basis for adoption; filing does not adopt."
+            },
+            "requirements": {
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "REQUIREMENT"
+              ],
+              "label": "Addresses requirements",
+              "blurb": "Requirements this work is meant to advance; not evidence of satisfaction."
+            },
+            "goals": {
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "GOAL"
+              ],
+              "label": "Serves goals"
+            },
+            "evidence": {
+              "kind": "reference",
+              "many": true,
+              "required": false,
+              "targets": [
+                "OBSERVATION"
+              ],
+              "label": "Motivating observations"
+            }
+          }
+        }
+      },
+      "views": {}
+    },
+    "checks": [
+      {
+        "expect": "empty",
+        "name": "missing-code",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }"
+      },
+      {
+        "expect": "empty",
+        "name": "duplicate-code",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }"
+      },
+      {
+        "expect": "empty",
+        "name": "missing-body",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }"
+      },
+      {
+        "expect": "empty",
+        "name": "ambiguous-body",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }"
+      },
+      {
+        "expect": "empty",
+        "name": "observation-source",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"OBSERVATION\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/source> ?s . FILTER(STRLEN(STR(?s))>0) } }"
+      },
+      {
+        "expect": "empty",
+        "name": "proposal-condition",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/condition> ?c . FILTER(STRLEN(STR(?c))>0) } }"
+      },
+      {
+        "expect": "empty",
+        "name": "active-basis",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/basis> ?b . FILTER(STRLEN(STR(?b))>0) } }"
+      },
+      {
+        "expect": "empty",
+        "name": "active-evidence",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?e . ?e sf:scheme \"OBSERVATION\" } }"
+      },
+      {
+        "expect": "empty",
+        "name": "active-reliance",
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?p WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/depends_on> ; ss:target ?p . FILTER NOT EXISTS { ?p sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" } }"
+      }
+    ],
+    "format": 1,
+    "templates": {
+      "adopted-goals": "{% include 'standing' %}\n## Adopted goals (not fulfillment judgments)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "adopted-guidelines": "{% include 'standing' %}\n## Adopted guidelines (recommended practices, not governing obligations)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "adopted-principles": "{% include 'standing' %}\n## Adopted principles\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "adopted-requirements": "{% include 'standing' %}\n## Adopted requirements (not fulfillment judgments)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "concepts": "{% include 'standing' %}\n## Project concepts (working interpretations, not governing decisions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "couplings": "{% include 'standing' %}\n## Perspectival coupling descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "evaluation-evidence": "{% include 'standing' %}\n## Observations bearing on evaluation (not endorsements or acceptance judgments)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "goals": "{% include 'standing' %}\n## Goal inventory (inspect standing separately)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "governing": "{% include 'standing' %}\n## Governing decisions\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "governing-knowledge": "{% include 'standing' %}\n## Governing decisions and policies\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "governing-with-commitments": "{% include 'standing' %}\n## Governing decisions, policies and adopted commitments (not assessments of fulfillment)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "governing-with-principles": "{% include 'standing' %}\n## Governing decisions, policies and principles\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "guidelines": "{% include 'standing' %}\n## Project guidelines (standing determines adoption; recommendations, not obligations)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "hypotheses": "{% include 'standing' %}\n## Hypothesis descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "inquiries": "{% include 'standing' %}\n## Inquiry descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "observations": "{% include 'standing' %}\n## Observations (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "perspectives": "{% include 'standing' %}\n## Perspective descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "policies": "{% include 'standing' %}\n## Project policies (only Active policies govern)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "principles": "{% include 'standing' %}\n## Design principles (inspect standing separately)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "procedures": "{% include 'standing' %}\n## Procedure descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "proposals": "{% include 'standing' %}\n## Open proposals (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "proposed-knowledge": "{% include 'standing' %}\n## Open proposals across schemes (not instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "protocols": "{% include 'standing' %}\n## Protocol descriptions (not governing instructions)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "requirements": "{% include 'standing' %}\n## Requirement inventory (inspect standing separately)\n{% for e in entries %}\n{{ e.text }}\nReference: {{ e.reference }}\n{% endfor %}",
+      "standing": "Role: {{ parameters.role }}. {% if parameters.role == 'reader' %}Inspect only.{% else %}Submit portable contributions for review; do not change governing standing without explicit approval.{% endif %}\n",
+      "roadmap": "{% include 'standing' %}\n## Open workstreams by priority (Proposed or Active; standing is not adoption)\n\nRequirement IDs such as A3 or I1 refer to docs/requirements.md until native REQUIREMENT entries exist.\n{% for e in entries %}\n{{ e.text }}\n\n*{{ e.fields.priority }} · {{ e.fields.code }} · {{ e.fields.status }}.* **Exit criteria:** {{ e.fields.exit }}\n\nReference: {{ e.reference }}\n{% endfor %}",
+      "workstreams": "{% include 'standing' %}\n## Workstream inventory (all standings)\n{% for e in entries %}\n{{ e.text }}\n\n*{{ e.fields.priority }} · {{ e.fields.code }} · {{ e.fields.status }}.*\n\nReference: {{ e.reference }}\n{% endfor %}"
+    },
+    "views": {
+      "adopted-goals": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"GOAL\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "adopted-goals"
+      },
+      "adopted-guidelines": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"GUIDELINE\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "adopted-guidelines"
+      },
+      "adopted-principles": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PRINCIPLE\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "adopted-principles"
+      },
+      "adopted-requirements": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"REQUIREMENT\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "adopted-requirements"
+      },
+      "concepts": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"CONCEPT\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "concepts"
+      },
+      "couplings": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PERSPECTIVAL_COUPLING\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "couplings"
+      },
+      "evaluation-evidence": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT DISTINCT ?ref WHERE { #PARAMETERS ?a a ss:Assertion ; ss:source ?decision ; ss:predicate <urn:luria:surface:v1:relation/evaluation_evidence> ; ss:target ?observation . ?decision sf:scheme \"DECISION\" . ?observation sf:scheme \"OBSERVATION\" . ?ref a ss:MaterialReference ; ss:owner ?observation ; ss:role sf:body . } ORDER BY ?ref",
+        "template": "evaluation-evidence"
+      },
+      "goals": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"GOAL\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "goals"
+      },
+      "governing": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "governing"
+      },
+      "governing-knowledge": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS VALUES ?scheme { \"DECISION\" \"POLICY\" } ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "governing-knowledge"
+      },
+      "governing-with-commitments": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS VALUES ?scheme { \"DECISION\" \"POLICY\" \"PRINCIPLE\" \"GOAL\" \"REQUIREMENT\" } ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "governing-with-commitments"
+      },
+      "governing-with-principles": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS VALUES ?scheme { \"DECISION\" \"POLICY\" \"PRINCIPLE\" } ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/status> \"Active\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "governing-with-principles"
+      },
+      "guidelines": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"GUIDELINE\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "guidelines"
+      },
+      "hypotheses": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"HYPOTHESIS\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "hypotheses"
+      },
+      "inquiries": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"INQUIRY\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "inquiries"
+      },
+      "observations": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"OBSERVATION\" ; <urn:luria:surface:v1:field/status> \"Observed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "observations"
+      },
+      "perspectives": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PERSPECTIVE\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "perspectives"
+      },
+      "policies": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"POLICY\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "policies"
+      },
+      "principles": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PRINCIPLE\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "principles"
+      },
+      "procedures": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PROCEDURE\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "procedures"
+      },
+      "proposals": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "proposals"
+      },
+      "proposed-knowledge": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/status> \"Proposed\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "proposed-knowledge"
+      },
+      "protocols": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"PROTOCOL\" ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "protocols"
+      },
+      "requirements": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme \"REQUIREMENT\" . ?id <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "requirements"
+      },
+      "roadmap": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?priority ?code ?status ?exit WHERE { #PARAMETERS ?id sf:scheme \"WORKSTREAM\" ; <urn:luria:surface:v1:field/status> ?status ; <urn:luria:surface:v1:field/priority> ?priority ; <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/exit> ?exit . VALUES ?status { \"Proposed\" \"Active\" } ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?priority ?code ?ref",
+        "template": "roadmap"
+      },
+      "workstreams": {
+        "parameters": {
+          "role": [
+            "reader",
+            "contributor"
+          ]
+        },
+        "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?priority ?code ?status WHERE { #PARAMETERS ?id sf:scheme \"WORKSTREAM\" ; <urn:luria:surface:v1:field/status> ?status ; <urn:luria:surface:v1:field/priority> ?priority ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+        "template": "workstreams"
+      }
+    }
+  },
+  "depends_on": [
+    "3e051c5d-ccea-55a7-9b63-c878f5fc1b72"
+  ]
+}

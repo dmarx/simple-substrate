@@ -1,0 +1,424 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Schema lifecycle and reusable profile authoring\n\nRequirements C1–C3 and U1. Build on bounded term rename, label reallocation, typed edge\ninsertion and optional mediation through explicit reviewed migrations with affected\npopulation and historical profile resolution. Test data conversion, relation semantics,\ncardinality and dependent queries/templates; reject ambiguity and never silently reinterpret\nhistory. Make profiles easier to author, discover and validate across real Nucleation, Luria\nand Anthology schemes.\n\n_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._",
+      "exit": "A reviewed nonadditive migration publishes with affected population, historical interpretation and dependent views verified; profile authoring is exercised on at least two real external schemes.",
+      "priority": "P1",
+      "requirements": [
+        "067f82b1-0d5a-5bb7-9875-11f53c3d2288"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P1 Schema lifecycle; Configurable collaboration; reconciled at native G84",
+      "title": "Schema lifecycle and reusable profile authoring",
+      "tracking": "https://github.com/dmarx/simple-substrate/issues/84, https://github.com/dmarx/simple-substrate/issues/138"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [],
+    "added_views": [],
+    "base_digest": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "base_generation": 96,
+    "candidate_digest": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "reconciliation": {
+      "authored_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+      "candidate_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "adopt-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "complete-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "correct-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "defer-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "link-workstream-evidence"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "link-workstream-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "link-workstream-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "propose-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "record-workstream-basis"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-workstream-evidence"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-workstream-goal"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-workstream-requirement"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-workstream-exit"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-workstream-priority"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-workstream-tracking"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "withdraw-workstream"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "WORKSTREAM"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "roadmap"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "workstreams"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "roadmap"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "workstreams"
+          ]
+        }
+      ],
+      "incoming_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "integration_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "intervening": [
+        [
+          "actions",
+          "adopt-workstream"
+        ],
+        [
+          "actions",
+          "complete-workstream"
+        ],
+        [
+          "actions",
+          "correct-workstream"
+        ],
+        [
+          "actions",
+          "defer-workstream"
+        ],
+        [
+          "actions",
+          "link-workstream-evidence"
+        ],
+        [
+          "actions",
+          "link-workstream-goal"
+        ],
+        [
+          "actions",
+          "link-workstream-requirement"
+        ],
+        [
+          "actions",
+          "propose-workstream"
+        ],
+        [
+          "actions",
+          "record-workstream-basis"
+        ],
+        [
+          "actions",
+          "retire-workstream-evidence"
+        ],
+        [
+          "actions",
+          "retire-workstream-goal"
+        ],
+        [
+          "actions",
+          "retire-workstream-requirement"
+        ],
+        [
+          "actions",
+          "set-workstream-exit"
+        ],
+        [
+          "actions",
+          "set-workstream-priority"
+        ],
+        [
+          "actions",
+          "set-workstream-tracking"
+        ],
+        [
+          "actions",
+          "withdraw-workstream"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "WORKSTREAM"
+        ],
+        [
+          "templates",
+          "roadmap"
+        ],
+        [
+          "templates",
+          "workstreams"
+        ],
+        [
+          "views",
+          "roadmap"
+        ],
+        [
+          "views",
+          "workstreams"
+        ]
+      ]
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 84,
+    "head": "515d91bb-2d04-43cc-8014-6f5c8b96830f",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2"
+  },
+  "base": {
+    "format": 1,
+    "generation": 96,
+    "head": "2135a28e-5bdb-591c-b3bb-44524d829dfc",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fa26493bcd9b223afc7be6975e108539f82c7ca2582dc5d99a12fce1fd6db01f"
+  },
+  "candidate_generation": 97,
+  "candidate_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "d531615f549e930c70491514979c41fc7b380a4006711d55409e51208218c0bb",
+  "delta": {
+    "added": 23,
+    "removed": 0,
+    "sha256": "bc3f35dc9afdb1fefa7fe4a90c20f5795f877db54a716ddcd1f2b3eb102add6f"
+  },
+  "depends_on": [
+    "3e051c5d-ccea-55a7-9b63-c878f5fc1b72"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "39e333b2-3caf-5a2a-a783-2f979a8c3ccf",
+  "reason": "Owner chose to file the roadmap as native knowledge; transcribe a further roadmap workstream.",
+  "rebased": true,
+  "reconciled": true
+}
