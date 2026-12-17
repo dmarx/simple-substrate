@@ -1,0 +1,233 @@
+{
+  "actions": {
+    "record-workflow-event": {
+      "allocate_label": {
+        "field": "code",
+        "prefix": "EVT-",
+        "width": 5
+      },
+      "fixed": {
+        "status": "Recorded",
+        "time_basis": "provider-reported"
+      },
+      "inputs": [
+        "event_kind",
+        "event_key",
+        "workflow",
+        "trigger",
+        "branch",
+        "head_sha",
+        "run_id",
+        "run_attempt",
+        "job_id",
+        "job_name",
+        "outcome",
+        "occurred_at",
+        "occurred_epoch_s",
+        "completed_at",
+        "completed_epoch_s",
+        "provider_created_at",
+        "provider_created_epoch_s",
+        "source_url",
+        "source_payload_sha256"
+      ],
+      "label": "Record workflow event",
+      "operation": "create",
+      "required": [
+        "event_kind",
+        "event_key",
+        "workflow",
+        "trigger",
+        "head_sha",
+        "run_id",
+        "run_attempt",
+        "occurred_at",
+        "occurred_epoch_s",
+        "source_url",
+        "source_payload_sha256"
+      ],
+      "scheme": "WORKFLOW_EVENT"
+    }
+  },
+  "catalog": {
+    "schemes": {
+      "WORKFLOW_EVENT": {
+        "fields": {
+          "branch": {
+            "blurb": "Head branch as the provider reported it.",
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "code": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "completed_at": {
+            "blurb": "Provider-reported UTC job completion. Runs carry none: the provider has no stable run end.",
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "completed_epoch_s": {
+            "kind": "integer",
+            "many": false,
+            "max": null,
+            "min": 0,
+            "required": false
+          },
+          "event_key": {
+            "blurb": "Provider-scoped occurrence key: repository, run, attempt and, for jobs, job.",
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "event_kind": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "required": true,
+            "terms": {
+              "job-execution": {},
+              "run-execution": {}
+            }
+          },
+          "head_sha": {
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "job_id": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "job_name": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "occurred_at": {
+            "blurb": "Provider-reported UTC start of the run attempt or job; not native commit time.",
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "occurred_epoch_s": {
+            "kind": "integer",
+            "many": false,
+            "max": null,
+            "min": 0,
+            "required": true
+          },
+          "outcome": {
+            "blurb": "Provider conclusion (success, failure, cancelled, skipped, ...).",
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "provider_created_at": {
+            "blurb": "Provider record creation, not necessarily enqueue time.",
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "provider_created_epoch_s": {
+            "kind": "integer",
+            "many": false,
+            "max": null,
+            "min": 0,
+            "required": false
+          },
+          "run_attempt": {
+            "kind": "integer",
+            "many": false,
+            "max": null,
+            "min": 0,
+            "required": true
+          },
+          "run_id": {
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "source_payload_sha256": {
+            "blurb": "Digest of the imported inputs and the selected provider record.",
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "source_url": {
+            "blurb": "Provider record URL; not a claim of authentication by the substrate.",
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "status": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "required": true,
+            "terms": {
+              "Recorded": {}
+            }
+          },
+          "time_basis": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "required": true,
+            "terms": {
+              "provider-reported": {}
+            }
+          },
+          "trigger": {
+            "blurb": "Provider event that started the run (pull_request, push, ...).",
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "workflow": {
+            "blurb": "Workflow name as the provider reported it.",
+            "kind": "text",
+            "many": false,
+            "required": true
+          }
+        },
+        "title": "Workflow event"
+      }
+    },
+    "views": {}
+  },
+  "checks": [
+    {
+      "expect": "empty",
+      "name": "missing-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }"
+    },
+    {
+      "expect": "empty",
+      "name": "duplicate-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }"
+    },
+    {
+      "expect": "empty",
+      "name": "missing-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }"
+    },
+    {
+      "expect": "empty",
+      "name": "ambiguous-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }"
+    },
+    {
+      "expect": "empty",
+      "name": "duplicate-event-key",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?key WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/event_key> ?key . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/event_key> ?key . FILTER(?a != ?b) }"
+    }
+  ],
+  "format": 1,
+  "templates": {},
+  "views": {}
+}

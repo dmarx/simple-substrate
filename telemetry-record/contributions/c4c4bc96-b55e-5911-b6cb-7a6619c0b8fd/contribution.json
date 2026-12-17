@@ -1,0 +1,37 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Native graph engine comparison without Salsa\n- trigger: pull_request\n- branch: experiment/native-oxigraph\n- head_sha: 6f278c878d599f92a6b4ab5615ef309b0fa25f96\n- outcome: success\n- occurred_at: 2026-12-14T21:58:42Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49403205132\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-14T21:58:42Z\",\"event\":\"pull_request\",\"head_branch\":\"experiment/native-oxigraph\",\"head_sha\":\"6f278c878d599f92a6b4ab5615ef309b0fa25f96\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49403205132\",\"id\":49403205132,\"name\":\"Native graph engine comparison without Salsa\",\"path\":\".github/workflows/native-graph.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-14T21:58:42Z\",\"status\":\"completed\"}\n",
+      "branch": "experiment/native-oxigraph",
+      "event_key": "github:dmarx/simple-substrate:run:49403205132:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "6f278c878d599f92a6b4ab5615ef309b0fa25f96",
+      "occurred_at": "2026-12-14T21:58:42Z",
+      "occurred_epoch_s": 1797285522,
+      "outcome": "success",
+      "provider_created_at": "2026-12-14T21:58:42Z",
+      "provider_created_epoch_s": 1797285522,
+      "run_attempt": 1,
+      "run_id": "49403205132",
+      "source_payload_sha256": "423b3f04ba565349625443d6da1d8aa96168a74a18e0f7948cfa137cc0006683",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49403205132",
+      "title": "Run 49403205132 attempt 1: Native graph engine comparison without Salsa (success)",
+      "trigger": "pull_request",
+      "workflow": "Native graph engine comparison without Salsa"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "base": {
+    "format": 1,
+    "generation": 1,
+    "head": "2aa7b8d7-c2ef-5e02-9f9a-56eb1f61e42c",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c7f7bcd9c4cd3840f7c941a718c18e9749d4ef1609f2dc43d7011d1894a3814e"
+  },
+  "format": 1,
+  "id": "c4c4bc96-b55e-5911-b6cb-7a6619c0b8fd",
+  "profile": null,
+  "reason": "Import github:dmarx/simple-substrate:run:49403205132:attempt:1"
+}

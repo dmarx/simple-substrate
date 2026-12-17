@@ -37,12 +37,14 @@ material authority. The project profile is an example, not a canonical
 ontology. Scheme and standing are separate: a Proposed entry is filed,
 not adopted, and Active is adoption, not fulfillment.
 
-Two independent native records live here, each with its own grammar,
+Three independent native records live here, each with its own grammar,
 history and publication chain:
 
 - [`project-record/`](../project-record/README.md): the backend project
   journal (decisions, requirements, observations, procedures, …).
 - [`sdk-record/`](../sdk-record/README.md): the Luria SDK design journal.
+- [`telemetry-record/`](../telemetry-record/README.md): provider-reported
+  GitHub Actions run attempts and jobs, imported create-only (DEC-010).
   Cross-record references are explicit pinned citations, not shared standing.
 
 | Path | Responsibility |
@@ -64,7 +66,9 @@ history and publication chain:
 | `scripts/record_site.py` | Static human record for GitHub Pages ([guide](human-record.md)) |
 | `scripts/authorization.py`, `integrate_submission.py`, `batch_publication.py`, `review_inbox.py`, `submissions.py` | Legacy authorization/inbox path and submitted-file rules, retained for historical replay |
 | `scripts/project_publication.py`, `integrate_project_contribution.py`, `verify_project_publication.py`, `mechanism_fixture.py` | Initial publication and pinned historical mechanism inputs, retained for replay regressions |
+| `scripts/independent_record.py` | Shared bootstrap and verification for independently governed records |
 | `scripts/sdk_record.py` | Bootstrap and verify the separate SDK journal |
+| `scripts/telemetry_collect.py`, `telemetry_record.py` | Collect Actions runs into the telemetry record; bootstrap and verify it |
 | `scripts/ci_regression_scope.py` | CI regression scope from exact Git trees |
 | `experiments/` | Pinned corpus migration, storage, telemetry and sensor rehearsals; historical probes. Not installed SDK contracts |
 | `tests/`, `scripts/test_*.py`, `.github/workflows/` | Kernel, installed SDK, publication, concurrent authoring, migration and integration regressions |

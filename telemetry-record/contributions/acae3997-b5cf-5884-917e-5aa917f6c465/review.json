@@ -1,0 +1,117 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: job-execution\n- workflow: Human record Pages\n- trigger: push\n- branch: main\n- head_sha: db5485a04f33acfc808e6f9509e387fc8b27c5a0\n- outcome: success\n- occurred_at: 2026-12-15T19:05:50Z\n- completed_at: 2026-12-15T19:06:06Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49622893159/job/152822939851\n\nSelected provider record:\n\n{\"completed_at\":\"2026-12-15T19:06:06Z\",\"conclusion\":\"success\",\"created_at\":\"2026-12-15T19:05:47Z\",\"head_branch\":\"main\",\"head_sha\":\"db5485a04f33acfc808e6f9509e387fc8b27c5a0\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49622893159/job/152822939851\",\"id\":152822939851,\"name\":\"deploy\",\"run_attempt\":1,\"run_id\":49622893159,\"started_at\":\"2026-12-15T19:05:50Z\",\"status\":\"completed\",\"steps\":[{\"completed_at\":\"2026-12-15T19:05:53Z\",\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"started_at\":\"2026-12-15T19:05:51Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T19:05:54Z\",\"conclusion\":\"success\",\"name\":\"Check source is still main\",\"number\":2,\"started_at\":\"2026-12-15T19:05:53Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T19:06:04Z\",\"conclusion\":\"success\",\"name\":\"Run actions/deploy-pages@v4\",\"number\":3,\"started_at\":\"2026-12-15T19:05:54Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T19:06:04Z\",\"conclusion\":\"success\",\"name\":\"Link published record\",\"number\":4,\"started_at\":\"2026-12-15T19:06:04Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T19:06:04Z\",\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":5,\"started_at\":\"2026-12-15T19:06:04Z\",\"status\":\"completed\"}],\"workflow_name\":\"Human record Pages\"}\n",
+      "branch": "main",
+      "completed_at": "2026-12-15T19:06:06Z",
+      "completed_epoch_s": 1797361566,
+      "event_key": "github:dmarx/simple-substrate:run:49622893159:attempt:1:job:152822939851",
+      "event_kind": "job-execution",
+      "head_sha": "db5485a04f33acfc808e6f9509e387fc8b27c5a0",
+      "job_id": "152822939851",
+      "job_name": "deploy",
+      "occurred_at": "2026-12-15T19:05:50Z",
+      "occurred_epoch_s": 1797361550,
+      "outcome": "success",
+      "provider_created_at": "2026-12-15T19:05:47Z",
+      "provider_created_epoch_s": 1797361547,
+      "run_attempt": 1,
+      "run_id": "49622893159",
+      "source_payload_sha256": "8f9f089c9ed8823ee75a0a63656e878a6b4d1879eb83f68563a70adeffe35799",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49622893159/job/152822939851",
+      "title": "Job deploy (run 49622893159 attempt 1): success",
+      "trigger": "push",
+      "workflow": "Human record Pages"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 37,
+    "head": "5890279e-f122-5515-8929-0a8098dacb78",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b8f303adc34a4c2f1c5a2f5d17dc98eae52221a8876999cc5498c6a52dc25df7"
+  },
+  "candidate_generation": 38,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "3cdc12ab3ce9e154dfdef2413066dfd98237f58ec8185333c6c2a2b79f2f3932",
+  "delta": {
+    "added": 33,
+    "removed": 0,
+    "sha256": "c82545fe2c189815bc8f0818f01b7e41e096c7f061b54b84f3d07588951a58ef"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "7d30a82c-05e4-5d94-a7dd-679a56fff600",
+  "reason": "Import github:dmarx/simple-substrate:run:49622893159:attempt:1:job:152822939851"
+}

@@ -1,0 +1,37 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: record/direct-publication-cost-observation\n- head_sha: f69b6ee86399ee6ad9e1490ffbf83177da83583a\n- outcome: success\n- occurred_at: 2026-12-16T23:05:26Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49927776872\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-16T23:05:26Z\",\"event\":\"pull_request\",\"head_branch\":\"record/direct-publication-cost-observation\",\"head_sha\":\"f69b6ee86399ee6ad9e1490ffbf83177da83583a\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49927776872\",\"id\":49927776872,\"name\":\"Verify project publication\",\"path\":\".github/workflows/project-publication.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-16T23:05:26Z\",\"status\":\"completed\"}\n",
+      "branch": "record/direct-publication-cost-observation",
+      "event_key": "github:dmarx/simple-substrate:run:49927776872:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "f69b6ee86399ee6ad9e1490ffbf83177da83583a",
+      "occurred_at": "2026-12-16T23:05:26Z",
+      "occurred_epoch_s": 1797462326,
+      "outcome": "success",
+      "provider_created_at": "2026-12-16T23:05:26Z",
+      "provider_created_epoch_s": 1797462326,
+      "run_attempt": 1,
+      "run_id": "49927776872",
+      "source_payload_sha256": "6d167f3b24d586879dbadfd8f1374f85c363268a7f1c0fb46999691c23f95647",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49927776872",
+      "title": "Run 49927776872 attempt 1: Verify project publication (success)",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "base": {
+    "format": 1,
+    "generation": 58,
+    "head": "bd2a5ce6-9073-526f-a422-62df1722e919",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0ab232f0de191f1222e6a2dc3ec3acbe23831e6dcda5574836845521f1f76fb3"
+  },
+  "format": 1,
+  "id": "f5036bb5-5c38-5064-aa91-95a0a864bd23",
+  "profile": null,
+  "reason": "Import github:dmarx/simple-substrate:run:49927776872:attempt:1"
+}

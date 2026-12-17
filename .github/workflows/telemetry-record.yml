@@ -1,0 +1,85 @@
+name: Verify telemetry record
+on:
+  pull_request:
+    paths:
+      - 'telemetry-record/**'
+      - 'scripts/telemetry_collect.py'
+      - 'scripts/telemetry_record.py'
+      - 'scripts/test_telemetry.py'
+      - 'scripts/independent_record.py'
+      - 'scripts/publish_record.py'
+      - 'scripts/direct_publication.py'
+      - 'scripts/chain.py'
+      - 'luria_sdk/**'
+      - 'simple_substrate/**'
+      - 'pyproject.toml'
+      - '.github/workflows/telemetry-record.yml'
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  telemetry-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reuse verified native wheel
+        id: wheel
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - uses: actions/checkout@v4
+        if: steps.wheel.outcome != 'success'
+        with:
+          repository: dmarx/oxigraph
+          ref: 19d3e5d2908b543a12af334c7ef4b2972479588c
+          path: _oxigraph
+          submodules: recursive
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.wheel.outcome != 'success'
+      - name: Build pinned binding if needed
+        if: steps.wheel.outcome != 'success'
+        env:
+          CARGO_BUILD_JOBS: '4'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          pip install 'maturin>=1,<2'
+          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
+      - name: Install SDK and checked binding
+        run: |
+          python -m venv "${{ runner.temp }}/sdk-env"
+          py="${{ runner.temp }}/sdk-env/bin/python"
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          "$py" -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          "$py" -m pip install '.[sdk]'
+          "$py" -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+          "$py" -m pip check
+      - name: Collector and verification regressions
+        run: |
+          "${{ runner.temp }}/sdk-env/bin/python" -I scripts/test_telemetry.py -v
+      - name: Checkout actual target
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          path: review-base
+          persist-credentials: false
+      - name: Verify independent telemetry record
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          "${{ runner.temp }}/sdk-env/bin/python" -I scripts/telemetry_record.py --base review-base/telemetry-record --record telemetry-record --output "${{ runner.temp }}/telemetry-integration" --base-sha "$BASE_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telemetry-candidate-integration
+          path: ${{ runner.temp }}/telemetry-integration/
+          if-no-files-found: ignore

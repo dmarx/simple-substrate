@@ -1,0 +1,117 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: job-execution\n- workflow: Portable collaboration pilot\n- trigger: pull_request\n- branch: experiment/portable-contributions\n- head_sha: 5c3a3429b1935cccaeb09241a9f4e48148b9a932\n- outcome: success\n- occurred_at: 2026-12-14T23:46:03Z\n- completed_at: 2026-12-14T23:52:54Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49422596445/job/152126605066\n\nSelected provider record:\n\n{\"completed_at\":\"2026-12-14T23:52:54Z\",\"conclusion\":\"success\",\"created_at\":\"2026-12-14T23:46:01Z\",\"head_branch\":\"experiment/portable-contributions\",\"head_sha\":\"5c3a3429b1935cccaeb09241a9f4e48148b9a932\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49422596445/job/152126605066\",\"id\":152126605066,\"name\":\"transport (patched)\",\"run_attempt\":1,\"run_id\":49422596445,\"started_at\":\"2026-12-14T23:46:03Z\",\"status\":\"completed\",\"steps\":[{\"completed_at\":\"2026-12-14T23:46:05Z\",\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"started_at\":\"2026-12-14T23:46:04Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:06Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":2,\"started_at\":\"2026-12-14T23:46:05Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:06Z\",\"conclusion\":\"success\",\"name\":\"Run actions/setup-python@v5\",\"number\":3,\"started_at\":\"2026-12-14T23:46:06Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:07Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":4,\"started_at\":\"2026-12-14T23:46:06Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:18Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":5,\"started_at\":\"2026-12-14T23:46:07Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:24Z\",\"conclusion\":\"success\",\"name\":\"Run pip install -e . ./_luria\",\"number\":6,\"started_at\":\"2026-12-14T23:46:18Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:50Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":7,\"started_at\":\"2026-12-14T23:46:24Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:46:50Z\",\"conclusion\":\"success\",\"name\":\"Run dtolnay/rust-toolchain@stable\",\"number\":8,\"started_at\":\"2026-12-14T23:46:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:42Z\",\"conclusion\":\"success\",\"name\":\"Build pinned binding\",\"number\":9,\"started_at\":\"2026-12-14T23:46:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:49Z\",\"conclusion\":\"success\",\"name\":\"Verify exact-base review and transport\",\"number\":10,\"started_at\":\"2026-12-14T23:52:42Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":16,\"started_at\":\"2026-12-14T23:52:49Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":17,\"started_at\":\"2026-12-14T23:52:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":18,\"started_at\":\"2026-12-14T23:52:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/setup-python@v5\",\"number\":19,\"started_at\":\"2026-12-14T23:52:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":20,\"started_at\":\"2026-12-14T23:52:50Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-14T23:52:50Z\",\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":21,\"started_at\":\"2026-12-14T23:52:50Z\",\"status\":\"completed\"}],\"workflow_name\":\"Portable collaboration pilot\"}\n",
+      "branch": "experiment/portable-contributions",
+      "completed_at": "2026-12-14T23:52:54Z",
+      "completed_epoch_s": 1797292374,
+      "event_key": "github:dmarx/simple-substrate:run:49422596445:attempt:1:job:152126605066",
+      "event_kind": "job-execution",
+      "head_sha": "5c3a3429b1935cccaeb09241a9f4e48148b9a932",
+      "job_id": "152126605066",
+      "job_name": "transport (patched)",
+      "occurred_at": "2026-12-14T23:46:03Z",
+      "occurred_epoch_s": 1797291963,
+      "outcome": "success",
+      "provider_created_at": "2026-12-14T23:46:01Z",
+      "provider_created_epoch_s": 1797291961,
+      "run_attempt": 1,
+      "run_id": "49422596445",
+      "source_payload_sha256": "44e89fb069f9aa23537d99da3fb508dfa2937755cc182847e7151fd471b35f6d",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49422596445/job/152126605066",
+      "title": "Job transport (patched) (run 49422596445 attempt 1): success",
+      "trigger": "pull_request",
+      "workflow": "Portable collaboration pilot"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 14,
+    "head": "211ed7b5-411a-5959-9eba-32fbb38b8871",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2caea2c78ba2181c578225e8d2a7bf8279783318be098c8f7c7925b7f3af6117"
+  },
+  "candidate_generation": 15,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "197dcccfb4faa3438061e6063b8f1fc45b1d4c84971b530c6bb55234f9e5dd7e",
+  "delta": {
+    "added": 33,
+    "removed": 0,
+    "sha256": "e9018f2b52f94a4b14e6c406256c064a25ee6f444454e1860c4eb06aa4688a8e"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "a780048b-24c2-5f6d-b2a8-64c74e3bc873",
+  "reason": "Import github:dmarx/simple-substrate:run:49422596445:attempt:1:job:152126605066"
+}

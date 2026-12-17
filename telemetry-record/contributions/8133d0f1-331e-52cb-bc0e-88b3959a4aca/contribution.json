@@ -1,0 +1,41 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: job-execution\n- workflow: Workflow observability rehearsal\n- trigger: pull_request\n- branch: experiment/separate-telemetry-record\n- head_sha: 92cca4ecd8a0d37dbc80c3ddaafa273a4dd1a798\n- outcome: success\n- occurred_at: 2026-12-15T21:03:16Z\n- completed_at: 2026-12-15T21:04:21Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49646762823/job/152908242690\n\nSelected provider record:\n\n{\"completed_at\":\"2026-12-15T21:04:21Z\",\"conclusion\":\"success\",\"created_at\":\"2026-12-15T21:03:14Z\",\"head_branch\":\"experiment/separate-telemetry-record\",\"head_sha\":\"92cca4ecd8a0d37dbc80c3ddaafa273a4dd1a798\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49646762823/job/152908242690\",\"id\":152908242690,\"name\":\"rehearse\",\"run_attempt\":1,\"run_id\":49646762823,\"started_at\":\"2026-12-15T21:03:16Z\",\"status\":\"completed\",\"steps\":[{\"completed_at\":\"2026-12-15T21:03:18Z\",\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"started_at\":\"2026-12-15T21:03:17Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:03:19Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":2,\"started_at\":\"2026-12-15T21:03:18Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:03:20Z\",\"conclusion\":\"success\",\"name\":\"Run actions/setup-python@v5\",\"number\":3,\"started_at\":\"2026-12-15T21:03:19Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:03:21Z\",\"conclusion\":\"success\",\"name\":\"Reuse verified patched native wheel\",\"number\":4,\"started_at\":\"2026-12-15T21:03:20Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:03:28Z\",\"conclusion\":\"success\",\"name\":\"Install exact native binding and project SDK\",\"number\":5,\"started_at\":\"2026-12-15T21:03:21Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:03:46Z\",\"conclusion\":\"success\",\"name\":\"Reconstruct measured cadence on disposable record\",\"number\":6,\"started_at\":\"2026-12-15T21:03:28Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:04:18Z\",\"conclusion\":\"success\",\"name\":\"Exercise separate records, migration and pinned remotes\",\"number\":7,\"started_at\":\"2026-12-15T21:03:46Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:04:19Z\",\"conclusion\":\"success\",\"name\":\"Run actions/upload-artifact@v4\",\"number\":8,\"started_at\":\"2026-12-15T21:04:18Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:04:19Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/setup-python@v5\",\"number\":15,\"started_at\":\"2026-12-15T21:04:19Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:04:19Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":16,\"started_at\":\"2026-12-15T21:04:19Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-15T21:04:20Z\",\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":17,\"started_at\":\"2026-12-15T21:04:19Z\",\"status\":\"completed\"}],\"workflow_name\":\"Workflow observability rehearsal\"}\n",
+      "branch": "experiment/separate-telemetry-record",
+      "completed_at": "2026-12-15T21:04:21Z",
+      "completed_epoch_s": 1797368661,
+      "event_key": "github:dmarx/simple-substrate:run:49646762823:attempt:1:job:152908242690",
+      "event_kind": "job-execution",
+      "head_sha": "92cca4ecd8a0d37dbc80c3ddaafa273a4dd1a798",
+      "job_id": "152908242690",
+      "job_name": "rehearse",
+      "occurred_at": "2026-12-15T21:03:16Z",
+      "occurred_epoch_s": 1797368596,
+      "outcome": "success",
+      "provider_created_at": "2026-12-15T21:03:14Z",
+      "provider_created_epoch_s": 1797368594,
+      "run_attempt": 1,
+      "run_id": "49646762823",
+      "source_payload_sha256": "392b146fc4a34a45502e49dd1986a33d73698fb7fd094df791d0153accfc1723",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49646762823/job/152908242690",
+      "title": "Job rehearse (run 49646762823 attempt 1): success",
+      "trigger": "pull_request",
+      "workflow": "Workflow observability rehearsal"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "base": {
+    "format": 1,
+    "generation": 41,
+    "head": "08893b2f-78cb-5d66-874f-1889bba457dc",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "739beb6efa62d864d4c128f106a865a6d556de797f7abd3f3fdc41d8799a3230"
+  },
+  "format": 1,
+  "id": "8133d0f1-331e-52cb-bc0e-88b3959a4aca",
+  "profile": null,
+  "reason": "Import github:dmarx/simple-substrate:run:49646762823:attempt:1:job:152908242690"
+}

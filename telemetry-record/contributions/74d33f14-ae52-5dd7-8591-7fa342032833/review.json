@@ -1,0 +1,113 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: integrate/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/bc46456bc648\n- head_sha: 6d2e8152ab97506cda5b27be7457b04c9dd7a90b\n- outcome: success\n- occurred_at: 2026-12-15T19:01:19Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49622028788\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-15T19:01:19Z\",\"event\":\"pull_request\",\"head_branch\":\"integrate/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/bc46456bc648\",\"head_sha\":\"6d2e8152ab97506cda5b27be7457b04c9dd7a90b\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49622028788\",\"id\":49622028788,\"name\":\"Verify project publication\",\"path\":\".github/workflows/project-publication.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-15T19:01:19Z\",\"status\":\"completed\"}\n",
+      "branch": "integrate/e93f52bc-7dc1-4e6d-a58b-9ae6f43c2d17/bc46456bc648",
+      "event_key": "github:dmarx/simple-substrate:run:49622028788:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "6d2e8152ab97506cda5b27be7457b04c9dd7a90b",
+      "occurred_at": "2026-12-15T19:01:19Z",
+      "occurred_epoch_s": 1797361279,
+      "outcome": "success",
+      "provider_created_at": "2026-12-15T19:01:19Z",
+      "provider_created_epoch_s": 1797361279,
+      "run_attempt": 1,
+      "run_id": "49622028788",
+      "source_payload_sha256": "b202dc70f882a50a420d22c88878253713e81305568be5bf0431dbce7e702410",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49622028788",
+      "title": "Run 49622028788 attempt 1: Verify project publication (success)",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 31,
+    "head": "1c81de0a-11b9-568e-b1fd-93b5022ce115",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3637b2bc6de388554d8895264f6f8c7855c05b25d21c5f73223abd52df5cc95a"
+  },
+  "candidate_generation": 32,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "4f869a933575b2c60a614bf36a3cfd00383b418637a87a4b2c09767b2ddb84b3",
+  "delta": {
+    "added": 29,
+    "removed": 0,
+    "sha256": "1d91a8e27f699a02f8c05b6234cbe71d6178249fdb5d06079c4b9326ca9ce717"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "862fa474-9125-56c9-9159-7de1bd008529",
+  "reason": "Import github:dmarx/simple-substrate:run:49622028788:attempt:1"
+}

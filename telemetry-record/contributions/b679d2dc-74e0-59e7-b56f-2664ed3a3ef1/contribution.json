@@ -1,0 +1,37 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: record/direct-import-obs-luria-072\n- head_sha: db63ebe15bafd1a24f6133abeae4065fcdf55e6c\n- outcome: cancelled\n- occurred_at: 2026-12-16T22:30:01Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49921305336\n\nSelected provider record:\n\n{\"conclusion\":\"cancelled\",\"created_at\":\"2026-12-16T22:30:01Z\",\"event\":\"pull_request\",\"head_branch\":\"record/direct-import-obs-luria-072\",\"head_sha\":\"db63ebe15bafd1a24f6133abeae4065fcdf55e6c\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49921305336\",\"id\":49921305336,\"name\":\"Verify project publication\",\"path\":\".github/workflows/project-publication.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-16T22:30:01Z\",\"status\":\"completed\"}\n",
+      "branch": "record/direct-import-obs-luria-072",
+      "event_key": "github:dmarx/simple-substrate:run:49921305336:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "db63ebe15bafd1a24f6133abeae4065fcdf55e6c",
+      "occurred_at": "2026-12-16T22:30:01Z",
+      "occurred_epoch_s": 1797460201,
+      "outcome": "cancelled",
+      "provider_created_at": "2026-12-16T22:30:01Z",
+      "provider_created_epoch_s": 1797460201,
+      "run_attempt": 1,
+      "run_id": "49921305336",
+      "source_payload_sha256": "2814a2b13189b5ffcc43e64309247491392c4b25db8b57871dfd16622376d2ed",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49921305336",
+      "title": "Run 49921305336 attempt 1: Verify project publication (cancelled)",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "base": {
+    "format": 1,
+    "generation": 50,
+    "head": "8e35e958-a8a7-5dc0-b62e-f6d5da0b2ea1",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8c88c24634636a53b3b0c56f24c16c81cfd864aafe12afbed82f97261e8ff4f6"
+  },
+  "format": 1,
+  "id": "b679d2dc-74e0-59e7-b56f-2664ed3a3ef1",
+  "profile": null,
+  "reason": "Import github:dmarx/simple-substrate:run:49921305336:attempt:1"
+}

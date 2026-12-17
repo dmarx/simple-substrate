@@ -1,0 +1,113 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Human record Pages\n- trigger: push\n- branch: main\n- head_sha: db5485a04f33acfc808e6f9509e387fc8b27c5a0\n- outcome: success\n- occurred_at: 2026-12-15T19:05:29Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49622893159\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-15T19:05:29Z\",\"event\":\"push\",\"head_branch\":\"main\",\"head_sha\":\"db5485a04f33acfc808e6f9509e387fc8b27c5a0\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49622893159\",\"id\":49622893159,\"name\":\"Human record Pages\",\"path\":\".github/workflows/record-pages.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-15T19:05:29Z\",\"status\":\"completed\"}\n",
+      "branch": "main",
+      "event_key": "github:dmarx/simple-substrate:run:49622893159:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "db5485a04f33acfc808e6f9509e387fc8b27c5a0",
+      "occurred_at": "2026-12-15T19:05:29Z",
+      "occurred_epoch_s": 1797361529,
+      "outcome": "success",
+      "provider_created_at": "2026-12-15T19:05:29Z",
+      "provider_created_epoch_s": 1797361529,
+      "run_attempt": 1,
+      "run_id": "49622893159",
+      "source_payload_sha256": "3d2fb4d6ba86de801f4d3f5f89c062028b3f720a7d869b228ae492b0603b26ae",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49622893159",
+      "title": "Run 49622893159 attempt 1: Human record Pages (success)",
+      "trigger": "push",
+      "workflow": "Human record Pages"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 34,
+    "head": "f44148a9-9724-51fa-962b-f540df3568ca",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ac74f8b1d971071416038311989624d9d3e9dad629715914f7efb79ea34d19ab"
+  },
+  "candidate_generation": 35,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "67330d9efe25095fb89f2d6b4984d2fed66401a249496b97566e78dcf2f2fcf0",
+  "delta": {
+    "added": 29,
+    "removed": 0,
+    "sha256": "54dca0dbe823801faad2b600d6504898c21814605ba868ed744d68cd5f55e925"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "b35e62fb-42ea-57a0-b8ed-371a5f3a0878",
+  "reason": "Import github:dmarx/simple-substrate:run:49622893159:attempt:1"
+}

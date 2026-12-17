@@ -4,6 +4,7 @@ on:
     paths:
       - 'sdk-record/**'
       - 'scripts/sdk_record.py'
+      - 'scripts/independent_record.py'
       - 'scripts/publish_record.py'
       - 'scripts/direct_publication.py'
       - 'luria_sdk/**'
