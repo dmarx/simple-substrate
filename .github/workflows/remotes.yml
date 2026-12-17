@@ -18,7 +18,9 @@ jobs:
           python-version: '3.13'
       - name: Install the SDK (for the disposable test record) and the adapter's YAML reader
         run: python -m pip install '.[sdk]' 'omegaconf>=2.3,<3'
-      - name: Exercise register, cite, lock, offline check, refresh and pin filing
-        run: python -I experiments/remotes/test_remotes.py
+      - name: Exercise native and legacy remotes (register, cite, lock, check, refresh, pin filing)
+        run: |
+          python -I experiments/remotes/test_native.py
+          python -I experiments/remotes/test_remotes.py
       - name: Check this record's registered remotes and citations
         run: python -I experiments/remotes/remotes.py check --record project-record --lock "$RUNNER_TEMP/remotes.lock.json"

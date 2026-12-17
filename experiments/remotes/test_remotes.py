@@ -124,7 +124,7 @@ class RemotesTest(unittest.TestCase):
         self.assertEqual(nuc["commit"], self.c1)
         q = nuc["entries"]["QUESTION-285"]
         self.assertEqual(q["path"], "record/questions.d/QUESTION-285.md")
-        self.assertEqual(q["blob"], git(self.repo, "rev-parse", f"{self.c1}:{q['path']}"))
+        self.assertEqual(q["content"], git(self.repo, "rev-parse", f"{self.c1}:{q['path']}"))
         self.assertEqual((q["title"], q["status"], q["in_force"]),
                          ("What turns an interaction into a measurement?", "Open", True))
         self.assertFalse(nuc["entries"]["CLAIM-tmpabc12"]["in_force"])
