@@ -47,7 +47,12 @@ def main():
                 assert (ref in members("proposed-knowledge"))==(status=="Proposed")
                 assert ref not in members("governing-knowledge") and ref in members("guidelines")
             data={"condition":"Fixture scope","evidence":[identities["OBS-006"]]}
-            guide=invoke(db,"propose-guideline",{**data,"title":"Fixture guideline","body":"Fixture guideline body"},actor="Fixture",reason="Fixture")
+            guide_data=data
+            if "grounds" in p["catalog"]["schemes"]["GUIDELINE"]["fields"]:
+                judgement=invoke(db,"propose-judgement",{"title":"Fixture judgement","body":"Fixture interpretation",
+                    "scope":"Fixture","source":"Fixture","evidence":data["evidence"]},actor="Fixture",reason="Fixture")
+                guide_data={"condition":data["condition"],"grounds":[str(judgement)]}
+            guide=invoke(db,"propose-guideline",{**guide_data,"title":"Fixture guideline","body":"Fixture guideline body"},actor="Fixture",reason="Fixture")
             policy=invoke(db,"propose-policy",{**data,"title":"Fixture policy","body":"Fixture policy body"},actor="Fixture",reason="Fixture")
             decision=invoke(db,"propose-decision",{**data,"title":"Fixture decision","body":"Fixture decision body"},actor="Fixture",reason="Fixture")
             with db.read() as r:

@@ -310,3 +310,15 @@ to enforce the boundary.
 See the [human record publication guide](../docs/human-record.md) for the
 read-only Pages site and downloadable previews. Publication of HTML is a
 projection only; it does not authorize or integrate native changes.
+
+## Atomic reference mediation
+
+The exact-base `mediate-reference` v2 migration replaces a required plural
+reference with a new typed grounding field and one explicitly authored
+intermediary per existing source entry. It requires exact coverage of live
+source assertions; preserves source identity, material and standing; retires
+old assertions with replacement provenance; and stages profile and data in
+one checked transaction. Endpoint and requiredness checks are derived from
+the new field types and remain installed. It is not a general schema migration
+or an automatic interpretation of observation material. Unrelated profile
+changes are rejected. Existing portable intents are not silently rewritten.
