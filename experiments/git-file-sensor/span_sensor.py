@@ -215,7 +215,8 @@ def _affirm(repo, wanted, unstamped, sources):
         for span in sorted(found, key=lambda s: s["marker"][0], reverse=True):
             key = path + "#" + span["id"]
             named = key in wanted
-            if not named and not (unstamped and any(c["stamp"] is None for c in span["citations"])):
+            if not named and not (unstamped and any(c["stamp"] is None and not CI.match(c["target"])
+                                                    for c in span["citations"])):
                 continue
             resolved = [resolve(sources, c) for c in span["citations"]]
             bad = [c for c in resolved if c["state"] in ("unknown", "invalid-relation")]
