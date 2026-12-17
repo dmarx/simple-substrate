@@ -125,8 +125,8 @@ def native_entry(view, source):
     """Conservative direct entry/owned material/outgoing assertion fingerprint.
 
     This is not the transitive dependency of arbitrary SPARQL. Include
-    the local scheme declaration and resolved text hashes without copying
-    native text into the report.
+    the scheme declaration parts the entry relies on and resolved text
+    hashes without copying native text into the report.
     """
     uid = UUID(source["entry"])
     view.entity(uid)
@@ -144,8 +144,15 @@ def native_entry(view, source):
                        sha256(view.material(UUID(r["ref"].value.rsplit("/", 1)[1]))
                               .text.encode("utf-8")).hexdigest()] for r in refs)
     spec = load(view)["catalog"]["schemes"][scheme[0]]
+    # Only the scheme parts this entry relies on: its own description and the
+    # definitions of fields that occur in its triples. Additive growth (a new
+    # field the entry does not use) is not a change to the cited entry; a
+    # changed or removed definition of a used field still is.
+    terms = {term for row in triples for term in row}
+    used = {name: d for name, d in spec.get("fields", {}).items() if "<" + field(name) + ">" in terms}
+    relied = {k: v for k, v in spec.items() if k != "fields"} | {"fields": used}
     return {"scheme": scheme, "standing": standing,
-            "fingerprint": digest({"triples": triples, "material": material, "scheme": spec})}
+            "fingerprint": digest({"triples": triples, "material": material, "scheme": relied})}
 
 
 def executed_action(repo, commit, view, source):

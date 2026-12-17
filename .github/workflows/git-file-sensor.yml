@@ -41,3 +41,5 @@ jobs:
         run: python -I experiments/git-file-sensor/test_document_sensor.py
       - name: Exercise clause enforcement and re-pinning
         run: python -I experiments/git-file-sensor/test_enforcement.py
+      - name: Exercise source fingerprints against scheme growth
+        run: python -I experiments/git-file-sensor/test_fingerprint.py

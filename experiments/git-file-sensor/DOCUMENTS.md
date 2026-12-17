@@ -146,10 +146,11 @@ PROP-003 and PROP-004 had been adopted, so links naming PROP-003 as
 proposed scope now name it as governing. `acceptance/E14-standing`
 ("PROP-004 remains Proposed") is kept: it records standing at E14 in an
 evidence ledger, which is not rewritten. Two clauses re-wrapped or
-reworded without changing meaning were located explicitly. Until the
-fingerprint distinguishes an entry's change from an additive change to its
-scheme, keep clauses at `warn`: as `blocking`, every such amendment would
-fail unrelated pull requests.
+reworded without changing meaning were located explicitly. The fingerprint
+now covers only the scheme parts an entry relies on (the scheme's own
+description and the definitions of fields the entry uses), so additive
+growth no longer flags it; rescanned from the G28 anchor, only the four
+real findings remain (`test_fingerprint.py`).
 
 ## Regression
 
