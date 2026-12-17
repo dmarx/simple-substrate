@@ -6,23 +6,23 @@
     "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
     "full_name": "dmarx/simple-substrate"
   },
-  "anchor_commit": "2dbd4236409a85b887da4ae745f4c2bed33e0b11",
+  "anchor_commit": "a6804c1dc597a7e61899fe634c3b5dd8c1fac21f",
   "native_base": {
     "format": 1,
-    "generation": 234,
-    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
+    "generation": 254,
+    "head": "c2373730-fe07-5932-bc36-a0ea5f779c2c",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
+    "sha256": "9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550"
   },
   "documents": [
     {
       "path": "docs/acceptance.md",
-      "blob": "71bf188a0112972a7f13c2a0c1cee5fbaf0cb9d7"
+      "blob": "b89dfe6f865fe4c6d936d7f1eef862bbed782ea9"
     },
     {
       "path": "docs/developer-handoff.md",
-      "blob": "862c60c88ea546cb1caee2cdfed53ded4413af2d"
+      "blob": "0e36984383f391f9a07ab232ae7c1f6d89f03da8"
     },
     {
       "path": "docs/roadmap.md",
@@ -250,8 +250,8 @@
       "id": "acceptance/I3-target",
       "document": "docs/acceptance.md",
       "interval": [
-        3634,
-        3688
+        4295,
+        4349
       ],
       "lines": [
         45,
@@ -271,8 +271,8 @@
       "id": "acceptance/I4-advisory",
       "document": "docs/acceptance.md",
       "interval": [
-        3718,
-        3778
+        4379,
+        4439
       ],
       "lines": [
         46,
@@ -292,8 +292,8 @@
       "id": "acceptance/I5-rebuild",
       "document": "docs/acceptance.md",
       "interval": [
-        4008,
-        4048
+        4669,
+        4709
       ],
       "lines": [
         47,
@@ -313,8 +313,8 @@
       "id": "acceptance/I5-cadence",
       "document": "docs/acceptance.md",
       "interval": [
-        4056,
-        4143
+        4717,
+        4804
       ],
       "lines": [
         47,
@@ -334,8 +334,8 @@
       "id": "acceptance/S1-floor",
       "document": "docs/acceptance.md",
       "interval": [
-        4336,
-        4380
+        4997,
+        5041
       ],
       "lines": [
         48,
@@ -355,8 +355,8 @@
       "id": "acceptance/S2-storage",
       "document": "docs/acceptance.md",
       "interval": [
-        4619,
-        4719
+        5280,
+        5380
       ],
       "lines": [
         49,
@@ -381,8 +381,8 @@
       "id": "acceptance/B1-boundary",
       "document": "docs/acceptance.md",
       "interval": [
-        5313,
-        5432
+        5974,
+        6093
       ],
       "lines": [
         52,
@@ -412,8 +412,8 @@
       "id": "acceptance/C3-reconciliation",
       "document": "docs/acceptance.md",
       "interval": [
-        6772,
-        6867
+        7433,
+        7528
       ],
       "lines": [
         59,
@@ -448,8 +448,8 @@
       "id": "acceptance/A2-authored",
       "document": "docs/acceptance.md",
       "interval": [
-        8801,
-        8944
+        9462,
+        9605
       ],
       "lines": [
         67,
@@ -484,8 +484,8 @@
       "id": "acceptance/E14-link",
       "document": "docs/acceptance.md",
       "interval": [
-        16725,
-        16782
+        17386,
+        17443
       ],
       "lines": [
         103,
@@ -510,8 +510,8 @@
       "id": "acceptance/E14-standing",
       "document": "docs/acceptance.md",
       "interval": [
-        16783,
-        16809
+        17444,
+        17470
       ],
       "lines": [
         103,
@@ -536,8 +536,8 @@
       "id": "acceptance/E16-attribution",
       "document": "docs/acceptance.md",
       "interval": [
-        18177,
-        18278
+        18838,
+        18939
       ],
       "lines": [
         105,
