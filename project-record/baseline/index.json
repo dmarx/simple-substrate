@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 282,
-    "head": "701ada62-5121-5812-8b6e-25189a5281f1",
-    "profile": "e8edfb01f8d79768dfa828e0195d058fc2a4b71d2d84264e836622823d95becf",
+    "generation": 281,
+    "head": "a801e5c7-492d-5d10-8a6a-80924d1e982b",
+    "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "161c6ce66b3a5c134f7ebfb91a302f38d9de8ea7d4ee2a9729730bf26d0a1bb5"
+    "sha256": "e0a24e05d752093dd46cdae6ae64cbae63ba83785f5d499e073144a37293bacc"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "eb0a7386d6243360d45d651f8acd8cf00f8d20cb4e387dfad0a4a538d9818a92",
-    "ROADMAP.md": "468df52b1033d8c3a97c58cce1b608bb661af4861f6351fd41dbcac2c8703709",
-    "STATE.md": "094ec9123eabc2b51fce36b9a9961355089cd84411643bd87164d238798976ec"
+    "README.md": "30382499395395f8d47cdd866c43c10dba56753a1e3c95ba9b1e5da1ae373c87",
+    "ROADMAP.md": "a18942e4145fbb6689c6a775e4efb5d69dd4d2fa4179e173d6c6c07b4572c339",
+    "STATE.md": "9faadc91490ddd3a2475e7907267a0857ed89a5ac447602f2fc74f2c861550f3"
   },
   "entries": [
     {
@@ -849,13 +849,6 @@
       "title": "\"Navigable draft PRs and direct native knowledge filing\""
     },
     {
-      "code": "\"REM-001\"",
-      "id": "<urn:simple-substrate:v3:entity/bc4f2121-1dc7-5e2f-aa80-77c07ddc60b8>",
-      "scheme": "\"REMOTE\"",
-      "status": "\"Active\"",
-      "title": "\"Nucleation inquiry record\""
-    },
-    {
       "code": "\"REQ-001\"",
       "id": "<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288>",
       "scheme": "\"REQUIREMENT\"",
@@ -1218,7 +1211,6 @@
     "PROP-005": "b8b6e5b3-cf5f-5431-9492-a905d03ea198",
     "PROT-001": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5",
     "PROT-002": "8f85162d-b8d5-5776-9658-977e1ec3f206",
-    "REM-001": "bc4f2121-1dc7-5e2f-aa80-77c07ddc60b8",
     "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
     "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
     "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f",

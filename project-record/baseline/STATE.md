@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 282 (head 701ada62-5121-5812-8b6e-25189a5281f1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 281 (head a801e5c7-492d-5d10-8a6a-80924d1e982b). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 282 |
-| Head | 701ada62-5121-5812-8b6e-25189a5281f1 |
-| Snapshot SHA-256 | 161c6ce66b3a5c134f7ebfb91a302f38d9de8ea7d4ee2a9729730bf26d0a1bb5 |
-| Profile SHA-256 | e8edfb01f8d79768dfa828e0195d058fc2a4b71d2d84264e836622823d95becf |
-| Indexed entries | 153 |
+| Generation | 281 |
+| Head | a801e5c7-492d-5d10-8a6a-80924d1e982b |
+| Snapshot SHA-256 | e0a24e05d752093dd46cdae6ae64cbae63ba83785f5d499e073144a37293bacc |
+| Profile SHA-256 | 6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018 |
+| Indexed entries | 152 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -37,7 +37,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PRINCIPLE | Proposed | 1 |
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
-| REMOTE | Active | 1 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 7 |
@@ -125,7 +124,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |
 | PROP-004 | DECISION | Active | Extend reconciliation to explicitly opted-in create intents across additive profiles | 95acacc8-1fae-5293-9346-7dd7a151b0b7 |
-| REM-001 | REMOTE | Active | Nucleation inquiry record | bc4f2121-1dc7-5e2f-aa80-77c07ddc60b8 |
 | REQ-001 | REQUIREMENT | Active | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
 | REQ-002 | REQUIREMENT | Active | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
 | REQ-003 | REQUIREMENT | Active | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |

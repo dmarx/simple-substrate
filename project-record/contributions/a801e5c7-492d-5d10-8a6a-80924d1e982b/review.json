@@ -15,7 +15,7 @@
     "added_views": [],
     "base_digest": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "base_generation": 280,
-    "candidate_digest": "e8edfb01f8d79768dfa828e0195d058fc2a4b71d2d84264e836622823d95becf"
+    "candidate_digest": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018"
   },
   "base": {
     "format": 1,
@@ -26,7 +26,7 @@
     "sha256": "849f12947c734c24316eef384384d86199ddaa4843289b0a63afa73397eb9e41"
   },
   "candidate_generation": 281,
-  "candidate_profile": "e8edfb01f8d79768dfa828e0195d058fc2a4b71d2d84264e836622823d95becf",
+  "candidate_profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
   "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
   "checks": [
     {
@@ -181,11 +181,11 @@
       "severity": "advisory"
     }
   ],
-  "contribution_sha256": "e1a11ee8bf78dfdc43bf47d1305ab6ebbdf906070cc4e62fe7a95075b5451b5c",
+  "contribution_sha256": "21f61160768454fad3143d14b02ae4dbe33b3e4e67aaf4b04d2855cf2e3eeff7",
   "delta": {
     "added": 2,
     "removed": 2,
-    "sha256": "338a46b4ba4ca700c39eb909c212bb1872ffcfe4527b698c9f6ff33606773c6d"
+    "sha256": "a9006e3e027c039d00dac2150ca038767774b88f9c0eb3fd6dc4d06a2d425bc7"
   },
   "eligible": true,
   "format": 1,
