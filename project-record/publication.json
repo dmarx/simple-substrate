@@ -111,6 +111,20 @@
           "empty": "No requirements recorded."
         }
       ]
+    },
+    {
+      "path": "README.md",
+      "title": "Simple Substrate",
+      "mirror": "README.md",
+      "sections": [
+        {
+          "kind": "view",
+          "name": "readme",
+          "parameters": {
+            "role": "reader"
+          }
+        }
+      ]
     }
   ]
 }
