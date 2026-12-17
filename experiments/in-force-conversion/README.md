@@ -53,9 +53,26 @@ Retracted, Dissolved) is always a finding.
 | `stale-directives` (in-force part) | 18 | About acknowledgements. |
 | `expired-directives` | 0 | About acknowledgements. |
 | `unbounded-acknowledgements` | 0 | About acknowledgements. Reliance on a retired premise is a candidate designed check once reliance relations are converted. |
+| `load-bearing` | 84 entries with at least 5 transitive dependents | A pending entry many others rest on is a real signal. Candidate designed check once reliance relations are converted; needs transitive paths over relations (WS-022). |
+| `pending-documents` | 4,297 undecided entries | A count, a report rather than a finding. |
+| `retired-transclusions` | 0 | Views are not converted; a native view carries its own checks. |
+| `inert-status` | 1 (EXEC: 24 of 24 at Current) | Guards the legacy citation check against a status that judges nothing; no imported check reads the `active` word. |
 
-Out of this slice, not yet measured: `load-bearing`, `retired-transclusions`,
-`inert-status`, `unresolved-ok`, dangling citations and remote codes.
+Two more were measured because the first slice listed them as unmeasured,
+though neither is driven by "in force":
+
+| Class | Volume | Where it belongs |
+| --- | --- | --- |
+| `unresolved-codes` (dangling citations) | 5 codes; 100 `unresolved-ok` directives | Citation resolution, WS-021. |
+| Remote codes | 1,355 composed references (ANTH 744, ARXIV 465, MOM 102, LU 43, DOI 1); 0 unresolved | Legacy never judges a foreign entry's standing and records a foreign code only when it fails to resolve. Foreign citations are WS-020 and WS-021. The count is an upper bound: the scan also blanks `formerly:` and relation fields. |
+
+Configuration contracts (`also_citable` must not name the `active` or
+`retires_on` word; `superseded_by` required at `retires_on`) are checks on
+`luria.yaml` and frontmatter, not finding classes. The conversion relies on
+the second: it reads successions from `superseded_by`.
+
+Every finding class that "in force" drives in luria 2.0.0 (OBS-036) is now
+either imported or listed here.
 
 ## Parity
 

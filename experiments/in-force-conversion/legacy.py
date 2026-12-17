@@ -13,7 +13,7 @@ import datetime as dt
 from pathlib import Path, PurePath
 import runpy
 
-from luria import directives, ref_status, reliance, statuses
+from luria import adr_pending, directives, ref_status, reliance, remotes, statuses, view_reads
 from luria.adr_index import parse_frontmatter
 from luria.config import current
 
@@ -61,13 +61,17 @@ def oracle(root, docs, result, spec):
 
 
 def not_imported(root, docs, result, today=None):
-    """Volumes of the legacy in-force classes the conversion does not import, with the reason."""
+    """Volumes of the legacy in-force classes the conversion does not import, with the reason.
+
+    The last two entries are not in-force classes; they are measured because
+    the first slice listed them as unmeasured, and say where they belong."""
     root = Path(root).resolve()
     today = today or dt.date.today()
     anns = [a for a in result.annotations if a.kind in KINDS]
     expired = sum(len(directives.find_expired(p, p.read_text(encoding="utf-8"), KINDS, as_of=today))
                   for p in ref_status.scanned_files() if _readable(p))
     loud = [c for _, sites, _ in ref_status.flagged(result, docs) for c in sites]
+    pending_docs = adr_pending.pending()
     pending = sum(1 for d, sites, _ in ref_status.flagged(result, docs) if d.status in ("Proposed", "Deferred", "Draft")
                   for _ in sites)
     return {
@@ -81,7 +85,41 @@ def not_imported(root, docs, result, today=None):
         "unbounded-acknowledgements": {"findings": len(reliance.unbounded_rows()),
                                        "reason": ("about acknowledgements; reliance on a retired premise is a "
                                                   "candidate designed check once reliance relations are converted")},
+        "load-bearing": {"findings": len(reliance.load_bearing_rows(pending_docs)),
+                         "threshold": current().load_bearing,
+                         "reason": ("a pending entry with many transitive dependents is a real signal: a candidate "
+                                    "designed check once reliance relations are converted, which needs transitive "
+                                    "paths over relations (WS-022)")},
+        "pending-documents": {"documents": len(pending_docs),
+                              "reason": "a count of undecided entries, a report rather than a finding"},
+        "retired-transclusions": {"findings": len(view_reads.retired_rows(None)),
+                                  "reason": "views are not converted; a native view carries its own checks"},
+        "inert-status": {"findings": len(statuses.uniform_rows()),
+                         "reason": ("guards the legacy citation check against a status that judges nothing; no "
+                                    "imported check reads the `active` word")},
+        "unresolved-codes": {"codes": len(ref_status.dangling_lines(result, docs, sites=True)),
+                             "unresolved_ok": sum(1 for a in result.annotations
+                                                  if a.kind == ref_status.DANGLING_DIRECTIVE),
+                             "reason": "not an in-force class: dangling citations belong to WS-021"},
+        "remote-codes": {**foreign_references(), "reason": (
+            "not an in-force class: legacy never judges a foreign entry's standing, and records a foreign code "
+            "only when it fails to resolve; foreign citations belong to WS-020 and WS-021")},
     }
+
+
+def foreign_references():
+    """Composed foreign codes in scanned prose, by remote: an upper bound, since the scan
+    also blanks `formerly:` and relation fields before reading them."""
+    by, unresolved = {}, 0
+    for path in ref_status.scanned_files():
+        if not _readable(path):
+            continue
+        raw = path.read_text(encoding="utf-8")
+        text = ref_status._blank(raw, [m.span() for m in ref_status.URL_RE.finditer(raw)])
+        for ref in remotes.references(text):
+            by[ref.remote.prefix] = by.get(ref.remote.prefix, 0) + 1
+            unresolved += not remotes.link(ref.remote, ref.tail)
+    return {"references": sum(by.values()), "by_remote": dict(sorted(by.items())), "unresolved": unresolved}
 
 
 def _readable(path):
