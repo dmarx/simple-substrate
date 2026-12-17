@@ -142,6 +142,10 @@ jobs:
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_schema_revision.py
+      - name: Verify configured edge insertion and advisory mediation
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_edge_insertion.py
       - name: Verify deterministic label reallocation
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.live != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
