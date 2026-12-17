@@ -5,7 +5,7 @@
     "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "a68a5e1edf8488acefe91ede82d6eb5da396eb6e65477a20ecd5fd657c2119bc"
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
   },
   "capture_status": {
     "governing_capture": {
@@ -19,7 +19,7 @@
   "documents": {
     "README.md": "0694cc4bdee41990dd60351073d384c120f8a11c539c63eb60652535dc30fa33",
     "ROADMAP.md": "6c7bc557fa09ef0dabb275ed9246ae4c099adb47c548a8193ce99be333fd2a31",
-    "STATE.md": "a132be4600bc7ee4301f2f4a2aa1ff47764f103d08571d91ce6c59faf29da046"
+    "STATE.md": "50644c957c243a4087eed75503db7b87da0b2f5db9d1e39c4b9a836f3b3d7b41"
   },
   "entries": [
     {

@@ -27,7 +27,7 @@
       "schema": "urn:simple-substrate:v3:",
       "sha256": "1dd6e848e0c8642434c7de3b995642a01fac67866bf4ce2e56d78c70d42dbf44"
     },
-    "intent_sha256": "36e4338527918d368a8105763a39f504e21ff8a384532e6a075a99171fddd53d"
+    "intent_sha256": "7a80e7deff1bb735a0d20333a37bac9b007d59bca59f1346a9a06cc769fc9922"
   },
   "result": {
     "format": 1,
@@ -35,6 +35,6 @@
     "head": "3a654e24-46f1-5a84-9b83-dd4f4a843aa3",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "36efc2ad00604af4b982a6839c17f03d3aae87bc5a297d5099c9de02140843ba"
+    "sha256": "8d5abf7a478561cfabb43192738c328dde6b3fffb425f9356e16838a262770ae"
   }
 }
