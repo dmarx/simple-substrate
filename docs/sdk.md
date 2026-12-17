@@ -24,7 +24,9 @@ fixtures, not competing supported SDKs.
 - `invoke`: run a configured action on the local record.
 - `query --sparql FILE`, `inspect UUID [--at N]`, `commit N`, `check`:
   trusted read-only inquiry, descriptors (including retired references),
-  history and committed policy observations. Arbitrary historical
+  history and committed policy observations (profile checks and
+  Active native check entries; see [native checks](native-checks.md)).
+  Arbitrary historical
   SPARQL remains unsupported. Query results serialize RDF terms as strings.
 - `preview`, `capture`: realize a configured view or explicitly retain it.
   A view query selects `?ref` (body material) and may project further

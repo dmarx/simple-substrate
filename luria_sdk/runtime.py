@@ -36,6 +36,8 @@ def uid(node):
 
 def validate_profile(p):
     if p["format"]!=1:raise ValueError("unsupported profile format")
+    from .native_checks import validate
+    validate(p)
     schemes=p["catalog"]["schemes"]
     for name,a in p["actions"].items():
         fields=schemes[a["scheme"]]["fields"]
@@ -90,8 +92,16 @@ def validate_profile(p):
         if check["expect"] not in ("empty","nonempty","true","false",None):raise ValueError("invalid check expectation")
 
 
-def checks(tx,p):
+def checks(tx,p,rules=()):
+    """Profile checks, then governing native check entries (see native_checks)."""
     for c in p.get("checks",[]):tx.check(c["query"],expect=c["expect"])
+    from .native_checks import register
+    register(tx,rules)
+
+
+def native(view,p,plan=None):
+    from .native_checks import governing
+    return governing(view,p,plan)
 
 
 def load(view):
@@ -343,10 +353,10 @@ def invoke(db,name,inputs,*,actor,reason):
     if not actor.strip() or not reason.strip():raise ValueError("actor and reason required")
     with db.read() as r:
         p=load(r);generation=r.generation
-        plan=plan_action(r,p,name,inputs)
+        plan=plan_action(r,p,name,inputs);rules=native(r,p,plan)
     with db.transaction(actor=actor,message=reason,expected_generation=generation) as tx:
         id=stage_action(tx,p,plan,actor)
-        checks(tx,p)
+        checks(tx,p,rules)
     return id
 
 
@@ -375,7 +385,7 @@ def preview(view,name,params):
 
 def capture(db,name,params,*,actor):
     with db.read() as r:
-        p=load(r);result=preview(r,name,params)
+        p=load(r);result=preview(r,name,params);rules=native(r,p)
         parts=[]
         for e in result["entries"]:
             ref=r.entity(UUID(e["reference"]))
@@ -387,7 +397,7 @@ def capture(db,name,params,*,actor):
             tx.set_values(id,key,[value])
         source=tx.attach(id,SOURCES,tx.compose(parts))
         output=tx.attach(id,RENDERED,tx.introduce(result["text"],"Configured view renderer"))
-        checks(tx,p)
+        checks(tx,p,rules)
     return id,source,output
 
 
@@ -427,7 +437,8 @@ def amend(db,new,review,*,actor,reason):
     if not actor.strip() or not reason.strip():raise ValueError("actor and reason required")
     with db.read() as r:
         if review_amendment(r,new)!=review:raise Conflict("amendment review stale")
+        rules=native(r,new)
     with db.transaction(actor=actor,message=reason,expected_generation=review["base_generation"]) as tx:
         tx.set_values(PROFILE,DEFINITION,[canonical(new)])
         tx.set_values(PROFILE,DIGEST,[digest(new)])
-        checks(tx,new)
+        checks(tx,new,rules)

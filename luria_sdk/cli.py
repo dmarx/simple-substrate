@@ -138,12 +138,16 @@ def execute(a):
             if cmd=="check":
                 # Committed observation, not a guarantee about future candidates.
                 from .transport import satisfied
-                results=[]
-                for rule in load(r).get("checks",[]):
+                from .runtime import native
+                p=load(r);results=[]
+                for rule in p.get("checks",[])+native(r,p):
                     value=r.query(rule["query"])
                     normalized={"kind":"ask","value":value} if type(value) is bool else {"kind":"rows","rows":query_result(value)}
-                    results.append({"expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),"result":normalized})
-                return {"generation":r.generation,"checks":results,"eligible":all(x["satisfied"] for x in results)}
+                    result={"expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),"result":normalized}
+                    if "severity" in rule:result.update(check=rule["check"],severity=rule["severity"])
+                    results.append(result)
+                return {"generation":r.generation,"checks":results,
+                        "eligible":all(x["satisfied"] or x.get("severity")=="advisory" for x in results)}
     raise ValueError("unknown command")
 
 

@@ -10,7 +10,7 @@ from uuid import UUID, uuid4, uuid5
 from pyoxigraph import Store as NativeStore, RdfFormat, NamedNode, Literal
 from simple_substrate import Store, Conflict, Rejected, CapabilityUnavailable, NS
 from .runtime import (PROFILE, DEFINITION, DIGEST, PREFIX, canonical, digest, load,
-                     plan_action, stage_action, review_amendment, checks)
+                     plan_action, stage_action, review_amendment, checks, native)
 from .revision import plan_revision, stage_revision
 from .concurrent import verify_intent, Blocked, canonical_uuid
 from .reconciliation import reconcile_amendment
@@ -204,6 +204,7 @@ def evaluate(db,c):
     """Native candidate review, guaranteed veto. Never publish a preview."""
     with db.read() as r:
         id,p,amendment,plan=prepare(r,c)
+        rules=native(r,p,plan)
         reconciled=amendment is not None and "reconciliation" in amendment
         integration_base=snapshot(r)[0] if c["format"]==3 or reconciled else c["base"]
     n=integration_base["generation"]+1
@@ -212,6 +213,7 @@ def evaluate(db,c):
                             expected_generation=n-1) as tx:
             identity=stage(tx,c,p,amendment,plan)
             for check in p.get("checks",[]):tx.check(check["query"])
+            for rule in rules:tx.check(rule["query"])
             tx.check(graph_query(n,"add"));tx.check(graph_query(n,"remove"))
             tx.check("ASK {}",expect="false")  # unconditional veto
         raise AssertionError("review transaction unexpectedly published")
@@ -219,18 +221,25 @@ def evaluate(db,c):
         result=e.results
     if result[-1] is not True:raise Conflict("review veto did not evaluate")
     policy=[]
-    for i,(rule,value) in enumerate(zip(p.get("checks",[]),result[:-3])):
+    for i,(rule,value) in enumerate(zip(p.get("checks",[])+rules,result[:-3])):
         normalized=detach(value)
-        policy.append({"index":i,"query_sha256":hash_bytes(rule["query"].encode()),
-                       "expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),
-                       "result":normalized})
+        entry={"index":i,"query_sha256":hash_bytes(rule["query"].encode()),
+               "expect":rule["expect"],"satisfied":satisfied(rule["expect"],normalized),
+               "result":normalized}
+        if "severity" in rule:
+            # Native check entry; a new one takes the identity this filing creates.
+            entry.update(check=rule["check"] or str(identity),severity=rule["severity"])
+        policy.append(entry)
     delta={"added":triple_rows(result[-3]),"removed":triple_rows(result[-2])}
     summary={"format":c["format"],"contribution_sha256":digest(c),"base":integration_base,
              "identity":str(identity) if identity else None,"amendment":amendment,
              "action":c["action"],"actor":c["actor"],"reason":c["reason"],
              "candidate_profile":digest(p),"candidate_generation":n,
              "delta":{"sha256":digest(delta),"added":len(delta["added"]),"removed":len(delta["removed"])},
-             "checks":policy,"eligible":all(x["satisfied"] for x in policy)}
+             "checks":policy,"eligible":all(x["satisfied"] or x.get("severity")=="advisory" for x in policy)}
+    if rules:
+        # The governing native check set is part of what was reviewed.
+        summary["check_set"]=digest([{k:x[k] for k in ("check","query_sha256","expect","severity")} for x in policy if "check" in x])
     if c["format"]==3:
         summary.update(authored_base=c["base"],depends_on=c["depends_on"],requires=c["requires"],rebased=integration_base!=c["base"])
     if c["format"]==1 and "depends_on" in c:
@@ -262,12 +271,14 @@ def apply(db,c,reviewed):
     fresh,delta=evaluate(db,c)
     if fresh!=reviewed:raise Conflict("review differs from current candidate")
     if not fresh["eligible"]:raise Conflict("review has failed checks")
-    with db.read() as r:id,p,amendment,plan=prepare(r,c)
+    with db.read() as r:
+        id,p,amendment,plan=prepare(r,c)
+        rules=native(r,p,plan)
     n=fresh["candidate_generation"]
     with db.transaction(id=id,actor=c["actor"],message=c["reason"],
                         expected_generation=n-1) as tx:
         identity=stage(tx,c,p,amendment,plan)
-        checks(tx,p)
+        checks(tx,p,rules)
         tx.check(exact_delta_query(n,"add",delta["added"]),expect="true")
         tx.check(exact_delta_query(n,"remove",delta["removed"]),expect="true")
     receipt={"commit":str(id),"generation":n,"identity":str(identity) if identity else None}

@@ -3,7 +3,8 @@
 
 A set-field action on a label field may declare allocate_label: invoked with
 only an entry, it assigns the next free label from that allocator against the
-current base, in the same transaction, so no unlabeled state ever commits.
+current base, in the same transaction, so the relabel never passes through
+an unlabeled state. Labels stay optional; the project's checks decide.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
