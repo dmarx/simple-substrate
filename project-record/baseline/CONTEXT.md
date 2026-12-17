@@ -1,6 +1,6 @@
 # Project context
 
-Generation 241. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 249. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -943,6 +943,25 @@ Verification cost of a filing chain grows with chain length times record size; m
 **Options weighed.** Capping chain length would not reduce total cost: per-contribution cost is unchanged and each extra PR pays the fixed suite cost again; a cap only bounds one PR's wait and a failure's reach. Several operations per generation (WS-009) would cut the remaining per-step overhead further and compounds with the replay change. Per-step cost still grows with record size.
 Reference: cb4f6df7-d1f3-5d0f-8f5e-ff7310b4d535
 
+Compared at the owner's question whether the SDK is near feature parity with upstream Luria. Not yet: the acceptance ledger (docs/acceptance.md) has only kernel rows Met (scoped) and every user-facing requirement Partial or Open; the nucleation migration plan has M0 partial, M1 partly matched (all 45,389 held relations and 13 pattern witness sets) and M2-M4 not started.
+
+**Covered, often differently.** `new`/`relate` by draft/invoke and link actions; `lint` by native blocking and advisory checks; `migrate` by bounded schema revision and amendments (not general migration); `export`, `site` and `index`/`reports` by the SDK export, record_site.py and the generated CONTEXT/STATE/ROADMAP projections.
+
+**Not needed by design.** `concretize`/`unconcretize` and temporary codes (identity is a UUID; labels relocate); `facts`/clingo, kept only as a migration oracle, with SPARQL in its place.
+
+**Gaps.**
+1. Remotes: Luria cites other records as remotes with a lockfile, content pins and refresh. Here only experiment-level federation exists, and this record cites nucleation as free text (the `upstream` field). The relay of OBS-026, OBS-029 and OBS-031 (dmarx/nucleation#1121) had to cite this record by commit, and a label of ours had to be spelled out in words there because it collided with a local code.
+2. Views: argument, revision and dialectic chains, per-line and tag pages, the decision index. The five chains were never compared; no dialectic view exists.
+3. Citation status: Luria scans prose for dangling citations and citations of entries not in force, records acknowledgements with reasons (`inactive-ok`, `ack`) and repairs bare codes into links. Citations in material here are opaque strings, so none of that is possible yet.
+4. Effective semantics: derived fields and converse relations are catalogued but refused for writing and not evaluated for reads.
+5. Assembled documents: no native counterpart to fragment collection (changelog fragments, devlog books, curation journal, the principles page).
+6. Workflow parity: reading and filing, rendered worker briefs, promotion and backlog (M2).
+
+Beyond features: shadow operation and cutover (M3-M4), scale beyond about 456K triples, protected publication on the host (A3), and a two-collaborator exercise remain open.
+
+Compared against the luria 2.0.0 command surface that nucleation's CI pins and nucleation's own use of it, not a full reading of upstream's source; the list is firm on the large gaps and rougher on detail.
+Reference: deac7701-5374-5383-adac-d6fde879b59b
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1654,3 +1673,6 @@ Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
 
 Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.
 Reference: e8f44030-da97-52fd-8281-fb426cb9fc44
+
+Luria scans prose for citation status and records acknowledgements; here citations are opaque strings. Depends on identity tokens (WS-016) and remotes for anything to resolve.
+Reference: 66aa8dda-2b7c-5160-b6b8-91123bf14bcd

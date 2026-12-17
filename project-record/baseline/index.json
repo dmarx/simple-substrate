@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 241,
-    "head": "728712e2-3f1f-538f-b494-4d817ae27d74",
+    "generation": 249,
+    "head": "b9b00664-4fb4-509b-86c1-6b1b52b520e5",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "915eb2c597dfada5202fc5edaaeff09ea79d4b3d6fa33d248cf637d74e91b77b"
+    "sha256": "5598e828dcb4ab330c394e39e672a4194f4142365adc021f7b9dabc0f3e78ae6"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "2e07358c7c95fad2ca4512d482705811498d564a32f4bff08277442087943bec",
-    "ROADMAP.md": "534403d6c2dc72ab58740dd2fe197deb8c91df86ba35f89b579d6f09fb150a3e",
-    "STATE.md": "fe3a60b47107f3b830d55cfebcacef3a7803e9991a78c3b9ffb5c6dc52e7962c"
+    "README.md": "6a01412911354225ff74240a0feaf4d63db937099f0648815cd6a88dc896295e",
+    "ROADMAP.md": "3bf5f54478e4b8df0fa4ed53975783897ec51fa232f8ebfa254619d348ec68b1",
+    "STATE.md": "693de1fea4d1fb1909ec70408000d946ed3eb157985d93b85917719f012b2d73"
   },
   "entries": [
     {
@@ -625,6 +625,13 @@
       "title": "\"Verification cost scales with chain length times record size\""
     },
     {
+      "code": "\"OBS-033\"",
+      "id": "<urn:simple-substrate:v3:entity/2ccdd2d7-7afb-54b0-9f03-b19ae2f3c7ca>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Gaps to parity with upstream Luria as nucleation uses it\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1001,6 +1008,20 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Onboarding that stays correct under ongoing development\""
+    },
+    {
+      "code": "\"WS-020\"",
+      "id": "<urn:simple-substrate:v3:entity/d466bb2e-d292-524e-9f10-c5f00bb91389>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Active\"",
+      "title": "\"Remote records cited by identity, pinned and resolved offline\""
+    },
+    {
+      "code": "\"WS-021\"",
+      "id": "<urn:simple-substrate:v3:entity/ead6afb5-3b03-53ac-921f-774c5827856c>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Citation status for references in material\""
     }
   ],
   "governing_capture": {
@@ -1095,6 +1116,7 @@
     "OBS-030": "98d63e11-cf81-5e27-bd1f-bb309d9f2652",
     "OBS-031": "fb640923-9424-56c5-9666-482afa77eb7f",
     "OBS-032": "f3f4cacf-daf5-5e01-ac28-80e379a65ed9",
+    "OBS-033": "2ccdd2d7-7afb-54b0-9f03-b19ae2f3c7ca",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -1148,6 +1170,8 @@
     "WS-016": "04af3433-80d1-573f-8408-8fbe14010daa",
     "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05",
     "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2",
-    "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854"
+    "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854",
+    "WS-020": "d466bb2e-d292-524e-9f10-c5f00bb91389",
+    "WS-021": "ead6afb5-3b03-53ac-921f-774c5827856c"
   }
 }
