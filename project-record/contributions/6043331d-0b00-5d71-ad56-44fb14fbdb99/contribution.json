@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Grammar elements have no identity or lifecycle, so retiring a check requires a migration\n\nAt main 4b4e7b5 (generation 166) the whole collaboration profile is one canonical JSON value on\na single fixed entity (`PROFILE` in luria_sdk/runtime.py) with a digest. Schemes, fields,\nactions, views, templates and checks are keys inside that value. An amendment replaces the\nvalue, and `review_amendment` admits only additions, because removing or changing a key cannot\nbe distinguished from erasure: grammar elements have no identity, standing, basis or\nsupersession of their own. Native history keeps every past profile value, but not the meaning\nof a change (why, and what replaced what).\n\nConcrete case: making display labels optional with a configurable consequence (resolve to the\nUUID, warn, or refuse) would change this project from a blocking `missing-code` check to an\nadvisory one. That is a change to an existing check, so it needs a new bounded migration kind\nrather than an ordinary filing.\n\nThe owner's response: \"it could if the checks were addressable objects with standing and\nlifecycles like everything else. then we could just retire the old check and supersede it with\nthe new one. we shouldn't need a migration here.\"\n\nRelated: OBS-019 records a configuration rule kept without rationale; HYP-004 and PROP-005\nconcern coordinated grammar-and-data changes. This observation records the constraint and the\ndirection; it does not adopt a design.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/4b4e7b5/luria_sdk/runtime.py (PROFILE, load, amend, review_amendment); owner discussion in a Claude Code session, 2026-12-17.",
+      "title": "Grammar elements have no identity or lifecycle, so retiring a check requires a migration"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "allow_profile_extension": true,
+  "base": {
+    "format": 1,
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+  },
+  "depends_on": [],
+  "format": 3,
+  "id": "6043331d-0b00-5d71-ad56-44fb14fbdb99",
+  "profile": null,
+  "reason": "Record the grammar-lifecycle constraint the owner asked to remove.",
+  "rebase": true,
+  "requires": []
+}

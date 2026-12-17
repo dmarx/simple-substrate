@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 166 (head 60703449-a9c8-58c7-a5a1-1d927840651b). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,22 +8,22 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 166 |
-| Head | 60703449-a9c8-58c7-a5a1-1d927840651b |
-| Snapshot SHA-256 | aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a |
+| Generation | 173 |
+| Head | 68f60772-8e33-5916-b533-2aea1b5e949d |
+| Snapshot SHA-256 | 22116a324262f698da68c984d13a9c9a6c1b67208c9cd7dccbb463480d6e959c |
 | Profile SHA-256 | 1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f |
-| Indexed entries | 99 |
+| Indexed entries | 102 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CONCEPT | Defined | 3 |
-| DECISION | Active | 9 |
+| DECISION | Active | 10 |
 | DECISION | Proposed | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 6 |
 | GUIDELINE | Proposed | 1 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 32 |
+| OBSERVATION | Observed | 33 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -33,7 +33,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 5 |
+| WORKSTREAM | Active | 6 |
 | WORKSTREAM | Proposed | 9 |
 
 ## Awaiting an explicit standing decision (Proposed)
@@ -70,6 +70,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
 | DEC-001 | DECISION | Active | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
 | DEC-002 | DECISION | Active | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
+| DEC-003 | DECISION | Active | Treat grammar elements as native knowledge, starting with checks | c3797e0d-d9c8-5f3b-89bb-534e399a4fac |
 | DP-001 | PRINCIPLE | Active | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Active | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Active | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
@@ -97,6 +98,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-003 | WORKSTREAM | Active | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
 | WS-004 | WORKSTREAM | Active | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
+| WS-015 | WORKSTREAM | Active | Checks as native entries with standing and lifecycle | db4781ec-562b-575d-9dd7-c98b970bf0bb |
 
 ## Operative descriptions (procedures, protocols)
 
