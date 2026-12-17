@@ -1,6 +1,6 @@
 # Project context
 
-Generation 213. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 217. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -208,9 +208,15 @@ Local standing is Proposed until a configured, explicitly authorized adoption tr
 
 Reference: 64031aeb-a6ff-5d77-bc49-b15b978033d3
 
-# Learn from friction before turning culture into machinery
+# Friction shows where a practice belongs on the ladder
 
-Treat recurring friction as a signal for inquiry, not proof of missing machinery. Record the expected operation, actual failure, workaround and any meaningful restriction. Clarify the distinction or convention, expose a useful affordance, automate mechanical work where justified, and enforce only an established invariant. A check should explain the failure it rejects and the consequence. Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project’s experience.
+Practices sit on a ladder: habit, recorded observation or convention, a native entry with standing, derived or generated material, an advisory check, a blocking check. Walk what matters up the ladder: when a correction recurs, when a failure would be silent or costly, or when others rely on it. Walk a misfit back down when it is repeatedly worked around or encodes a convention as an invariant. Friction is the evidence in both directions: repeated correction argues for climbing, repeated workaround for descending or refining. Record the friction and the grounds for each step. Clarify the distinction or convention before building on it, expose a useful affordance before automating, and enforce only an established invariant; a blocking check must explain the failure it rejects and reject the counterfeit (DP-008). A descent needs the owner's grounds, since weakening a constraint is the riskier direction. Unclimbed practices drift (OBS-018, OBS-020, OBS-027); prematurely climbed ones ossify.
+
+Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project's experience.
+
+## Revision
+
+Revised at the owner's direction to state the ladder in both directions; the earlier wording, "Learn from friction before turning culture into machinery", read friction only as a reason for caution. The stored title still carries the earlier wording until titles become editable data (OBS-028). See OBS-029 for the reasoning.
 
 ## Grounding and adaptation
 
@@ -222,7 +228,7 @@ OBS-006 motivates collision-safe fixture guidance, OBS-009 motivates coordinatio
 
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
-Reference: 295afc76-ff01-558a-8398-f95fd2f02e8a
+Reference: 678dd019-c541-546b-b9cb-c37726f57057
 
 # Treat ontology pressure as evidence about the model
 
@@ -890,8 +896,18 @@ This is the third occurrence of one pattern, after OBS-018 (orientation document
 A stopgap guard now exists: tests/test_handoff.py fails when a module is missing from the map or a cited label no longer exists. A guard catches drift; it does not remove the double write.
 Reference: 44dd2e6e-cd11-5883-adc2-1f4b9a40484f
 
-Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\n\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-009).
+Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\n\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-010).
 Reference: 4d28bd58-93dd-50ef-9a63-a32b68b0ff33
+
+Findings from revising DP-004, offered to the nucleation inquiry:
+
+1. The ladder (habit, convention, native standing, generation, advisory check, blocking check; nucleation's prose, convention, mechanism, guarantee) runs both ways. The same day saw climbs (the handoff's module map from prose to a guard test; checks from profile JSON to entries with standing) and a descent (the missing-label check from blocking to advisory, because it treated an optional label as an invariant). A principle that states only the climb is as one-sided as one that states only the brake.
+2. Friction is evidence in both directions, but of two kinds: repeated correction argues for climbing; repeated workaround of a rule argues for descending or refining it.
+3. "What matters" has three tests: recurrence (evidence of need), consequence (silent or costly failure can justify climbing on a first instance), and reliance (others build on it).
+4. Descent is the riskier direction (CLAIM-1598: an instrumental incentive to weaken constraints), so it needs the owner's grounds while anyone may propose a climb; the native check grammar already requires grounds before a check stands down.
+5. The ladder can sit on itself: an `enforcement` field on guidelines and policies (prose, generated, advisory, blocking) would make "Active, consequential, still prose" a queryable queue of climb candidates instead of an exhortation.
+6. Labels cited in prose collide across records: DP-004's grounding cites the predecessor journal's "GL-008@2", while this record now has an unrelated GL-008. Version-pinned labels from another record read as local ones; citing by identity (WS-016) avoids it.
+Reference: a8da3c09-960b-50fc-9410-2a2fbb31d0b0
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
@@ -1120,6 +1136,13 @@ Reference: bcc4159f-10b3-5402-a636-3545f71ebe05
 
 Every exemption names the check it answers, why, and an expiry date; an unbounded exemption is itself a violation. Nucleation found unbounded excuses silenced the finding that mattered (OBS-025).
 Reference: d33176a5-c1af-5ffb-a9e1-e77fd627d9ef
+
+Citations inside material are opaque strings today, so the record cannot tell a local citation from a foreign one, resolve or render it, or notice it breaking. Three broke at once: workstream prose citing PROP-001 after its relabel; DP-004's grounding citing the predecessor journal's "GL-008@2", which now reads as this record's unrelated GL-008; and the `upstream` field, which names a nucleation entry as free text.
+
+Make a citation a primitive: (record, identity, pin). Record is a stable record identity (the federation experiment already carries source record identity and refuses the wrong record). Identity is the cited entry's UUID, or its code where that record uses codes as identity. A pin (generation or commit) fixes what a foreign citation read; local citations follow the live entry unless they cite an exact revision. Views render local citations with the current label and foreign ones with the label at the pin, linked to the pinned publication, so relabels break nothing in either record. Advisory checks report unresolvable citations and reliance on Withdrawn or Superseded entries. One primitive serves WS-016 (labels in prose), WS-018 (relay targets), the handoff guard and cross-record grounding; legacy prose converts by explicit body revision, never by silent rewrite.
+
+Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
+Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
 
 # Origin, evidence, and implementation are different
 

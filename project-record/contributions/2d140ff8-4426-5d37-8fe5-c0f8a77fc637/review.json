@@ -1,0 +1,197 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Citations inside material are opaque strings today, so the record cannot tell a local citation from a foreign one, resolve or render it, or notice it breaking. Three broke at once: workstream prose citing PROP-001 after its relabel; DP-004's grounding citing the predecessor journal's \"GL-008@2\", which now reads as this record's unrelated GL-008; and the `upstream` field, which names a nucleation entry as free text.\n\nMake a citation a primitive: (record, identity, pin). Record is a stable record identity (the federation experiment already carries source record identity and refuses the wrong record). Identity is the cited entry's UUID, or its code where that record uses codes as identity. A pin (generation or commit) fixes what a foreign citation read; local citations follow the live entry unless they cite an exact revision. Views render local citations with the current label and foreign ones with the label at the pin, linked to the pinned publication, so relabels break nothing in either record. Advisory checks report unresolvable citations and reliance on Withdrawn or Superseded entries. One primitive serves WS-016 (labels in prose), WS-018 (relay targets), the handoff guard and cross-record grounding; legacy prose converts by explicit body revision, never by silent rewrite.\n\nNucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): \"the prefix is what keeps LIT-001 here from being LIT-001 there\". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.",
+      "condition": "Wherever material or text fields cite an entry, in this record or another.",
+      "evidence": [
+        "118046a3-53fe-5552-8990-f6174ee7f2ff",
+        "a917381c-69c5-5672-9678-d570805fb165"
+      ],
+      "title": "Citations are data: record, identity and pin"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 216,
+    "head": "3a1064c1-bfeb-55af-b34a-add4612abbdd",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2692847a047b277c02abd8772ec245529dc0f39b950aa5d3e9f231a34071b7e5"
+  },
+  "candidate_generation": 217,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [
+          [
+            "<urn:simple-substrate:v3:entity/118046a3-53fe-5552-8990-f6174ee7f2ff>"
+          ],
+          [
+            "<urn:simple-substrate:v3:entity/478f4f31-fa85-5bcd-8f17-242314eb78af>"
+          ]
+        ],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": false,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "5d9dcadb3258e8ce4b9dac87c8070cf0ead273589ca2ebbaa32fd46c1a65ce98",
+  "delta": {
+    "added": 26,
+    "removed": 0,
+    "sha256": "a27f80e8bed4b066ce822261be65ce991fd42a8d3b0c6d536482ec4f8a480cfa"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "106f7d01-30f6-5f8e-80f0-81339109b95f",
+  "reason": "Owner: this is the situation Luria is meant to solve; proposed for review."
+}

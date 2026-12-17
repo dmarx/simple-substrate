@@ -1,7 +1,7 @@
 {
   "action": {
     "inputs": {
-      "body": "Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\\n\\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-009).",
+      "body": "Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\\n\\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-010).",
       "code": "OBS-028",
       "source": "Attempt to rephrase DP-004's title in the Claude Code session; luria_sdk/runtime.py create staging",
       "title": "Titles are frozen like identity although they are presentation like labels"
@@ -178,11 +178,11 @@
       "severity": "advisory"
     }
   ],
-  "contribution_sha256": "0608b670d35a60deb6d8422d076e1a4173bb7e0a133131d9573cef455020f160",
+  "contribution_sha256": "7a1a3aed1c110d295491d4e84cfac551208808d148dde6df6e5f73387af1ada2",
   "delta": {
     "added": 14,
     "removed": 0,
-    "sha256": "f68bcbdc480f46733803dbe312735154dddf03b185560b3eaf51a4dd5ce92096"
+    "sha256": "14a52089a5bc7a8afe40bb8f72c7605255be33724c5bb1bfa10f34adcc8de9da"
   },
   "eligible": true,
   "format": 1,

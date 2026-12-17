@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 213 (head b294cb5d-cbe0-566a-b4a7-476d71416a17). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 217 (head 2d140ff8-4426-5d37-8fe5-c0f8a77fc637). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 213 |
-| Head | b294cb5d-cbe0-566a-b4a7-476d71416a17 |
-| Snapshot SHA-256 | 808171cc95f64652f7a0e7dc975348b902161bcfb103e73d6f018c1ff2c9b8ff |
+| Generation | 217 |
+| Head | 2d140ff8-4426-5d37-8fe5-c0f8a77fc637 |
+| Snapshot SHA-256 | fa1b0b3e6f3393b31f2212689344ba2478b322e0fb2d6d5c30c9cca019c50393 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 128 |
+| Indexed entries | 130 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -20,12 +20,12 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 10 |
-| DECISION | Proposed | 4 |
+| DECISION | Proposed | 5 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 8 |
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 38 |
+| OBSERVATION | Observed | 39 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -45,6 +45,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-006 | DECISION | Proposed | Report Proposed checks as advisory | 34aec13d-912a-5f68-857c-7f1dc989372e |
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
+| DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |

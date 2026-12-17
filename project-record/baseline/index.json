@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 213,
-    "head": "b294cb5d-cbe0-566a-b4a7-476d71416a17",
+    "generation": 217,
+    "head": "2d140ff8-4426-5d37-8fe5-c0f8a77fc637",
     "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "808171cc95f64652f7a0e7dc975348b902161bcfb103e73d6f018c1ff2c9b8ff"
+    "sha256": "fa1b0b3e6f3393b31f2212689344ba2478b322e0fb2d6d5c30c9cca019c50393"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "84261f4478a981f59a79543ae53c6a7a5943efe18e5b86d45a08b061a3ca5487",
-    "ROADMAP.md": "90cd4102bb3b342135f27e88f2289d81a77338b2eaca4e95de0e1acc87a45a0d",
-    "STATE.md": "9241427402f9f5002cada34f503d182da7573545f728eaee32e1b28168e87dcb"
+    "README.md": "9f1891f88d894be24d0d68dde50509b666ec7922d560fe56240178d7d8e680ee",
+    "ROADMAP.md": "e6812fc31c3fed396a50040455332167b9c70b3945715a01f43cf59aac1cc22c",
+    "STATE.md": "22a81af9d34598e0ac1a5ef807b18fa5194c7a0a0e1fda7606484085a709fa67"
   },
   "entries": [
     {
@@ -196,6 +196,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"Exemptions from checks must expire\""
+    },
+    {
+      "code": "\"DEC-009\"",
+      "id": "<urn:simple-substrate:v3:entity/106f7d01-30f6-5f8e-80f0-81339109b95f>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Citations are data: record, identity and pin\""
     },
     {
       "code": "\"DP-001\"",
@@ -553,6 +560,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Titles are frozen like identity although they are presentation like labels\""
+    },
+    {
+      "code": "\"OBS-029\"",
+      "id": "<urn:simple-substrate:v3:entity/118046a3-53fe-5552-8990-f6174ee7f2ff>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The ladder runs both ways, and friction says which way\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -950,6 +964,7 @@
     "DEC-006": "34aec13d-912a-5f68-857c-7f1dc989372e",
     "DEC-007": "dccc428a-c680-525f-ad13-50c49abc3bae",
     "DEC-008": "321bf979-a271-5ae5-8e4d-f8441e2c9779",
+    "DEC-009": "106f7d01-30f6-5f8e-80f0-81339109b95f",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -1001,6 +1016,7 @@
     "OBS-026": "478f4f31-fa85-5bcd-8f17-242314eb78af",
     "OBS-027": "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
     "OBS-028": "21efffaa-e7ff-56b3-a6b3-2749ac5dd292",
+    "OBS-029": "118046a3-53fe-5552-8990-f6174ee7f2ff",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
