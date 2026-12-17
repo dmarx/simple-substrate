@@ -6,14 +6,14 @@
     "repository_id": "04e5b554-66a8-5334-a1b8-67cbcd559298",
     "full_name": "dmarx/simple-substrate"
   },
-  "anchor_commit": "ea82008b0ca8564171982b99e995d8c47aa0ab1f",
+  "anchor_commit": "2dbd4236409a85b887da4ae745f4c2bed33e0b11",
   "native_base": {
     "format": 1,
-    "generation": 28,
-    "head": "464db9e1-aac6-4dda-a1b5-2767cfc43f87",
-    "profile": "e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0",
+    "generation": 234,
+    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "814e227fe9b831554c69e7c9ce398d4c5bca176a7c6af16b6d2c4895b980a001"
+    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
   },
   "documents": [
     {
@@ -22,11 +22,11 @@
     },
     {
       "path": "docs/developer-handoff.md",
-      "blob": "2757dba90fbb06c85a7ef1aa7028eae2e45c7c1e"
+      "blob": "862c60c88ea546cb1caee2cdfed53ded4413af2d"
     },
     {
       "path": "docs/roadmap.md",
-      "blob": "2cdfa9c87957864345f0ebc00763f4b853d6b802"
+      "blob": "c0c7ac7334c5b82c225e79afffc1da23198bd802"
     }
   ],
   "sources": {
@@ -97,14 +97,14 @@
       "kind": "native-entry",
       "entry": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
       "scheme": "DECISION",
-      "standing": "Proposed",
+      "standing": "Active",
       "label_at_inspection": "PROP-003"
     },
     "PROP-004": {
       "kind": "native-entry",
       "entry": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
       "scheme": "DECISION",
-      "standing": "Proposed",
+      "standing": "Active",
       "label_at_inspection": "PROP-004"
     },
     "CON-003": {
@@ -313,8 +313,8 @@
       "justifications": [
         {
           "source": "PROP-003",
-          "relation": "proposed-scope",
-          "reason": "The proposed requirements demand automatic handling, beyond the explicit sensor mechanism."
+          "relation": "governed-by",
+          "reason": "The proposed requirements demand automatic handling, beyond the explicit sensor mechanism. PROP-003 was adopted after this pin; re-pinned as governing."
         }
       ],
       "enforcement": "warn"
@@ -574,7 +574,7 @@
         {
           "source": "PROP-004",
           "relation": "standing-of",
-          "reason": "Publication and evidence do not confer adoption."
+          "reason": "Publication and evidence do not confer adoption. Historical: the standing at E14 (G28); PROP-004 was adopted later, and the evidence row is not rewritten."
         },
         {
           "source": "CON-003",
@@ -609,12 +609,12 @@
       "id": "developer-handoff/native-engine",
       "document": "docs/developer-handoff.md",
       "interval": [
-        850,
-        883
+        1524,
+        1557
       ],
       "lines": [
-        18,
-        18
+        31,
+        31
       ],
       "scope": "slice",
       "justifications": [
@@ -630,12 +630,12 @@
       "id": "developer-handoff/separate-material",
       "document": "docs/developer-handoff.md",
       "interval": [
-        1195,
-        1279
+        1843,
+        1927
       ],
       "lines": [
-        23,
-        24
+        35,
+        36
       ],
       "scope": "slice",
       "justifications": [
@@ -651,12 +651,12 @@
       "id": "developer-handoff/sdk",
       "document": "docs/developer-handoff.md",
       "interval": [
-        1280,
-        1340
+        1928,
+        1988
       ],
       "lines": [
-        24,
-        25
+        36,
+        37
       ],
       "scope": "slice",
       "justifications": [
@@ -672,12 +672,12 @@
       "id": "developer-handoff/immutable-labels",
       "document": "docs/developer-handoff.md",
       "interval": [
-        12632,
-        12688
+        15837,
+        15893
       ],
       "lines": [
-        236,
-        236
+        271,
+        271
       ],
       "scope": "slice",
       "justifications": [
@@ -698,12 +698,12 @@
       "id": "developer-handoff/native-checks",
       "document": "docs/developer-handoff.md",
       "interval": [
-        13281,
-        13328
+        16486,
+        16533
       ],
       "lines": [
-        246,
-        246
+        281,
+        281
       ],
       "scope": "slice",
       "justifications": [
@@ -719,12 +719,12 @@
       "id": "roadmap/native-kernel",
       "document": "docs/roadmap.md",
       "interval": [
-        1330,
-        1476
+        1612,
+        1758
       ],
       "lines": [
-        27,
-        28
+        33,
+        34
       ],
       "scope": "slice",
       "justifications": [
@@ -750,12 +750,12 @@
       "id": "roadmap/sdk-boundary",
       "document": "docs/roadmap.md",
       "interval": [
-        1601,
-        1633
+        1883,
+        1915
       ],
       "lines": [
-        30,
-        30
+        36,
+        36
       ],
       "scope": "slice",
       "justifications": [
@@ -771,19 +771,19 @@
       "id": "roadmap/proposed-gates",
       "document": "docs/roadmap.md",
       "interval": [
-        4318,
-        4372
+        3057,
+        3150
       ],
       "lines": [
-        59,
-        60
+        56,
+        58
       ],
       "scope": "slice",
       "justifications": [
         {
           "source": "PROP-003",
-          "relation": "proposed-scope",
-          "reason": "Preserve the proposed general requirements when evaluating a bounded pilot; proposal is not adopted."
+          "relation": "governed-by",
+          "reason": "Preserve the proposed general requirements when evaluating a bounded pilot; proposal is not adopted. PROP-003 was adopted after this pin; re-pinned as governing."
         }
       ],
       "enforcement": "warn"
@@ -792,12 +792,12 @@
       "id": "roadmap/transport",
       "document": "docs/roadmap.md",
       "interval": [
-        1079,
-        1161
+        1361,
+        1443
       ],
       "lines": [
-        21,
-        22
+        27,
+        28
       ],
       "scope": "slice",
       "justifications": [

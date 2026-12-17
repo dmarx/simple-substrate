@@ -104,7 +104,7 @@ def main():
         reject(repo, invalid)
         invalid = deepcopy(m)
         target = next(x for x in invalid["clauses"] if x["id"] == "acceptance/Q3-engine")
-        target["justifications"][0]["source"] = "PROP-004"
+        target["justifications"][0]["source"] = "OBS-002"  # an observation never governs
         reject(repo, invalid)
         print("DOCUMENT_SENSOR_REGRESSION_OK selected_edit=true unselected_edit=true "
               "evidence_change=true immutable_pin=true invalid_attribution_refused=true")

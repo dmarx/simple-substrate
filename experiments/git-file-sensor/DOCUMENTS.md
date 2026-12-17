@@ -136,6 +136,21 @@ checks (a governing source must still be Active). Promote a clause to
 `blocking` only once it is re-pinned and clean, so adoption never fails
 on old drift.
 
+### First re-pin (G28 to G234)
+
+All 13 flagged clauses were reviewed and re-pinned at G234. Six cited
+observations had byte-identical content; they were flagged only because
+the source fingerprint includes the whole scheme declaration, which an
+additive OBSERVATION amendment changed. Four clauses had only moved.
+PROP-003 and PROP-004 had been adopted, so links naming PROP-003 as
+proposed scope now name it as governing. `acceptance/E14-standing`
+("PROP-004 remains Proposed") is kept: it records standing at E14 in an
+evidence ledger, which is not rewritten. Two clauses re-wrapped or
+reworded without changing meaning were located explicitly. Until the
+fingerprint distinguishes an entry's change from an additive change to its
+scheme, keep clauses at `warn`: as `blocking`, every such amendment would
+fail unrelated pull requests.
+
 ## Regression
 
     python -I experiments/git-file-sensor/test_document_sensor.py
