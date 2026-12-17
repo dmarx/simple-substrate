@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 201 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 206 (head 3da9a443-1677-5081-8057-2f8d58c9d9a1). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -263,6 +263,12 @@ Mediate agent access to the record through a toolkit built on the CLI/SDK, so ag
 *P2 · WS-017 · Proposed.* **Exit criteria:** An MCP server or toolkit exposes read, draft, review and publication-preparation operations over the CLI/SDK; agents file without hand-written payloads or temporary files; the gaps in OBS-024 are closed or recorded as declined.
 
 Reference: a88d23de-3fe3-5444-9268-84322b705faf
+
+A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.
+
+*P2 · WS-018 · Proposed.* **Exit criteria:** Tagging covers every scheme that can carry consequential findings, not only observations; a relay step drafts the upstream entry (nucleation's own intake: a note or lead citing this record by identity) and records where it landed; nucleation can tag its entries for this record the same way, so the relay runs both directions; the advisory pending-relay check reports zero for relays older than an agreed window, or each exception carries an expiry (DEC-008).
+
+Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
 
 ## Goals
 

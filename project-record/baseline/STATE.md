@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 201 (head b23cb152-e4fd-575a-aa7c-5d4385f898b1). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 206 (head 3da9a443-1677-5081-8057-2f8d58c9d9a1). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,15 +8,15 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 201 |
-| Head | b23cb152-e4fd-575a-aa7c-5d4385f898b1 |
-| Snapshot SHA-256 | 982efe7b033e1048e75ee5eb0964127b7ba7b7b0dab33849b57691a734fecad3 |
-| Profile SHA-256 | 4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3 |
-| Indexed entries | 120 |
+| Generation | 206 |
+| Head | 3da9a443-1677-5081-8057-2f8d58c9d9a1 |
+| Snapshot SHA-256 | 8e2a9f9ff276e9e285d0d476d034a65741db47b6cc75b42f5ae30cbab11fee32 |
+| Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
+| Indexed entries | 123 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
-| CHECK | Active | 9 |
+| CHECK | Active | 10 |
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 10 |
@@ -25,7 +25,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Active | 7 |
 | GUIDELINE | Proposed | 1 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 35 |
+| OBSERVATION | Observed | 36 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
@@ -36,7 +36,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 6 |
-| WORKSTREAM | Proposed | 11 |
+| WORKSTREAM | Proposed | 12 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
@@ -64,6 +64,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-014 | WORKSTREAM | Proposed | Deferred expansions: only after evidence | 7997a41b-e8d9-5486-9a60-c0f4b231da5e |
 | WS-016 | WORKSTREAM | Proposed | Resolve missing display labels by configured logic | 04af3433-80d1-573f-8408-8fbe14010daa |
 | WS-017 | WORKSTREAM | Proposed | Agent toolkit mediating access to the record | b91d27e2-e870-5b1f-8d06-6378a5964f05 |
+| WS-018 | WORKSTREAM | Proposed | Reciprocal relay between this record and the nucleation inquiry | a9721e71-3243-50d0-9668-c2411ec6c4d2 |
 
 ## Adopted commitments
 
@@ -81,6 +82,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHK-008 | CHECK | Active | Active decisions cite an observation | 2ae5cbb5-3241-53ea-acee-f9d710c3f54c |
 | CHK-009 | CHECK | Active | Active decisions rely only on Active decisions | 069d7619-7207-5277-be80-f3b99f9ad290 |
 | CHK-010 | CHECK | Active | Entries should carry a display label | 77ce9142-895c-529c-97e8-750956f84353 |
+| CHK-011 | CHECK | Active | Observations tagged for upstream are relayed | e1af09a0-d174-53d1-974a-ee90ee2a219f |
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |

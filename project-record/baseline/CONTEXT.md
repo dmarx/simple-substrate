@@ -1,6 +1,6 @@
 # Project context
 
-Generation 201. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 206. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -870,6 +870,14 @@ Surveyed at the owner's request while converting checks to native entries (DEC-0
 - Nucleation follows Proposed rules in practice before adoption; here Proposed checks have no effect at all.
 Reference: 5714c8ac-11f7-5fbf-82ab-c4b268c9487a
 
+Two findings bearing on nucleation's QUESTION-541 (Open): what must stay invariant across an inquiry's representations and grammar revisions for its objects to keep their identity.
+
+1. Nucleation stipulates identity by code, carried through renames by `formerly:` (SYNTHESIS-013, "addressability, not storage"), and blocks lingering temporary codes (`workflow-temp-codes` in `fail_on`). Here identity is the entry's UUID and the label is presentation. A former label left in prose (PROP-001 after relabelling to DEC-004) is therefore a presentation error, not an identity error, which grounds making the former-label check advisory rather than blocking, and favours citing by identity token rendered as the current label (WS-016).
+2. The nativize-checks migration is a worked partial answer for one kind of object: a check keeps its identity across a grammar revision (profile JSON to native entry) when query, expectation and severity are preserved, while location and name may change. The real invariant is the set of states the check rejects, but SPARQL equivalence is undecidable in general, so the migration requires identical query text: a decidable condition strictly stronger than the invariant. In practice the invariant is replaced by a stronger checkable proxy, the safe direction of DP-4's counterfeit warning.
+
+Weaker: replay verification demands byte-identical reproduction of the whole record, a third and strictest identity criterion; whether it says anything about individual objects is open.
+Reference: 425d6aa0-f79f-5b6a-ba9d-08dc8302c882
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1554,3 +1562,6 @@ Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
 
 Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.
 Reference: a88d23de-3fe3-5444-9268-84322b705faf
+
+A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.
+Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0

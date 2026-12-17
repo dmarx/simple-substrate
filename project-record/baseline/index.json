@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 201,
-    "head": "b23cb152-e4fd-575a-aa7c-5d4385f898b1",
-    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "generation": 206,
+    "head": "3da9a443-1677-5081-8057-2f8d58c9d9a1",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "982efe7b033e1048e75ee5eb0964127b7ba7b7b0dab33849b57691a734fecad3"
+    "sha256": "8e2a9f9ff276e9e285d0d476d034a65741db47b6cc75b42f5ae30cbab11fee32"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "9abe30c4f8f48c5686d7fe620d438a9855487411aedf35bf425c0ddc3b5ca594",
-    "ROADMAP.md": "e5e2179e53174296fd2182aefcff34d8a3ab57b9b0f9301de1e4f71d9c82115f",
-    "STATE.md": "745aa5ec77267ee5374cd9f5887dc1106bd1b0631dcd4830004a3543ab7e4088"
+    "README.md": "d9563ab1de4610f6083f88ac053d7dcdd1124a90321f311cf1c5e4d896da1ce3",
+    "ROADMAP.md": "edea53ce4b7aa90de575c4974b5039a81872cc9e5ac99869a9682e602129482c",
+    "STATE.md": "920748d90e28bdcfcded833a772fb066d7ed9efacebfca882375e75f1d79a8b5"
   },
   "entries": [
     {
@@ -112,6 +112,13 @@
       "scheme": "\"CHECK\"",
       "status": "\"Active\"",
       "title": "\"Entries should carry a display label\""
+    },
+    {
+      "code": "\"CHK-011\"",
+      "id": "<urn:simple-substrate:v3:entity/e1af09a0-d174-53d1-974a-ee90ee2a219f>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Observations tagged for upstream are relayed\""
     },
     {
       "code": "\"CON-001\"",
@@ -513,6 +520,13 @@
       "title": "\"The nucleation record's guidance on invariants bears on native checks\""
     },
     {
+      "code": "\"OBS-026\"",
+      "id": "<urn:simple-substrate:v3:entity/478f4f31-fa85-5bcd-8f17-242314eb78af>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Where identity lives decides whether a stale label is an identity error\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -861,6 +875,13 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Agent toolkit mediating access to the record\""
+    },
+    {
+      "code": "\"WS-018\"",
+      "id": "<urn:simple-substrate:v3:entity/a9721e71-3243-50d0-9668-c2411ec6c4d2>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Reciprocal relay between this record and the nucleation inquiry\""
     }
   ],
   "governing_capture": {
@@ -882,6 +903,7 @@
     "CHK-008": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
     "CHK-009": "069d7619-7207-5277-be80-f3b99f9ad290",
     "CHK-010": "77ce9142-895c-529c-97e8-750956f84353",
+    "CHK-011": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
@@ -939,6 +961,7 @@
     "OBS-023": "a917381c-69c5-5672-9678-d570805fb165",
     "OBS-024": "c05dc7d4-b265-55f4-80f4-8f4072fd1677",
     "OBS-025": "145aadc7-176d-57f2-92b8-2c024f81ceac",
+    "OBS-026": "478f4f31-fa85-5bcd-8f17-242314eb78af",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -988,6 +1011,7 @@
     "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e",
     "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb",
     "WS-016": "04af3433-80d1-573f-8408-8fbe14010daa",
-    "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05"
+    "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05",
+    "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2"
   }
 }

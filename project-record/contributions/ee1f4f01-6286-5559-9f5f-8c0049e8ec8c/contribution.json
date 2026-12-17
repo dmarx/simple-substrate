@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "478f4f31-fa85-5bcd-8f17-242314eb78af",
+      "value": "dmarx/nucleation QUESTION-541 (see also SYNTHESIS-013)"
+    },
+    "name": "mark-upstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 203,
+    "head": "22e97c2f-1e28-524c-b9df-f38bef666c2c",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "421e34cab651914b69130ff7c4a56fd02d7782ee48ec95a1a5350adb15354582"
+  },
+  "format": 1,
+  "id": "ee1f4f01-6286-5559-9f5f-8c0049e8ec8c",
+  "profile": null,
+  "reason": "Tag the identity findings for relay to nucleation's QUESTION-541."
+}
