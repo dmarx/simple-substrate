@@ -185,6 +185,16 @@
         "CODE_RATIONALE_ATTRIBUTION_OK"
       ],
       "url": "https://github.com/dmarx/simple-substrate/actions/runs/49664236418/job/152970820812"
+    },
+    "test:source-sensor": {
+      "kind": "test",
+      "test": "fbf3612e-b8c7-484e-902d-88dfceb999cf",
+      "locator": "experiments/git-file-sensor/test_sensor.py"
+    },
+    "test:missing-capability": {
+      "kind": "test",
+      "test": "d65fd46d-1941-4c37-9f4b-25d95b11dd00",
+      "locator": "tests/test_checks.py::StockBoundary::test_missing_capability_poisons_transaction"
     }
   },
   "clauses": [
@@ -273,6 +283,11 @@
           "source": "sensor",
           "relation": "evidence",
           "reason": "Bounded transitive live-reliance closure, not general automatic invalidation."
+        },
+        {
+          "source": "test:source-sensor",
+          "relation": "specified-by",
+          "reason": "The regression asserts reverse transitive closure over declared reliance edges from a changed pin, including cycles and retired edges."
         }
       ],
       "enforcement": "warn"
@@ -294,6 +309,11 @@
           "source": "sensor",
           "relation": "evidence",
           "reason": "Exact explicit reliance and conservative uncertainty handling."
+        },
+        {
+          "source": "test:source-sensor",
+          "relation": "specified-by",
+          "reason": "The regression asserts that missing, mismatched or ambiguous observations are unknown and review-required, never fresh."
         }
       ],
       "enforcement": "warn"
@@ -711,6 +731,11 @@
           "source": "OBS-003",
           "relation": "evidence",
           "reason": "Native checked-update capability verification."
+        },
+        {
+          "source": "test:missing-capability",
+          "relation": "specified-by",
+          "reason": "The test asserts that registering a check without checked_update raises CapabilityUnavailable and the transaction commits nothing."
         }
       ],
       "enforcement": "warn"

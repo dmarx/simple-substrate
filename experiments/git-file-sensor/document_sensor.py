@@ -22,12 +22,14 @@ from sensor import (git, commit_id, blob_at, blob_text, make_pin, observe,
 from simple_substrate import Store, Conflict, Missing, entity_iri
 from luria_sdk import restore, snapshot, load
 from luria_sdk.runtime import PREFIX, SCHEME, field, canonical
+from suite_sensor import REGISTRY, checked_registry, unit_digest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REPOSITORY_ID = "04e5b554-66a8-5334-a1b8-67cbcd559298"
 SENSOR_ID = str(uuid5(UUID(REPOSITORY_ID), "document-justification-sensor"))
-RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by"}
+RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by",
+             "specified-by"}
 LEVELS = ("advisory", "warn", "blocking")
 
 
@@ -116,6 +118,17 @@ def checked_manifest(repo, manifest):
                         "interpretation must cite a native concept")
             if relation == "executed-by":
                 require(source["kind"] == "executed-action", "not an executed action")
+            # A test specifies behaviour; it is neither evidence nor governance.
+            require((relation == "specified-by") == (source["kind"] == "test"),
+                    "specified-by cites a test, and a test is cited only as specified-by")
+            if source["kind"] == "test":
+                try:
+                    canonical_id = str(UUID(source["test"])) == source["test"]
+                except (ValueError, TypeError):
+                    canonical_id = False
+                require(canonical_id, "noncanonical test identity")
+                require(unit_digest(repo, anchor, source["locator"]) is not None,
+                        "cited test absent at the anchor: " + source["locator"])
         clauses.append((clause, pin))
     require(bool(clauses), "no selected clauses")
     return docs, clauses
@@ -176,9 +189,35 @@ def executed_action(repo, commit, view, source):
             "generation": source["generation"], "action": source["action"]}
 
 
-def source_state(repo, manifest, observed, prior, current, source):
+def test_state(repo, anchor, observed, registry, source):
+    """A cited test at the anchor against its registered unit at the observed commit.
+
+    The registry's predicate decides whether documentation is sensitive to
+    the test at all. An identity the registry no longer knows, or a unit no
+    longer found, is unknown, never fresh.
+    """
+    old = {"locator": source["locator"], "sha256": unit_digest(repo, anchor, source["locator"])}
+    entry = next((t for t in registry["tests"] if t["id"] == source["test"]), None)
+    if entry is None:
+        return {"state": "unknown", "review_required": True, "pinned": old, "error": "unregistered test identity"}
+    if not entry["docs_sensitive"]:
+        return {"state": "insensitive", "review_required": False, "pinned": old, "reason": entry["reason"]}
+    try:
+        new = {"locator": entry["locator"], "sha256": unit_digest(repo, observed, entry["locator"])}
+    except Conflict as exc:
+        return {"state": "unknown", "review_required": True, "pinned": old, "error": str(exc)}
+    if new["sha256"] is None:
+        return {"state": "unknown", "review_required": True, "pinned": old, "error": "test not found"}
+    same = new["sha256"] == old["sha256"]
+    return {"state": "unchanged" if same else "changed", "review_required": not same,
+            "pinned": old, "observed": new}
+
+
+def source_state(repo, manifest, observed, prior, current, source, registry=None):
     kind = source["kind"]
     anchor = manifest["anchor_commit"]
+    if kind == "test":
+        return test_state(repo, anchor, observed, registry, source)
     if kind == "ci-observation":
         require(type(source["run"]) is int and type(source["job"]) is int
                 and bool(source["markers"]), "incomplete CI observation pointer")
@@ -203,9 +242,11 @@ def source_state(repo, manifest, observed, prior, current, source):
             "pinned": old, "observed": new}
 
 
-def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_record_id=None):
+def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_record_id=None, registry=None):
     require((sensor_db is None) == (sensor_record_id is None),
             "sensor DB and explicit record identity must be supplied together")
+    registry = checked_registry(registry if registry is not None
+                                else json.loads(REGISTRY.read_text(encoding="utf-8")))
     observed = commit_id(repo, observed)
     docs, clauses = checked_manifest(repo, manifest)
     anchor = manifest["anchor_commit"]
@@ -216,7 +257,7 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
         new_base = restore_at(repo, observed, current_path)
         with Store(prior_path) as prior, Store(current_path) as current:
             with prior.read() as p, current.read() as c:
-                states = {key: source_state(repo, manifest, observed, p, c, source)
+                states = {key: source_state(repo, manifest, observed, p, c, source, registry)
                           for key, source in manifest["sources"].items()}
     document_results = []
     clause_results = []

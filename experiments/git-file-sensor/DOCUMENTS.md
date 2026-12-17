@@ -29,6 +29,7 @@ Justification relations are deliberately distinct:
 | standing-of | Native entry whose standing is reported |
 | interpreted-by | Native concept grounding the interpretation |
 | executed-by | Actual archived contribution and native commit, with receipt generation and exact action name (null for a profile-only amendment) |
+| specified-by | A registered test identity whose unit text is compared at each scan ([test-suite sensor](TESTS.md)) |
 
 Native entry UUIDs identify the sources; labels are display hints only.
 The exact pinned native descriptor and historical Git objects, not the

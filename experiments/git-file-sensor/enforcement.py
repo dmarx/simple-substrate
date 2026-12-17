@@ -28,6 +28,7 @@ from document_sensor import HERE, ROOT, LEVELS, checked_manifest, descriptor, di
 from sensor import blob_at, blob_text, commit_id, git
 from simple_substrate import Store
 from luria_sdk.runtime import field
+from suite_sensor import REGISTRY, checked_registry, unit_digest
 
 
 def _current_text(repo, commit, path):
@@ -62,9 +63,17 @@ def blocking(report):
     return [c["id"] for c in report["clauses"] if c["review_required"] and c["enforcement"] == "blocking"]
 
 
-def _sources_at(repo, commit, sources):
-    """Refresh recorded standing and labels of native sources at the new anchor."""
+def _sources_at(repo, commit, sources, registry):
+    """Refresh native sources' standing and labels, and cited tests' locators, at the new anchor."""
     result = deepcopy(sources)
+    by_id = {t["id"]: t for t in registry["tests"]}
+    for source in result.values():
+        if source["kind"] == "test":
+            entry = by_id.get(source["test"])
+            require(entry is not None, "cited test has no identity: " + source["test"])
+            require(unit_digest(repo, commit, entry["locator"]) is not None,
+                    "cited test absent at the new anchor: " + entry["locator"])
+            source["locator"] = entry["locator"]
     with TemporaryDirectory() as tmp:
         restore_at(repo, commit, Path(tmp)/"db")
         with Store(Path(tmp)/"db") as db, db.read() as view:
@@ -81,8 +90,10 @@ def _sources_at(repo, commit, sources):
     return result
 
 
-def repin(repo, manifest, report, *, acknowledge, intervals=None, drop=()):
+def repin(repo, manifest, report, *, acknowledge, intervals=None, drop=(), registry=None):
     """Return a manifest anchored at the report's observed commit."""
+    registry = checked_registry(registry if registry is not None
+                                else json.loads(REGISTRY.read_text(encoding="utf-8")))
     intervals, drop = dict(intervals or {}), set(drop)
     head = commit_id(repo, report["observed_head"])
     require(git(repo, "merge-base", "--is-ancestor", manifest["anchor_commit"], head,
@@ -112,7 +123,7 @@ def repin(repo, manifest, report, *, acknowledge, intervals=None, drop=()):
         clause["lines"] = display_lines(texts[clause["document"]], clause["interval"])
         kept.append(clause)
     new["clauses"] = kept
-    new["sources"] = _sources_at(repo, head, new["sources"])
+    new["sources"] = _sources_at(repo, head, new["sources"], registry)
     checked_manifest(repo, new)
     return new
 

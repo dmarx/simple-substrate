@@ -1,5 +1,8 @@
 # Git file sensor: externally retained material and invalidation
 
+Uses: [document clause justifications](DOCUMENTS.md), [code rationale
+attribution](ATTRIBUTION.md) and the [test-suite sensor](TESTS.md).
+
 Owner suggestion, 2026-12-15: add a sensor that monitors Git for file changes
 so knowledge can reference slices of external files without ingesting
 them, and the sensor can detect changes that invalidate upstream
