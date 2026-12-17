@@ -38,7 +38,7 @@ def main(argv=None):
     p.add_argument("--output", required=True)
     p.add_argument("--enforce", action="store_true")
     a = p.parse_args(argv)
-    root, out = Path(a.root).resolve(), Path(a.output)
+    root, out = Path(a.root).resolve(), Path(a.output).resolve()  # before chdir below
     assert not git(root, "status", "--porcelain"), "source checkout must be clean"
     out.mkdir(parents=True, exist_ok=False)
     # Luria's scan reads the wall clock for directive expiry, so the converted
