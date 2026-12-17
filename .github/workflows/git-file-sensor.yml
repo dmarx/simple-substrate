@@ -45,3 +45,5 @@ jobs:
         run: python -I experiments/git-file-sensor/test_span_markers.py
       - name: Exercise citation spans against tests and native entries
         run: python -I experiments/git-file-sensor/test_span_sensor.py
+      - name: Rehearse native span attribution on a disposable replica
+        run: python -I experiments/git-file-sensor/test_span_attribution.py

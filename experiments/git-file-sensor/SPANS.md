@@ -79,6 +79,45 @@ too. The manifest, its scanner (`document_sensor.py`), its re-pinning
 tool (`enforcement.py`) and their tests were then removed. The native
 fingerprint they defined lives on in [native_sources.py](native_sources.py).
 
+## Native attribution
+
+`span_attribution.py` gives every span an entry on the primary record, in
+an additive `SPAN_CITATION` scheme. The span stays authoritative in Git:
+the entry holds its address (path, span ID, the commit read, the sha256 of
+the span text) and every citation as written, and it turns native
+citations into typed references the record can check and query:
+
+| relation         | reference field  | target schemes |
+|------------------|------------------|----------------|
+| `governed-by`    | `governed_by`    | DECISION       |
+| `standing-of`    | `standing_of`    | DECISION       |
+| `proposed-scope` | `proposed_scope` | DECISION       |
+| `evidence`       | `evidence`       | OBSERVATION    |
+| `interpreted-by` | `interpreted_by` | CONCEPT        |
+
+The targets are narrow on purpose, following the record's own convention
+that evidence is an OBSERVATION. A citation outside them is refused at
+preparation, which is the signal to widen the grammar, not to drop the
+citation. Tests, executed contributions and CI pointers are not record
+entries; they are kept only in the citation text.
+
+The contribution ID is computed from the span: its path, ID, text digest,
+reason and citations. The commit is not part of it. So `status` needs no
+record lookup to report each span as published (an archived receipt),
+submitted (an intent in `project-record/submitted/`) or unattributed, and
+`prepare` writes a reviewed intent only for the unattributed spans:
+
+    python -I experiments/git-file-sensor/span_attribution.py status --head SHA --output DIR
+    python -I experiments/git-file-sensor/span_attribution.py prepare --head SHA --output DIR
+
+Every intent carries the same additive amendment, so any one can be
+integrated first and the rest reconcile against it (`already-present`).
+That costs about 100 KB per intent while the grammar is uninstalled. Once
+one is integrated, `prepare` emits action-only intents. `test_span_attribution.py`
+rehearses all spans on a disposable replica of the record at HEAD.
+Preparing and submitting authorizes nothing: integration is the owner's
+separate review.
+
 ## Limits
 
 - A span watches what it cites, not its own text: editing the text inside
@@ -91,6 +130,6 @@ fingerprint they defined lives on in [native_sources.py](native_sources.py).
   security boundary.
 - Spans are found in Markdown only. Citations from code (a docstring, a
   test) are not supported.
-- Citations are not yet native knowledge. Next: attribute a span's
-  citations on the primary record, with the span's document, ID and
-  stamped digest as the address.
+- Native attribution records a span as read once. Re-affirming a span or
+  editing its text or reason makes it unattributed again and prepares a
+  new entry; the earlier entry is not retired or superseded natively.
