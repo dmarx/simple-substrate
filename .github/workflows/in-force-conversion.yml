@@ -1,0 +1,35 @@
+name: In-force conversion parity
+on:
+  pull_request:
+    paths:
+      - experiments/in-force-conversion/**
+      - .github/workflows/in-force-conversion.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c
+          path: _nucleation
+          persist-credentials: false
+      - name: Install the SDK and the luria version nucleation's CI pins
+        run: python -m pip install '.[sdk]' 'luria==2.0.0'
+      - name: Designed gate on synthetic cases
+        run: python -I experiments/in-force-conversion/test_convert.py
+      - name: Convert nucleation and compare both gates, then on planted retired citations
+        run: python -I experiments/in-force-conversion/parity.py --root _nucleation --output results --plant --enforce
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: in-force-conversion-report
+          path: results/report.json

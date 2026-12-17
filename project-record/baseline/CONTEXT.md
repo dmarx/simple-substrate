@@ -1,6 +1,6 @@
 # Project context
 
-Generation 277. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 280. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1074,6 +1074,38 @@ The citing side is ordinary: the most common pairs are a Proposed entry cited fr
 5. Measured on one record at one commit; it says what not to import from nucleation, not a general rule.
 Reference: 1a57d463-ec18-5b5c-97bf-3110495e8a6a
 
+Extending the designed working-documents gate (dmarx/simple-substrate#162) so that citing *any* later successor makes a retired entry's mention history, not only its direct successor, needs a transitive walk over `superseded-by`. That walk cannot be written as a SPARQL property path here. The owner asked:
+
+> why isn't it just stored as a single triple of the form (source, supersession relation, target)? are there other path-query-shaped things on nucleation that aren't expressible as path queries the way we're structuring the data on simple substrate?
+
+**Why relations are entities.** `tx.connect` creates an Assertion with its own UUID; source, predicate and target are three triples on it (docs/architecture.md, K1). A plain triple cannot carry properties (the converted `cites` assertions hold their `line` numbers), cannot exist twice as parallel assertions with different standing, cannot be retired while staying addressable (retirement changes the type to `RetiredAssertion`), and cannot be the subject of meta-assertions.
+
+**The cost.** A relation is not an edge a property path can follow. `(^ss:source/ss:target)+` walks every assertion, and a path cannot test `ss:predicate` at each step. Today a transitive walk needs a bounded union of hops, data precomputed at conversion, or code outside SPARQL.
+
+**Path-shaped features in nucleation** (luria.yaml at staging 85ec15fd, luria 2.0.0 logic):
+
+| Feature | Shape | As a property path, given direct triples |
+| --- | --- | --- |
+| Supersession (`superseded_by`) | transitive, one relation | yes |
+| Reliance (`rests_on`, `grounds`, `uses`, `presupposes`): `load-bearing` counts transitive dependents; `unbounded-acknowledgements` uses it | transitive, four relations, either side (`held/4` reads a relation stated only on its converse) | yes, an alternation with inverses, counted with `COUNT(DISTINCT)` |
+| Chains `lineage`, `theory` (`extends`, `corrects`), `term-revisions` (`supersedes`), `revisions` (a one-hop alias) | transitive walks rendered as lines | yes (`lineage` also has a `sibling` step) |
+| Chain `argument` (`rests_on` + `argued_from`) | `argued_from` is CLAIM ←concludes– ARG –rests_on→ CLAIM where the ARG is not Rejected, walked transitively | no: a property path cannot test an intermediate node; the composed relation would have to be materialised, or evaluated recursively outside SPARQL |
+| 13 patterns (e.g. a Current SYNTHESIS integrating a Superseded CLAIM) | fixed one or two hops with status tests | already expressible as joins (four triples per hop) |
+| Converses (32 relations) | either side counts | yes, as `p\|^p` |
+
+Every transitive feature is out of reach as a path query today; with direct triples all but `argument` would be expressible.
+
+**Supersession data** in the converted record: 148 successions; 27 point at a successor that is itself retired, affecting 22 entries; the longest chain is 11 claims (CLAIM-055 to CLAIM-220, which is Proposed); 5 chains end only in retired entries; no cycles. With the direct-successor rule, a working document citing CLAIM-055 beside CLAIM-220 is a false finding; no stale pointer ever passes, because the last retired entry cited still needs its successor.
+
+**Candidate remedies, none evaluated:**
+1. A derived direct triple per live assertion: `connect` writes it, `retire` removes it unless a parallel live assertion holds it; kept in a separate graph, rebuilt on restore and excluded from snapshot digests, since it is derivable.
+2. RDF 1.2 reifiers, which model an asserted triple plus named reifiers that carry properties. pyoxigraph 0.5 support not checked.
+3. Materialised composed relations (for `argument`) as derived data with their own rule.
+4. Recursive evaluation outside SPARQL, as luria does with its logic programs.
+
+**Not measured:** the cost of Oxigraph's `+` paths at nucleation's scale (14,380 entries); OBS-037 shows how sensitive the engine is to shape, so this is the first thing to measure.
+Reference: 0fc076cb-e91b-57f3-8ee1-e1fd3a48e6fa
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1788,3 +1820,8 @@ Reference: e8f44030-da97-52fd-8281-fb426cb9fc44
 
 Luria scans prose for citation status and records acknowledgements; here citations are opaque strings. Depends on identity tokens (WS-016) and remotes for anything to resolve.
 Reference: 66aa8dda-2b7c-5160-b6b8-91123bf14bcd
+
+Relations are Assertion entities with identity, so they can carry properties, exist in parallel, be retired without erasure and be talked about (K1). That makes them unreachable by SPARQL property paths, and every transitive feature of nucleation's record (supersession, reliance and load-bearing counts, lines of work, argument chains) needs one (OBS-039). This workstream finds a representation and query form that gives path queries over relations without giving up what assertions provide, and measures it at nucleation's scale.
+
+In scope: transitive and alternation paths over one or several predicates, either direction, over live assertions only; how the choice affects snapshots, replay and digests; cost at scale (WS-006). Out of scope: a general graph query language, queries across records (WS-012), and converting nucleation's relations themselves (WS-007), which this unblocks.
+Reference: ef535deb-9fd2-5946-8d66-64ba6a9524da

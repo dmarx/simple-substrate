@@ -1,6 +1,6 @@
 # Simple Substrate
 
-Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 280 (head 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db). Derived projection: do not edit; the native record is authoritative.
 
 Simple Substrate is the embedded graph and attributed-material foundation
 for a configurable Luria knowledge environment for people and agents.
