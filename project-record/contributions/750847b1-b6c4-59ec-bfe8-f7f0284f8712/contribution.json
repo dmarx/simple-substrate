@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "478f4f31-fa85-5bcd-8f17-242314eb78af",
+      "value": "dmarx/nucleation#1121, merged into staging 2026-12-17 (squash 056697d3), curation entry record/curation.d/2026/12/17/172524.md; temporary codes stay resolvable through formerly: after promotion. Filed as CASE-tmpjv8f5 (the check conversion), CLAIM-tmpx1kxu (a stale label is presentation where identity is a token, Active) and CLAIM-tmpyg5sf (stronger decidable stand-in for an undecidable invariant, Proposed), with a note on QUESTION-541."
+    },
+    "name": "record-relay"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 238,
+    "head": "8852d258-fb44-56db-a535-40a314390bea",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c3e92df10d2d0ef0e8ae616fecdfdda19a4882bf84692900898de0f80aa1b482"
+  },
+  "format": 1,
+  "id": "750847b1-b6c4-59ec-bfe8-f7f0284f8712",
+  "profile": null,
+  "reason": "The upstream relay landed in nucleation (owner asked to relay the tagged observations)."
+}
