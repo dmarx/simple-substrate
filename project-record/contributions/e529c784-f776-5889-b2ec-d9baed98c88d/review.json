@@ -1,0 +1,163 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Separating publication-config changes from integration has no recorded rationale\n\nThe publication verifier refuses a pull request that changes project-record/publication.json\ntogether with a native transition (\"publication config changed with integration\") and refuses\nconfig edits alongside touched submissions (\"separate publication config edits\"). The rule was\nintroduced in commit 3ec62b2 (PR #19, 2026-12-14) with the README sentence \"Changes to\npublication config must be separate from integration.\" Neither that PR's description and\ndiscussion, the commit message, the maintained docs nor the native record states why.\n\nConsequence observed on 2026-12-17: configuring generated orientation documents and filing\nthe first native roadmap entries required two sequential pull requests. The owner asked\nwhether a rationale had been recorded; none was found.\n\nAssistant interpretation (conjecture, not recorded intent): exact replay attributes every\nderived baseline byte to one cause. Mixing a projection change with a native transition would\nmake a projection difference ambiguous between the two, and at the time the base baseline was\nverified under the head configuration. The projection-refresh path in PR #141 keeps the\nseparation rather than relaxing it. Whether the rule should remain is undecided.",
+      "source": "https://github.com/dmarx/simple-substrate/commit/3ec62b2 (PR #19, 2026-12-14); https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/project-record/README.md; https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/scripts/publish_record.py; owner question in a Claude Code session, 2026-12-17.",
+      "title": "Separating publication-config changes from integration has no recorded rationale"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 84,
+    "head": "515d91bb-2d04-43cc-8014-6f5c8b96830f",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2"
+  },
+  "base": {
+    "format": 1,
+    "generation": 85,
+    "head": "2555cf84-6a74-5dfa-88be-43ec6a6e4e62",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1a46efc6c6168ae7045bc1539b0454e67ac8a67df78c98f86e8014ea4a2b600e"
+  },
+  "candidate_generation": 86,
+  "candidate_profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "20cf95e1cee1e82f0083b0e052aec56fc55927907b8b220409667b65e22279ee",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "893caa11af1e6807a7e90216177ec94acc24dd2994cec6a7ed4c642ca8dc3154"
+  },
+  "depends_on": [],
+  "eligible": true,
+  "format": 3,
+  "identity": "aa329af5-0eba-5456-8079-7a4899f4d978",
+  "reason": "Owner asked whether the config/integration separation rule has a recorded rationale; record that none was found.",
+  "rebased": true,
+  "requires": []
+}

@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 84 (head 515d91bb-2d04-43cc-8014-6f5c8b96830f). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 101 (head c50abea8-57fb-508c-83f3-5c1bbcd7feeb). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,33 +8,35 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 84 |
-| Head | 515d91bb-2d04-43cc-8014-6f5c8b96830f |
-| Snapshot SHA-256 | 1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2 |
-| Profile SHA-256 | aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265 |
-| Indexed entries | 67 |
+| Generation | 101 |
+| Head | c50abea8-57fb-508c-83f3-5c1bbcd7feeb |
+| Snapshot SHA-256 | d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22 |
+| Profile SHA-256 | 879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3 |
+| Indexed entries | 84 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 5 |
-| DECISION | Proposed | 3 |
+| DECISION | Proposed | 4 |
 | GOAL | Proposed | 1 |
 | GUIDELINE | Active | 1 |
 | GUIDELINE | Proposed | 4 |
 | HYPOTHESIS | Proposed | 4 |
-| OBSERVATION | Observed | 27 |
+| OBSERVATION | Observed | 29 |
 | POLICY | Proposed | 2 |
 | POLICY | Withdrawn | 1 |
 | PRINCIPLE | Proposed | 8 |
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Proposed | 3 |
+| WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
+| DEC-001 | DECISION | Proposed | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
 | DP-001 | PRINCIPLE | Proposed | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Proposed | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Proposed | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |
@@ -60,6 +62,20 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQ-001 | REQUIREMENT | Proposed | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
 | REQ-002 | REQUIREMENT | Proposed | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
 | REQ-003 | REQUIREMENT | Proposed | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |
+| WS-001 | WORKSTREAM | Proposed | Enforce authoritative publication on the repository host | 17a01285-3f78-5fe1-bb01-fb6163c5af32 |
+| WS-002 | WORKSTREAM | Proposed | Exercise two independent collaborators end to end | ce6f1ee9-2699-53b0-8e82-10f4582f61e3 |
+| WS-003 | WORKSTREAM | Proposed | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
+| WS-004 | WORKSTREAM | Proposed | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
+| WS-005 | WORKSTREAM | Proposed | Incremental validation with differential correctness | 6056f4d0-f251-5044-a3cb-1e5c862c1ec2 |
+| WS-006 | WORKSTREAM | Proposed | Scale and contention envelope | 65cd83e4-5ed0-5576-b539-a7a922164834 |
+| WS-007 | WORKSTREAM | Proposed | Nucleation migration: semantic, changed-state and workflow parity | f694ed1d-fcdc-5295-8a30-38dd5b5408e3 |
+| WS-008 | WORKSTREAM | Proposed | Intrinsic record verification and receipt-chain audit | c12e8514-3b04-533a-9334-7b2a09010307 |
+| WS-009 | WORKSTREAM | Proposed | Atomic multi-operation intents and broader reconciliation | ade003ea-95e3-586b-8004-b66256ab2a0e |
+| WS-010 | WORKSTREAM | Proposed | Schema lifecycle and reusable profile authoring | 39e333b2-3caf-5a2a-a783-2f979a8c3ccf |
+| WS-011 | WORKSTREAM | Proposed | Material correction, provenance and knowledge lifecycle | 50fcfeb6-8e05-5bde-b744-f17d0d41a1d1 |
+| WS-012 | WORKSTREAM | Proposed | Sensor and perspectival inquiry across records | 39d43e32-137d-5c2c-a77e-9a90b4a6fd4b |
+| WS-013 | WORKSTREAM | Proposed | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
+| WS-014 | WORKSTREAM | Proposed | Deferred expansions: only after evidence | 7997a41b-e8d9-5486-9a60-c0f4b231da5e |
 
 ## Adopted commitments
 
