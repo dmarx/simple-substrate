@@ -33,4 +33,14 @@ def copy_record(destination, source=FIXTURE):
     shutil.copytree(source, destination)
     if (destination / "submitted").exists():
         shutil.rmtree(destination / "submitted")
+    # Document mirrors live beside the record in the repository (README.md);
+    # disposable copies share a parent, so mechanism tests drop them.
+    # Mirror verification itself is exercised by test_record_documents.
+    config = destination / "publication.json"
+    if config.exists():
+        value = json.loads(config.read_text(encoding="utf-8"))
+        if any("mirror" in d for d in value.get("documents", [])):
+            for d in value["documents"]:
+                d.pop("mirror", None)
+            config.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return destination
