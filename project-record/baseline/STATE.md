@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 241 (head 728712e2-3f1f-538f-b494-4d817ae27d74). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 249 (head b9b00664-4fb4-509b-86c1-6b1b52b520e5). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 241 |
-| Head | 728712e2-3f1f-538f-b494-4d817ae27d74 |
-| Snapshot SHA-256 | 915eb2c597dfada5202fc5edaaeff09ea79d4b3d6fa33d248cf637d74e91b77b |
+| Generation | 249 |
+| Head | b9b00664-4fb4-509b-86c1-6b1b52b520e5 |
+| Snapshot SHA-256 | 5598e828dcb4ab330c394e39e672a4194f4142365adc021f7b9dabc0f3e78ae6 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 140 |
+| Indexed entries | 143 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 42 |
+| OBSERVATION | Observed | 43 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -38,8 +38,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 6 |
-| WORKSTREAM | Proposed | 13 |
+| WORKSTREAM | Active | 7 |
+| WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
@@ -74,6 +74,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-017 | WORKSTREAM | Proposed | Agent toolkit mediating access to the record | b91d27e2-e870-5b1f-8d06-6378a5964f05 |
 | WS-018 | WORKSTREAM | Proposed | Reciprocal relay between this record and the nucleation inquiry | a9721e71-3243-50d0-9668-c2411ec6c4d2 |
 | WS-019 | WORKSTREAM | Proposed | Onboarding that stays correct under ongoing development | 05230a07-3467-59d9-a0d7-44205a3f5854 |
+| WS-021 | WORKSTREAM | Proposed | Citation status for references in material | ead6afb5-3b03-53ac-921f-774c5827856c |
 
 ## Adopted commitments
 
@@ -129,6 +130,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-004 | WORKSTREAM | Active | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
 | WS-015 | WORKSTREAM | Active | Checks as native entries with standing and lifecycle | db4781ec-562b-575d-9dd7-c98b970bf0bb |
+| WS-020 | WORKSTREAM | Active | Remote records cited by identity, pinned and resolved offline | d466bb2e-d292-524e-9f10-c5f00bb91389 |
 
 ## Operative descriptions (procedures, protocols)
 

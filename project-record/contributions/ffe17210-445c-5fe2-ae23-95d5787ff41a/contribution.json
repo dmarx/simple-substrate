@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Luria keeps external authority external: a remote's identity is distinct from its content pin, and the latest observation from endorsement. This record has pinned remotes only in the workflow-observability experiment, and cites nucleation as text. Build the remote declaration, foreign citation, lock and refresh on the existing runtime, starting with nucleation as the first remote. Not a cross-record query engine, and no authority over the remote (WS-012 keeps inquiry across records; WS-016 supplies local identity tokens).",
+      "evidence": [
+        "2ccdd2d7-7afb-54b0-9f03-b19ae2f3c7ca"
+      ],
+      "exit": "A record's profile declares another record as a remote: where it lives, the pin (commit, and generation and digest for a native record) and how its entries are addressed. Material and fields cite a foreign entry by remote and identity, rendered with the foreign label at the pin. A committed lock records each pin and resolution, so CI and offline checkouts resolve the same way without network access. Moving a pin is an explicit, reviewed change that reports which cited targets changed, were retired or disappeared. Unresolved or stale foreign citations are advisory native findings. It works for a file-based Luria record (nucleation: codes and paths) and for a native record, and OBSERVATION's upstream tag and relay record cite nucleation through it.",
+      "priority": "P1",
+      "source": "Claude Code session of 2026-12-17: \"merge 155, file the parity gaps, then start on remotes\".",
+      "title": "Remote records cited by identity, pinned and resolved offline"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 242,
+    "head": "570123f2-77c1-55ac-a055-6ac6a0c76bde",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8ba10c51dbe9975980e564d853762c0a54272199b6459a51c2a170ea4802acc1"
+  },
+  "format": 1,
+  "id": "ffe17210-445c-5fe2-ae23-95d5787ff41a",
+  "profile": null,
+  "reason": "Owner direction: start on remotes."
+}
