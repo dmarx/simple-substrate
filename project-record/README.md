@@ -59,7 +59,12 @@ For readable filing PRs, use **Burn filing previews** from main (Actions →
 Run workflow). Select a same-repository filing branch and `populate`.
 This regenerates the root `burn/` folder with one Markdown page per new or
 changed authored intent and, when the branch contains native database
-changes, before/after pages for changed entries. Optionally supply the
+changes, before/after pages for changed entries. Pages are grouped in one folder per
+scheme and named by display label and title (for example
+`branch/workstream/WS-001-enforce-authoritative-publication-on-the-repository-host.md`;
+authored intents have no label yet, so `intents/<scheme>/<title>.md`). The
+native UUID is stated inside each page; an identity prefix is appended only
+when two titles would collide. Optionally supply the
 successful Verify project publication run ID for the exact filing branch
 head: the workflow downloads its existing candidate-integration artifact
 and projects the checked candidate snapshots without running native
