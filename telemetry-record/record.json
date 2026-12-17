@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "e55113c1-fbec-5ce6-84f1-3c8447013969",
+  "name": "Simple Substrate workflow telemetry",
+  "scope": "Provider-reported GitHub Actions run attempts and jobs of dmarx/simple-substrate; create-only, no standing (DEC-010)",
+  "primary_source": {
+    "repository": "dmarx/simple-substrate",
+    "commit": "985e3067a92bc5ce0150c2d5ac10158c1d64b45e",
+    "generation": 280
+  }
+}

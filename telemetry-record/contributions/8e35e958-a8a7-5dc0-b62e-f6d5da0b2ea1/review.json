@@ -1,0 +1,117 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: job-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: experiment/direct-native-filing\n- head_sha: c31367456266b01442f30d36de0d71ed6ac20387\n- outcome: success\n- occurred_at: 2026-12-16T22:04:35Z\n- completed_at: 2026-12-16T22:10:20Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49916361992/job/153843017184\n\nSelected provider record:\n\n{\"completed_at\":\"2026-12-16T22:10:20Z\",\"conclusion\":\"success\",\"created_at\":\"2026-12-16T22:04:33Z\",\"head_branch\":\"experiment/direct-native-filing\",\"head_sha\":\"c31367456266b01442f30d36de0d71ed6ac20387\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49916361992/job/153843017184\",\"id\":153843017184,\"name\":\"publication\",\"run_attempt\":1,\"run_id\":49916361992,\"started_at\":\"2026-12-16T22:04:35Z\",\"status\":\"completed\",\"steps\":[{\"completed_at\":\"2026-12-16T22:04:37Z\",\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"started_at\":\"2026-12-16T22:04:36Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:39Z\",\"conclusion\":\"success\",\"name\":\"Run actions/checkout@v4\",\"number\":2,\"started_at\":\"2026-12-16T22:04:37Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:39Z\",\"conclusion\":\"success\",\"name\":\"Run actions/setup-python@v5\",\"number\":3,\"started_at\":\"2026-12-16T22:04:39Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:41Z\",\"conclusion\":\"success\",\"name\":\"Reuse verified native wheel from installed SDK run\",\"number\":4,\"started_at\":\"2026-12-16T22:04:39Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:41Z\",\"conclusion\":\"skipped\",\"name\":\"Run actions/checkout@v4\",\"number\":5,\"started_at\":\"2026-12-16T22:04:41Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:41Z\",\"conclusion\":\"skipped\",\"name\":\"Run dtolnay/rust-toolchain@stable\",\"number\":6,\"started_at\":\"2026-12-16T22:04:41Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:41Z\",\"conclusion\":\"skipped\",\"name\":\"Build pinned binding if artifact unavailable\",\"number\":7,\"started_at\":\"2026-12-16T22:04:41Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:47Z\",\"conclusion\":\"success\",\"name\":\"Install SDK and exact binding in fresh environment\",\"number\":8,\"started_at\":\"2026-12-16T22:04:41Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:48Z\",\"conclusion\":\"success\",\"name\":\"Checkout actual PR base\",\"number\":9,\"started_at\":\"2026-12-16T22:04:47Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:48Z\",\"conclusion\":\"success\",\"name\":\"Determine affected regression suites\",\"number\":10,\"started_at\":\"2026-12-16T22:04:48Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:49Z\",\"conclusion\":\"success\",\"name\":\"Verify publication or generate candidate\",\"number\":11,\"started_at\":\"2026-12-16T22:04:48Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:04:49Z\",\"conclusion\":\"success\",\"name\":\"Verify regression selection\",\"number\":12,\"started_at\":\"2026-12-16T22:04:49Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:05:04Z\",\"conclusion\":\"success\",\"name\":\"Exercise reusable publication\",\"number\":13,\"started_at\":\"2026-12-16T22:04:49Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:05:47Z\",\"conclusion\":\"success\",\"name\":\"Exercise direct publication without an authoritative inbox\",\"number\":14,\"started_at\":\"2026-12-16T22:05:04Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:06:15Z\",\"conclusion\":\"success\",\"name\":\"Verify concurrent authoring and semantic rebase\",\"number\":15,\"started_at\":\"2026-12-16T22:05:47Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:06:37Z\",\"conclusion\":\"success\",\"name\":\"Verify additive profile reconciliation against actual G17 submissions\",\"number\":16,\"started_at\":\"2026-12-16T22:06:15Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:07:00Z\",\"conclusion\":\"success\",\"name\":\"Verify opted-in create intents across additive profiles\",\"number\":17,\"started_at\":\"2026-12-16T22:06:37Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:07:02Z\",\"conclusion\":\"success\",\"name\":\"Verify guideline and policy scheme standing\",\"number\":18,\"started_at\":\"2026-12-16T22:07:00Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:07:28Z\",\"conclusion\":\"success\",\"name\":\"Verify serialized integration candidate and retries\",\"number\":19,\"started_at\":\"2026-12-16T22:07:02Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:04Z\",\"conclusion\":\"success\",\"name\":\"Verify ordered batch publication and recovery\",\"number\":20,\"started_at\":\"2026-12-16T22:07:28Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:04Z\",\"conclusion\":\"skipped\",\"name\":\"Compare live and pinned fixture cost (manual diagnostic)\",\"number\":21,\"started_at\":\"2026-12-16T22:10:04Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:13Z\",\"conclusion\":\"success\",\"name\":\"Verify bounded schema revision and evaluation view\",\"number\":22,\"started_at\":\"2026-12-16T22:10:04Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:16Z\",\"conclusion\":\"success\",\"name\":\"Verify deterministic label reallocation\",\"number\":23,\"started_at\":\"2026-12-16T22:10:13Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:16Z\",\"conclusion\":\"skipped\",\"name\":\"Review authoritative inbox\",\"number\":24,\"started_at\":\"2026-12-16T22:10:16Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:16Z\",\"conclusion\":\"skipped\",\"name\":\"Run actions/upload-artifact@v4\",\"number\":25,\"started_at\":\"2026-12-16T22:10:16Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:16Z\",\"conclusion\":\"success\",\"name\":\"Run actions/upload-artifact@v4\",\"number\":26,\"started_at\":\"2026-12-16T22:10:16Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:17Z\",\"conclusion\":\"success\",\"name\":\"Post Checkout actual PR base\",\"number\":50,\"started_at\":\"2026-12-16T22:10:16Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:17Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/setup-python@v5\",\"number\":51,\"started_at\":\"2026-12-16T22:10:17Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:17Z\",\"conclusion\":\"success\",\"name\":\"Post Run actions/checkout@v4\",\"number\":52,\"started_at\":\"2026-12-16T22:10:17Z\",\"status\":\"completed\"},{\"completed_at\":\"2026-12-16T22:10:17Z\",\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":53,\"started_at\":\"2026-12-16T22:10:17Z\",\"status\":\"completed\"}],\"workflow_name\":\"Verify project publication\"}\n",
+      "branch": "experiment/direct-native-filing",
+      "completed_at": "2026-12-16T22:10:20Z",
+      "completed_epoch_s": 1797459020,
+      "event_key": "github:dmarx/simple-substrate:run:49916361992:attempt:1:job:153843017184",
+      "event_kind": "job-execution",
+      "head_sha": "c31367456266b01442f30d36de0d71ed6ac20387",
+      "job_id": "153843017184",
+      "job_name": "publication",
+      "occurred_at": "2026-12-16T22:04:35Z",
+      "occurred_epoch_s": 1797458675,
+      "outcome": "success",
+      "provider_created_at": "2026-12-16T22:04:33Z",
+      "provider_created_epoch_s": 1797458673,
+      "run_attempt": 1,
+      "run_id": "49916361992",
+      "source_payload_sha256": "87c76b54182ba226dfc1b149596e6ab725d5d2729c23f9e29ec452bad2bd09fa",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49916361992/job/153843017184",
+      "title": "Job publication (run 49916361992 attempt 1): success",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 49,
+    "head": "f522c2b7-f00c-5b09-8af9-b31c7f7403e8",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b26f5203cdf19262b610367f4e0282eaf24dddc89371b753d3bcd2e896b04778"
+  },
+  "candidate_generation": 50,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "168ddf048e070248e2e038fa0b049d1fa956ae1a0b2eeeb62c93d9c9f66b9a01",
+  "delta": {
+    "added": 33,
+    "removed": 0,
+    "sha256": "bcfb1f8e04e4945c348c491288d0ee97dd551c49da01503b73e5f901dea8cdad"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "31f6f515-7145-5263-95e7-1f2f81cf6668",
+  "reason": "Import github:dmarx/simple-substrate:run:49916361992:attempt:1:job:153843017184"
+}

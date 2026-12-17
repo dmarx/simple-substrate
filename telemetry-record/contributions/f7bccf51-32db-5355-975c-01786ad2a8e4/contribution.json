@@ -1,0 +1,37 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: record/publish-obs-luria-072\n- head_sha: ce5bee2abaea0493f924f8f85a41904a125efb8c\n- outcome: success\n- occurred_at: 2026-12-16T22:39:01Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49923005480\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-16T22:39:01Z\",\"event\":\"pull_request\",\"head_branch\":\"record/publish-obs-luria-072\",\"head_sha\":\"ce5bee2abaea0493f924f8f85a41904a125efb8c\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49923005480\",\"id\":49923005480,\"name\":\"Verify project publication\",\"path\":\".github/workflows/project-publication.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-16T22:39:01Z\",\"status\":\"completed\"}\n",
+      "branch": "record/publish-obs-luria-072",
+      "event_key": "github:dmarx/simple-substrate:run:49923005480:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "ce5bee2abaea0493f924f8f85a41904a125efb8c",
+      "occurred_at": "2026-12-16T22:39:01Z",
+      "occurred_epoch_s": 1797460741,
+      "outcome": "success",
+      "provider_created_at": "2026-12-16T22:39:01Z",
+      "provider_created_epoch_s": 1797460741,
+      "run_attempt": 1,
+      "run_id": "49923005480",
+      "source_payload_sha256": "2e2f6329a0da12b373edea6098b7b7c90a1b3e9ea3b04549054ee0cad637890b",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49923005480",
+      "title": "Run 49923005480 attempt 1: Verify project publication (success)",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "base": {
+    "format": 1,
+    "generation": 52,
+    "head": "3c348986-00aa-55c2-9e3e-5774649eea4c",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "09ba4df3fa09a4c7785827345a37c1ba7a659d7091cde11334ce5949633b274f"
+  },
+  "format": 1,
+  "id": "f7bccf51-32db-5355-975c-01786ad2a8e4",
+  "profile": null,
+  "reason": "Import github:dmarx/simple-substrate:run:49923005480:attempt:1"
+}

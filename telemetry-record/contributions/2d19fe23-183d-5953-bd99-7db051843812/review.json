@@ -1,0 +1,113 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Provider-reported workflow execution; timestamps are the provider's, not native commit time.\n\n- event_kind: run-execution\n- workflow: Verify project publication\n- trigger: pull_request\n- branch: experiment/direct-composition-artifacts\n- head_sha: 22057cf113c0890e3aad02488c398624e1927aec\n- outcome: success\n- occurred_at: 2026-12-16T23:20:55Z\n- source_url: https://github.com/dmarx/simple-substrate/actions/runs/49930539136\n\nSelected provider record:\n\n{\"conclusion\":\"success\",\"created_at\":\"2026-12-16T23:20:55Z\",\"event\":\"pull_request\",\"head_branch\":\"experiment/direct-composition-artifacts\",\"head_sha\":\"22057cf113c0890e3aad02488c398624e1927aec\",\"html_url\":\"https://github.com/dmarx/simple-substrate/actions/runs/49930539136\",\"id\":49930539136,\"name\":\"Verify project publication\",\"path\":\".github/workflows/project-publication.yml\",\"run_attempt\":1,\"run_started_at\":\"2026-12-16T23:20:55Z\",\"status\":\"completed\"}\n",
+      "branch": "experiment/direct-composition-artifacts",
+      "event_key": "github:dmarx/simple-substrate:run:49930539136:attempt:1",
+      "event_kind": "run-execution",
+      "head_sha": "22057cf113c0890e3aad02488c398624e1927aec",
+      "occurred_at": "2026-12-16T23:20:55Z",
+      "occurred_epoch_s": 1797463255,
+      "outcome": "success",
+      "provider_created_at": "2026-12-16T23:20:55Z",
+      "provider_created_epoch_s": 1797463255,
+      "run_attempt": 1,
+      "run_id": "49930539136",
+      "source_payload_sha256": "6aa243bde2acb4112a9ad50fb1d50d6d22a29cc04315796b722edbd089bc527e",
+      "source_url": "https://github.com/dmarx/simple-substrate/actions/runs/49930539136",
+      "title": "Run 49930539136 attempt 1: Verify project publication (success)",
+      "trigger": "pull_request",
+      "workflow": "Verify project publication"
+    },
+    "name": "record-workflow-event"
+  },
+  "actor": "Telemetry collector (manual run, DEC-010)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 60,
+    "head": "9b8643df-1f85-57f2-be09-25f585c5b08d",
+    "profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0b976eb18aa514c164709ee69293f421416911e57ae3b26bf9223269123df21e"
+  },
+  "candidate_generation": 61,
+  "candidate_profile": "b33bcddf2725f93d6e40e0b6332775cb080bd4e8bc08579b93953fa3aa1152d2",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "742bbf7c6b8f219d9b7c464b47337ee9b2ea5de3612b9f8bbfcba85426aaf810",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "key"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "cfd92247e7cbd22eaf437942d47236ad06920ff7dbb913ee912fea2f24f85e62",
+  "delta": {
+    "added": 29,
+    "removed": 0,
+    "sha256": "8679a5f607ea803ec387fd41422996250aa53e251a960ccd2fe9cf1323d21e0b"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "721c739e-4f1f-510f-9906-ab9dd93aace8",
+  "reason": "Import github:dmarx/simple-substrate:run:49930539136:attempt:1"
+}
