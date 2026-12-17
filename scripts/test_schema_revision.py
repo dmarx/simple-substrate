@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 from uuid import UUID
 import json
 from pyoxigraph import Literal
-from simple_substrate import Store, Conflict, entity_iri
+from simple_substrate import Store, Conflict, Rejected, entity_iri
 from luria_sdk import install,invoke,load,preview,snapshot,restore,revision_contribution,contribution,review,apply
-from luria_sdk.runtime import PREFIX,field,uid,SCHEME,DIGEST,BODY
+from luria_sdk.runtime import PREFIX,field,uid,SCHEME,DIGEST,BODY,checks,live_links,predicate
 from luria_sdk.revision import expected_profile
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
@@ -159,7 +159,106 @@ def project_view(root):
         with db.read(at=16) as r:assert "record-evaluation-evidence" not in load(r)["actions"]
     print("EVALUATION_VIEW_OK",flush=True)
 
+def atomic_mediation(root):
+    # The exact authored local migration is exercised both before publication
+    # and after publication. Historical sources are not silently rewritten.
+    intent = "9fb359e5-5784-4688-b59b-841841dd952f"
+    pending = ROOT/"submitted"/(intent+".json")
+    archived = ROOT/"contributions"/intent/"contribution.json"
+    if not pending.exists() and not archived.exists():
+        return
+    c = read(pending if pending.exists() else archived)
+    m = c["migration"]
+    desc = read(ROOT/"baseline/base.json")
+    path = root/"mediation"
+    restore(path,desc,(ROOT/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
+    with Store(path) as db:
+        with db.read() as r:
+            initial = snapshot(r)
+            old = load(r)
+        if "JUDGEMENT" not in old["catalog"]["schemes"]:
+            assert desc == c["base"]
+            missing = deepcopy(c)
+            missing["migration"]["entries"].pop(next(iter(m["entries"])))
+            rejected(lambda: review(db,missing))
+            wrong = deepcopy(c)
+            wrong["profile"]["catalog"]["schemes"]["GUIDELINE"]["fields"]["grounds"]["targets"] = ["OBSERVATION"]
+            rejected(lambda: review(db,wrong))
+            wrong = deepcopy(c)
+            next(iter(wrong["migration"]["entries"].values()))["assertions"] = []
+            rejected(lambda: review(db,wrong))
+            with db.read() as r:
+                assert snapshot(r) == initial
+            reviewed = review(db,c)
+            assert reviewed["eligible"]
+            assert reviewed["candidate_generation"] == desc["generation"]+1
+            assert len(reviewed["amendment"]["intermediaries"]) == len(m["entries"])
+            with db.read() as r:
+                assert snapshot(r) == initial
+            apply(db,c,reviewed)
+            with db.read() as r:
+                assert r.generation == desc["generation"]+1
+        # Verify the actual successor and original state through the history.
+        with db.read(at=c["base"]["generation"]) as r:
+            assert "JUDGEMENT" not in load(r)["catalog"]["schemes"]
+            before = {}
+            for source,item in m["entries"].items():
+                gid = UUID(source)
+                before[source] = {k:r.values(gid,k) for k in (SCHEME,field("code"),field("status"),DIGEST)}
+                for a in item["assertions"]:
+                    assert not r.entity(UUID(a)).retired
+        with db.read() as r:
+            p = load(r)
+            assert p["catalog"]["schemes"]["GUIDELINE"]["fields"]["grounds"]["targets"] == ["JUDGEMENT"]
+            assert "evidence" not in p["catalog"]["schemes"]["GUIDELINE"]["fields"]
+            for source,item in m["entries"].items():
+                gid,jid = UUID(source),UUID(item["id"])
+                assert {k:r.values(gid,k) for k in before[source]} == before[source]
+                assert not live_links(r,gid,"evidence")
+                assert [uid(x["t"]) for x in live_links(r,gid,"grounds")] == [jid]
+                assert r.values(jid,SCHEME) == frozenset([Literal("JUDGEMENT")])
+                assert r.values(jid,field("status")) == frozenset([Literal("Proposed")])
+                targets = {uid(x["t"]) for x in live_links(r,jid,"evidence")}
+                assert len(targets) == len(item["assertions"])
+                for a in item["assertions"]:
+                    assert r.entity(UUID(a)).retired
+            source,item = next(iter(m["entries"].items()))
+            gid,jid = UUID(source),UUID(item["id"])
+            ground = uid(live_links(r,gid,"grounds")[0]["a"])
+            obs = uid(live_links(r,jid,"evidence")[0]["t"])
+            stable = snapshot(r)
+        # Direct native bypasses must also be rejected by installed checks.
+        def veto(edit):
+            try:
+                with db.transaction(actor="Fixture",message="Counterfeit",expected_generation=stable[0]["generation"]) as tx:
+                    edit(tx)
+                    checks(tx,p)
+            except Rejected:
+                pass
+            else:
+                raise AssertionError("invalid final candidate accepted")
+            with db.read() as r:
+                assert snapshot(r) == stable
+        veto(lambda tx: tx.retire(ground))
+        veto(lambda tx: tx.connect(gid,predicate("grounds"),obs))
+        veto(lambda tx: tx.connect(gid,predicate("evidence"),obs))
+        veto(lambda tx: tx.connect(jid,predicate("evidence"),gid))
+        veto(lambda tx: tx.connect(obs,predicate("grounds"),jid))
+        def file(grounds):
+            return invoke(db,"propose-guideline",{"title":"Fixture guideline","body":"Test",
+                "condition":"Fixture","grounds":grounds},actor="Fixture",reason="Typed create")
+        rejected(lambda: file([str(obs)]))
+        rejected(lambda: invoke(db,"propose-guideline",{"title":"Fixture","body":"Test",
+            "condition":"Fixture"},actor="Fixture",reason="Missing grounds"))
+        rejected(lambda: invoke(db,"record-guideline-ground",{"source":str(gid),"target":str(obs)},
+            actor="Fixture",reason="Wrong target"))
+        guide = file([str(jid)])
+        with db.read() as r:
+            assert [uid(x["t"]) for x in live_links(r,guide,"grounds")] == [jid]
+    print("ATOMIC_REFERENCE_MEDIATION_OK",flush=True)
+
+
 if __name__=="__main__":
     with TemporaryDirectory() as tmp:
-        root=Path(tmp);migration(root);project_view(root);reclassify(root)
+        root=Path(tmp);migration(root);project_view(root);reclassify(root);atomic_mediation(root)
     print("BOUNDED_REVISION_OK",flush=True)
