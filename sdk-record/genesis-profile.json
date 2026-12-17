@@ -1,0 +1,561 @@
+{
+  "format": 1,
+  "catalog": {
+    "schemes": {
+      "OBSERVATION": {
+        "fields": {
+          "code": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "source": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "status": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "terms": {
+              "Observed": {}
+            }
+          }
+        },
+        "title": "Observation"
+      },
+      "GOAL": {
+        "blurb": "A desired direction or outcome; Active denotes a locally adopted aim, not achieved outcome.",
+        "fields": {
+          "basis": {
+            "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+            "kind": "text",
+            "label": "Adoption basis",
+            "many": false,
+            "required": false,
+            "required_when": {
+              "on": "status",
+              "values": [
+                "Active"
+              ]
+            }
+          },
+          "code": {
+            "kind": "text",
+            "label": "Display label",
+            "many": false,
+            "required": false
+          },
+          "condition": {
+            "blurb": "When or where this guidance or rule applies.",
+            "kind": "text",
+            "label": "Scope / adoption condition",
+            "many": false,
+            "required": true
+          },
+          "source": {
+            "blurb": "Pinned source and source-local identifier; not approval or fulfillment.",
+            "kind": "text",
+            "label": "Source address",
+            "many": false,
+            "required": true
+          },
+          "status": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "terms": {
+              "Active": {},
+              "Proposed": {},
+              "Superseded": {},
+              "Withdrawn": {}
+            }
+          },
+          "grounds": {
+            "kind": "reference",
+            "many": true,
+            "required": true,
+            "targets": [
+              "JUDGEMENT"
+            ],
+            "label": "Grounded in judgements"
+          }
+        },
+        "title": "Goal"
+      },
+      "DECISION": {
+        "fields": {
+          "basis": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "code": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "condition": {
+            "kind": "text",
+            "many": false,
+            "required": false
+          },
+          "depends_on": {
+            "kind": "reference",
+            "many": true,
+            "targets": [
+              "DECISION"
+            ]
+          },
+          "evaluation_evidence": {
+            "blurb": "Observations bearing on whether a proposed or adopted decision's acceptance criteria have been met. Distinct from evidence motivating the decision and from reliance on another decision. Does not itself establish satisfaction, endorsement or promotion.",
+            "kind": "reference",
+            "label": "Evaluation evidence",
+            "many": true,
+            "required": false,
+            "targets": [
+              "OBSERVATION"
+            ]
+          },
+          "status": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "terms": {
+              "Active": {},
+              "Proposed": {},
+              "Superseded": {},
+              "Withdrawn": {}
+            }
+          },
+          "grounds": {
+            "kind": "reference",
+            "many": true,
+            "required": true,
+            "targets": [
+              "JUDGEMENT"
+            ],
+            "label": "Grounded in judgements"
+          }
+        },
+        "title": "Decision"
+      },
+      "PRINCIPLE": {
+        "blurb": "An enduring design or epistemic commitment orienting judgment across relevant work. Active means adopted; it is neither a procedural trigger nor an automatically executable check. Applicability and qualifications remain explicit.",
+        "fields": {
+          "basis": {
+            "blurb": "Explicitly recorded basis for adoption; publication of a Proposed entry does not adopt it.",
+            "kind": "text",
+            "label": "Adoption basis",
+            "many": false,
+            "required": false,
+            "required_when": {
+              "on": "status",
+              "values": [
+                "Active"
+              ]
+            }
+          },
+          "code": {
+            "kind": "text",
+            "label": "Display label",
+            "many": false,
+            "required": false
+          },
+          "condition": {
+            "blurb": "When or where this guidance or rule applies.",
+            "kind": "text",
+            "label": "Scope / adoption condition",
+            "many": false,
+            "required": true
+          },
+          "status": {
+            "closed": true,
+            "kind": "vocabulary",
+            "many": false,
+            "terms": {
+              "Active": {},
+              "Proposed": {},
+              "Superseded": {},
+              "Withdrawn": {}
+            }
+          },
+          "grounds": {
+            "kind": "reference",
+            "many": true,
+            "required": true,
+            "targets": [
+              "JUDGEMENT"
+            ],
+            "label": "Grounded in judgements"
+          }
+        },
+        "title": "Principle"
+      },
+      "JUDGEMENT": {
+        "title": "Judgement",
+        "blurb": "Attributed interpretation of recorded experience, independently challengeable; not a decision or proof.",
+        "fields": {
+          "code": {
+            "kind": "text",
+            "many": false
+          },
+          "status": {
+            "kind": "vocabulary",
+            "closed": true,
+            "many": false,
+            "terms": {
+              "Proposed": {}
+            }
+          },
+          "source": {
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "scope": {
+            "kind": "text",
+            "many": false,
+            "required": true
+          },
+          "evidence": {
+            "kind": "reference",
+            "many": true,
+            "required": true,
+            "targets": [
+              "OBSERVATION"
+            ]
+          }
+        }
+      }
+    },
+    "views": {}
+  },
+  "actions": {
+    "adopt-goal": {
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "label": "Explicitly adopt goal",
+      "operation": "set-field",
+      "scheme": "GOAL",
+      "to": "Active"
+    },
+    "adopt-principle": {
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "label": "Explicitly adopt principle",
+      "operation": "set-field",
+      "scheme": "PRINCIPLE",
+      "to": "Active"
+    },
+    "correct-decision": {
+      "label": "Correct decision body",
+      "operation": "revise-body",
+      "scheme": "DECISION"
+    },
+    "correct-goal": {
+      "label": "Correct goal body",
+      "operation": "revise-body",
+      "scheme": "GOAL"
+    },
+    "correct-observation": {
+      "label": "Correct observation body",
+      "operation": "revise-body",
+      "scheme": "OBSERVATION"
+    },
+    "correct-principle": {
+      "label": "Correct principle body",
+      "operation": "revise-body",
+      "scheme": "PRINCIPLE"
+    },
+    "observe": {
+      "fixed": {
+        "status": "Observed"
+      },
+      "inputs": [
+        "code",
+        "source"
+      ],
+      "label": "Record observation",
+      "operation": "create",
+      "required": [
+        "code",
+        "source"
+      ],
+      "scheme": "OBSERVATION"
+    },
+    "observe-auto": {
+      "allocate_label": {
+        "field": "code",
+        "prefix": "OBS-",
+        "width": 3
+      },
+      "fixed": {
+        "status": "Observed"
+      },
+      "inputs": [
+        "source"
+      ],
+      "label": "Record observation (allocate display label)",
+      "operation": "create",
+      "required": [
+        "source"
+      ],
+      "scheme": "OBSERVATION"
+    },
+    "propose-auto": {
+      "allocate_label": {
+        "field": "code",
+        "prefix": "PROP-",
+        "width": 3
+      },
+      "fixed": {
+        "status": "Proposed"
+      },
+      "inputs": [
+        "basis",
+        "condition",
+        "grounds",
+        "depends_on"
+      ],
+      "label": "Propose decision (allocate display label)",
+      "operation": "create",
+      "required": [
+        "condition",
+        "grounds"
+      ],
+      "scheme": "DECISION"
+    },
+    "propose-goal": {
+      "allocate_label": {
+        "field": "code",
+        "prefix": "GOAL-",
+        "width": 3
+      },
+      "fixed": {
+        "status": "Proposed"
+      },
+      "inputs": [
+        "basis",
+        "condition",
+        "grounds",
+        "source"
+      ],
+      "label": "Propose goal",
+      "operation": "create",
+      "required": [
+        "condition",
+        "grounds",
+        "source"
+      ],
+      "scheme": "GOAL"
+    },
+    "propose-principle": {
+      "allocate_label": {
+        "field": "code",
+        "prefix": "DP-",
+        "width": 3
+      },
+      "fixed": {
+        "status": "Proposed"
+      },
+      "inputs": [
+        "basis",
+        "condition",
+        "grounds"
+      ],
+      "label": "Propose principle",
+      "operation": "create",
+      "required": [
+        "condition",
+        "grounds"
+      ],
+      "scheme": "PRINCIPLE"
+    },
+    "record-goal-basis": {
+      "field": "basis",
+      "label": "Record goal adoption basis",
+      "operation": "set-field",
+      "scheme": "GOAL"
+    },
+    "record-principle-basis": {
+      "field": "basis",
+      "label": "Record principle adoption basis",
+      "operation": "set-field",
+      "scheme": "PRINCIPLE"
+    },
+    "supersede-goal": {
+      "field": "status",
+      "from": [
+        "Active"
+      ],
+      "label": "Supersede adopted goal",
+      "operation": "set-field",
+      "scheme": "GOAL",
+      "to": "Superseded"
+    },
+    "supersede-principle": {
+      "field": "status",
+      "from": [
+        "Active"
+      ],
+      "label": "Supersede adopted principle",
+      "operation": "set-field",
+      "scheme": "PRINCIPLE",
+      "to": "Superseded"
+    },
+    "withdraw-goal": {
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "label": "Withdraw proposed goal",
+      "operation": "set-field",
+      "scheme": "GOAL",
+      "to": "Withdrawn"
+    },
+    "withdraw-principle": {
+      "field": "status",
+      "from": [
+        "Proposed"
+      ],
+      "label": "Withdraw proposed principle",
+      "operation": "set-field",
+      "scheme": "PRINCIPLE",
+      "to": "Withdrawn"
+    },
+    "propose-judgement": {
+      "scheme": "JUDGEMENT",
+      "operation": "create",
+      "inputs": [
+        "source",
+        "scope",
+        "evidence"
+      ],
+      "required": [
+        "source",
+        "scope",
+        "evidence"
+      ],
+      "fixed": {
+        "status": "Proposed"
+      },
+      "allocate_label": {
+        "field": "code",
+        "prefix": "JDG-",
+        "width": 3
+      }
+    },
+    "correct-judgement": {
+      "scheme": "JUDGEMENT",
+      "operation": "revise-body"
+    },
+    "record-judgement-evidence": {
+      "scheme": "JUDGEMENT",
+      "operation": "link",
+      "field": "evidence"
+    }
+  },
+  "views": {
+    "sdk-knowledge": {
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code ?ref",
+      "template": "sdk-knowledge",
+      "parameters": {
+        "role": [
+          "reader",
+          "contributor"
+        ]
+      }
+    }
+  },
+  "templates": {
+    "sdk-knowledge": "# Luria SDK perspective\n\nIndependent journal. Entries retain their local standing; publication is not adoption.\n\n{% for e in entries %}{{ e.text }}\n\nReference: {{ e.reference }}\n\n{% endfor %}"
+  },
+  "checks": [
+    {
+      "expect": "empty",
+      "name": "missing-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }"
+    },
+    {
+      "expect": "empty",
+      "name": "duplicate-code",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?sa ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?sb ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }"
+    },
+    {
+      "expect": "empty",
+      "name": "missing-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }"
+    },
+    {
+      "expect": "empty",
+      "name": "ambiguous-body",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme ; <urn:luria:surface:v1:field/code> ?code . ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }"
+    },
+    {
+      "expect": "empty",
+      "name": "observation-source",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"OBSERVATION\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/source> ?s . FILTER(STRLEN(STR(?s))>0) } }"
+    },
+    {
+      "expect": "empty",
+      "name": "proposal-condition",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Proposed\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/condition> ?c . FILTER(STRLEN(STR(?c))>0) } }"
+    },
+    {
+      "expect": "empty",
+      "name": "active-basis",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/basis> ?b . FILTER(STRLEN(STR(?b))>0) } }"
+    },
+    {
+      "expect": "empty",
+      "name": "active-reliance",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?p WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/depends_on> ; ss:target ?p . FILTER NOT EXISTS { ?p sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" } }"
+    },
+    {
+      "name": "required-JUDGEMENT-evidence",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"JUDGEMENT\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?t . } }"
+    },
+    {
+      "name": "typed-JUDGEMENT-evidence",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?a WHERE { ?id sf:scheme \"JUDGEMENT\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?t . FILTER(NOT EXISTS { ?t sf:scheme \"OBSERVATION\" } || EXISTS { ?t sf:scheme ?other . FILTER(?other != \"OBSERVATION\") }) }"
+    },
+    {
+      "name": "required-GOAL-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"GOAL\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . } }"
+    },
+    {
+      "name": "typed-GOAL-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?a WHERE { ?id sf:scheme \"GOAL\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . FILTER(NOT EXISTS { ?t sf:scheme \"JUDGEMENT\" } || EXISTS { ?t sf:scheme ?other . FILTER(?other != \"JUDGEMENT\") }) }"
+    },
+    {
+      "name": "required-DECISION-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . } }"
+    },
+    {
+      "name": "typed-DECISION-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?a WHERE { ?id sf:scheme \"DECISION\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . FILTER(NOT EXISTS { ?t sf:scheme \"JUDGEMENT\" } || EXISTS { ?t sf:scheme ?other . FILTER(?other != \"JUDGEMENT\") }) }"
+    },
+    {
+      "name": "required-PRINCIPLE-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"PRINCIPLE\" . FILTER NOT EXISTS { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . } }"
+    },
+    {
+      "name": "typed-PRINCIPLE-grounds",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?a WHERE { ?id sf:scheme \"PRINCIPLE\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/grounds> ; ss:target ?t . FILTER(NOT EXISTS { ?t sf:scheme \"JUDGEMENT\" } || EXISTS { ?t sf:scheme ?other . FILTER(?other != \"JUDGEMENT\") }) }"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "base": {
+    "format": 1,
+    "generation": 9,
+    "head": "aba68411-0046-57da-94c6-d4653b247f4c",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1ada414ff80a99967775b4fcdb310859126c957b7cfb329895148796d30d1697"
+  },
+  "capture_status": {},
+  "entries": [
+    {
+      "code": "\"DP-001\"",
+      "id": "<urn:simple-substrate:v3:entity/0193ddab-0e57-5de1-98d8-7dea63a3721a>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Keep domain knowledge in configured grammar and reusable transformations in the SDK\""
+    },
+    {
+      "code": "\"GOAL-001\"",
+      "id": "<urn:simple-substrate:v3:entity/0beefe60-5956-5380-80f9-84f5a68e39b3>",
+      "scheme": "\"GOAL\"",
+      "status": "\"Proposed\"",
+      "title": "\"Develop Luria SDK toward an independently maintained project\""
+    },
+    {
+      "code": "\"JDG-001\"",
+      "id": "<urn:simple-substrate:v3:entity/2158ce11-b517-5b1c-b92e-3fd0bda26a79>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"SDK design warrant and backend implementation warrant need not coincide\""
+    },
+    {
+      "code": "\"JDG-002\"",
+      "id": "<urn:simple-substrate:v3:entity/4cfdc94a-5a63-53ae-995c-8eba04e56f37>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"Workflow friction can reveal a configurable operation rather than a fixed domain feature\""
+    },
+    {
+      "code": "\"OBS-001\"",
+      "id": "<urn:simple-substrate:v3:entity/39780862-29e9-5a34-8f67-915a9715cb8b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Owner directs an independent SDK perspective and eventual extraction\""
+    },
+    {
+      "code": "\"OBS-002\"",
+      "id": "<urn:simple-substrate:v3:entity/e12cd903-ccaf-5185-9a88-0a3982e6403b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The SDK and kernel are packaged together but have distinguishable responsibilities\""
+    },
+    {
+      "code": "\"OBS-003\"",
+      "id": "<urn:simple-substrate:v3:entity/cb56749a-8ddd-5e42-8894-83104ffc556b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"A project-specific grounding problem elicited a reusable SDK transformation\""
+    },
+    {
+      "code": "\"PROP-001\"",
+      "id": "<urn:simple-substrate:v3:entity/51258e78-8b62-5206-848c-7a624285184e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Maintain an independent native SDK design journal\""
+    }
+  ],
+  "identities": {
+    "DP-001": "0193ddab-0e57-5de1-98d8-7dea63a3721a",
+    "GOAL-001": "0beefe60-5956-5380-80f9-84f5a68e39b3",
+    "JDG-001": "2158ce11-b517-5b1c-b92e-3fd0bda26a79",
+    "JDG-002": "4cfdc94a-5a63-53ae-995c-8eba04e56f37",
+    "OBS-001": "39780862-29e9-5a34-8f67-915a9715cb8b",
+    "OBS-002": "e12cd903-ccaf-5185-9a88-0a3982e6403b",
+    "OBS-003": "cb56749a-8ddd-5e42-8894-83104ffc556b",
+    "PROP-001": "51258e78-8b62-5206-848c-7a624285184e"
+  }
+}

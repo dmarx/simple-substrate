@@ -1,0 +1,246 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Prefer declaring admissible schemes, typed relations, standing transitions, actions, checks and views in a project profile over hard-coding a domain ontology into SDK code. Preserve exact reviewable assertion identities and final-state validity for configured transformations. Distinguish vetoes, advisory witnesses, author judgement and adoption. Extend the supported configuration only in response to justified needs; scope and test each reusable operation independently.",
+      "condition": "When a concrete workflow reveals a reusable mechanism, determine the minimal configurable operation and its enforceable contract.",
+      "grounds": [
+        "4cfdc94a-5a63-53ae-995c-8eba04e56f37"
+      ],
+      "title": "Keep domain knowledge in configured grammar and reusable transformations in the SDK"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "ChatGPT",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 7,
+    "head": "dc7fdb1e-5011-52c8-a65c-67362d89e123",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c5ff6817b9cd607e86f6390291d152128c6978f0e341f40e8134165808c5d2f7"
+  },
+  "candidate_generation": 8,
+  "candidate_profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "d973b700e37d72a1623ff0f2745f20650860384140fb8ff3e5d0568929b8623e",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "38674e5a65c19afca09dcf8c00af1175934435215b01d9f995bf4b8927c758f0",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 10,
+      "query_sha256": "57c04bc2ad49e4a773fa9fa9a47ea9da9dfef765807bcc52faa192cae4d7ab94",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 11,
+      "query_sha256": "4592ba1cde8fb94cedb54c9d40bf7cfc28f8d30c93cc5e55ae9028b0e97f68e6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 12,
+      "query_sha256": "b1d372103945dcdcab613081c84def6b0404b9ec0e41181e2fea75f62aeb1fb7",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 13,
+      "query_sha256": "32836c46cf135ad327ef80cf9ce37304792efe9d7d4b3cafa7549b724cc68336",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 14,
+      "query_sha256": "8ed15a4faef8754e4e5f9d8b5b98dbf5e1f4f4f69a8b868c8e3c5b58cba42ce3",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 15,
+      "query_sha256": "cde8b35e585731f8d38d6e4eed30c02c2119cbf21996804441bed402d5c2103d",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "3e3dbd7b872f17d4b51b5d1af84941383288bfb6d3ebd0e18c14a8dd0c29a591",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "300010b4a06cacd001c40aa1bee032ab929dfbfaa503faba058290003a9be763"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "0193ddab-0e57-5de1-98d8-7dea63a3721a",
+  "reason": "Reviewed SDK journal bootstrap: config-principle"
+}

@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Establish a standalone native record identity, profile, history, local standing and publication chain for Luria SDK inside the shared repository. This is the initial operationalization of the owner's request. Do not clone the backend's accumulated journal or automatically transfer governing authority. File SDK-specific evidence, judgements and design proposals here; cite primary entry UUIDs with pinned source commits and generation where relevant. Use independent checked publication and keep native snapshots portable. The journal boundary does not yet alter Python packaging or create a new external repository.",
+      "condition": "Use sdk-record for SDK-specific design, profile semantics and implementation justification; keep kernel decisions in the primary project record; explicitly cross-reference shared evidence. Review any broader governance transfer or package extraction separately.",
+      "grounds": [
+        "2158ce11-b517-5b1c-b92e-3fd0bda26a79"
+      ],
+      "title": "Maintain an independent native SDK design journal"
+    },
+    "name": "propose-auto"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 8,
+    "head": "9812040b-6d59-5c8b-9905-2e2c79494b52",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "38aec98189fbd15d0b7fb70cd6eb8341ea275c9376a6004ecdfcb64c33421a67"
+  },
+  "format": 1,
+  "id": "aba68411-0046-57da-94c6-d4653b247f4c",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: journal-decision"
+}

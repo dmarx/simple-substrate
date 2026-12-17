@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The SDK addresses configuration and collaboration semantics, while the kernel provides mechanisms those semantics use. A feature may be justified by authoring or epistemic workflow needs without requiring a kernel primitive. Keeping a separate journal lets SDK design claims, assumptions about substrate capabilities, and unresolved requirements evolve without inheriting all primary project commitments. The separate histories can still cite each other explicitly. Independence of record is not independence of implementation or evidence.",
+      "evidence": [
+        "39780862-29e9-5a34-8f67-915a9715cb8b",
+        "e12cd903-ccaf-5185-9a88-0a3982e6403b"
+      ],
+      "scope": "Project boundary and long-term extraction; not a declaration that the SDK is backend-agnostic.",
+      "source": "ChatGPT interpretation of owner direction and inspected package boundary, 2026-12-16.",
+      "title": "SDK design warrant and backend implementation warrant need not coincide"
+    },
+    "name": "propose-judgement"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 4,
+    "head": "ed3ab5bb-e0c7-5c59-a35d-694456c3315a",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ef79373a3f3157ddc82b90e55d71a646165d5929bfe9ecf0fda64bc2ac08aa64"
+  },
+  "format": 1,
+  "id": "b37941fe-da89-50e6-a3e8-f427256fd9ce",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: independent-judgement"
+}

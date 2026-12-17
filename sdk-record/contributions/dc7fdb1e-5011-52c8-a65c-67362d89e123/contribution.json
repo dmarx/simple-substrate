@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Develop the Luria SDK so it can eventually be separated from the Simple Substrate backend as its own project. Preserve the SDK's local knowledge identities and review history across that move. Treat current backend dependence as an explicit dependency, not a reason to conflate project scopes. No new distribution, repository, timeline or multi-backend requirement is asserted by this goal.",
+      "condition": "Maintain independent rationale now; assess package boundaries, dependency contracts, compatibility and release plan before extraction.",
+      "grounds": [
+        "2158ce11-b517-5b1c-b92e-3fd0bda26a79"
+      ],
+      "source": "Owner direction transcribed in the local owner-direction observation; eventual project extraction, not an agreed release plan.",
+      "title": "Develop Luria SDK toward an independently maintained project"
+    },
+    "name": "propose-goal"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 6,
+    "head": "ab0282d3-097e-5b7b-ac07-1415c0545ff4",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "496f24c65f873304a949edbf177ad962f0a288cfc8c3a6e1594c6648fedf6bed"
+  },
+  "format": 1,
+  "id": "dc7fdb1e-5011-52c8-a65c-67362d89e123",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: extraction-goal"
+}

@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Prefer declaring admissible schemes, typed relations, standing transitions, actions, checks and views in a project profile over hard-coding a domain ontology into SDK code. Preserve exact reviewable assertion identities and final-state validity for configured transformations. Distinguish vetoes, advisory witnesses, author judgement and adoption. Extend the supported configuration only in response to justified needs; scope and test each reusable operation independently.",
+      "condition": "When a concrete workflow reveals a reusable mechanism, determine the minimal configurable operation and its enforceable contract.",
+      "grounds": [
+        "4cfdc94a-5a63-53ae-995c-8eba04e56f37"
+      ],
+      "title": "Keep domain knowledge in configured grammar and reusable transformations in the SDK"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 7,
+    "head": "dc7fdb1e-5011-52c8-a65c-67362d89e123",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c5ff6817b9cd607e86f6390291d152128c6978f0e341f40e8134165808c5d2f7"
+  },
+  "format": 1,
+  "id": "9812040b-6d59-5c8b-9905-2e2c79494b52",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: config-principle"
+}

@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The inspected distribution is simple-substrate; the sdk extra installs Jinja2 and the package exposes luria-record. Both simple_substrate and luria_sdk are included. Kernel supplies embedded graph, assertion and material identities, history and atomic candidate checks. SDK interprets profiles, action declarations, views, review/apply and portable contributions; project scripts implement repository publication. ADR-003 in the primary record established the pilot. This is a source inspection, not a proof that dependency boundaries or standalone releases have been completed.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/pyproject.toml; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/runtime.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/transport.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/simple_substrate/store.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/project-record/baseline/base.nq (G84; primary record, not SDK standing), ADR-003 entry 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7.",
+      "title": "The SDK and kernel are packaged together but have distinguishable responsibilities"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 2,
+    "head": "dea8cd24-7fb2-5af7-945a-83b99242974a",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3ca9cedf5610a1d5c66650d91cd1a0c6b756fe2d8cdd1e945c1404e74e2371b7"
+  },
+  "format": 1,
+  "id": "148cbcad-43ce-536b-a73d-5d3ef7e688a2",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: boundary"
+}

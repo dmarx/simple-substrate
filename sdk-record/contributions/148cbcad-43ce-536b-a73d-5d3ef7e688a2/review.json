@@ -1,0 +1,243 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The inspected distribution is simple-substrate; the sdk extra installs Jinja2 and the package exposes luria-record. Both simple_substrate and luria_sdk are included. Kernel supplies embedded graph, assertion and material identities, history and atomic candidate checks. SDK interprets profiles, action declarations, views, review/apply and portable contributions; project scripts implement repository publication. ADR-003 in the primary record established the pilot. This is a source inspection, not a proof that dependency boundaries or standalone releases have been completed.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/pyproject.toml; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/runtime.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/transport.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/simple_substrate/store.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/project-record/baseline/base.nq (G84; primary record, not SDK standing), ADR-003 entry 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7.",
+      "title": "The SDK and kernel are packaged together but have distinguishable responsibilities"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "ChatGPT",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 2,
+    "head": "dea8cd24-7fb2-5af7-945a-83b99242974a",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3ca9cedf5610a1d5c66650d91cd1a0c6b756fe2d8cdd1e945c1404e74e2371b7"
+  },
+  "candidate_generation": 3,
+  "candidate_profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "d973b700e37d72a1623ff0f2745f20650860384140fb8ff3e5d0568929b8623e",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "38674e5a65c19afca09dcf8c00af1175934435215b01d9f995bf4b8927c758f0",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 10,
+      "query_sha256": "57c04bc2ad49e4a773fa9fa9a47ea9da9dfef765807bcc52faa192cae4d7ab94",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 11,
+      "query_sha256": "4592ba1cde8fb94cedb54c9d40bf7cfc28f8d30c93cc5e55ae9028b0e97f68e6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 12,
+      "query_sha256": "b1d372103945dcdcab613081c84def6b0404b9ec0e41181e2fea75f62aeb1fb7",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 13,
+      "query_sha256": "32836c46cf135ad327ef80cf9ce37304792efe9d7d4b3cafa7549b724cc68336",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 14,
+      "query_sha256": "8ed15a4faef8754e4e5f9d8b5b98dbf5e1f4f4f69a8b868c8e3c5b58cba42ce3",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 15,
+      "query_sha256": "cde8b35e585731f8d38d6e4eed30c02c2119cbf21996804441bed402d5c2103d",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "4c39a42c6dd32e63ba3df08a0eda463e47493e4d005cfa89f80a41c670e05399",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "f93d42bb217f806895b5df216c33f6f18dbc3a2fa0fd220d3f705d5ec6c23eab"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "e12cd903-ccaf-5185-9a88-0a3982e6403b",
+  "reason": "Reviewed SDK journal bootstrap: boundary"
+}
