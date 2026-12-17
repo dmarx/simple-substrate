@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "f694ed1d-fcdc-5295-8a30-38dd5b5408e3",
+      "target": "abb8c197-0c8e-563f-b085-d461bc4abfb2"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 260,
+    "head": "4345d79a-7c85-520a-bed6-10955b20d3a0",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3ea8e6ec49bb0b31987bccd2096039add4c954c430d4dfcf5c95651b48fa17e1"
+  },
+  "format": 1,
+  "id": "1e36b198-f5d1-52ee-9748-9d757d90f16f",
+  "profile": null,
+  "reason": "OBS-035 bears on this workstream's scope."
+}

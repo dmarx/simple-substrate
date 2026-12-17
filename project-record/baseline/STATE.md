@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 254 (head c2373730-fe07-5932-bc36-a0ea5f779c2c). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 254 |
-| Head | c2373730-fe07-5932-bc36-a0ea5f779c2c |
-| Snapshot SHA-256 | 9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550 |
+| Generation | 277 |
+| Head | 391ddccd-befb-5b4f-898b-a49ddcbf2130 |
+| Snapshot SHA-256 | e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01 |
 | Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
-| Indexed entries | 144 |
+| Indexed entries | 150 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -20,13 +20,14 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 11 |
-| DECISION | Proposed | 5 |
+| DECISION | Proposed | 6 |
+| DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 8 |
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 44 |
+| OBSERVATION | Observed | 48 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -38,9 +39,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROTOCOL | Described | 2 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 6 |
+| WORKSTREAM | Active | 7 |
 | WORKSTREAM | Completed | 1 |
-| WORKSTREAM | Proposed | 14 |
+| WORKSTREAM | Proposed | 13 |
 
 ## Awaiting an explicit standing decision (Proposed)
 
@@ -53,6 +54,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
+| DEC-012 | DECISION | Proposed | Import designed checks from legacy records, not the linter's in-force findings | ee19c8bf-a46f-5dd3-a3cd-032275dddbe0 |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |
@@ -64,7 +66,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROP-005 | DECISION | Proposed | Pilot judgement-mediated grounding of guidelines | b8b6e5b3-cf5f-5431-9492-a905d03ea198 |
 | WS-005 | WORKSTREAM | Proposed | Incremental validation with differential correctness | 6056f4d0-f251-5044-a3cb-1e5c862c1ec2 |
 | WS-006 | WORKSTREAM | Proposed | Scale and contention envelope | 65cd83e4-5ed0-5576-b539-a7a922164834 |
-| WS-007 | WORKSTREAM | Proposed | Nucleation migration: semantic, changed-state and workflow parity | f694ed1d-fcdc-5295-8a30-38dd5b5408e3 |
 | WS-008 | WORKSTREAM | Proposed | Intrinsic record verification and receipt-chain audit | c12e8514-3b04-533a-9334-7b2a09010307 |
 | WS-009 | WORKSTREAM | Proposed | Atomic multi-operation intents and broader reconciliation | ade003ea-95e3-586b-8004-b66256ab2a0e |
 | WS-010 | WORKSTREAM | Proposed | Schema lifecycle and reusable profile authoring | 39e333b2-3caf-5a2a-a783-2f979a8c3ccf |
@@ -129,6 +130,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-002 | WORKSTREAM | Active | Exercise two independent collaborators end to end | ce6f1ee9-2699-53b0-8e82-10f4582f61e3 |
 | WS-003 | WORKSTREAM | Active | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
 | WS-004 | WORKSTREAM | Active | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
+| WS-007 | WORKSTREAM | Active | Nucleation migration: semantic, changed-state and workflow parity | f694ed1d-fcdc-5295-8a30-38dd5b5408e3 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
 | WS-020 | WORKSTREAM | Active | Remote records cited by identity, pinned and resolved offline | d466bb2e-d292-524e-9f10-c5f00bb91389 |
 
@@ -149,4 +151,5 @@ Orientation for collaborators and agents: the exact published state and what awa
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
 | CHK-001 | CHECK | Superseded | Every entry carries a display label | c289e103-dd2f-5744-a450-35ba2e0ae1f6 |
+| DEC-011 | DECISION | Withdrawn | Convert legacy in-force semantics into locally configured native checks | 59201fb8-3ea5-513a-a86c-829761792588 |
 | POL-001 | POLICY | Withdrawn | Applicability and authority of native record publication | e6413584-aee4-5ba0-a8f2-b032163f1c37 |

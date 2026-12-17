@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The owner's direction, given while reviewing the first remotes slice (dmarx/simple-substrate#157):\n\n> I think what we might need is actually some conversion logic that respects how legacy remotes use \"in force\", and converts that into appropriate native checks (since \"in force\" is essentially a semantic attribute that the linter uses to determine whether or not it should treat something as a finding). the \"in force\" semantics were useful to an extent but also resulted in a bit of awkwardness and should probably be the kind of thing we let a record configure locally. we should probably be less concerned with how simple-substrate and nucleation interface directly right now and instead treat nucleation as a customer to motivate translating legacy representations into simple substrate's native form. once that conversion is satisfactory, simple substrate can invoke the converted nucleation record as a native remote instead of a legacy remote.\n\n**Context.** The first slice resolves file-based Luria remotes by reading each scheme's `active` statuses from the remote's `luria.yaml`, so it can say whether a cited entry is \"in force\". Native remotes cannot: a native profile has no generic notion of standing. Status is an ordinary per-scheme vocabulary (DECISION: Active/Proposed/Superseded/Withdrawn; WORKSTREAM adds Completed and Deferred; OBSERVATION: Observed; CONCEPT: Defined), and where this record does rely on standing it is spelled out in checks (CHK-009) or hard-coded (native checks require \"Active\"). The assistant had proposed letting vocabulary terms declare a standing in the profile; the owner's direction replaces that.\n\n**What it changes.**\n1. In nucleation, \"in force\" is an input to the linter: it decides when a citation or reliance is a finding, with `also_citable` and `inactive-ok` acknowledgements softening it. Converted, it becomes ordinary native checks that the converted record configures locally, not a profile-level attribute.\n2. The priority is converting nucleation's legacy representation into native form (WS-007), with nucleation as the customer, rather than interfacing the two records directly.\n3. Once the conversion is satisfactory, this record cites the converted nucleation record as a native remote. The file-layout resolver is interim migration machinery.",
+      "code": "OBS-035",
+      "source": "Claude Code session of 2026-12-17; review of dmarx/simple-substrate#157 (remotes first slice).",
+      "title": "Convert legacy semantics to native form first, then cite nucleation as a native remote"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 254,
+    "head": "c2373730-fe07-5932-bc36-a0ea5f779c2c",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "9601fc6e6a5af49fb226467ce64719637b53973fc7ddfd612a4324ec38906550"
+  },
+  "format": 1,
+  "id": "ee1e3515-daf7-51e5-bf5b-f029fedbeb47",
+  "profile": null,
+  "reason": "Record the owner's direction on legacy in-force semantics and nucleation."
+}

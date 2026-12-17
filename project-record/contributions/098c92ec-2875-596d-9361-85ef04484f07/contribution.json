@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Inventory of how legacy Luria uses \"in force\", gathered to scope the conversion DEC-011 proposes. Sources: the luria 2.0.0 package that nucleation's CI pins, and nucleation's luria.yaml.\n\n**Two booleans per document.** `active` (status equals the scheme's single `active` word; a list is not supported) and `citable` (`active`, or a status listed under `also_citable`). The code's own rule: the citation check reads `citable`; anything asking \"in force?\" reads `active`.\n\n**Finding classes it drives.**\n- `retired-citations`: a scanned site cites a local document that is not `citable`. Excused by `inactive-ok[-block|-file]: CODE [until DATE] [— reason]`, or by `mention-ok`.\n- `stale-directives`: an `inactive-ok` for a document that is now `citable`, or that answers for nothing.\n- `expired-directives`: a directive past its `until` date; the finding it excused returns. Always printed.\n- `unbounded-acknowledgements` (nucleation fails on it): an `inactive-ok` without `until` excusing reliance, through `rests_on`/`grounds`/`uses`/`presupposes`, on a premise that is neither `active` nor in a hard-coded `(\"Proposed\", \"Deferred\")`.\n- `load-bearing`, `pending-documents`: counts over the same hard-coded pair.\n- `retired-transclusions`: a view transcludes a document whose status equals `retires_on`, with its own looser `inactive-ok` match.\n- `inert-status` (nucleation mutes it): a scheme whose documents all share one status, because then nothing is being judged.\n- Config errors and contracts: `also_citable` must not name the `active` or `retires_on` word; `superseded_by` is required at `retires_on` and forbidden at `active`.\n\nPatterns do not read `active`; nucleation's failing patterns spell in-force statuses literally in each match, for example `SYNTHESIS {status: 'Current'}` integrating `CLAIM {status: 'Superseded'}`.\n\n**Nucleation's values.** Sixteen schemes. The `active` word varies: Active; Read (NOTE); Open (QUESTION, LEAD); Accepted (POSTMORTEM, RETRO); Current (SYNTHESIS, EXEC). `retires_on` is Superseded everywhere. `also_citable` is set for LIT (Deferred, Unavailable, Unfetched), NOTE (Skimmed), QUESTION (Answered) and LEAD (Done).\n\n**The awkwardness.** There are four different notions of \"out of force\":\n- not `citable` (citations);\n- equal to `retires_on` (transclusions);\n- not `active` and not in the hard-coded undecided pair (reliance);\n- the undecided pair alone (pending, load-bearing).\n\nA Deferred LIT is both citable and undecided. `also_citable` was added late (nucleation ADR-192, 2026-12-07): the citation warning treated every status but the `active` word as retired, leaving 9,321 unacknowledged sites, about 1,700 of them settled rather than replaced.\n\n**For the conversion.** Each class is a condition over statuses, relations and directive data, so each maps to a native check the converted record configures. The four notions become four explicit, locally owned queries rather than one attribute read four ways. Acknowledgements become data those checks read, with reason and expiry. Uses that are not checks (template filters, status rendering, promotion defaults, the `superseded_by` contract) are views, defaults or field conditions, not checks.",
+      "code": "OBS-036",
+      "source": "luria 2.0.0 package (config.py, ref_status.py, logic/acknowledgements.lp, reliance.py, adr_pending.py, view_reads.py, statuses.py, consistency.py); dmarx/nucleation luria.yaml and ADR-192 at staging 85ec15fd",
+      "title": "How legacy Luria uses \"in force\": four notions behind one setting"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 263,
+    "head": "f22b3021-9522-5e18-baad-91ab1caf5705",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c4712099946e1fe05cd93f637fb51e3c3d9c7908a77a8973a7e9daade07c0a61"
+  },
+  "format": 1,
+  "id": "098c92ec-2875-596d-9361-85ef04484f07",
+  "profile": null,
+  "reason": "Scope the in-force conversion against the legacy code."
+}

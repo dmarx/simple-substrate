@@ -1,6 +1,6 @@
 # Project context
 
-Generation 254. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 277. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -972,6 +972,108 @@ Evidence against WS-015's exit criteria, gathered before deciding whether to rec
 So criteria 1 and 4 are met as written; 2 is met with retirement shown only on the disposable record on its own; 3 is met for reviews and replaced by re-evaluation for intents.
 Reference: 1d00bd40-9d6a-5355-95fb-e1d1ff2380fe
 
+The owner's direction, given while reviewing the first remotes slice (dmarx/simple-substrate#157):
+
+> I think what we might need is actually some conversion logic that respects how legacy remotes use "in force", and converts that into appropriate native checks (since "in force" is essentially a semantic attribute that the linter uses to determine whether or not it should treat something as a finding). the "in force" semantics were useful to an extent but also resulted in a bit of awkwardness and should probably be the kind of thing we let a record configure locally. we should probably be less concerned with how simple-substrate and nucleation interface directly right now and instead treat nucleation as a customer to motivate translating legacy representations into simple substrate's native form. once that conversion is satisfactory, simple substrate can invoke the converted nucleation record as a native remote instead of a legacy remote.
+
+**Context.** The first slice resolves file-based Luria remotes by reading each scheme's `active` statuses from the remote's `luria.yaml`, so it can say whether a cited entry is "in force". Native remotes cannot: a native profile has no generic notion of standing. Status is an ordinary per-scheme vocabulary (DECISION: Active/Proposed/Superseded/Withdrawn; WORKSTREAM adds Completed and Deferred; OBSERVATION: Observed; CONCEPT: Defined), and where this record does rely on standing it is spelled out in checks (CHK-009) or hard-coded (native checks require "Active"). The assistant had proposed letting vocabulary terms declare a standing in the profile; the owner's direction replaces that.
+
+**What it changes.**
+1. In nucleation, "in force" is an input to the linter: it decides when a citation or reliance is a finding, with `also_citable` and `inactive-ok` acknowledgements softening it. Converted, it becomes ordinary native checks that the converted record configures locally, not a profile-level attribute.
+2. The priority is converting nucleation's legacy representation into native form (WS-007), with nucleation as the customer, rather than interfacing the two records directly.
+3. Once the conversion is satisfactory, this record cites the converted nucleation record as a native remote. The file-layout resolver is interim migration machinery.
+Reference: 754830e6-f45b-5f0d-8f39-ac795228dcd3
+
+Inventory of how legacy Luria uses "in force", gathered to scope the conversion DEC-011 proposes. Sources: the luria 2.0.0 package that nucleation's CI pins, and nucleation's luria.yaml.
+
+**Two booleans per document.** `active` (status equals the scheme's single `active` word; a list is not supported) and `citable` (`active`, or a status listed under `also_citable`). The code's own rule: the citation check reads `citable`; anything asking "in force?" reads `active`.
+
+**Finding classes it drives.**
+- `retired-citations`: a scanned site cites a local document that is not `citable`. Excused by `inactive-ok[-block|-file]: CODE [until DATE] [— reason]`, or by `mention-ok`.
+- `stale-directives`: an `inactive-ok` for a document that is now `citable`, or that answers for nothing.
+- `expired-directives`: a directive past its `until` date; the finding it excused returns. Always printed.
+- `unbounded-acknowledgements` (nucleation fails on it): an `inactive-ok` without `until` excusing reliance, through `rests_on`/`grounds`/`uses`/`presupposes`, on a premise that is neither `active` nor in a hard-coded `("Proposed", "Deferred")`.
+- `load-bearing`, `pending-documents`: counts over the same hard-coded pair.
+- `retired-transclusions`: a view transcludes a document whose status equals `retires_on`, with its own looser `inactive-ok` match.
+- `inert-status` (nucleation mutes it): a scheme whose documents all share one status, because then nothing is being judged.
+- Config errors and contracts: `also_citable` must not name the `active` or `retires_on` word; `superseded_by` is required at `retires_on` and forbidden at `active`.
+
+Patterns do not read `active`; nucleation's failing patterns spell in-force statuses literally in each match, for example `SYNTHESIS {status: 'Current'}` integrating `CLAIM {status: 'Superseded'}`.
+
+**Nucleation's values.** Sixteen schemes. The `active` word varies: Active; Read (NOTE); Open (QUESTION, LEAD); Accepted (POSTMORTEM, RETRO); Current (SYNTHESIS, EXEC). `retires_on` is Superseded everywhere. `also_citable` is set for LIT (Deferred, Unavailable, Unfetched), NOTE (Skimmed), QUESTION (Answered) and LEAD (Done).
+
+**The awkwardness.** There are four different notions of "out of force":
+- not `citable` (citations);
+- equal to `retires_on` (transclusions);
+- not `active` and not in the hard-coded undecided pair (reliance);
+- the undecided pair alone (pending, load-bearing).
+
+A Deferred LIT is both citable and undecided. `also_citable` was added late (nucleation ADR-192, 2026-12-07): the citation warning treated every status but the `active` word as retired, leaving 9,321 unacknowledged sites, about 1,700 of them settled rather than replaced.
+
+**For the conversion.** Each class is a condition over statuses, relations and directive data, so each maps to a native check the converted record configures. The four notions become four explicit, locally owned queries rather than one attribute read four ways. Acknowledgements become data those checks read, with reason and expiry. Uses that are not checks (template filters, status rendering, promotion defaults, the `superseded_by` contract) are views, defaults or field conditions, not checks.
+Reference: 209f1a8e-f2c4-5b5f-b967-a7bed36ca8a0
+
+While converting nucleation's `retired-citations` rule into a native check (dmarx/simple-substrate#162), four formulations with the same intended result performed very differently. The converted record held 14,380 entries, 123,881 citation assertions carrying 210,603 cited lines, and 11,560 acknowledgements; development container, stock pyoxigraph 0.5.14.
+
+| Formulation | Outcome |
+| --- | --- |
+| Citations joined first, then a correlated `FILTER NOT EXISTS` for acknowledgements | Killed by the kernel at 13 GB resident |
+| Cited entry and its status filter first, then citations, then the same correlated `FILTER NOT EXISTS` | Stopped after 10 minutes, about 2.1 GB, no result |
+| `MINUS` over acknowledgements, with a `UNION` inside for file versus line scope | The coverage group alone did not finish in 4 minutes |
+| Two self-contained `MINUS` blocks, one per scope, each starting from the acknowledgements | 6.1 s; findings equal to luria's, 5,841 of 5,841 |
+
+Parts measured alone in the last shape: the candidate citations of non-citable entries, 42,843 rows in 2.9 s; the acknowledged (file, entry, line) set, 36,564 rows in 4.5 s.
+
+**What explains it** (inferred from these timings and the shapes that failed, not from reading Oxigraph's planner):
+- Patterns run in the order written; a status filter placed right after the cited entry prunes before the large join, and placed after it does not.
+- A correlated `FILTER NOT EXISTS` is evaluated again for every candidate row.
+- A `UNION` or `MINUS` group is evaluated on its own before it is joined, so variables bound outside it do not narrow it; a `UNION` inside a group whose join variables are bound only outside enumerates everything.
+
+**This has happened before.** The nucleation migration's first full held-relation query took 1,149.55 s and was rewritten assertion-first (docs/nucleation-migration.md, run 49493243310). Two independent conversions have now hit the same cause.
+
+**Insights.**
+1. Semantically equal checks differ by orders of magnitude, so authoring a native check currently needs knowledge of the engine's evaluation order. DEC-003 makes checks ordinary filings anyone can propose; a correct but badly shaped check is a cost or availability risk to every review it governs, not only a style problem.
+2. Shape is a correctness hazard too. SPARQL `MINUS` removes nothing when the two sides share no variable, so reshaping a check for speed can silently change what it finds. Here, site-for-site parity with luria's verdict and fixture tests that exercise each exclusion showed the reshaped check still meant the same; without an oracle, a reshape needs such tests.
+3. Candidate remedies, none adopted:
+   - measure a proposed check at realistic scale and record its cost in review, with a budget;
+   - a small set of known-good check shapes, or a restricted check form compiled to them (the migration's hop helpers are a start);
+   - an upstream optimizer improvement in Oxigraph.
+4. Bears on WS-005 (incremental evaluation reuses these queries), WS-006 (scale envelope), WS-013 (bounded publication cost), and on DEC-011, whose conversions will all be checks of this kind.
+Reference: b3bbd45a-6526-5d47-88d6-b741bf0559ac
+
+Profile of the findings and acknowledgements that legacy "in force" produces in nucleation, measured to decide which checks a conversion should import. dmarx/nucleation staging 85ec15fd, luria 2.0.0, as of 2026-12-17, using the inventory and oracle from dmarx/simple-substrate#162.
+
+**The owner's direction.** Discussing how to convert acknowledgements, the owner first proposed:
+
+> "unbounded acknowledgements" and "stale directives" are both consequences of the old implementation using a linter. an "acknowledgement" on simple substrate could just be an arbitrary predicate we assign to objects subject to a given check that signals to the check that they are exceptions. a "stale directives" finding is then just another configurable check that looks at that predicate and checks if it has an associated date. this should also make querying significantly more light weight since each "stale directive"-equivalent ss check could be scoped to a particular exception class of a particular check.
+
+and then, after the assistant raised expiry semantics:
+
+> I think we're looking at this upside down. a lot of the linter acknowledgements are consequences of the "in force" logic. rather than tossing exceptions around everywhere, the importing machinery can just implement cleaner, more appropriate checks. the thousands of repeated identical findings that we ultimately ignore in nucleation's CI should inform the kinds of checks we should actively avoid importing.
+
+**Citations the legacy rule calls non-citable** (cited entry's status is neither the scheme's `active` word nor `also_citable`): 42,843 of 210,603 citation sites.
+
+| Cited entry's status | Sites | (file, entry) pairs |
+| --- | --- | --- |
+| Pending: Proposed 38,530; Deferred 380; Draft 72 | 38,982 (91%) | 23,944 |
+| Retired: Superseded, Rejected, Dissolved | 3,861 | 1,957, citing 254 entries |
+
+The citing side is ordinary: the most common pairs are a Proposed entry cited from another Proposed entry (15,204 sites) or from an Active one (9,896).
+
+**Acknowledgements.** 11,560 `inactive-ok` directives; no `mention-ok`. 11,262 are whole-file, undated and well-formed; 267 cover lines; 15 carry an `until` date; 17 are defective. Of the codes they name, 20,248 are Proposed, 959 Superseded, 591 Rejected, 172 Deferred, 14 Draft. Their most common reasons say why the citation is sound: "Proposed; filed from the same exchange", "cited as open", "cited as the term of its time". They excuse 37,002 sites.
+
+**Findings left over.** `retired-citations` (advisory) reports 5,841 sites over 3,991 (file, entry) pairs and 1,254 entries; 5,079 (87%) cite a Proposed entry. The most repeated cites one Proposed claim 85 times. Nucleation's CI does not act on these.
+
+**What nucleation enforces.** A separate blocking gate (`.github/scripts/retired_citations.py`): an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document (paths under `.claude/briefs/`, `.claude/skills/`, `record/views.d/`). 0 findings at this commit; the planted-mutation run in #162 found 3 of 3.
+
+**Insights.**
+1. The legacy rule conflates "not yet decided" with "no longer in force". 91% of what it considers and 87% of what it reports is a citation of a pending entry, which in a research record is normal. Acknowledgements exist mostly to say so, file by file.
+2. So the acknowledgement machinery, and the checks over it (`stale-directives`, `unbounded-acknowledgements`, `expired-directives`), are artefacts of importing the wrong check. With 15 dated acknowledgements, a stale-directive check has almost nothing to do.
+3. The check worth importing is the one nucleation enforces: retired entries cited from working documents. Natively, "working document" is better a property of the citing entry than a path prefix.
+4. Advisory signal about retired entries, if kept, is about the retired entry (254 of them), not each of its 3,861 citing lines, and is only actionable where the record names a successor.
+5. Measured on one record at one commit; it says what not to import from nucleation, not a general rule.
+Reference: 1a57d463-ec18-5b5c-97bf-3110495e8a6a
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1215,6 +1317,17 @@ Make a citation a primitive: (record, identity, pin). Record is a stable record 
 
 Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
 Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
+
+When a legacy Luria record is converted, the importing machinery does not translate the linter's in-force findings, or the acknowledgements that excuse them, into native form. It implements the checks the converted record should have: queries over the converted record's own schemes, statuses and citations, configured locally, with their own severity (blocking or advisory), standing and lifecycle (DEC-003). Legacy finding volumes inform which checks not to import.
+
+For nucleation (OBS-038):
+- The working-documents gate is imported as a blocking check: an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document. Whether an entry is a working document is a property of the converted entry, not a path prefix.
+- `retired-citations` is not imported. Citing a pending (Proposed, Deferred, Draft) entry is not a finding.
+- Acknowledgements are not converted, and `stale-directives`, `expired-directives` and `unbounded-acknowledgements` are not imported; they exist to manage the noise of the check not imported.
+- An advisory check about retired entries, if any, reports once per retired entry, and only where a successor is recorded.
+
+This replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.
+Reference: c683c63b-9687-5e45-98b1-008ffb411b9b
 
 # Origin, evidence, and implementation are different
 
@@ -1591,17 +1704,6 @@ service or multi-process write contract.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 Reference: eb793309-c6ad-506e-ae4a-62adfd9bc8f6
-
-# Nucleation migration: semantic, changed-state and workflow parity
-
-Requirements M0–M4, Q1–Q2, U3. Use Nucleation as the primary integration workload. Exact
-held/support and pattern parity and storage evidence exist for the pinned corpus; do not
-repeat them. Extend to effective semantics and changed-state parity, then actual workflow
-parity, shadow operation and a controlled cutover plan. This does not authorize switching
-authority or dropping incremental and scale requirements.
-
-_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
-Reference: 92ef8867-fc5e-5b91-91b5-5de654262c39
 
 # Intrinsic record verification and receipt-chain audit
 
