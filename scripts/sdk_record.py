@@ -43,10 +43,11 @@ def bootstrap(record, out):
             with store.read() as r:
                 committed_checks(r)
                 desc,data=snapshot(r)
-                idx,context=projections(r,desc,config,{})
+                idx,context,docs=projections(r,desc,config,{})
         (baseline/"base.nq").write_bytes(data)
         write(baseline/"base.json",desc);write(baseline/"index.json",idx)
         (baseline/"CONTEXT.md").write_text(context,encoding="utf-8")
+        for name,text in docs.items():(baseline/name).write_text(text,encoding="utf-8")
         known={}
         for entry in seed["entries"]:
             key=entry["key"]

@@ -36,5 +36,81 @@
   ],
   "captures": {
     "governing_capture": "governing"
-  }
+  },
+  "documents": [
+    {
+      "path": "STATE.md",
+      "title": "Record state",
+      "intro": "Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.",
+      "sections": [
+        {
+          "kind": "descriptor",
+          "label": "Published state"
+        },
+        {
+          "kind": "entries",
+          "label": "Awaiting an explicit standing decision (Proposed)",
+          "status": [
+            "Proposed"
+          ],
+          "empty": "No Proposed entries."
+        },
+        {
+          "kind": "entries",
+          "label": "Adopted commitments",
+          "status": [
+            "Active",
+            "Defined"
+          ]
+        },
+        {
+          "kind": "entries",
+          "label": "Operative descriptions (procedures, protocols)",
+          "status": [
+            "Described"
+          ]
+        },
+        {
+          "kind": "entries",
+          "label": "Withdrawn or superseded",
+          "status": [
+            "Withdrawn",
+            "Superseded"
+          ],
+          "empty": "None."
+        }
+      ]
+    },
+    {
+      "path": "ROADMAP.md",
+      "title": "Roadmap",
+      "intro": "Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.",
+      "sections": [
+        {
+          "kind": "view",
+          "name": "roadmap",
+          "parameters": {
+            "role": "contributor"
+          },
+          "optional": true
+        },
+        {
+          "kind": "entries",
+          "label": "Goals",
+          "schemes": [
+            "GOAL"
+          ],
+          "empty": "No goals recorded."
+        },
+        {
+          "kind": "entries",
+          "label": "Requirements",
+          "schemes": [
+            "REQUIREMENT"
+          ],
+          "empty": "No requirements recorded."
+        }
+      ]
+    }
+  ]
 }

@@ -8,6 +8,7 @@ the exact current baseline. Historical authorization-bearing publications
 retain their original verification path.
 """
 import argparse
+from hashlib import sha256
 import json
 import shutil
 from pathlib import Path
@@ -20,6 +21,7 @@ from luria_sdk import load, preview, snapshot, restore, review, apply
 from luria_sdk.runtime import uid, GENERATION, SELECTION, VIEW, PARAMETERS, DIGEST
 from luria_sdk.transport import satisfied
 from luria_sdk.concurrent import Blocked, validate as validate_intent
+from luria_sdk.documents import render_documents
 
 import sys
 # -I does not add this script's directory to sys.path.
@@ -85,6 +87,10 @@ def projections(r,descriptor,config,previous_index):
     require(len(set(identities.values()))==len(identities),"duplicate indexed identity")
     entries=[{k:None if v is None else str(v) for k,v in row.items()} for row in rows]
     index={"base":descriptor,"entries":entries,"identities":identities}
+    # Plain values for human documents; the index keeps its historical form.
+    plain=[{"code":row[spec["key"]].value,"id":identities[row[spec["key"]].value],
+            **{k:row[k].value for k in ("scheme","status","title") if isinstance(row.get(k),Literal)}}
+           for row in rows]
     sections={}
     profile=load(r)
     for v in config["views"]:
@@ -111,7 +117,11 @@ def projections(r,descriptor,config,previous_index):
             "matches_current_view":one(VIEW)==current["view"] and json.loads(one(PARAMETERS))==current["parameters"]}
     index["capture_status"]=capture_status
     text="# Project context\n\nGeneration "+str(descriptor["generation"])+". Derived views, not an independent authority. Historical captures are listed separately in index.json.\n\n"+"\n".join(v["text"] for v in sections.values())
-    return index,text
+    docs={}
+    if "documents" in config:
+        docs=render_documents(r,descriptor,plain,config["documents"])
+        index["documents"]={k:sha256(v.encode("utf-8")).hexdigest() for k,v in docs.items()}
+    return index,text,docs
 
 
 def open_base(path,db):
@@ -129,13 +139,16 @@ def inspect_baseline(path,config,dependency_ids=()):
         desc,index=open_base(path,db)
         with Store(db) as store,store.read() as r:
             committed_checks(r)
-            derived,text=projections(r,desc,config,index)
+            derived,text,docs=projections(r,desc,config,index)
             for k in ("base","entries","identities"):
                 require(derived[k]==index[k],"baseline index differs: "+k)
             # Earlier bootstrap projections predate the reusable format.
             if "capture_status" in index:
                 require(derived==index,"derived index differs")
                 require(text==(path/"CONTEXT.md").read_text(encoding="utf-8"),"derived context differs")
+            for name,expected in docs.items():
+                require((path/name).is_file(),"derived document missing: "+name)
+                require((path/name).read_text(encoding="utf-8")==expected,"derived document differs: "+name)
             require(snapshot(r)==(desc,(path/"base.nq").read_bytes()),"baseline roundtrip differs")
             committed={id for id in dependency_ids if r.find_commit(UUID(id)) is not None}
         return desc,committed
@@ -174,7 +187,7 @@ def generate(base,config,contribution,out,review_file=None):
         with Store(db) as store:
             with store.read() as r:
                 committed_checks(r)
-                original,_=projections(r,desc,config,index)
+                original,_,_=projections(r,desc,config,index)
                 require(original["identities"]==index["identities"],"base identities differ")
             reviewed=review(store,c)
             if review_file is not None and review_file.exists():
@@ -187,10 +200,11 @@ def generate(base,config,contribution,out,review_file=None):
                 committed_checks(r)
                 new,data=snapshot(r)
                 require(new["generation"]==desc["generation"]+1 and new["head"]==id,"wrong successor")
-                next_index,context=projections(r,new,config,index)
+                next_index,context,docs=projections(r,new,config,index)
         (dest/"base.nq").write_bytes(data)
         write(dest/"base.json",new);write(dest/"index.json",next_index)
         (dest/"CONTEXT.md").write_text(context,encoding="utf-8")
+        for name,text in docs.items():(dest/name).write_text(text,encoding="utf-8")
         # Preserve the exact submitted draft. Review and receipt use our
         # stable JSON serialization; review equality is semantic.
         (archive/"contribution.json").write_bytes(contribution.read_bytes())
@@ -225,6 +239,43 @@ def print_chunks(out):
             print("PUBLICATION_NEXT_CHUNK "+json.dumps({"path":p,"offset":i,"text":text[i:i+2400]},ensure_ascii=True),flush=True)
 
 
+def projected_files(baseline,config,previous_index):
+    """Every baseline file derivable from an exact native snapshot and config."""
+    with TemporaryDirectory() as tmp:
+        db=Path(tmp)/"db"
+        desc,_=open_base(baseline,db)
+        with Store(db) as store,store.read() as r:
+            committed_checks(r)
+            index,context,docs=projections(r,desc,config,previous_index)
+        out=Path(tmp)/"out"
+        write(out/"index.json",index)
+        (out/"CONTEXT.md").write_text(context,encoding="utf-8")
+        for name,text in docs.items():(out/name).write_text(text,encoding="utf-8")
+        result=files(out)
+    for name in ("base.nq","base.json"):result[name]=(baseline/name).read_bytes()
+    return result
+
+
+def refresh_projections(base,head,config,*,extra,changes):
+    """Regenerated derived files over an unchanged native snapshot.
+
+    Projection code or configuration may change outside a native transition;
+    the head baseline must then equal, byte for byte, what the head
+    configuration derives from the unchanged snapshot and the base index.
+    """
+    require(not extra and not changes.touched and not changes.withdrawn,
+            "projection refresh cannot carry native archives or submissions")
+    expected=projected_files(base/"baseline",config,read(base/"baseline/index.json"))
+    actual=files(head/"baseline")
+    for name in sorted(expected.keys()|actual.keys()):
+        if name.endswith(".md") and name!="CONTEXT.md":
+            require(name in actual,"derived document missing: "+name)
+            require(actual[name]==expected.get(name),"derived document differs: "+name)
+        require(actual.get(name)==expected.get(name),"derived projection differs: "+name)
+    verify_baseline(head/"baseline",config)
+    print("PROJECTION_REFRESH_VERIFIED "+json.dumps(read(head/"baseline/base.json"),sort_keys=True),flush=True)
+
+
 def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
     """Base and head directories must come from actual Git trees."""
     config=read(head/"publication.json")
@@ -233,13 +284,23 @@ def validate_pr(base,head,out,*,base_sha=None,review_unchanged=False):
     require(all(new_archive.get(k)==v for k,v in old_archive.items()),"existing receipt archive changed")
     extra=set(new_archive)-set(old_archive)
     require(bool(old),"bootstrap uses the separate original verification path")
-    verify_baseline(base/"baseline",config)
+    # The authoritative base is verified under its own configuration.
+    base_config=read(base/"publication.json") if (base/"publication.json").exists() else config
+    verify_baseline(base/"baseline",base_config)
+    config_changed=base_config!=config
     base_subs=submissions.load(base);head_subs=submissions.load(head)
     changes=submissions.compare(base_subs,head_subs)
     submissions.validate_dependencies(head_subs)
     for id in changes.withdrawn:print("SUBMISSION_WITHDRAWN "+id,flush=True)
+    if old!=new and all(old.get(k)==new.get(k) for k in ("base.nq","base.json")):
+        refresh_projections(base,head,config,extra=extra,changes=changes)
+        return
     if old==new:
         require(not extra,"archive cannot advance without baseline")
+        if config_changed:
+            # A configuration edit must leave verifiable projections; one
+            # that changes derived output regenerates them (projection refresh).
+            verify_baseline(head/"baseline",config)
         if changes.touched and (base/"publication.json").exists():
             require((base/"publication.json").read_bytes()==(head/"publication.json").read_bytes(),"separate publication config edits")
         # For a newly authored composition with a single terminal intent

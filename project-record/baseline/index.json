@@ -16,6 +16,10 @@
       "matches_current_view": false
     }
   },
+  "documents": {
+    "ROADMAP.md": "5c92a984dc548f6d157853fdbac26c680b7c692e9f81a4ef9214c33daf573856",
+    "STATE.md": "2547112949d05cb0478e06632d82f3f62659796977e5c00295a0990057c89cfa"
+  },
   "entries": [
     {
       "code": "\"ADR-001\"",
