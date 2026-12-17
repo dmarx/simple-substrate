@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "base": {
+    "format": 1,
+    "generation": 80,
+    "head": "3d16c3d6-c21e-40da-b46b-f45b5b9f5382",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e38c36446287e28af2bffbc4c233e3604d68ca71365c376b82acf9a14f230a1b"
+  },
+  "actor": "ChatGPT",
+  "profile": null,
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true,
+  "id": "7e70ffaa-bda2-46cb-91ec-24129a1a967c",
+  "reason": "Record the owner's diagnosis of the missing interpretive intermediary, and corroborate the actual profile and filing shape.",
+  "depends_on": [],
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "Direct guideline evidence links leave the interpretation of experience implicit",
+      "source": "Owner–ChatGPT exchange, 2026-12-16; G80 native profile at https://github.com/dmarx/simple-substrate/blob/c7621943677afdce35225ca856dc1240110fc4ea/project-record/baseline/base.nq; #135 authored guideline and observation https://github.com/dmarx/simple-substrate/pull/135; merged Git tree c7621943677afdce35225ca856dc1240110fc4ea.",
+      "body": "The owner reviewed the observation-to-guideline composition in PR #135 and proposed: \"the connection between an observation and a guideline needs ot be mediated by some insight that was distilled from the experience observed. the criterion is fine as a guideline, but there should be some kind of judgement mediating its interaction with the motivating observation.\"\n\nThe installed G80 profile confirms the representational gap: GUIDELINE.evidence is a required plural reference targeting OBSERVATION directly; propose-guideline requires condition and evidence, and there is no JUDGEMENT or INSIGHT scheme. HYPOTHESIS represents a conjecture with a test/defeater; INQUIRY specifies a question-pursuing process; DECISION represents a proposed or adopted choice. None is expressly the interpretation distilled from experience that grounds a recommendation. Reusing one would need a justified change of meaning.\n\nThe #135 guideline proposal \"Preserve semantic identity in human-facing knowledge projections\" links directly to the observation \"A readable filing preview concealed the entry's scheme.\" The observation reports the owner's inability to see the scheme; the guideline recommends preserving semantic identity. The interpretation that omission transfers classification work to the reviewer and that material readability differs from epistemic legibility is not a separately addressable entry. This is an inspectable gap in the submitted artifacts, not a claim about whether the guideline is true or adopted. At the inspected Git main, #135 is merged as submitted envelopes and burn previews; its native publication is still absent (G80). The relevant original observation and guideline have predicted entry UUIDs 01b5b004-1ba6-5cd4-9278-07416442d0fd and 7ed47e40-4548-519c-bc20-f599fa14fb4e, respectively; these are not yet authoritative entries.\n\nRelated existing proposed commitments: DP-002 (grounds), DP-004 (learn from friction), DP-005 (ontology pressure), DP-006 (distinctions that can disagree), DP-007 (origin, evidence and implementation). The owner's proposal is a normative/ontological suggestion, not evidence of its universal necessity."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": 3,
+  "base": {
+    "format": 1,
+    "generation": 80,
+    "head": "3d16c3d6-c21e-40da-b46b-f45b5b9f5382",
+    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e38c36446287e28af2bffbc4c233e3604d68ca71365c376b82acf9a14f230a1b"
+  },
+  "actor": "ChatGPT",
+  "profile": null,
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true,
+  "id": "6ea7485f-76ed-436f-a0b2-f0a6ab842ed3",
+  "reason": "Propose a bounded native grammar and semantic constraint for judgement-mediated guidelines, without adopting it or changing the installed profile.",
+  "depends_on": [
+    "7e70ffaa-bda2-46cb-91ec-24129a1a967c"
+  ],
+  "action": {
+    "name": "propose-auto",
+    "inputs": {
+      "title": "Pilot judgement-mediated grounding of guidelines",
+      "condition": "Evaluate on actual local guideline filings, starting with #135, after its observation and guideline are natively published or in an explicitly ordered candidate. Review an additive profile amendment and advisory findings before requiring mediation. Retain source evidence and existing historical standing. Do not require an exhaustive judgement chain for arbitrary knowledge or make a hard veto until the invariant and migration are warranted.",
+      "evidence": [
+        "c3d55301-e93e-52b1-9120-7f9bad261c7b"
+      ],
+      "body": "# Proposed distinction\n\nAn observation records experience; a judgement (provisional scheme name JUDGEMENT) articulates what is learned, inferred, evaluated or understood from that experience, in a specified context; a guideline recommends future conduct in light of that judgement. These can disagree independently. A judgement need not be a predictive hypothesis, a decision to act, or an adoption basis. Its epistemic standing and the guideline's normative adoption are distinct. This is the owner's proposed mediation, not an adopted ontology.\n\nWorked example from #135:\n\n- OBSERVATION: the reviewer could not identify the scheme of a Markdown preview without inferring it from its prose.\n- JUDGEMENT: material readability does not imply epistemic legibility; omitting classification transfers interpretive work from the substrate to the reviewer. In this entry-oriented review task that undermines the intended attention-saving function of the projection. This is an interpretation, not an additional observed event, and may be challenged or scoped differently.\n- GUIDELINE: preserve semantic identity in human-facing knowledge projections.\n\nA reviewer could accept the observation while disputing the interpretation (e.g. the relevant information is salient elsewhere), accept the interpretation but prefer another response, or retain the guideline on other grounds. Preserve these possibilities. An insight can motivate several guidelines and a guideline can rest on several insights; do not force one-to-one chains. Grounding is not automatic entailment: a judgement may also need an explicit goal, value, comparison or rationale connecting it to the recommended practice. Do not fabricate observations for stipulative or otherwise differently grounded guidance.\n\n# Proposed local grammar and constraint\n\nPilot a JUDGEMENT scheme carrying attributed material, explicit scope, initial offered/proposed standing, typed evidence references to observations, and a correction path. Consider how judgements may be challenged, revised or accepted independently; do not collapse those lifecycle choices into guideline adoption. Add a typed, optional GUIDELINE.judgements relation to JUDGEMENT while retaining existing direct evidence links during the pilot (they are explicit provenance, not sufficient mediation). Make the interpretive link navigable and queryable, not just prose. This is an additive candidate design, not the installed schema.\n\nA stronger useful detector than merely requiring some judgement is to identify each motivating observation for which a guideline has no live path through a judgement to that very observation. Proposed SPARQL (against the candidate grammar; not executed):\n\n```sparql\nPREFIX ss: <urn:simple-substrate:v3:>\nPREFIX sf: <urn:luria:surface:v1:>\nSELECT DISTINCT ?guideline ?observation WHERE {\n  ?guideline sf:scheme \"GUIDELINE\" .\n  ?edge a ss:Assertion ;\n    ss:source ?guideline ;\n    ss:predicate <urn:luria:surface:v1:relation/evidence> ;\n    ss:target ?observation .\n  ?observation sf:scheme \"OBSERVATION\" .\n  FILTER NOT EXISTS {\n    ?link a ss:Assertion ;\n      ss:source ?guideline ;\n      ss:predicate <urn:luria:surface:v1:relation/judgements> ;\n      ss:target ?judgement .\n    ?judgement sf:scheme \"JUDGEMENT\" .\n    ?ground a ss:Assertion ;\n      ss:source ?judgement ;\n      ss:predicate <urn:luria:surface:v1:relation/evidence> ;\n      ss:target ?observation .\n  }\n}\n```\n\nInitially report the witnesses (e.g. a profile check with expect null, or a named inquiry view), rather than reject transactions. Confirm the direct evidence relation really denotes motivation rather than mixed provenance before making this per-observation rule mandatory. Independently check missing judgement evidence and dangling/mistyped targets if not already protected by action/native validation. A path only establishes structural mediation, never the adequacy, truth or relevance of the interpretation. A check must not incentivize vacuous judgement stubs.\n\n# Evaluation / next step\n\nUse the actual #135 example to author the intermediary and link it; compare the resulting reviewer understanding with the direct-link baseline. Test a valid path, missing intermediary, intermediary supported by a different observation, retired edge and multiple observations with one uncovered. Inspect existing guidelines for legitimate counterexamples and migration cost; no retrospective invention of rationale. Evaluate the shape in existing native SPARQL first, without a new kernel or DSL. The G80 profile's existing checks remain unchanged until reviewed profile evolution. Consider narrower constraints on newly authored guidelines or adoption after the advisory pilot, and scoped exceptions with reasons rather than arbitrary universal enforcement.\n\nRelated #132/#135, #84 (profile evolution), #94 (grounds/assessments), DP-002, DP-004, DP-005 and DP-006. The #135 native entries remain pending at the inspected base; this decision records the proposed design independently, not a claim that they have been linked or that a schema amendment is authorized."
+    }
+  }
+}
