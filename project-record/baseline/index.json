@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 80,
-    "head": "3d16c3d6-c21e-40da-b46b-f45b5b9f5382",
+    "generation": 81,
+    "head": "defc168a-5ff5-40bb-9fdf-f30946a1397f",
     "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "e38c36446287e28af2bffbc4c233e3604d68ca71365c376b82acf9a14f230a1b"
+    "sha256": "d3fd5fada8bf927021b1e2faa3ec788ab724c8789254aff658110363332d7ebd"
   },
   "capture_status": {
     "governing_capture": {
@@ -284,6 +284,13 @@
       "title": "\"Direct preparation no longer repeats the full chain by default; CI exports newly authored compositions\""
     },
     {
+      "code": "\"OBS-016\"",
+      "id": "<urn:simple-substrate:v3:entity/92957d61-293d-5d29-b740-d0ca0b017d01>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Nucleation's declared constraints encode epistemic conventions beyond structural integrity\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -503,6 +510,7 @@
     "OBS-013": "aca05702-d0d6-58a4-876d-dd8722c69151",
     "OBS-014": "83f5a477-b414-5f3e-bb4b-976b33ea91bb",
     "OBS-015": "cf47cfa9-932f-5801-bc8f-18bf6427d523",
+    "OBS-016": "92957d61-293d-5d29-b740-d0ca0b017d01",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",

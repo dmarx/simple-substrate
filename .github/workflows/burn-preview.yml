@@ -1,0 +1,98 @@
+name: Burn filing previews
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Same-repository filing branch (never main)
+        required: true
+        type: string
+      operation:
+        description: Regenerate Markdown or delete the entire burn folder
+        required: true
+        type: choice
+        options: [populate, burn]
+      candidate_run:
+        description: Optional successful Verify project publication run ID for this exact filing head
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: burn-${{ inputs.branch }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch and operation
+        env:
+          TARGET: ${{ inputs.branch }}
+        run: |
+          test "$TARGET" != main
+          test "$TARGET" != HEAD
+          git check-ref-format "refs/heads/$TARGET"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: tooling
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/${{ inputs.branch }}
+          path: filing
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: inputs.operation == 'populate'
+        with:
+          python-version: '3.13'
+      - name: Install trusted SDK (read-only projection; no patched wheel needed)
+        if: inputs.operation == 'populate'
+        run: python -m pip install './tooling[sdk]'
+      - name: Fetch optional checked candidate
+        if: inputs.operation == 'populate' && inputs.candidate_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.candidate_run }}
+          TARGET: ${{ inputs.branch }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          head=$(git -C filing rev-parse HEAD)
+          gh api "repos/$REPO/actions/runs/$RUN_ID" > "$RUNNER_TEMP/run.json"
+          jq -e --arg head "$head" --arg branch "$TARGET" --arg repo "$REPO" '
+            .event == "pull_request" and .conclusion == "success" and
+            .path == ".github/workflows/project-publication.yml" and
+            .head_sha == $head and .head_branch == $branch and
+            .head_repository.full_name == $repo
+          ' "$RUNNER_TEMP/run.json"
+          gh run download "$RUN_ID" --repo "$REPO" --name candidate-integration --dir "$RUNNER_TEMP/candidates"
+      - name: Generate disposable Markdown
+        if: inputs.operation == 'populate'
+        run: |
+          base_sha=$(git -C tooling rev-parse HEAD)
+          fork=$(git -C filing merge-base HEAD "$base_sha")
+          git -C filing worktree add --detach "$RUNNER_TEMP/fork" "$fork"
+          args=(--authored-base "$RUNNER_TEMP/fork/project-record")
+          if [ -d "$RUNNER_TEMP/candidates" ]; then
+            args+=(--candidates "$RUNNER_TEMP/candidates")
+          fi
+          python -I tooling/scripts/burn_preview.py --base tooling/project-record --record filing/project-record --out "$RUNNER_TEMP/burn" "${args[@]}"
+      - name: Replace or burn folder, commit only that path
+        env:
+          TARGET: ${{ inputs.branch }}
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          cd filing
+          git rm -r -f --ignore-unmatch -- burn
+          if [ "$OPERATION" = populate ]; then
+            mkdir -p burn
+            cp -R "$RUNNER_TEMP/burn/." burn/
+          fi
+          if [ -e burn ]; then git add -- burn; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Burn preview: $OPERATION"
+          git push origin "HEAD:refs/heads/$TARGET"

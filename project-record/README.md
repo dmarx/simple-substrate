@@ -53,6 +53,50 @@ intents remain untouched. There is no automatic sweep of the backlog.
 The older authorization-based path remains available for compatibility, not
 as an additional prerequisite. The sections below describe that legacy path.
 
+## Disposable filing previews (`burn/`)
+
+For readable filing PRs, use **Burn filing previews** from main (Actions →
+Run workflow). Select a same-repository filing branch and `populate`.
+This regenerates the root `burn/` folder with one Markdown page per new or
+changed authored intent and, when the branch contains native database
+changes, before/after pages for changed entries. Optionally supply the
+successful Verify project publication run ID for the exact filing branch
+head: the workflow downloads its existing candidate-integration artifact
+and projects the checked candidate snapshots without running native
+publication again. The Git fork base identifies branch-authored changes;
+current main is the comparison base for native candidate effects. An old
+inherited baseline or submission is not itself a new filing. Candidates are separate, not a fabricated combined
+state. A changed base or mismatched run is refused.
+
+The projection uses the installed SDK to resolve native body material,
+effective fields, live outgoing assertions and profile differences. It is
+not a second publication format, a complete RDF delta, a validation result,
+or approval. Intent-only pages are explicitly identified as such. Their headers resolve
+scheme, operation, intended standing and code allocation from the matching
+authored profile (or label an accompanying proposed profile as unvalidated).
+An unavailable authored grammar is shown as unresolved, never guessed
+from an action name. Native snapshot pages expose actual scheme and standing. Source
+envelopes, native checks and archive receipts remain authoritative. Markdown
+is derived and must not be used to reconstruct the database.
+
+Select `burn` to delete **all** contents of `burn/` from the filing branch.
+Both operations commit only that folder, never main or the native record.
+Clear the folder before merging a filing PR. Git history retains past
+commits: this is disposable navigation, not secure erasure or a place to
+put sensitive data. The workflow uses trusted main code, does not execute
+filing-branch code, and does not force-push. GitHub's workflow token does
+not trigger new PR CI on its own; finish with normal contributor updates
+and obtain fresh required publication verification before merge.
+
+Local equivalent (installed SDK, stock PyOxigraph is sufficient):
+
+    python -I scripts/burn_preview.py --base /path/to/main/project-record --record project-record --out /tmp/burn-preview
+
+Add `--candidates /path/to/extracted/candidate-integration` for native
+candidate projections. Output must be a nonexistent directory; review it
+before replacing a branch's burn folder. Neither local generation nor
+cleanup changes native knowledge.
+
 ## Repeated collaboration (legacy inbox path)
 
 1. Orient using baseline/CONTEXT.md and index.json. Read the actual native
