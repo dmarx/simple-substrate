@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "d466bb2e-d292-524e-9f10-c5f00bb91389",
+      "value": "The owner directed work to start on remotes (2026-12-17), after the relay to nucleation had to cite across records by hand."
+    },
+    "name": "record-workstream-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 243,
+    "head": "ffe17210-445c-5fe2-ae23-95d5787ff41a",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c65e69958ee99a0474a92fda135374fedeba02e3d4d194dfb8505a1ce8dfe6dc"
+  },
+  "format": 1,
+  "id": "3c24d40b-9473-59d9-b8a3-71508d579baf",
+  "profile": null,
+  "reason": "Record the owner's direction as the basis."
+}

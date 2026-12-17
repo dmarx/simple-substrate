@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Luria scans prose for citation status and records acknowledgements; here citations are opaque strings. Depends on identity tokens (WS-016) and remotes for anything to resolve.",
+      "evidence": [
+        "2ccdd2d7-7afb-54b0-9f03-b19ae2f3c7ca"
+      ],
+      "exit": "Every citation in current material, local identity token (WS-016) or foreign citation (remotes), is resolved by the runtime. Native findings report dangling citations and citations of entries not in force. An acknowledgement recorded natively with a reason excuses one citation, and is itself reported when it no longer excuses anything.",
+      "priority": "P1",
+      "source": "Claude Code session of 2026-12-17; OBS-033 gap 3.",
+      "title": "Citation status for references in material"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 245,
+    "head": "b1a07c0a-2a0b-524d-b484-c74e5611dc3e",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8721f8fa460b8a3c049bdba15f094ca9efee7fd5edad5ec66bc1847635f1fd6c"
+  },
+  "format": 1,
+  "id": "666c0fec-7eab-502e-824d-e41f4efb40be",
+  "profile": null,
+  "reason": "A gap named in OBS-033, held as a Proposed workstream."
+}

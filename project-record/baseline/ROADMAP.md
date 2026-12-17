@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 241 (head 728712e2-3f1f-538f-b494-4d817ae27d74). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 249 (head b9b00664-4fb4-509b-86c1-6b1b52b520e5). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -248,6 +248,18 @@ Onboarding fails quietly: stale prose is read and trusted. Move each kind of onb
 *P1 · WS-019 · Proposed.* **Exit criteria:** Nothing in onboarding material is authored twice. The contributing procedure is rendered from the native procedure, protocol and guideline entries rather than restated; the module map is generated from module docstrings; entry standing is linked to generated documents, never restated; cited labels become identity tokens (WS-016). What cannot be generated is guarded (tests/test_handoff.py; CLI commands named in the runbook checked against the parser). A short generated agent briefing, mirrored to a root AGENTS.md through publication.json, lists Active guidelines and policies and current priorities with links into the generated documents. Experiment READMEs that describe superseded interfaces are marked historical.
 
 Reference: e8f44030-da97-52fd-8281-fb426cb9fc44
+
+Luria keeps external authority external: a remote's identity is distinct from its content pin, and the latest observation from endorsement. This record has pinned remotes only in the workflow-observability experiment, and cites nucleation as text. Build the remote declaration, foreign citation, lock and refresh on the existing runtime, starting with nucleation as the first remote. Not a cross-record query engine, and no authority over the remote (WS-012 keeps inquiry across records; WS-016 supplies local identity tokens).
+
+*P1 · WS-020 · Active.* **Exit criteria:** A record's profile declares another record as a remote: where it lives, the pin (commit, and generation and digest for a native record) and how its entries are addressed. Material and fields cite a foreign entry by remote and identity, rendered with the foreign label at the pin. A committed lock records each pin and resolution, so CI and offline checkouts resolve the same way without network access. Moving a pin is an explicit, reviewed change that reports which cited targets changed, were retired or disappeared. Unresolved or stale foreign citations are advisory native findings. It works for a file-based Luria record (nucleation: codes and paths) and for a native record, and OBSERVATION's upstream tag and relay record cite nucleation through it.
+
+Reference: 145ec352-5087-543b-bff4-7ae5dcc2677b
+
+Luria scans prose for citation status and records acknowledgements; here citations are opaque strings. Depends on identity tokens (WS-016) and remotes for anything to resolve.
+
+*P1 · WS-021 · Proposed.* **Exit criteria:** Every citation in current material, local identity token (WS-016) or foreign citation (remotes), is resolved by the runtime. Native findings report dangling citations and citations of entries not in force. An acknowledgement recorded natively with a reason excuses one citation, and is itself reported when it no longer excuses anything.
+
+Reference: 66aa8dda-2b7c-5160-b6b8-91123bf14bcd
 
 # Deferred expansions: only after evidence
 
