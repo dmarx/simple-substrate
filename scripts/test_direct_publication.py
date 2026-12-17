@@ -10,8 +10,9 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from mechanism_fixture import FIXTURE,LIVE,copy_record
-from publish_record import read,write,files,validate_pr
+from publish_record import read,write,files,validate_pr,generate
 from direct_publication import prepare
+from luria_sdk import restore as chain_restore
 from test_publish_record import observation,submit,rejected,quiet
 from luria_sdk import intent
 from authorization import packet,authorize
@@ -40,8 +41,23 @@ def mechanisms():
         assert (candidate/"submitted"/(c["id"]+".json")).read_bytes()==before["submitted/"+c["id"]+".json"]
         assert not (candidate/"submitted"/(b["id"]+".json")).exists()
         assert not (candidate/"contributions"/a["id"]/"authorization.json").exists()
-        log=quiet(lambda:validate_pr(base,candidate,root/"independent"))
+        # One replica per chain: byte-identical to generating each step from
+        # the previous step's written baseline, with one restore, not one per step.
+        stepwise=root/"stepwise";baseline=base/"baseline"
+        for n,source in enumerate((pa,pb)):
+            generate(baseline,read(base/"publication.json"),source,stepwise/str(n))
+            baseline=stepwise/str(n)/"baseline"
+        assert files(baseline)==files(candidate/"baseline")
+        for n,item in enumerate((a,b)):
+            assert files(stepwise/str(n)/"contributions")=={k:v for k,v in files(candidate/"contributions").items()
+                                                             if k.startswith(item["id"]+"/")}
+        with patch("chain.restore",wraps=chain_restore) as restored:
+            prepare(base,[pa,pb],root/"counted")
+        assert restored.call_count==1 and files(root/"counted")==files(candidate)
+        with patch("chain.restore",wraps=chain_restore) as restored:
+            log=quiet(lambda:validate_pr(base,candidate,root/"independent"))
         assert "PUBLICATION_DIRECT_REPLAY_VERIFIED" in log
+        assert restored.call_count==1
         diagnostic=root/"diagnostic"
         log=quiet(lambda:prepare(base,[pa,pb],diagnostic,replay=True))
         assert "PUBLICATION_DIRECT_REPLAY_VERIFIED" in log

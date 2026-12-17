@@ -58,6 +58,7 @@ history and publication chain:
 | `luria_sdk/concurrent.py` | Format 3 intents, immutable inspected base, stable identities, guards/dependencies and review differences |
 | `luria_sdk/cli.py`, `catalog.py` | Installable `luria-record` CLI; optional legacy catalog normalization |
 | `scripts/publish_record.py`, `direct_publication.py` | Configured projections, candidate generation, exact transition and projection-refresh verification |
+| `scripts/chain.py` | Prepares and replays an ordered chain in one native replica: one restore, per-step review/apply/serialization, projections once for the final state |
 | `scripts/refresh_projections.py` | Regenerate derived baseline files after a config or projection-code change |
 | `scripts/burn_preview.py` | Disposable Markdown filing previews in `burn/` (never authoritative) |
 | `scripts/record_site.py` | Static human record for GitHub Pages ([guide](human-record.md)) |
