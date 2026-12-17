@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 280 (head 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 281 (head a801e5c7-492d-5d10-8a6a-80924d1e982b). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,10 +8,10 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 280 |
-| Head | 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db |
-| Snapshot SHA-256 | 849f12947c734c24316eef384384d86199ddaa4843289b0a63afa73397eb9e41 |
-| Profile SHA-256 | 8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864 |
+| Generation | 281 |
+| Head | a801e5c7-492d-5d10-8a6a-80924d1e982b |
+| Snapshot SHA-256 | e0a24e05d752093dd46cdae6ae64cbae63ba83785f5d499e073144a37293bacc |
+| Profile SHA-256 | 6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018 |
 | Indexed entries | 152 |
 
 | Scheme | Standing | Entries |
