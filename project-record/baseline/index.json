@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 117,
-    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "0694cc4bdee41990dd60351073d384c120f8a11c539c63eb60652535dc30fa33",
-    "ROADMAP.md": "6c7bc557fa09ef0dabb275ed9246ae4c099adb47c548a8193ce99be333fd2a31",
-    "STATE.md": "50644c957c243a4087eed75503db7b87da0b2f5db9d1e39c4b9a836f3b3d7b41"
+    "README.md": "1b30713b1919f4feecf88cd50f21074f9d641846f86309c09bb0e8ac30463d22",
+    "ROADMAP.md": "858d1315bd9e58c8cb8190a20a5f74a4320bc98fb04d13b8d61b1087f0da19f8",
+    "STATE.md": "c4ef485d93e88114863217de0b6812bca5518c4bd3b3c4c92039b89f09f5b07e"
   },
   "entries": [
     {
@@ -68,7 +68,7 @@
       "code": "\"DEC-001\"",
       "id": "<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Generate orientation documents from the native record\""
     },
     {
@@ -82,42 +82,42 @@
       "code": "\"DP-001\"",
       "id": "<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Establish the need before designing an intervention\""
     },
     {
       "code": "\"DP-002\"",
       "id": "<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Make consequential knowledge increasingly justifiable\""
     },
     {
       "code": "\"DP-003\"",
       "id": "<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Give consequential knowledge discoverable addresses\""
     },
     {
       "code": "\"DP-004\"",
       "id": "<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Learn from friction before turning culture into machinery\""
     },
     {
       "code": "\"DP-005\"",
       "id": "<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Treat ontology pressure as evidence about the model\""
     },
     {
       "code": "\"DP-006\"",
       "id": "<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Keep distinctions that can disagree\""
     },
     {
@@ -131,7 +131,7 @@
       "code": "\"DP-008\"",
       "id": "<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b>",
       "scheme": "\"PRINCIPLE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Accept only checks that reject the counterfeit\""
     },
     {
@@ -145,7 +145,7 @@
       "code": "\"GL-002\"",
       "id": "<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb>",
       "scheme": "\"GUIDELINE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Make verification intelligible and comparative evidence discriminating\""
     },
     {
@@ -159,14 +159,14 @@
       "code": "\"GL-004\"",
       "id": "<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953>",
       "scheme": "\"GUIDELINE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Keep the working repository navigable and easy to change\""
     },
     {
       "code": "\"GL-005\"",
       "id": "<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9>",
       "scheme": "\"GUIDELINE\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Avoid magic numbers and arbitrary limits\""
     },
     {
@@ -180,7 +180,7 @@
       "code": "\"GOAL-001\"",
       "id": "<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166>",
       "scheme": "\"GOAL\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Make consequential knowledge progressively more justifiable\""
     },
     {
@@ -439,7 +439,7 @@
       "code": "\"POL-002\"",
       "id": "<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778>",
       "scheme": "\"POLICY\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Steward verification capability independently of utilization\""
     },
     {
@@ -474,14 +474,14 @@
       "code": "\"PROP-001\"",
       "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Benchmark affected-subject lookup\""
     },
     {
       "code": "\"PROP-002\"",
       "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Distribute a reproducible checked-update binding\""
     },
     {
@@ -523,21 +523,21 @@
       "code": "\"REQ-001\"",
       "id": "<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288>",
       "scheme": "\"REQUIREMENT\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"C3 — Reviewed grammar extension and historical interpretation\""
     },
     {
       "code": "\"REQ-002\"",
       "id": "<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40>",
       "scheme": "\"REQUIREMENT\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Expose consequential grounds and justification gaps\""
     },
     {
       "code": "\"REQ-003\"",
       "id": "<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f>",
       "scheme": "\"REQUIREMENT\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"I2 — Equivalence of incremental and fresh evaluation\""
     },
     {
@@ -607,28 +607,28 @@
       "code": "\"WS-001\"",
       "id": "<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Enforce authoritative publication on the repository host\""
     },
     {
       "code": "\"WS-002\"",
       "id": "<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Exercise two independent collaborators end to end\""
     },
     {
       "code": "\"WS-003\"",
       "id": "<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Reproducible developer baseline and checked-update distribution\""
     },
     {
       "code": "\"WS-004\"",
       "id": "<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Publish the requirement specification as native knowledge\""
     },
     {
@@ -691,7 +691,7 @@
       "code": "\"WS-013\"",
       "id": "<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Bounded publication cost and inbox retirement\""
     },
     {

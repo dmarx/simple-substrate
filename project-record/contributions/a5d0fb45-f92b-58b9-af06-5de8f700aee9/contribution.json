@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "a5d0fb45-f92b-58b9-af06-5de8f700aee9",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt POL-002 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-policy",
+    "inputs": {
+      "entry": "5713c05e-8af6-50a3-b337-92b330595778"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "2a60fc00-98f0-566f-94bf-3a216262970b"
+  ],
+  "requires": [
+    {
+      "entry": "5713c05e-8af6-50a3-b337-92b330595778",
+      "scheme": "POLICY",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

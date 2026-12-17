@@ -131,6 +131,20 @@
 <urn:simple-substrate:v3:commit/117> <urn:simple-substrate:v3:id> "ff9e54a0-4c0f-5ec4-b373-5db164d9decc" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/117> <urn:simple-substrate:v3:message> "Owner directed this convention; file it Active, as the guideline itself prescribes." <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/117> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:generation> "118"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:id> "5caf10bc-2a53-5d3b-9ea6-d400e9c9a265" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DEC-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/118> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:generation> "119"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:id> "d9b0ea2c-1ac7-5f73-88b7-a7acf3827bf4" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:message> "Adopt DEC-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/119> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/11> <urn:simple-substrate:v3:actor> "Assistant (project-record transcription)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/11> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -138,6 +152,76 @@
 <urn:simple-substrate:v3:commit/11> <urn:simple-substrate:v3:id> "9a8dd9e5-bad2-4841-b92c-263afff7d854" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/11> <urn:simple-substrate:v3:message> "Transcribe previously given owner direction; not new approval" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/11> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:generation> "120"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:id> "ab0f8218-1f4a-59eb-bd07-8cf2fc15bf42" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for PROP-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/120> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:generation> "121"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:id> "50a91b6b-2eaa-5078-9700-b27cb505ddcb" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:message> "Adopt PROP-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/121> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:generation> "122"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:id> "4e306dba-77b3-5b1f-aebd-a0814c5e1fbe" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for PROP-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/122> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:generation> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:id> "19a28a1d-e052-5772-bc61-364c394908fd" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:message> "Adopt PROP-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/123> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:generation> "124"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:id> "eba67cc2-500d-5461-b93e-fb190ee9c603" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/124> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:generation> "125"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:id> "1401fe66-0548-530b-b421-aff709c2b050" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:message> "Adopt DP-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/125> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:generation> "126"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:id> "92712b7d-8139-5ce1-8923-fe37ebd86070" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/126> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:generation> "127"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:id> "599c2599-3149-5dea-8350-5d0189d09886" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:message> "Adopt DP-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/127> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:generation> "128"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:id> "d280b0dc-4bb9-533b-8fa8-9a2d4ad2df4d" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-003." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/128> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:generation> "129"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:id> "2ab8e51c-59f8-542c-b06d-252fc2e5d8f4" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:message> "Adopt DP-003 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/129> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/12> <urn:simple-substrate:v3:actor> "Assistant (project-record transcription)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/12> <urn:simple-substrate:v3:additions> "26"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -145,6 +229,76 @@
 <urn:simple-substrate:v3:commit/12> <urn:simple-substrate:v3:id> "dfe28d10-a5d2-4aaf-b71e-fde19b6b83fe" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/12> <urn:simple-substrate:v3:message> "Bootstrap PROP-001" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/12> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:generation> "130"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:id> "d2232ee1-8484-5be8-94f3-9ff4e668f7f4" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-004." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/130> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:generation> "131"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:id> "88942ce3-70f7-5858-b054-3a906e290798" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:message> "Adopt DP-004 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/131> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:generation> "132"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:id> "457d5f4f-e6df-560c-ab2d-3525537ff5d2" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-005." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/132> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:generation> "133"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:id> "08aea449-a618-592b-a06e-b5fd4a9bc76b" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:message> "Adopt DP-005 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/133> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:generation> "134"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:id> "014eb74a-ab16-5ce3-bd37-d3a5b6e7e5ca" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-006." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/134> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:generation> "135"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:id> "ed85ab38-c4e9-5e5b-bf34-e4f01726856e" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:message> "Adopt DP-006 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/135> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:generation> "136"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:id> "02b41600-34a6-5994-86b0-37bfc5979493" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for DP-008." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/136> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:generation> "137"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:id> "65deacb1-6da7-51a0-bca1-b953a723ac3e" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:message> "Adopt DP-008 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/137> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:generation> "138"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:id> "5b2624d8-2dc0-5b09-8ccf-71d1064fdee9" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for GL-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/138> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:generation> "139"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:id> "90933ed8-57a4-589d-b2a6-507ab4be2d07" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:message> "Adopt GL-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/139> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/13> <urn:simple-substrate:v3:actor> "Assistant (project-record transcription)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/13> <urn:simple-substrate:v3:additions> "26"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -152,6 +306,76 @@
 <urn:simple-substrate:v3:commit/13> <urn:simple-substrate:v3:id> "9e0403f6-53ef-4886-934d-1c1146b694ac" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/13> <urn:simple-substrate:v3:message> "Bootstrap PROP-002" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/13> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:generation> "140"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:id> "7eb2265c-4785-57e7-b378-039b951139e8" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for GL-004." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/140> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:generation> "141"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:id> "d9234d85-c36a-5164-818b-e441bf9f06a0" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:message> "Adopt GL-004 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/141> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:generation> "142"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:id> "885f7d48-b18a-5db5-bb04-a01c3f9152d8" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for GL-005." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/142> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:generation> "143"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:id> "a8dbf16e-8aa3-527b-ba1b-2458ed6826d4" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:message> "Adopt GL-005 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/143> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:generation> "144"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:id> "2a60fc00-98f0-566f-94bf-3a216262970b" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for POL-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/144> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:generation> "145"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:id> "a5d0fb45-f92b-58b9-af06-5de8f700aee9" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:message> "Adopt POL-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/145> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:generation> "146"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:id> "41404cc0-52f7-544b-8597-2a24f6b5953b" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for GOAL-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/146> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:generation> "147"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:id> "d72d8968-87cc-5ace-a091-2efb6601384f" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:message> "Adopt GOAL-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/147> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:generation> "148"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:id> "21b9a5c3-25c9-5297-baf9-02f892d1c240" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for REQ-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/148> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:generation> "149"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:id> "034ea1cb-d8a5-5f61-9f53-f8a07a45246c" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:message> "Adopt REQ-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/149> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/14> <urn:simple-substrate:v3:actor> "Assistant (project-record transcription)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/14> <urn:simple-substrate:v3:additions> "39"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -159,6 +383,76 @@
 <urn:simple-substrate:v3:commit/14> <urn:simple-substrate:v3:id> "4b98a39b-82d6-40af-aee5-0038eaabcd38" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/14> <urn:simple-substrate:v3:message> "Capture configured view" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/14> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:generation> "150"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:id> "8e50f77a-b189-5e4f-9245-207679bf9c3c" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for REQ-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/150> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:generation> "151"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:id> "17356791-6fbf-57c7-95aa-bbb159ef3586" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:message> "Adopt REQ-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/151> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:generation> "152"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:id> "8b2b4a7b-ee72-51c9-b1b6-4a86f43c9760" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for REQ-003." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/152> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:generation> "153"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:id> "3fcd04a9-0e47-5be1-a674-0690acf3e4ed" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:message> "Adopt REQ-003 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/153> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:generation> "154"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:id> "7e46ad47-7b1a-5b60-b6c9-09188e28f814" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for WS-001." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/154> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:generation> "155"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:id> "f9c482dd-3457-53b1-8313-c6a75dab8cc3" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:message> "Adopt WS-001 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/155> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:generation> "156"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:id> "4b5420ab-9dd2-5d70-956b-6b3e1bf8610e" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for WS-002." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/156> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:generation> "157"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:id> "6e4715b5-f66c-5efa-85a5-3243215e4c07" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:message> "Adopt WS-002 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/157> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:generation> "158"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:id> "77572833-2247-5ed5-a9a9-bd626e6229a7" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for WS-003." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/158> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:generation> "159"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:id> "1f5188fb-c18e-5599-a8cb-a8c7ba67fa4f" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:message> "Adopt WS-003 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/159> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/15> <urn:simple-substrate:v3:actor> "Assistant (project-record transcription)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/15> <urn:simple-substrate:v3:additions> "32"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -166,6 +460,34 @@
 <urn:simple-substrate:v3:commit/15> <urn:simple-substrate:v3:id> "6c189ec3-c923-44e6-ab39-0fad03616dcc" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/15> <urn:simple-substrate:v3:message> "Record the current acceptance proposal and retained requirements for review" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/15> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:generation> "160"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:id> "26c86243-e551-5da0-a2a9-7e7cac3f1199" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for WS-004." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/160> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:generation> "161"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:id> "b247dec1-f95a-5fd1-b29f-9d7396c7df05" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:message> "Adopt WS-004 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/161> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:generation> "162"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:id> "fc371135-188e-5c61-8284-63b2aab35c1d" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:message> "Record the owner's batch approval as the basis for WS-013." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/162> <urn:simple-substrate:v3:removals> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:actor> "Claude (assistant, Claude Code session)" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:additions> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:generation> "163"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:id> "a12f236c-337c-5b97-94ba-30cd04b06d9a" <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:message> "Adopt WS-013 under the owner's batch approval (GL-006)." <urn:simple-substrate:v3:history> .
+<urn:simple-substrate:v3:commit/163> <urn:simple-substrate:v3:removals> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Commit> <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/16> <urn:simple-substrate:v3:actor> "Assistant (project-record observation)" <urn:simple-substrate:v3:history> .
 <urn:simple-substrate:v3:commit/16> <urn:simple-substrate:v3:additions> "14"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:simple-substrate:v3:history> .
@@ -937,13 +1259,17 @@
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/52/add> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/acceptance> "Real schema-extension/use exercise, candidate review/veto, exact apply on replicas and retained earlier profile/capture. For nonadditive changes, explicit affected population, migration and historical interpretation; no silent reinterpretation." .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/acceptance> "Real schema-extension/use exercise, candidate review/veto, exact apply on replicas and retained earlier profile/capture. For nonadditive changes, explicit affected population, migration and historical interpretation; no silent reinterpretation." <urn:simple-substrate:v3:delta/52/add> .
+<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. docs/requirements.md row C3 is unchanged since the pinned source, and PROP-003 is Active." .
+<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. docs/requirements.md row C3 is unchanged since the pinned source, and PROP-003 is Active." <urn:simple-substrate:v3:delta/148/add> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/code> "REQ-001" .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/code> "REQ-001" <urn:simple-substrate:v3:delta/52/add> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/condition> "Exactly the existing C3 requirement scope in the pinned product requirements; no new normative conditions or reduced gates." .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/condition> "Exactly the existing C3 requirement scope in the pinned product requirements; no new normative conditions or reduced gates." <urn:simple-substrate:v3:delta/52/add> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row C3; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35." .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row C3; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35." <urn:simple-substrate:v3:delta/52/add> .
-<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/149/add> .
+<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/149/remove> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/52/add> .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:scheme> "REQUIREMENT" .
 <urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288> <urn:luria:surface:v1:scheme> "REQUIREMENT" <urn:simple-substrate:v3:delta/52/add> .
@@ -1023,11 +1349,15 @@
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/63/add> .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/63/add> .
+<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/134/add> .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/code> "DP-006" .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/code> "DP-006" <urn:simple-substrate:v3:delta/63/add> .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/condition> "Organizing or correcting knowledge, choosing ontology, and designing interfaces that conflate independently evolving concerns." .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/condition> "Organizing or correcting knowledge, choosing ontology, and designing interfaces that conflate independently evolving concerns." <urn:simple-substrate:v3:delta/63/add> .
-<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/135/add> .
+<urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/135/remove> .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/63/add> .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/63/add> .
@@ -1227,6 +1557,8 @@
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/88/add> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" <urn:simple-substrate:v3:delta/88/add> .
+<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/154/add> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/code> "WS-001" .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/code> "WS-001" <urn:simple-substrate:v3:delta/88/add> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/exit> "An unauthorized, stale, duplicate, wrong-target or divergent integration cannot advance main through the supported path, demonstrated on a disposable repository; a retry distinguishes a staged candidate from a published receipt; what the host enforces versus the SDK is documented." .
@@ -1235,7 +1567,9 @@
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/priority> "P0" <urn:simple-substrate:v3:delta/88/add> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.1; reconciled at native G84" .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.1; reconciled at native G84" <urn:simple-substrate:v3:delta/88/add> .
-<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/155/add> .
+<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/155/remove> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/88/add> .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/78, https://github.com/dmarx/simple-substrate/issues/81" .
 <urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/78, https://github.com/dmarx/simple-substrate/issues/81" <urn:simple-substrate:v3:delta/88/add> .
@@ -1357,11 +1691,15 @@
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/13/add> .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:digest> "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9" .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:digest> "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9" <urn:simple-substrate:v3:delta/13/add> .
+<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Adopted as a decision to evaluate distribution; WS-003 carries the work." .
+<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Adopted as a decision to evaluate distribution; WS-003 carries the work." <urn:simple-substrate:v3:delta/122/add> .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/code> "PROP-002" .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/code> "PROP-002" <urn:simple-substrate:v3:delta/13/add> .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/condition> "Review packaging, platform test results and dependency policy; explicit owner decision." .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/condition> "Review packaging, platform test results and dependency policy; explicit owner decision." <urn:simple-substrate:v3:delta/13/add> .
-<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/123/add> .
+<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/123/remove> .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/13/add> .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:scheme> "DECISION" .
 <urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161> <urn:luria:surface:v1:scheme> "DECISION" <urn:simple-substrate:v3:delta/13/add> .
@@ -1433,11 +1771,15 @@
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/87/add> .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:digest> "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265" .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:digest> "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265" <urn:simple-substrate:v3:delta/87/add> .
+<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Its mechanism has been merged and used on every publication since PR #141 and #142." .
+<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Its mechanism has been merged and used on every publication since PR #141 and #142." <urn:simple-substrate:v3:delta/118/add> .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/code> "DEC-001" .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/code> "DEC-001" <urn:simple-substrate:v3:delta/87/add> .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/condition> "Orientation, state and planning documents for collaborators and agents working on the Simple Substrate project record; does not change any entry's standing." .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/condition> "Orientation, state and planning documents for collaborators and agents working on the Simple Substrate project record; does not change any entry's standing." <urn:simple-substrate:v3:delta/87/add> .
-<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/119/add> .
+<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/119/remove> .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/87/add> .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:scheme> "DECISION" .
 <urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4> <urn:luria:surface:v1:scheme> "DECISION" <urn:simple-substrate:v3:delta/87/add> .
@@ -1615,11 +1957,15 @@
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/39/add> .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" <urn:simple-substrate:v3:delta/39/add> .
+<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/138/add> .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/code> "GL-002" .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/code> "GL-002" <urn:simple-substrate:v3:delta/39/add> .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/condition> "When designing or modifying consequential tests, regression fixtures, experiments and comparative measurements." .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/condition> "When designing or modifying consequential tests, regression fixtures, experiments and comparative measurements." <urn:simple-substrate:v3:delta/39/add> .
-<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/139/add> .
+<urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/139/remove> .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/39/add> .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:scheme> "GUIDELINE" .
 <urn:simple-substrate:v3:entity/349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb> <urn:luria:surface:v1:scheme> "GUIDELINE" <urn:simple-substrate:v3:delta/39/add> .
@@ -1931,11 +2277,15 @@
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/68/add> .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/68/add> .
+<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/136/add> .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/code> "DP-008" .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/code> "DP-008" <urn:simple-substrate:v3:delta/68/add> .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/condition> "Designing or changing verification, tests, incremental evaluation and claimed correctness." .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/condition> "Designing or changing verification, tests, incremental evaluation and claimed correctness." <urn:simple-substrate:v3:delta/68/add> .
-<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/137/add> .
+<urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/137/remove> .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/68/add> .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/431400b3-1671-5073-9360-fcd297139f9b> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/68/add> .
@@ -2017,12 +2367,16 @@
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/12/add> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:digest> "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9" .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:digest> "f220348f21985b86afe79186a3026c256c0ab34f982d45764a066951b8ecf6f9" <urn:simple-substrate:v3:delta/12/add> .
+<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Adopted as a decision to investigate; WS-005 carries the work." .
+<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. Adopted as a decision to investigate; WS-005 carries the work." <urn:simple-substrate:v3:delta/120/add> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/code> "PROP-001" .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/code> "PROP-001" <urn:simple-substrate:v3:delta/12/add> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/condition> "Review reproducible measurements and correctness parity; explicit owner decision." .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/condition> "Review reproducible measurements and correctness parity; explicit owner decision." <urn:simple-substrate:v3:delta/12/add> .
-<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/121/add> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/12/add> .
+<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/121/remove> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:scheme> "DECISION" .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:scheme> "DECISION" <urn:simple-substrate:v3:delta/12/add> .
 <urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc> <urn:luria:surface:v1:title> "Benchmark affected-subject lookup" .
@@ -2033,13 +2387,17 @@
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/54/add> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/acceptance> "Differential test each transaction sequence against full reference evaluation; compare entire witness/result sets, including absence, repeated witnesses, edge retirement, new entities, schema changes and randomized sequences. Zero unexplained mismatches." .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/acceptance> "Differential test each transaction sequence against full reference evaluation; compare entire witness/result sets, including absence, repeated witnesses, edge retirement, new entities, schema changes and randomized sequences. Zero unexplained mismatches." <urn:simple-substrate:v3:delta/54/add> .
+<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. docs/requirements.md row I2 is unchanged since the pinned source, and PROP-003 is Active." .
+<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. docs/requirements.md row I2 is unchanged since the pinned source, and PROP-003 is Active." <urn:simple-substrate:v3:delta/152/add> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/code> "REQ-003" .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/code> "REQ-003" <urn:simple-substrate:v3:delta/54/add> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/condition> "Exactly the existing I2 requirement scope in the pinned product requirements; no new normative conditions or reduced gates." .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/condition> "Exactly the existing I2 requirement scope in the pinned product requirements; no new normative conditions or reduced gates." <urn:simple-substrate:v3:delta/54/add> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row I2; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35." .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/requirements.md; row I2; existing acceptance ledger https://github.com/dmarx/simple-substrate/blob/5328bb07f6429e9402917583301b2bfba7f7dd21/docs/acceptance.md; PROP-003 is still Proposed at authored G35." <urn:simple-substrate:v3:delta/54/add> .
-<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/153/add> .
+<urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/153/remove> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/54/add> .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:scheme> "REQUIREMENT" .
 <urn:simple-substrate:v3:entity/4968a93c-d8e9-58f4-8e37-9972439d7c0f> <urn:luria:surface:v1:scheme> "REQUIREMENT" <urn:simple-substrate:v3:delta/54/add> .
@@ -2077,6 +2435,8 @@
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/100/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" <urn:simple-substrate:v3:delta/100/add> .
+<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. In flight under #120." .
+<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. In flight under #120." <urn:simple-substrate:v3:delta/162/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/code> "WS-013" .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/code> "WS-013" <urn:simple-substrate:v3:delta/100/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/exit> "Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay." .
@@ -2085,8 +2445,10 @@
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/priority> "P1" <urn:simple-substrate:v3:delta/100/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0 and P2 (publication automation); reconciled at native G84" .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0 and P2 (publication automation); reconciled at native G84" <urn:simple-substrate:v3:delta/100/add> .
-<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/163/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/100/add> .
+<urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/163/remove> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/87, https://github.com/dmarx/simple-substrate/issues/101, https://github.com/dmarx/simple-substrate/issues/120" .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/87, https://github.com/dmarx/simple-substrate/issues/101, https://github.com/dmarx/simple-substrate/issues/120" <urn:simple-substrate:v3:delta/100/add> .
 <urn:simple-substrate:v3:entity/4b0e5783-6952-533f-9bc3-61e3cc6d3e28> <urn:luria:surface:v1:scheme> "WORKSTREAM" .
@@ -2225,11 +2587,15 @@
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/60/add> .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/60/add> .
+<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/132/add> .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/code> "DP-005" .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/code> "DP-005" <urn:simple-substrate:v3:delta/60/add> .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/condition> "When meaningful content does not fit the current classification or consumers repeatedly encounter awkward representation." .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/condition> "When meaningful content does not fit the current classification or consumers repeatedly encounter awkward representation." <urn:simple-substrate:v3:delta/60/add> .
-<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/133/add> .
+<urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/133/remove> .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/60/add> .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/55655cfb-8b53-5993-b486-00a6fd2e3819> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/60/add> .
@@ -2277,11 +2643,15 @@
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/46/add> .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" <urn:simple-substrate:v3:delta/46/add> .
+<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/144/add> .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/code> "POL-002" .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/code> "POL-002" <urn:simple-substrate:v3:delta/46/add> .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/condition> "When modifying checks, test suites, verification cadence, CI, or other fault-detection arrangements." .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/condition> "When modifying checks, test suites, verification cadence, CI, or other fault-detection arrangements." <urn:simple-substrate:v3:delta/46/add> .
-<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/145/add> .
+<urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/145/remove> .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/46/add> .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:scheme> "POLICY" .
 <urn:simple-substrate:v3:entity/5713c05e-8af6-50a3-b337-92b330595778> <urn:luria:surface:v1:scheme> "POLICY" <urn:simple-substrate:v3:delta/46/add> .
@@ -2659,6 +3029,8 @@
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/90/add> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" <urn:simple-substrate:v3:delta/90/add> .
+<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/158/add> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/code> "WS-003" .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/code> "WS-003" <urn:simple-substrate:v3:delta/90/add> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/exit> "A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry." .
@@ -2667,7 +3039,9 @@
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/priority> "P0" <urn:simple-substrate:v3:delta/90/add> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.3 and P1 Packaging; reconciled at native G84" .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.3 and P1 Packaging; reconciled at native G84" <urn:simple-substrate:v3:delta/90/add> .
-<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/159/add> .
+<urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/159/remove> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/90/add> .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/82" .
 <urn:simple-substrate:v3:entity/6b033051-22ab-52f4-b667-cc36b61edd02> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/82" <urn:simple-substrate:v3:delta/90/add> .
@@ -2927,11 +3301,15 @@
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/50/add> .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" <urn:simple-substrate:v3:delta/50/add> .
+<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/130/add> .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/code> "DP-004" .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/code> "DP-004" <urn:simple-substrate:v3:delta/50/add> .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/condition> "When repeated corrections, awkward consumer operations or collaboration friction suggest a new convention, interface, check or ontology distinction." .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/condition> "When repeated corrections, awkward consumer operations or collaboration friction suggest a new convention, interface, check or ontology distinction." <urn:simple-substrate:v3:delta/50/add> .
-<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/131/add> .
+<urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/131/remove> .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/50/add> .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/7c55fce9-2d98-59f9-be71-9ed44cefaafc> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/50/add> .
@@ -3071,11 +3449,15 @@
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/41/add> .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:digest> "af853634a452b432a733c93ec8391b88c3bdb66be09417646643614214983f70" <urn:simple-substrate:v3:delta/41/add> .
+<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/140/add> .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/code> "GL-004" .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/code> "GL-004" <urn:simple-substrate:v3:delta/41/add> .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/condition> "During ordinary implementation, consolidation, documentation and maintenance work." .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/condition> "During ordinary implementation, consolidation, documentation and maintenance work." <urn:simple-substrate:v3:delta/41/add> .
-<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/141/add> .
+<urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/141/remove> .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/41/add> .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:scheme> "GUIDELINE" .
 <urn:simple-substrate:v3:entity/830e4c66-7e01-590f-aa2f-fc953b3ee953> <urn:luria:surface:v1:scheme> "GUIDELINE" <urn:simple-substrate:v3:delta/41/add> .
@@ -3181,11 +3563,15 @@
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/48/add> .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" <urn:simple-substrate:v3:delta/48/add> .
+<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/126/add> .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/code> "DP-002" .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/code> "DP-002" <urn:simple-substrate:v3:delta/48/add> .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/condition> "When creating, relying on, correcting or reviewing consequential project knowledge; effort proportionate to future reliance and reconstruction cost." .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/condition> "When creating, relying on, correcting or reviewing consequential project knowledge; effort proportionate to future reliance and reconstruction cost." <urn:simple-substrate:v3:delta/48/add> .
-<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/127/add> .
+<urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/127/remove> .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/48/add> .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/8bad9257-0240-5a7c-a275-1b47b7e1bde5> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/48/add> .
@@ -3303,11 +3689,15 @@
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/47/add> .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" <urn:simple-substrate:v3:delta/47/add> .
+<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/124/add> .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/code> "DP-001" .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/code> "DP-001" <urn:simple-substrate:v3:delta/47/add> .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/condition> "When proposing work intended to compensate for a limitation, meet a need, or change an existing mechanism or representation." .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/condition> "When proposing work intended to compensate for a limitation, meet a need, or change an existing mechanism or representation." <urn:simple-substrate:v3:delta/47/add> .
-<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/125/add> .
+<urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/125/remove> .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/47/add> .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/912d0ae1-f6b9-5f87-aa94-ae1de222ca3d> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/47/add> .
@@ -4139,13 +4529,17 @@
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/53/add> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/acceptance> "On a reviewed representative sample of requirements, decisions and implementation clauses, a successor can locate exact motivating observations, alternatives, evidence and corrections, distinguish historical citations from current reliance, and identify missing, stale, contested or unavailable grounds. Exercise a changed or unavailable source; preserve the earlier pinned material and expose the relevant gap, without inventing justification or treating a sensor observation as a verdict. Report sample and unresolved coverage separately." .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/acceptance> "On a reviewed representative sample of requirements, decisions and implementation clauses, a successor can locate exact motivating observations, alternatives, evidence and corrections, distinguish historical citations from current reliance, and identify missing, stale, contested or unavailable grounds. Exercise a changed or unavailable source; preserve the earlier pinned material and expose the relevant gap, without inventing justification or treating a sensor observation as a verdict. Report sample and unresolved coverage separately." <urn:simple-substrate:v3:delta/53/add> .
+<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/150/add> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/code> "REQ-002" .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/code> "REQ-002" <urn:simple-substrate:v3:delta/53/add> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/condition> "Consequential requirements, decisions and implementation claims where later collaborators rely on the recorded knowledge; scope and granularity proportionate to reliance." .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/condition> "Consequential requirements, decisions and implementation claims where later collaborators rely on the recorded knowledge; scope and granularity proportionate to reliance." <urn:simple-substrate:v3:delta/53/add> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; REQ-018@1, GOAL-005@1" .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; REQ-018@1, GOAL-005@1" <urn:simple-substrate:v3:delta/53/add> .
-<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/151/add> .
+<urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/151/remove> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/53/add> .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:scheme> "REQUIREMENT" .
 <urn:simple-substrate:v3:entity/c8507dcf-8160-50c0-ab14-5f1b2f1d1d40> <urn:luria:surface:v1:scheme> "REQUIREMENT" <urn:simple-substrate:v3:delta/53/add> .
@@ -4235,6 +4629,8 @@
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/89/add> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" <urn:simple-substrate:v3:delta/89/add> .
+<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/156/add> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/code> "WS-002" .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/code> "WS-002" <urn:simple-substrate:v3:delta/89/add> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/exit> "A real reviewed, owner-integrated exercise (not a fixture) with its evidence and limitations recorded as native observations." .
@@ -4243,7 +4639,9 @@
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/priority> "P0" <urn:simple-substrate:v3:delta/89/add> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.2; reconciled at native G84" .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § P0.2; reconciled at native G84" <urn:simple-substrate:v3:delta/89/add> .
-<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/157/add> .
+<urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/157/remove> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/89/add> .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/79" .
 <urn:simple-substrate:v3:entity/ce6f1ee9-2699-53b0-8e82-10f4582f61e3> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/79" <urn:simple-substrate:v3:delta/89/add> .
@@ -4319,11 +4717,15 @@
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/64/add> .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/64/add> .
+<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. The condition's review of #101/#102 is satisfied: #102 merged on 2026-12-16." .
+<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. The condition's review of #101/#102 is satisfied: #102 merged on 2026-12-16." <urn:simple-substrate:v3:delta/142/add> .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/code> "GL-005" .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/code> "GL-005" <urn:simple-substrate:v3:delta/64/add> .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/condition> "When introducing, reviewing or changing a meaningful numeric threshold, bound or policy; excludes ordinary arithmetic and transparent protocol literals. Adoption review should inspect #101/#102 and relevant exceptions." .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/condition> "When introducing, reviewing or changing a meaningful numeric threshold, bound or policy; excludes ordinary arithmetic and transparent protocol literals. Adoption review should inspect #101/#102 and relevant exceptions." <urn:simple-substrate:v3:delta/64/add> .
-<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/143/add> .
+<urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/143/remove> .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/64/add> .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:scheme> "GUIDELINE" .
 <urn:simple-substrate:v3:entity/d009886f-4f14-5901-b14f-7eeede232fd9> <urn:luria:surface:v1:scheme> "GUIDELINE" <urn:simple-substrate:v3:delta/64/add> .
@@ -4405,6 +4807,8 @@
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/91/add> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:digest> "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3" <urn:simple-substrate:v3:delta/91/add> .
+<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. In progress (requirement transcription)." .
+<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. In progress (requirement transcription)." <urn:simple-substrate:v3:delta/160/add> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/code> "WS-004" .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/code> "WS-004" <urn:simple-substrate:v3:delta/91/add> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/exit> "Every requirement ID in docs/requirements.md has a published native REQUIREMENT entry or a recorded reason for omission; no stale requirement intent remains in submitted/; workstreams link the requirements they address." .
@@ -4413,7 +4817,9 @@
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/priority> "P1" <urn:simple-substrate:v3:delta/91/add> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § Where we are; Start here; reconciled at native G84" .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/simple-substrate/blob/75086773f835f1f5be1821db439963eee606e06c/docs/roadmap.md § Where we are; Start here; reconciled at native G84" <urn:simple-substrate:v3:delta/91/add> .
-<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/161/add> .
+<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/161/remove> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/91/add> .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/94, https://github.com/dmarx/simple-substrate/issues/99" .
 <urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510> <urn:luria:surface:v1:field/tracking> "https://github.com/dmarx/simple-substrate/issues/94, https://github.com/dmarx/simple-substrate/issues/99" <urn:simple-substrate:v3:delta/91/add> .
@@ -4633,11 +5039,15 @@
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/49/add> .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:digest> "c30f89e94d00e2ef2c6c1772477e14c76632f119b56055afe18741dd63c84b35" <urn:simple-substrate:v3:delta/49/add> .
+<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/128/add> .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/code> "DP-003" .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/code> "DP-003" <urn:simple-substrate:v3:delta/49/add> .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/condition> "When independent reference, revision, review, reuse, challenge or reliance is consequential." .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/condition> "When independent reference, revision, review, reuse, challenge or reliance is consequential." <urn:simple-substrate:v3:delta/49/add> .
-<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/129/add> .
+<urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/129/remove> .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/49/add> .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:scheme> "PRINCIPLE" .
 <urn:simple-substrate:v3:entity/e1f93533-791a-568c-b276-423106760259> <urn:luria:surface:v1:scheme> "PRINCIPLE" <urn:simple-substrate:v3:delta/49/add> .
@@ -4893,13 +5303,17 @@
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Object> <urn:simple-substrate:v3:delta/51/add> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:digest> "c3094d840d1d482f5782105e1e560bbf7c098aef7d5f2f77a6a564c10f07c031" <urn:simple-substrate:v3:delta/51/add> .
+<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." .
+<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/basis> "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision." <urn:simple-substrate:v3:delta/146/add> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/code> "GOAL-001" .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/code> "GOAL-001" <urn:simple-substrate:v3:delta/51/add> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/condition> "Overarching Simple Substrate project inquiry and stewardship; proportionate to consequences, foreseeable reliance and reconstruction cost." .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/condition> "Overarching Simple Substrate project inquiry and stewardship; proportionate to consequences, foreseeable reliance and reconstruction cost." <urn:simple-substrate:v3:delta/51/add> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; GOAL-005@1, DP-013@4, DP-014@2" .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/source> "https://github.com/dmarx/luria-substrate/actions/runs/49214851100 — journal head 127, Git 9ec678caaf147fa4e20f800e3269ad236cb091f9, human-record publication artifact 16718935034; GOAL-005@1, DP-013@4, DP-014@2" <urn:simple-substrate:v3:delta/51/add> .
-<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/status> "Proposed" .
+<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/status> "Active" .
+<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/status> "Active" <urn:simple-substrate:v3:delta/147/add> .
+<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/147/remove> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:field/status> "Proposed" <urn:simple-substrate:v3:delta/51/add> .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:scheme> "GOAL" .
 <urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166> <urn:luria:surface:v1:scheme> "GOAL" <urn:simple-substrate:v3:delta/51/add> .
@@ -5600,5 +6014,5 @@
 <urn:simple-substrate:v3:fragment/fef2cdbf-6aa3-5fc0-afd1-1387746144df> <urn:simple-substrate:v3:text> "# Fixture declaration collision during G19 publication\n\nThe initial [PR #42 publication check](https://github.com/dmarx/simple-substrate/actions/runs/49591079915) successfully replayed the native transition and passed reusable publication tests. The concurrent-intent regression then failed in scripts/test_concurrent_intents.py:31 when review_amendment rejected `ValueError: existing actions changed`.\n\nThe fixture had copied the actual checked-out profile and unconditionally installed a test action named observe-auto. G19 legitimately introduced a production action under that name; the fixture's declaration differed (including its missing label). The fixture accidentally attempted to replace an existing declaration. Native rejection was correct; the failure was not evidence of a bad reconciliation.\n\n[Repair 8126117](https://github.com/dmarx/simple-substrate/commit/812611783326b6ec10e40ce00592a4a997d256d4) modified only the test: start with test-fixture-observe-auto, append -fixture while occupied, use the allocated name in intents, and assert every pre-existing action is unchanged. The exact reviewed native snapshot, archive, receipt and authorization were unaffected. [Rerun 49591755108](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) passed all publication regressions and #42 merged.\n\nThe evidence distinguishes the failure mechanism (a fixture assumed a free name in a changing grammar) from the resulting convention (separately documented and linked). No random suffix was used in this actual fix. Tests against the live profile are useful but incidental fixture declarations must not overwrite it." .
 <urn:simple-substrate:v3:fragment/fef2cdbf-6aa3-5fc0-afd1-1387746144df> <urn:simple-substrate:v3:text> "# Fixture declaration collision during G19 publication\n\nThe initial [PR #42 publication check](https://github.com/dmarx/simple-substrate/actions/runs/49591079915) successfully replayed the native transition and passed reusable publication tests. The concurrent-intent regression then failed in scripts/test_concurrent_intents.py:31 when review_amendment rejected `ValueError: existing actions changed`.\n\nThe fixture had copied the actual checked-out profile and unconditionally installed a test action named observe-auto. G19 legitimately introduced a production action under that name; the fixture's declaration differed (including its missing label). The fixture accidentally attempted to replace an existing declaration. Native rejection was correct; the failure was not evidence of a bad reconciliation.\n\n[Repair 8126117](https://github.com/dmarx/simple-substrate/commit/812611783326b6ec10e40ce00592a4a997d256d4) modified only the test: start with test-fixture-observe-auto, append -fixture while occupied, use the allocated name in intents, and assert every pre-existing action is unchanged. The exact reviewed native snapshot, archive, receipt and authorization were unaffected. [Rerun 49591755108](https://github.com/dmarx/simple-substrate/actions/runs/49591755108) passed all publication regressions and #42 merged.\n\nThe evidence distinguishes the failure mechanism (a fixture assumed a free name in a changing grammar) from the resulting convention (separately documented and linked). No random suffix was used in this actual fix. Tests against the live profile are useful but incidental fixture declarations must not overwrite it." <urn:simple-substrate:v3:delta/20/add> .
 <urn:simple-substrate:v3:store> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:simple-substrate:v3:Store> .
-<urn:simple-substrate:v3:store> <urn:simple-substrate:v3:generation> "117"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:simple-substrate:v3:store> <urn:simple-substrate:v3:generation> "163"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <urn:simple-substrate:v3:store> <urn:simple-substrate:v3:schemaVersion> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "d72d8968-87cc-5ace-a091-2efb6601384f",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt GOAL-001 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-goal",
+    "inputs": {
+      "entry": "f795e183-69c2-5c8a-842d-921f72e14166"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "41404cc0-52f7-544b-8597-2a24f6b5953b"
+  ],
+  "requires": [
+    {
+      "entry": "f795e183-69c2-5c8a-842d-921f72e14166",
+      "scheme": "GOAL",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

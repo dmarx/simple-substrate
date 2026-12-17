@@ -1,0 +1,34 @@
+{
+  "format": 3,
+  "id": "21b9a5c3-25c9-5297-baf9-02f892d1c240",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Record the owner's batch approval as the basis for REQ-001.",
+  "action": {
+    "name": "record-requirement-basis",
+    "inputs": {
+      "entry": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
+      "value": "Batch adoption under GL-006. On 2026-12-17 the assistant gave the owner an overview of all 40 Proposed entries at native generation 117, with a recommended standing for each and six points flagged for the owner's judgement (the overview is reproduced in this filing's pull request description). The owner approved adopting the uncontested recommendations (\"let's adopt the stuff that's easy\") and kept the flagged entries for discussion. Adopted as published, without revision. docs/requirements.md row C3 is unchanged since the pinned source, and PROP-003 is Active."
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "d72d8968-87cc-5ace-a091-2efb6601384f"
+  ],
+  "requires": [
+    {
+      "entry": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
+      "scheme": "REQUIREMENT",
+      "field": "basis",
+      "equals": null
+    }
+  ],
+  "rebase": true
+}

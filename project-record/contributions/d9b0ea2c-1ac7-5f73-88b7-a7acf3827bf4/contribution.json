@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "d9b0ea2c-1ac7-5f73-88b7-a7acf3827bf4",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt DEC-001 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "approve",
+    "inputs": {
+      "entry": "26a12058-8d53-5819-8432-9c3be99bffb4"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "5caf10bc-2a53-5d3b-9ea6-d400e9c9a265"
+  ],
+  "requires": [
+    {
+      "entry": "26a12058-8d53-5819-8432-9c3be99bffb4",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}
