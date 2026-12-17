@@ -1,0 +1,33 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Treat grammar elements as native knowledge, starting with checks\n\n## Context\n\nThe collaboration grammar is one JSON value; its elements have no identity or lifecycle, so\nretiring or changing a check needs a migration (see the linked observations). The owner\ndirected that checks become addressable objects with standing and lifecycles, so a check can\nbe retired and superseded by an ordinary filing.\n\n## Decision\n\n1. A check is a native entry: a query, a severity (`blocking` or `advisory`), a standing\n   (Active, Superseded, Retired), a basis and a `supersedes` link to the check it replaces.\n   The runtime evaluates the Active checks of the record instead of the profile's `checks`\n   list.\n2. Severity replaces enforcement modes: a blocking check refuses a candidate, an advisory check\n   reports without refusing (today's `expect: null`), and the absence of an Active check means no\n   constraint. Changing severity, retiring or superseding a check are ordinary actions with a\n   recorded basis.\n3. Initial design, revisable during implementation:\n   - A filing that changes checks is governed by the base's Active checks plus any checks it\n     newly adds, so a retirement takes effect only once committed and weakening a check is\n     always its own visible transition.\n   - The profile identity compared by reviews and concurrent intents covers the Active check\n     set, so a governance change between authoring and integration is detected.\n   - Existing profile checks are converted to check entries once; earlier generations replay\n     under their original path.\n4. Checks are the first slice. Fields, actions, views and templates may follow the same pattern\n   under the schema-lifecycle work once checks prove it.\n\n## Alternatives considered\n\n- A bounded migration kind for changing a check's expectation: works for this case but keeps\n  every later grammar change a migration and records no reason or replacement.\n- Allowing nonadditive profile amendments: loses the distinction between retiring and erasing.\n\n## Consequences\n\nDisplay-label policy (resolve, warn, refuse) can then be configured with ordinary filings.\nThe change is on the verification path and lands in its own pull request.",
+      "condition": "The Luria SDK and records that use it, beginning with the Simple Substrate project record's checks. Existing published generations keep their original verification path.",
+      "evidence": [
+        "a917381c-69c5-5672-9678-d570805fb165",
+        "aa329af5-0eba-5456-8079-7a4899f4d978"
+      ],
+      "title": "Treat grammar elements as native knowledge, starting with checks"
+    },
+    "name": "propose-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "allow_profile_extension": true,
+  "base": {
+    "format": 1,
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+  },
+  "depends_on": [
+    "6043331d-0b00-5d71-ad56-44fb14fbdb99"
+  ],
+  "format": 3,
+  "id": "4e71934f-55f4-5bbf-a4c9-beaade597a3c",
+  "profile": null,
+  "reason": "Owner directed checks become native entries with standing and lifecycle; file the decision.",
+  "rebase": true,
+  "requires": []
+}

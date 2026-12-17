@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 166,
-    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "generation": 173,
+    "head": "68f60772-8e33-5916-b533-2aea1b5e949d",
     "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+    "sha256": "22116a324262f698da68c984d13a9c9a6c1b67208c9cd7dccbb463480d6e959c"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "d74cc56da7b58577e68685324101fccf7e5b42facee3a7602a6a71b7593fd261",
-    "ROADMAP.md": "bd31c24f5b8efd0266ddca77bcc20f00f610aced07a80af239b4a7b3eae9f828",
-    "STATE.md": "547b5fda77be1a9bb4ff298f0bd2a30db74a15e4420de5358fbabbf1d55734ca"
+    "README.md": "a69b75638362ce5fb6e49e3798296d9d43fc218ba9bb5d2e8df8fe0754352298",
+    "ROADMAP.md": "c3210d5ce3d082e293546abac36573ad06fc0610a170ee8f05a0f73c4a613327",
+    "STATE.md": "a5f64f516e770edf9cede364406515838eb9d4a5fe334b4673cd25889e925316"
   },
   "entries": [
     {
@@ -77,6 +77,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Publish the repository README from grounded native sections\""
+    },
+    {
+      "code": "\"DEC-003\"",
+      "id": "<urn:simple-substrate:v3:entity/c3797e0d-d9c8-5f3b-89bb-534e399a4fac>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Treat grammar elements as native knowledge, starting with checks\""
     },
     {
       "code": "\"DP-001\"",
@@ -371,6 +378,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Publication CI verifies a pull request with that pull request's own verifier\""
+    },
+    {
+      "code": "\"OBS-023\"",
+      "id": "<urn:simple-substrate:v3:entity/a917381c-69c5-5672-9678-d570805fb165>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Grammar elements have no identity or lifecycle, so retiring a check requires a migration\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -714,6 +728,13 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Deferred expansions: only after evidence\""
+    },
+    {
+      "code": "\"WS-015\"",
+      "id": "<urn:simple-substrate:v3:entity/db4781ec-562b-575d-9dd7-c98b970bf0bb>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Active\"",
+      "title": "\"Checks as native entries with standing and lifecycle\""
     }
   ],
   "governing_capture": {
@@ -730,6 +751,7 @@
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
     "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
     "DEC-002": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
+    "DEC-003": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -772,6 +794,7 @@
     "OBS-020": "0477359d-c67a-5a3d-b7ea-15510e98bba8",
     "OBS-021": "0491ae2f-0d04-50e6-9ef2-6df58a1bf85f",
     "OBS-022": "49e817d3-1193-5d31-bb9e-97f6389f5609",
+    "OBS-023": "a917381c-69c5-5672-9678-d570805fb165",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -820,6 +843,7 @@
     "WS-011": "50fcfeb6-8e05-5bde-b744-f17d0d41a1d1",
     "WS-012": "39d43e32-137d-5c2c-a77e-9a90b4a6fd4b",
     "WS-013": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
-    "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e"
+    "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e",
+    "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb"
   }
 }

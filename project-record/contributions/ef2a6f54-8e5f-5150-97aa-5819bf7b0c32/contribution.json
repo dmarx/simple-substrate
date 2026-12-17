@@ -1,0 +1,37 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Checks as native entries with standing and lifecycle\n\nImplements the decision to treat grammar elements as native knowledge, starting with checks.\n\nScope: a CHECK scheme (query, severity, standing, basis, supersedes); runtime evaluation of\nActive checks; the rule for filings that change checks; profile identity covering the Active\ncheck set; one-time conversion of the existing project checks; tests including a counterfeit\nfiling that retires a check while violating it. Then use it: make the missing-label check\nadvisory and add configurable display-label resolution (identity by default) in publication.\n\nRelated: WS-010 (schema lifecycle) would extend the pattern to fields, actions and views.",
+      "evidence": [
+        "a917381c-69c5-5672-9678-d570805fb165"
+      ],
+      "exit": "A record's checks are native entries evaluated by the runtime; a check is made advisory, retired and superseded by ordinary filings on a disposable record and on the project record; reviews and concurrent intents detect an intervening check change; earlier generations still replay.",
+      "priority": "P1",
+      "requirements": [
+        "067f82b1-0d5a-5bb7-9875-11f53c3d2288"
+      ],
+      "source": "Owner direction in a Claude Code session, 2026-12-17; see the linked decision and observation.",
+      "title": "Checks as native entries with standing and lifecycle"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "allow_profile_extension": true,
+  "base": {
+    "format": 1,
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+  },
+  "depends_on": [
+    "5ece03c1-d405-529f-a65c-85edd2b2868e"
+  ],
+  "format": 3,
+  "id": "ef2a6f54-8e5f-5150-97aa-5819bf7b0c32",
+  "profile": null,
+  "reason": "Owner asked for a workstream implementing the decision.",
+  "rebase": true,
+  "requires": []
+}

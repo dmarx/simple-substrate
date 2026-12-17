@@ -1,0 +1,171 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "value": "Owner direction of 2026-12-17 in a Claude Code session: checks should be \"addressable objects with standing and lifecycles like everything else. then we could just retire the old check and supersede it with the new one. we shouldn't need a migration here\", followed by \"yes, file the decision and workstream\" after the initial design (base checks govern a check-changing filing) was proposed."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+  },
+  "base": {
+    "format": 1,
+    "generation": 168,
+    "head": "4e71934f-55f4-5bbf-a4c9-beaade597a3c",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "76ebc7aa8c6bf0a8f24674a336ea2472fe1384b5ddaacc95ef5e42e6b398474d"
+  },
+  "candidate_generation": 169,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "94a045d23ac9e17ec4fe3871412a54af08652717aceb7719cd9a2c5635e40104",
+  "delta": {
+    "added": 1,
+    "removed": 0,
+    "sha256": "4fcb67769f18fefbf8c9821a2dff3e2927a6bcbc9bb1b52c5f2862229f3f99b6"
+  },
+  "depends_on": [
+    "4e71934f-55f4-5bbf-a4c9-beaade597a3c"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+  "reason": "Record the owner's basis for the decision.",
+  "rebased": true,
+  "requires": [
+    {
+      "entry": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "equals": null,
+      "field": "basis",
+      "scheme": "DECISION"
+    }
+  ]
+}

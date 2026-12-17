@@ -1,6 +1,6 @@
 # Project context
 
-Generation 166. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 173. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -109,6 +109,48 @@ claim of reliance, not of verification: a section can cite an Active decision an
 wrong, which is why concrete claims also have an automated check. Standing of this decision is
 Proposed.
 Reference: fde6422b-0372-5f9a-be2f-06a72cba2991
+
+# Treat grammar elements as native knowledge, starting with checks
+
+## Context
+
+The collaboration grammar is one JSON value; its elements have no identity or lifecycle, so
+retiring or changing a check needs a migration (see the linked observations). The owner
+directed that checks become addressable objects with standing and lifecycles, so a check can
+be retired and superseded by an ordinary filing.
+
+## Decision
+
+1. A check is a native entry: a query, a severity (`blocking` or `advisory`), a standing
+   (Active, Superseded, Retired), a basis and a `supersedes` link to the check it replaces.
+   The runtime evaluates the Active checks of the record instead of the profile's `checks`
+   list.
+2. Severity replaces enforcement modes: a blocking check refuses a candidate, an advisory check
+   reports without refusing (today's `expect: null`), and the absence of an Active check means no
+   constraint. Changing severity, retiring or superseding a check are ordinary actions with a
+   recorded basis.
+3. Initial design, revisable during implementation:
+   - A filing that changes checks is governed by the base's Active checks plus any checks it
+     newly adds, so a retirement takes effect only once committed and weakening a check is
+     always its own visible transition.
+   - The profile identity compared by reviews and concurrent intents covers the Active check
+     set, so a governance change between authoring and integration is detected.
+   - Existing profile checks are converted to check entries once; earlier generations replay
+     under their original path.
+4. Checks are the first slice. Fields, actions, views and templates may follow the same pattern
+   under the schema-lifecycle work once checks prove it.
+
+## Alternatives considered
+
+- A bounded migration kind for changing a check's expectation: works for this case but keeps
+  every later grammar change a migration and records no reason or replacement.
+- Allowing nonadditive profile amendments: loses the distinction between retiring and erasing.
+
+## Consequences
+
+Display-label policy (resolve, warn, refuse) can then be configured with ordinary filings.
+The change is on the verification path and lands in its own pull request.
+Reference: 8f95601b-a3d5-58af-a5df-030d13d96690
 
 # Establish the need before designing an intervention
 
@@ -783,6 +825,30 @@ That is the assistant's interpretation, not recorded intent.
 Ordinary code outside that path (the kernel, burn tooling, documentation tooling) does not
 verify the record, so a filing in the same pull request is verified by unchanged trusted code.
 Reference: 968a017e-21b8-5290-b91d-e9a6bfb39932
+
+# Grammar elements have no identity or lifecycle, so retiring a check requires a migration
+
+At main 4b4e7b5 (generation 166) the whole collaboration profile is one canonical JSON value on
+a single fixed entity (`PROFILE` in luria_sdk/runtime.py) with a digest. Schemes, fields,
+actions, views, templates and checks are keys inside that value. An amendment replaces the
+value, and `review_amendment` admits only additions, because removing or changing a key cannot
+be distinguished from erasure: grammar elements have no identity, standing, basis or
+supersession of their own. Native history keeps every past profile value, but not the meaning
+of a change (why, and what replaced what).
+
+Concrete case: making display labels optional with a configurable consequence (resolve to the
+UUID, warn, or refuse) would change this project from a blocking `missing-code` check to an
+advisory one. That is a change to an existing check, so it needs a new bounded migration kind
+rather than an ordinary filing.
+
+The owner's response: "it could if the checks were addressable objects with standing and
+lifecycles like everything else. then we could just retire the old check and supersede it with
+the new one. we shouldn't need a migration here."
+
+Related: OBS-019 records a configuration rule kept without rationale; HYP-004 and PROP-005
+concern coordinated grammar-and-data changes. This observation records the constraint and the
+direction; it does not adopt a design.
+Reference: e536ecc1-473e-553c-8c26-1d96e156f8e3
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

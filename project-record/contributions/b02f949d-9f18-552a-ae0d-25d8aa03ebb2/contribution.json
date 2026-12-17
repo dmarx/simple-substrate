@@ -1,0 +1,34 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "value": "Owner direction of 2026-12-17 in a Claude Code session: checks should be \"addressable objects with standing and lifecycles like everything else. then we could just retire the old check and supersede it with the new one. we shouldn't need a migration here\", followed by \"yes, file the decision and workstream\" after the initial design (base checks govern a check-changing filing) was proposed."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 166,
+    "head": "60703449-a9c8-58c7-a5a1-1d927840651b",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aafda870b5e0b7de62d09855907e7d5a023a9901967507330c1fcf02d13f940a"
+  },
+  "depends_on": [
+    "4e71934f-55f4-5bbf-a4c9-beaade597a3c"
+  ],
+  "format": 3,
+  "id": "b02f949d-9f18-552a-ae0d-25d8aa03ebb2",
+  "profile": null,
+  "reason": "Record the owner's basis for the decision.",
+  "rebase": true,
+  "requires": [
+    {
+      "entry": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "equals": null,
+      "field": "basis",
+      "scheme": "DECISION"
+    }
+  ]
+}

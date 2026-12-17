@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 166 (head 60703449-a9c8-58c7-a5a1-1d927840651b). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -220,6 +220,22 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 *P1 · WS-013 · Active.* **Exit criteria:** Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay.
 
 Reference: e7ae395b-b8b6-59cf-996a-57caf130096d
+
+# Checks as native entries with standing and lifecycle
+
+Implements the decision to treat grammar elements as native knowledge, starting with checks.
+
+Scope: a CHECK scheme (query, severity, standing, basis, supersedes); runtime evaluation of
+Active checks; the rule for filings that change checks; profile identity covering the Active
+check set; one-time conversion of the existing project checks; tests including a counterfeit
+filing that retires a check while violating it. Then use it: make the missing-label check
+advisory and add configurable display-label resolution (identity by default) in publication.
+
+Related: WS-010 (schema lifecycle) would extend the pattern to fields, actions and views.
+
+*P1 · WS-015 · Active.* **Exit criteria:** A record's checks are native entries evaluated by the runtime; a check is made advisory, retired and superseded by ordinary filings on a disposable record and on the project record; reviews and concurrent intents detect an intervening check change; earlier generations still replay.
+
+Reference: b3be2ee1-8260-593c-b0d3-d7de61d1a989
 
 # Deferred expansions: only after evidence
 
