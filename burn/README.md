@@ -7,5 +7,3 @@ Comparison base: G80 / 3d16c3d6-c21e-40da-b46b-f45b5b9f5382 / snapshot e38c36446
 
 - [Observation: A readable filing preview concealed the entry's scheme](intents/de380fd0-9f9a-4df9-9068-e5d0b9ad222b.md)
 - [Proposed guideline: Preserve semantic identity in human-facing knowledge projections](intents/1d45583a-5a68-4e4a-82c3-6df9016d6bb2.md)
-
-- [Atomic judgement-mediated grounding](intents/9fb359e5-5784-4688-b59b-841841dd952f.md) — explicitly authored migration of five native guidelines.

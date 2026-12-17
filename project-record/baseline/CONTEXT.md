@@ -1,6 +1,6 @@
 # Project context
 
-Generation 84. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 85. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1054,6 +1054,21 @@ Record the insight separately from the implementation proposal and from the moti
 
 Related DP-005 (ontology pressure), DP-006 (distinctions that can disagree), and the #136 atomic migration decision. The portable dependency on that decision keeps the authored PR closure ordered; it is not an asserted epistemic reliance or adoption.
 Reference: 5f6450f3-048e-5230-8e65-13d540fa1366
+
+OBS-001/002/003 distinguish synthetic benchmark scope, cost of discovery versus evaluation, and the limits of checked-update parity. OBS-006 shows a failing check can expose a fixture conflict rather than the intended defect; OBS-009 shows real workflow timing contains several sources of latency. Taken together, the experiences support the interpretation that an outcome alone (green, red, faster) is insufficient to identify the mechanism or discriminate plausible alternatives. A test or comparison becomes more useful when its intended contract, counterfeit, provenance and limitations are legible. This is a retrospective synthesis of recorded grounds, not a claim that all suggested verification practices have been experimentally established.
+Reference: ed7e7d93-922d-51bb-b715-a621e089a6cf
+
+OBS-004 records useful earlier workflows without establishing that their implementation must be inherited; OBS-006 shows a fixture assumption about obsolete grammar can create maintenance friction even while native history is sound. The distinction is between preserving evidence of an earlier arrangement and continuing to depend on that arrangement in the working tree. Historical reproducibility need not entail a permanent live compatibility burden. These observations support reviewing incidental scaffolding and dependencies; they do not measure a general repository-footprint problem or authorize deletion of authoritative artifacts.
+Reference: 846e53e9-7d5b-595c-8ac4-a043feb6ef8a
+
+OBS-005/007/008 demonstrate that exact reviewed transitions, authored identity, rebase decisions and pinned provenance can be recovered independently; OBS-009 measures workflow coordination and waiting intervals. The experiences suggest that successful native verification alone does not make the next collaborator action apparent. Reconstructing state, dependency, authority and the next step from dispersed artifacts can consume attention distinct from computational cost. A self-contained handoff can surface those distinctions without collapsing them. The measured timing does not isolate the causal effect of every handoff practice.
+Reference: 654308c1-bf9c-5af4-a7a4-0b458e46dcfc
+
+OBS-012 records that the intended bound concerned physical write/WAL cost, while MAX_BATCH=8 limited authorization and staged changes without a recorded numeric rationale. OBS-009 shows coordination time is a separate cost. The judgement is that even a meaningful resource concern does not warrant a numerical restriction at the wrong semantic layer; the parameter's units, constrained activity and evidence must align. Merely naming the number cannot repair the mismatch. This interpretation neither proves unbounded capacity nor prescribes a universal numeric lint.
+Reference: 1e0ad998-978f-51a4-9503-895b9cd51b18
+
+OBS-006 shows a test overwrote a newly installed action name and the rejection was correct: the collision was in the fixture, not the reconciliation mechanism. Because the test's purpose did not depend on the particular name, the fixture's assumption of an unoccupied name confounded the thing it purported to measure. The repair demonstrated that checking occupancy and disambiguating the incidental name separates fixture setup from the contract being tested. This is an interpretation of that experience; it does not establish that every fixture name must be randomized or that intentional collisions should be avoided.
+Reference: 85876cc4-c915-552e-83a5-061013eac43f
 
 # Steward verification capability independently of utilization
 

@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 84,
-    "head": "515d91bb-2d04-43cc-8014-6f5c8b96830f",
-    "profile": "aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265",
+    "generation": 85,
+    "head": "9fb359e5-5784-4688-b59b-841841dd952f",
+    "profile": "397e88c9b6c430aa0b524bddd11cdd5476e944db4c7c90dd58dc9bf279516de4",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "1b23809961a2391ca33abd5f23566eb84fa650dda5acdea648e58e6ee052d7e2"
+    "sha256": "2a99b6a0e9779cc4c6c57b9bfad18cbeb474c562afcc8225d93d3cb09d6ddc47"
   },
   "capture_status": {
     "governing_capture": {
@@ -184,6 +184,41 @@
       "scheme": "\"HYPOTHESIS\"",
       "status": "\"Proposed\"",
       "title": "\"Epistemic reconfiguration can connect viable states inaccessible through elementary changes\""
+    },
+    {
+      "code": "\"JDG-001\"",
+      "id": "<urn:simple-substrate:v3:entity/61e0a64c-8343-437d-ae43-0bdb024d2a1b>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"Verification evidence is informative only relative to the alternatives it discriminates\""
+    },
+    {
+      "code": "\"JDG-002\"",
+      "id": "<urn:simple-substrate:v3:entity/a2ed0b56-ebeb-4ced-bcff-c47f1bcc4da4>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"Working affordances and historical evidence have different maintenance lifetimes\""
+    },
+    {
+      "code": "\"JDG-003\"",
+      "id": "<urn:simple-substrate:v3:entity/d80360a1-fba3-4b7e-a85a-dd900984789c>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"A handoff can consume attention even when its underlying transition is sound\""
+    },
+    {
+      "code": "\"JDG-004\"",
+      "id": "<urn:simple-substrate:v3:entity/682eef90-6774-47a2-93dc-7e6fca4d13bd>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"A bound on one resource does not justify a bound on a different activity\""
+    },
+    {
+      "code": "\"JDG-005\"",
+      "id": "<urn:simple-substrate:v3:entity/821db07e-7a0c-4f58-9b9a-e7909a6020d1>",
+      "scheme": "\"JUDGEMENT\"",
+      "status": "\"Proposed\"",
+      "title": "\"Incidental fixture declarations can counterfeit a grammar conflict\""
     },
     {
       "code": "\"OBS-001\"",
@@ -517,6 +552,11 @@
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
     "HYP-003": "be067fbf-b43b-5207-a13d-2b580c3d2058",
     "HYP-004": "02a9bffc-cc59-50c7-9200-c84971319798",
+    "JDG-001": "61e0a64c-8343-437d-ae43-0bdb024d2a1b",
+    "JDG-002": "a2ed0b56-ebeb-4ced-bcff-c47f1bcc4da4",
+    "JDG-003": "d80360a1-fba3-4b7e-a85a-dd900984789c",
+    "JDG-004": "682eef90-6774-47a2-93dc-7e6fca4d13bd",
+    "JDG-005": "821db07e-7a0c-4f58-9b9a-e7909a6020d1",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
