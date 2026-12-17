@@ -150,18 +150,20 @@ def changes(out, before, after, label):
     write(out / "README.md", "\n".join(lines))
 
 
-def generate(base, record, out, candidates=None):
+def generate(base, record, out, candidates=None, authored_base=None):
     # Always generate into a new directory. Caller controls replacement of burn/.
     out.mkdir(parents=True, exist_ok=False)
     bd = descriptor(base / "baseline")
     hd = descriptor(record / "baseline")
+    authored_base = authored_base or base
+    fd = descriptor(authored_base / "baseline")
     lines = ["# Filing preview (burn)", "",
              "Generated, disposable Markdown. Never cite this folder as the native record.",
              "Authored material, candidate state, and adopted standing are distinct.",
              "", f"Comparison base: {stamp(bd)}", ""]
     submitted = record / "submitted"
     for path in sorted(submitted.glob("*.json")):
-        old = base / "submitted" / path.name
+        old = authored_base / "submitted" / path.name
         if old.exists() and old.read_bytes() == path.read_bytes():
             continue
         c = read(path)
@@ -171,7 +173,7 @@ def generate(base, record, out, candidates=None):
         write(out / "intents" / f"{id}.md", intent_text(c))
         lines.append(f"- [Authored intent: {id}](intents/{id}.md)")
     before = None
-    if hd != bd:
+    if hd != fd:
         before = collect(base / "baseline")
         changes(out / "branch", before, collect(record / "baseline", bd), "Branch native state")
         lines.append("- [Branch snapshot changes](branch/README.md)")
@@ -202,8 +204,9 @@ def main():
     p.add_argument("--record", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--candidates", type=Path)
+    p.add_argument("--authored-base", type=Path, help="Git fork-base record for detecting authored changes")
     a = p.parse_args()
-    generate(a.base, a.record, a.out, a.candidates)
+    generate(a.base, a.record, a.out, a.candidates, a.authored_base)
 
 
 if __name__ == "__main__":

@@ -42,6 +42,7 @@ jobs:
         with:
           ref: refs/heads/${{ inputs.branch }}
           path: filing
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         if: inputs.operation == 'populate'
         with:
@@ -70,7 +71,10 @@ jobs:
       - name: Generate disposable Markdown
         if: inputs.operation == 'populate'
         run: |
-          args=()
+          base_sha=$(git -C tooling rev-parse HEAD)
+          fork=$(git -C filing merge-base HEAD "$base_sha")
+          git -C filing worktree add --detach "$RUNNER_TEMP/fork" "$fork"
+          args=(--authored-base "$RUNNER_TEMP/fork/project-record")
           if [ -d "$RUNNER_TEMP/candidates" ]; then
             args+=(--candidates "$RUNNER_TEMP/candidates")
           fi

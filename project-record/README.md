@@ -63,7 +63,9 @@ changes, before/after pages for changed entries. Optionally supply the
 successful Verify project publication run ID for the exact filing branch
 head: the workflow downloads its existing candidate-integration artifact
 and projects the checked candidate snapshots without running native
-publication again. Candidates are separate, not a fabricated combined
+publication again. The Git fork base identifies branch-authored changes;
+current main is the comparison base for native candidate effects. An old
+inherited baseline or submission is not itself a new filing. Candidates are separate, not a fabricated combined
 state. A changed base or mismatched run is refused.
 
 The projection uses the installed SDK to resolve native body material,

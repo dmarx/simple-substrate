@@ -34,6 +34,16 @@ class BurnPreviewTests(unittest.TestCase):
             self.assertFalse((p / "same.md").exists())
             self.assertIn("not publication", text)
 
+    def test_stale_inherited_snapshot_is_not_a_branch_change(self):
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            for name, generation in (("main", 2), ("fork", 1), ("head", 1)):
+                (p / name / "baseline").mkdir(parents=True)
+                (p / name / "baseline/base.json").write_text(json.dumps(
+                    {"generation": generation, "head": str(generation), "sha256": str(generation), "profile": "p"}))
+            generate(p / "main", p / "head", p / "out", authored_base=p / "fork")
+            self.assertFalse((p / "out/branch").exists())
+
     def test_only_touched_intents_and_no_authority_mutation(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp)
