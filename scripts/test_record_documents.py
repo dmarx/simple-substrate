@@ -156,9 +156,42 @@ def projection_refresh(tmp):
     print("RECORD_DOCUMENTS_REFRESH_OK")
 
 
+def view_fields(tmp):
+    """Extra projected view variables reach templates as plain e.fields."""
+    from luria_sdk import install, invoke
+    profile = {"format": 1, "checks": [], "catalog": {"schemes": {"ITEM": {"title": "Item", "fields": {
+        "code": {"kind": "text", "many": False},
+        "rank": {"kind": "vocabulary", "many": False, "closed": True, "terms": {"P0": {}, "P1": {}}}}}}},
+        "actions": {"add": {"operation": "create", "scheme": "ITEM", "inputs": ["code", "rank"], "required": ["code", "rank"]}},
+        "views": {
+            "ranked": {"parameters": {"role": ["reader"]}, "template": "ranked", "query":
+                "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?rank ?code WHERE { #PARAMETERS "
+                "?id sf:scheme \"ITEM\" ; <urn:luria:surface:v1:field/rank> ?rank ; <urn:luria:surface:v1:field/code> ?code . "
+                "?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?rank ?code"},
+            "plain": {"parameters": {"role": ["reader"]}, "template": "plain", "query":
+                "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref WHERE { #PARAMETERS "
+                "?id sf:scheme \"ITEM\" . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . }"}},
+        "templates": {
+            "ranked": "{% for e in entries %}{{ e.fields.rank }} {{ e.fields.code }}: {{ e.text }}\n{% endfor %}",
+            "plain": "{% for e in entries %}{{ e.text }}\n{% endfor %}"}}
+    with Store(tmp / "fields-db") as db:
+        install(db, profile, actor="Test fixture")
+        for code, rank in (("B", "P1"), ("A", "P1"), ("C", "P0")):
+            invoke(db, "add", {"title": code, "body": "Body " + code, "code": code, "rank": rank},
+                   actor="Test fixture", reason="Exercise view fields")
+        with db.read() as r:
+            ranked = preview(r, "ranked", {"role": "reader"})
+            assert ranked["text"] == "P0 C: Body C\nP1 A: Body A\nP1 B: Body B\n", ranked["text"]
+            assert ranked["entries"][0]["fields"] == {"rank": "P0", "code": "C"}
+            plain = preview(r, "plain", {"role": "reader"})
+            assert all(set(e) == {"reference", "text"} for e in plain["entries"]), plain["entries"]
+    print("RECORD_DOCUMENTS_VIEW_FIELDS_OK")
+
+
 def main():
     with TemporaryDirectory() as t:
         tmp = Path(t)
+        view_fields(tmp)
         rendering(tmp)
         publication(tmp)
         projection_refresh(tmp)

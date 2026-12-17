@@ -27,6 +27,9 @@ fixtures, not competing supported SDKs.
   history and committed policy observations. Arbitrary historical
   SPARQL remains unsupported. Query results serialize RDF terms as strings.
 - `preview`, `capture`: realize a configured view or explicitly retain it.
+  A view query selects `?ref` (body material) and may project further
+  variables; templates receive them as plain strings in `e.fields`
+  (for example `{{ e.fields.priority }}`).
 - `review-amendment`, `amend`: bounded additive local profile extension.
 - `export`, `restore`, `draft`, `review`, `apply`: exact-base portable
   collaboration; see the transport pilot for artifact contracts.
