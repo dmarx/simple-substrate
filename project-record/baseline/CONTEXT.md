@@ -1,6 +1,6 @@
 # Project context
 
-Generation 80. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 81. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -319,6 +319,23 @@ All three workflows for the final implementation revision passed. Publication jo
 
 The change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements.
 Reference: 4640d78c-fcd1-5ab3-912f-5606b69be071
+
+# Comparative observation
+
+The owner asked how Nucleation uses constraints and questioned whether comparable constraints had been integrated into the Simple Substrate knowledge record. This is a comparison of actual project declarations, not a proposal to import Nucleation's ontology.
+
+Nucleation's pinned luria.yaml declares conditional field requirements and prohibitions (e.g. LIT.superseded_by is required when Superseded and forbidden when Active), field groups (at least one unique source identifier for LIT), typed relation endpoints and derived converses. Its patterns encode local epistemic conventions: inverted_premise matches an Active CLAIM resting on a Proposed CLAIM; inverted_ground distinguishes dependence on Proposed THEORY from corroboration; answered_but_open matches an Open QUESTION with an Active CLAIM answer; current_account_on_superseded_claim detects a current synthesis integrating a superseded claim. The read_but_unreached family detects inconsistent reading/work standing. The nine reported patterns are selected in lint.fail_on; comments describe reasoned pattern acknowledgements and the earlier warning-to-failure progression. The configured argument chain also reports crossings of its line invariant. These are source declarations, not independently executed lint results.
+
+At G80 the installed native Simple Substrate profile, read from the sole default-graph sf:definition in base.nq (profile descriptor aa4b7e93051238c5622ba949022dee0ef20ab58849ee13b4f971bf19e4021265), has nine checks, all expect empty: missing-code, duplicate-code, missing-body, ambiguous-body, observation-source, proposal-condition, active-basis, active-evidence, active-reliance. In particular active-reliance rejects an Active DECISION with a live depends_on assertion to a target that is not an Active DECISION: a close local analogue of inverted_premise. The SDK supports action-local conditional field requirements/prohibitions and typed references, as well as final-state native SPARQL checks. Its native check expectation can be null for observation rather than veto. The installed profile has fourteen schemes and no CONSTRAINT scheme; the named checks are embedded configuration rather than separately addressable entries with native standing. This does not establish that all constraints are absent, that the runtime cannot express a particular pattern, or that the current record needs a new scheme.
+
+# Interpretation / open inquiry (not adopted)
+
+Nucleation's useful precedent is the development of executable detectors from lived inquiry, with rationale and meaningful distinctions such as reliance versus corroboration and a separation of reporting from enforcement. Simple Substrate can first examine actual local tensions using existing SPARQL views/checks, then decide if a finding warrants a governing constraint. A normative expectation, executable expression, evaluation result and its adoption/enforcement mode can disagree; keep them distinguishable. Consider independently addressable constraint knowledge only if the need to inspect grounds, scope, history, exceptions or implementation links is demonstrated. A prospective constraint that matches existing records should first be assessed as a finding, not silently turned into a veto. Do not assume that merely using a label or linking a decision constitutes enforcement. Neither the need for a new compiler/DSL nor full incremental maintenance is established by this comparison.
+
+Related implementation inquiries: #73 (incremental validation), #84 (reusable profile authoring), #94 (commitment and requirement reconciliation); the current acceptance ledger already distinguishes scoped pattern parity from full legacy lint. This observation records a project-local use/representation question rather than duplicating those implementation tasks.
+
+Limits: source/profile inspection only; no native restore, lint execution, candidate mutation, or coverage claim. No change to installed checks, profile or governing standing is proposed in this filing.
+Reference: 3b7f94c4-3fc2-5d44-a30d-73794b6a7ef3
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
