@@ -1,0 +1,91 @@
+{
+  "schemes": {
+    "REMOTE": {
+      "title": "Remote record",
+      "fields": {
+        "code": {
+          "kind": "text",
+          "many": false
+        },
+        "name": {
+          "kind": "text",
+          "many": false
+        },
+        "repository": {
+          "kind": "text",
+          "many": false
+        },
+        "path": {
+          "kind": "text",
+          "many": false
+        },
+        "layout": {
+          "kind": "vocabulary",
+          "many": false,
+          "closed": true,
+          "terms": {
+            "luria-native": {},
+            "luria-files": {}
+          }
+        },
+        "pin": {
+          "kind": "text",
+          "many": false
+        },
+        "status": {
+          "kind": "vocabulary",
+          "many": false,
+          "closed": true,
+          "terms": {
+            "Active": {},
+            "Retired": {}
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "register-remote": {
+      "label": "Register remote record",
+      "operation": "create",
+      "scheme": "REMOTE",
+      "fixed": {
+        "status": "Active"
+      },
+      "inputs": [
+        "name",
+        "repository",
+        "path",
+        "layout",
+        "pin"
+      ],
+      "required": [
+        "name",
+        "repository",
+        "layout",
+        "pin"
+      ],
+      "allocate_label": {
+        "field": "code",
+        "prefix": "REM-",
+        "width": 3
+      }
+    },
+    "move-remote-pin": {
+      "label": "Move remote pin",
+      "operation": "set-field",
+      "scheme": "REMOTE",
+      "field": "pin"
+    },
+    "retire-remote": {
+      "label": "Retire remote",
+      "operation": "set-field",
+      "scheme": "REMOTE",
+      "field": "status",
+      "from": [
+        "Active"
+      ],
+      "to": "Retired"
+    }
+  }
+}
