@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 101,
-    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
-    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "generation": 112,
+    "head": "4160f486-6944-50b3-93f6-7b0c6663afc0",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+    "sha256": "b635dc8575c2ecfdfa84ff2dd1e4496739279b6f754c688c7dd633fb5b200849"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,8 +17,8 @@
     }
   },
   "documents": {
-    "ROADMAP.md": "b5b1057bdbb7d8167b2383427207c4e85100c16312724d5b5407b51ed07777c1",
-    "STATE.md": "bae5c54d85311ec88896fed0b925c37913cc112643bb3170c88da28af59565ee"
+    "ROADMAP.md": "a055c93afbbf653720164d7f4771e16610f1835ac1c9b1cfecafa8ebb6f572f5",
+    "STATE.md": "70cf381c492307bed38ba46f4297e2572d3e90b1b2cadefd532b08a75ec65167"
   },
   "entries": [
     {
@@ -69,6 +69,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"Generate orientation documents from the native record\""
+    },
+    {
+      "code": "\"DEC-002\"",
+      "id": "<urn:simple-substrate:v3:entity/ed389756-4c87-5477-a97b-ec0d03b34a2b>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Publish the repository README from grounded native sections\""
     },
     {
       "code": "\"DP-001\"",
@@ -330,6 +337,13 @@
       "title": "\"Separating publication-config changes from integration has no recorded rationale\""
     },
     {
+      "code": "\"OBS-020\"",
+      "id": "<urn:simple-substrate:v3:entity/0477359d-c67a-5a3d-b7ea-15510e98bba8>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The front-page README had drifted from the code and the record\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -512,6 +526,69 @@
       "title": "\"I2 — Equivalence of incremental and fresh evaluation\""
     },
     {
+      "code": "\"SEC-001\"",
+      "id": "<urn:simple-substrate:v3:entity/3b74196f-4a9f-51ca-9e5b-4e3575f6134c>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: what Simple Substrate is\""
+    },
+    {
+      "code": "\"SEC-002\"",
+      "id": "<urn:simple-substrate:v3:entity/c8b50a1a-64bd-5f9d-89fd-11afd8b2b3a5>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: where to start\""
+    },
+    {
+      "code": "\"SEC-003\"",
+      "id": "<urn:simple-substrate:v3:entity/8776d2aa-e86f-58f5-8112-36073c4f0068>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: records and dependent projects\""
+    },
+    {
+      "code": "\"SEC-004\"",
+      "id": "<urn:simple-substrate:v3:entity/64685779-9c13-5c43-90d0-321d8a8f295c>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: current kernel and installation\""
+    },
+    {
+      "code": "\"SEC-005\"",
+      "id": "<urn:simple-substrate:v3:entity/63965acc-5b48-5c74-a52c-57fc3bb60799>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: graph and material example\""
+    },
+    {
+      "code": "\"SEC-006\"",
+      "id": "<urn:simple-substrate:v3:entity/2873b788-bbe0-5b11-86d9-d722838e4c6b>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: material and composition semantics\""
+    },
+    {
+      "code": "\"SEC-007\"",
+      "id": "<urn:simple-substrate:v3:entity/c8124da4-df9a-508b-b37d-64c4864e2cdd>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: history\""
+    },
+    {
+      "code": "\"SEC-008\"",
+      "id": "<urn:simple-substrate:v3:entity/5d88732e-2626-5410-858e-7b163bc76cd7>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: experimental checked transactions\""
+    },
+    {
+      "code": "\"SEC-009\"",
+      "id": "<urn:simple-substrate:v3:entity/c92a9e22-4ca9-5536-b381-e6a7df97e4fe>",
+      "scheme": "\"SECTION\"",
+      "status": "\"Current\"",
+      "title": "\"README: how this page is published\""
+    },
+    {
       "code": "\"WS-001\"",
       "id": "<urn:simple-substrate:v3:entity/17a01285-3f78-5fe1-bb01-fb6163c5af32>",
       "scheme": "\"WORKSTREAM\"",
@@ -623,6 +700,7 @@
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
     "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
+    "DEC-002": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -660,6 +738,7 @@
     "OBS-017": "c3d55301-e93e-52b1-9120-7f9bad261c7b",
     "OBS-018": "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
     "OBS-019": "aa329af5-0eba-5456-8079-7a4899f4d978",
+    "OBS-020": "0477359d-c67a-5a3d-b7ea-15510e98bba8",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -686,6 +765,15 @@
     "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
     "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
     "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f",
+    "SEC-001": "3b74196f-4a9f-51ca-9e5b-4e3575f6134c",
+    "SEC-002": "c8b50a1a-64bd-5f9d-89fd-11afd8b2b3a5",
+    "SEC-003": "8776d2aa-e86f-58f5-8112-36073c4f0068",
+    "SEC-004": "64685779-9c13-5c43-90d0-321d8a8f295c",
+    "SEC-005": "63965acc-5b48-5c74-a52c-57fc3bb60799",
+    "SEC-006": "2873b788-bbe0-5b11-86d9-d722838e4c6b",
+    "SEC-007": "c8124da4-df9a-508b-b37d-64c4864e2cdd",
+    "SEC-008": "5d88732e-2626-5410-858e-7b163bc76cd7",
+    "SEC-009": "c92a9e22-4ca9-5536-b381-e6a7df97e4fe",
     "WS-001": "17a01285-3f78-5fe1-bb01-fb6163c5af32",
     "WS-002": "ce6f1ee9-2699-53b0-8e82-10f4582f61e3",
     "WS-003": "6b033051-22ab-52f4-b667-cc36b61edd02",

@@ -5,6 +5,8 @@ Run from an installed SDK environment; stock PyOxigraph is sufficient.
 """
 import argparse
 import json
+import re
+import unicodedata
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
@@ -64,6 +66,37 @@ def collect(baseline, ancestor=None):
     return desc, profile, entries
 
 
+def slug(text, limit=60):
+    """Lowercase ASCII words joined by hyphens, cut at a word boundary."""
+    ascii_text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode()
+    words = re.findall(r"[a-z0-9]+", ascii_text.lower())
+    result = ""
+    for w in words:
+        candidate = w if not result else result + "-" + w
+        if len(candidate) > limit:
+            break
+        result = candidate
+    return result or (words[0][:limit] if words else "untitled")
+
+
+def page_name(used, code, title, id):
+    """Readable unique page name: display label (when any) and title slug.
+
+    Labels are unique within a record (native duplicate-code check); the
+    identity prefix only disambiguates otherwise colliding titles.
+    """
+    label = re.sub(r"[^A-Za-z0-9-]", "", str(code or "")).strip("-")
+    stem = (label + "-" if label else "") + slug(title)
+    if stem + ".md" in used:
+        stem += "-" + str(id)[:8]
+    used.add(stem + ".md")
+    return stem + ".md"
+
+
+def folder(scheme):
+    return re.sub(r"[^a-z0-9-]", "-", str(scheme).lower()).strip("-") or "unresolved"
+
+
 def line(value):
     return " ".join(str(value).splitlines())
 
@@ -82,11 +115,11 @@ def write(path, text):
     path.write_text(text.rstrip() + "\n", encoding="utf-8")
 
 
-def intent_metadata(c, authored_profile):
-    """Declared meaning, not an assertion of eligibility."""
+def resolve_action(c, authored_profile):
+    """The authored action definition and its grammar, when available."""
     action = c.get("action")
     if action is None:
-        return ["- **Scheme:** not applicable (profile-only contribution)"]
+        return None, None, None
     profile = c.get("profile")
     if profile is not None:
         origin = "proposed profile (not installed or validated)"
@@ -95,7 +128,22 @@ def intent_metadata(c, authored_profile):
         origin = "installed profile at authored digest"
         if profile is not None and digest(profile) != c["base"]["profile"]:
             profile = None
-    spec = (profile or {}).get("actions", {}).get(action["name"])
+    return (profile or {}).get("actions", {}).get(action["name"]), profile, origin
+
+
+def intent_scheme(c, authored_profile):
+    if c.get("action") is None:
+        return "profile"
+    spec = resolve_action(c, authored_profile)[0]
+    return spec["scheme"] if spec else "unresolved"
+
+
+def intent_metadata(c, authored_profile):
+    """Declared meaning, not an assertion of eligibility."""
+    action = c.get("action")
+    if action is None:
+        return ["- **Scheme:** not applicable (profile-only contribution)"]
+    spec, profile, origin = resolve_action(c, authored_profile)
     if spec is None:
         return ["- **Scheme:** unresolved (authored action definition unavailable)",
                 "- **Intended standing:** unresolved"]
@@ -175,15 +223,24 @@ def changes(out, before, after, label):
     ad, ap, new = after
     lines = [f"# {label}", "", "**Disposable native snapshot comparison — not a publication verdict.**", "",
              f"- Before: {stamp(bd)}", f"- After: {stamp(ad)}", ""]
+    groups = {}
     for id in sorted(old.keys() | new.keys()):
         a, b = old.get(id), new.get(id)
-        if a == b:
-            continue
-        write(out / f"{id}.md", entry_text(id, a, b))
-        e = b or a
-        kind = "Added" if a is None else "Removed" if b is None else "Changed"
-        lines.append(f"- [{kind}: {line(e['fields'].get('code', id))}]({id}.md) — {line(e['title'])}")
-    if len(lines) == 7:
+        if a != b:
+            e = b or a
+            groups.setdefault(e["scheme"], []).append((str(e["fields"].get("code", "")), id, a, b))
+    used = {}
+    for scheme in sorted(groups):
+        lines += [f"## {line(scheme)}", ""]
+        for code, id, a, b in sorted(groups[scheme]):
+            e = b or a
+            name = page_name(used.setdefault(scheme, set()), code, e["title"], id)
+            path = folder(scheme) + "/" + name
+            write(out / path, entry_text(id, a, b))
+            kind = "Added" if a is None else "Removed" if b is None else "Changed"
+            lines.append(f"- [{kind}: {line(code or id)}]({path}) — {line(e['title'])}")
+        lines.append("")
+    if not groups:
         lines.append("No projected entry changes.")
     if bp != ap:
         lines += ["", "## Profile changes", "", f"- Before digest: {bd['profile']}", f"- After digest: {ad['profile']}"]
@@ -211,6 +268,7 @@ def generate(base, record, out, candidates=None, authored_base=None):
              "Authored material, candidate state, and adopted standing are distinct.",
              "", f"Comparison base: {stamp(bd)}", ""]
     profiles = {}
+    intent_names = {}
     before = None
     submitted = record / "submitted"
     for path in sorted(submitted.glob("*.json")):
@@ -231,8 +289,11 @@ def generate(base, record, out, candidates=None, authored_base=None):
                     if path_to_record == base:
                         before = snapshot
                     break
-        write(out / "intents" / f"{id}.md", intent_text(c, profiles.get(wanted)))
-        lines.append(f"- [Authored intent: {id}](intents/{id}.md)")
+        title = (c.get("action") or {}).get("inputs", {}).get("title", "profile amendment")
+        scheme = intent_scheme(c, profiles.get(wanted))
+        rel = "intents/" + folder(scheme) + "/" + page_name(intent_names.setdefault(scheme, set()), None, title, id)
+        write(out / rel, intent_text(c, profiles.get(wanted)))
+        lines.append(f"- [Authored intent ({line(scheme)}): {line(title)}]({rel})")
     if hd != fd:
         if before is None:
             before = collect(base / "baseline")

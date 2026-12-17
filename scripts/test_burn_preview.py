@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from burn_preview import collect, generate, changes, intent_text
+from burn_preview import collect, generate, changes, intent_text, slug, page_name
 from luria_sdk.runtime import digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,11 +30,31 @@ class BurnPreviewTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             p = Path(tmp)
             changes(p, (d, {}, {"id": e, "same": e}), (d, {}, {"id": after, "same": e}), "Candidate")
-            text = (p / "id.md").read_text()
+            text = (p / "observation/OBS-001-a-filing.md").read_text()
             self.assertIn("Original material", text)
             self.assertIn("Changed material", text)
-            self.assertFalse((p / "same.md").exists())
+            self.assertIn("Native identity: id", text)
+            self.assertEqual([x.name for x in p.rglob("*.md")].count("OBS-001-a-filing.md"), 1)
             self.assertIn("not publication", text)
+            index = (p / "README.md").read_text()
+            self.assertIn("## OBSERVATION", index)
+            self.assertIn("(observation/OBS-001-a-filing.md)", index)
+
+    def test_readable_names(self):
+        self.assertEqual(slug("Separating publication-config changes: no rationale!"),
+                         "separating-publication-config-changes-no-rationale")
+        self.assertLessEqual(len(slug("word " * 40)), 60)
+        self.assertFalse(slug("word " * 40).endswith("-"))
+        self.assertEqual(slug("Ünïcode — only"), "unicode-only")
+        self.assertEqual(slug("—"), "untitled")
+        names = set()
+        a = page_name(names, "OBS-001", "Same", "00000000-0000-4000-8000-00000000000a")
+        b = page_name(names, None, "Same", "00000000-0000-4000-8000-00000000000b")
+        c = page_name(names, None, "Same", "00000000-0000-4000-8000-00000000000c")
+        self.assertEqual(a, "OBS-001-same.md")
+        self.assertEqual(b, "same.md")
+        self.assertEqual(c, "same-00000000.md")
+        self.assertEqual(page_name(set(), "../X", "t", "id"), "X-t.md")
 
     def test_stale_inherited_snapshot_is_not_a_branch_change(self):
         with TemporaryDirectory() as tmp:
@@ -76,7 +96,8 @@ class BurnPreviewTests(unittest.TestCase):
             source.write_text(json.dumps(c))
             original = source.read_bytes()
             generate(p / "base", p / "head", p / "out")
-            text = (p / "out/intents" / (id + ".md")).read_text()
+            text = (p / "out/intents/observation/test.md").read_text()
+            self.assertIn("- Contribution: " + id, text)
             self.assertIn("Authored intent only", text)
             self.assertIn("**Scheme:** OBSERVATION", text)
             self.assertIn("**Intended standing:** Observed", text)

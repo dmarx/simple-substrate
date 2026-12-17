@@ -1,6 +1,6 @@
 # Project context
 
-Generation 101. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 112. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -400,6 +400,26 @@ verified under the head configuration. The projection-refresh path in PR #141 ke
 separation rather than relaxing it. Whether the rule should remain is undecided.
 Reference: 3b911cce-55bc-52b1-a5e7-aa59e367501b
 
+# The front-page README had drifted from the code and the record
+
+At main f2f4a00 (native generation 101) the repository README was hand-maintained prose and
+nothing exercised it:
+
+- Run in order, its second and third Python examples fail with "store closed": the first
+  example opens the store in a `with` block that has closed before the later examples reuse
+  `store`. Each block is plausible alone; the sequence the page presents does not work.
+- It sends readers to docs/roadmap.md to see work ordered and to docs/acceptance.md for evidence
+  against each requirement. The roadmap is now a generated projection (ROADMAP.md) and the
+  acceptance ledger was last reconciled at native generation 28.
+- It names no source for its claims, so a reader cannot tell which still rest on adopted
+  decisions (ADR-001, ADR-002, ADR-003, PROP-003) and which are unexamined.
+
+The owner asked that the README "live on the substrate and be published via the luria sdk",
+decomposed into logical units associated with the knowledge and justifications they rely on,
+"to make it harder for the README to go stale on us." This observation records the drift;
+it does not adopt a remedy.
+Reference: 6f95d391-da15-5279-87b3-2fddf88059d4
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -665,6 +685,52 @@ adopt it or agree its priority; adoption is a separate action with a recorded ba
 requirement specification is still largely Markdown until its native transcription is
 published. Standing of this decision is Proposed.
 Reference: 5f782b81-a02d-5a40-8456-7f70387f22dd
+
+# Publish the repository README from grounded native sections
+
+## Context
+
+The README drifted from the code and the record (see the linked observations), as other
+hand-maintained orientation documents had. The owner asked for the README to live on the
+substrate and be published by the Luria SDK, decomposed into units tied to the knowledge that
+justifies them. DEC-001 (Proposed) already generates STATE.md and ROADMAP.md as publication
+projections.
+
+## Proposed decision
+
+1. A project-local SECTION scheme holds published text as units with a document name, a
+   four-digit position, a source address, an optional verification note and typed `grounds`
+   links to the decisions, concepts, requirements, observations and other entries the text
+   relies on. Sections are Current or Retired; lifecycle actions add, revise, move, retire,
+   restore, ground and unground them.
+2. The `readme` view renders Current README sections in position order. Each section ends with
+   its label and its grounds with their current standing; a ground that is Withdrawn or
+   Superseded is flagged in the rendered page itself.
+3. Publication configuration renders README.md from that view and mirrors it to the repository
+   root. Publication verification refuses any pull request whose root README.md differs from the
+   verified projection, so the README changes only through a native filing (or a projection
+   refresh), and `scripts/refresh_projections.py` writes the mirror.
+4. tests/test_readme.py runs the README's Python examples in order and resolves its relative
+   links, so text that is correctly published but no longer true of the code fails CI.
+
+## Alternatives considered
+
+- A CI check that compares a hand-written README with fragments: keeps two copies of the text.
+- Generating only a "current state" README block: leaves most claims unexamined.
+- One native entry for the whole README: one ground list for every claim, and any edit
+  revises everything.
+- A blocking native check on stale grounds: profile checks cannot be added by an additive
+  amendment, and blocking a withdrawal on documentation is a separate policy question; the
+  rendered flag and review make the dependency visible instead.
+
+## Consequences and limits
+
+The README states its native generation and changes on every publication. Relative links are
+written for the repository root, so they do not resolve in the baseline copy. Grounding is a
+claim of reliance, not of verification: a section can cite an Active decision and still be
+wrong, which is why concrete claims also have an automated check. Standing of this decision is
+Proposed.
+Reference: fde6422b-0372-5f9a-be2f-06a72cba2991
 
 # Establish the need before designing an intervention
 

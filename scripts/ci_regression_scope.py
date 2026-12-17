@@ -25,7 +25,10 @@ def scope(paths):
             # Candidate review handles these authored bytes, including
             # profile amendments. The installed module has not changed.
             continue
-        elif p.startswith(("project-record/baseline/", "project-record/contributions/")) or p == "project-record/publication.json":
+        elif (p.startswith(("project-record/baseline/", "project-record/contributions/"))
+              or p in ("project-record/publication.json", "README.md")):
+            # README.md is a configured document mirror: publication
+            # verification compares it exactly with the baseline projection.
             result["live"] = result["pages"] = True
         elif p == "project-record/README.md" or (p.startswith(("docs/", "reports/", "burn/")) and p.endswith(".md")):
             continue

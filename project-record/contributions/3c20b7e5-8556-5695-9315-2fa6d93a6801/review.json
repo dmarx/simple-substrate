@@ -1,0 +1,349 @@
+{
+  "action": {
+    "inputs": {
+      "body": "## Current kernel\n\nEmbedded graph and attributed material on [Oxigraph](https://github.com/oxigraph/oxigraph).\nPython 3.11+. PyOxigraph is the sole runtime dependency of the kernel; the Luria SDK adds\nJinja2. The earlier standalone FancyDoc experiment is set aside.\n\nInstall with `pip install -e .` (or `pip install -e '.[sdk]'` for the SDK) and test with\n`python -m unittest discover -s tests -v`. The [developer handoff](docs/developer-handoff.md)\ncovers the patched binding and the full regression loop.",
+      "document": "README",
+      "grounds": [
+        "9671270e-61f1-41af-8de3-57064aa8d288",
+        "cab3b5b0-a685-4405-abe9-387443bd049e",
+        "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7"
+      ],
+      "position": "0400",
+      "source": "https://github.com/dmarx/simple-substrate/blob/f2f4a00/README.md",
+      "title": "README: current kernel and installation",
+      "verification": "tests/test_readme.py: python examples run in order on the installed binding; relative links resolve."
+    },
+    "name": "add-section"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": {
+    "added_actions": [],
+    "added_fields": {},
+    "added_schemes": [],
+    "added_templates": [],
+    "added_views": [],
+    "base_digest": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "base_generation": 106,
+    "candidate_digest": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "reconciliation": {
+      "authored_profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+      "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "format": 1,
+      "incoming": [
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "add-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "ground-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "move-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "restore-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "retire-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "revise-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-section-source"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "set-section-verification"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "actions",
+            "unground-section"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "catalog",
+            "schemes",
+            "SECTION"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "templates",
+            "sections"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "readme"
+          ]
+        },
+        {
+          "disposition": "already-present",
+          "path": [
+            "views",
+            "sections"
+          ]
+        }
+      ],
+      "incoming_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "integration_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+      "intervening": [
+        [
+          "actions",
+          "add-section"
+        ],
+        [
+          "actions",
+          "ground-section"
+        ],
+        [
+          "actions",
+          "move-section"
+        ],
+        [
+          "actions",
+          "restore-section"
+        ],
+        [
+          "actions",
+          "retire-section"
+        ],
+        [
+          "actions",
+          "revise-section"
+        ],
+        [
+          "actions",
+          "set-section-source"
+        ],
+        [
+          "actions",
+          "set-section-verification"
+        ],
+        [
+          "actions",
+          "unground-section"
+        ],
+        [
+          "catalog",
+          "schemes",
+          "SECTION"
+        ],
+        [
+          "templates",
+          "readme"
+        ],
+        [
+          "templates",
+          "sections"
+        ],
+        [
+          "views",
+          "readme"
+        ],
+        [
+          "views",
+          "sections"
+        ]
+      ]
+    }
+  },
+  "authored_base": {
+    "format": 1,
+    "generation": 101,
+    "head": "c50abea8-57fb-508c-83f3-5c1bbcd7feeb",
+    "profile": "879f808968ab9cb1d9ded4e028e8f2bba2671922357ba3a438ec071b72062af3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d0bc85e00fbb5d605622be708d28dfc47193da478bdaaa01ac2c57bc9b922e22"
+  },
+  "base": {
+    "format": 1,
+    "generation": 106,
+    "head": "3ee0f5da-44a3-5088-ab0f-4eb2f25de645",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2fe9d9985856de420df1439c50e1c58656432197e53a48a99957d8fcc8215a8e"
+  },
+  "candidate_generation": 107,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "586238301d0538a0b5b465ffdc3cd52f22d1db99536b02b0050fa67c641ced95",
+  "delta": {
+    "added": 35,
+    "removed": 0,
+    "sha256": "016a1eed02f20ea832c8b1e0e7dad8da60643ba4d457f7e7462bd71f1c23380f"
+  },
+  "depends_on": [
+    "36ab038e-9c38-5868-9e9e-4a6f1c35d3f4"
+  ],
+  "eligible": true,
+  "format": 1,
+  "identity": "64685779-9c13-5c43-90d0-321d8a8f295c",
+  "reason": "Transcribe a further README section with its grounds.",
+  "rebased": true,
+  "reconciled": true
+}
