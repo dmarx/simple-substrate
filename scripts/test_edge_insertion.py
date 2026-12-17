@@ -11,6 +11,9 @@ from pyoxigraph import Literal
 
 ROOT=Path(__file__).resolve().parents[1]/"project-record"
 MIGRATION="21d47714-0737-4f93-badb-1580392c0d23"
+# The pending migration is exact-base (G84). Once the live record advances
+# without it, exercise it on its pinned authored baseline instead.
+AUTHORED=Path(__file__).resolve().parents[1]/"tests/fixtures/edge-insertion-g84"
 
 def read(path):
     return json.loads(path.read_text())
@@ -69,8 +72,12 @@ def project(root):
     archived=ROOT/"contributions"/MIGRATION/"contribution.json"
     if not pending.exists() and not archived.exists():return
     c=read(pending if pending.exists() else archived)
-    desc=read(ROOT/"baseline/base.json")
-    restore(root,desc,(ROOT/"baseline/base.nq").read_bytes(),trusted_sha256=desc["sha256"])
+    base=ROOT/"baseline"
+    desc=read(base/"base.json")
+    if pending.exists() and desc!=c["base"]:
+        base=AUTHORED;desc=read(base/"base.json")
+        assert desc==c["base"],"pinned authored baseline differs from the migration base"
+    restore(root,desc,(base/"base.nq").read_bytes(),trusted_sha256=desc["sha256"])
     with Store(root) as db:
         with db.read() as r: initial=snapshot(r);p=load(r)
         if "articulate-judgement" not in p["actions"]:

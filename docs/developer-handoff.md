@@ -1,105 +1,83 @@
 # Developer handoff
 
-**Inspected state:** 2026-12-15, main
-[`ea82008b0ca8564171982b99e995d8c47aa0ab1f`](https://github.com/dmarx/simple-substrate/tree/ea82008b0ca8564171982b99e995d8c47aa0ab1f),
-following the G28 evidence reconciliation in [#65](https://github.com/dmarx/simple-substrate/pull/65).
-This is an orientation/runbook, not a competing knowledge record or
-authorization to change standing. Recheck the actual main and inbox
-before acting. See [roadmap](roadmap.md) for proposed priorities.
+**Runbook, not state.** This page holds only what cannot be derived from
+the native record: how to install, test, inquire and contribute, and which
+contracts to preserve. Current record state and priorities are generated
+on every publication and verified byte-for-byte in CI:
+
+- [Record state](../project-record/baseline/STATE.md): generation, head,
+  snapshot/profile digests, entries by scheme and standing, everything
+  awaiting an explicit standing decision, adopted commitments and
+  operative procedure descriptions.
+- [Roadmap](../project-record/baseline/ROADMAP.md): working priorities,
+  goals and requirements, from native entries.
+- [Project context](../project-record/baseline/CONTEXT.md): governing,
+  observation and proposal views; [index](../project-record/baseline/index.json)
+  resolves display labels to UUIDs.
+
+Do not copy record state into this page; it goes stale. If something a
+collaborator needs is missing from those documents, file it natively or
+add a section to `publication.json` (see [Generated documents](#generated-documents)).
 
 ## Start here
 
-First read the [product vision and requirements](requirements.md), then the
-[acceptance ledger](acceptance.md). They distinguish the intended end state
-from the current implementation, and give the requirement IDs, tests and
-remaining gaps that should guide implementation. The roadmap is sequencing,
-not the requirements specification.
+Read the [product vision and requirements](requirements.md), then the
+[acceptance ledger](acceptance.md) for per-requirement evidence and gaps,
+then the generated state and roadmap above. Requirement IDs (K1, C3, I2, …)
+are being transcribed into native REQUIREMENT entries; where a native entry
+exists it is authoritative over the Markdown wording.
 
 Simple Substrate is an embedded Python 3.11+ graph and attributed-material
 kernel backed by Oxigraph 0.5.14. Luria SDK is the optional configurable
-interaction layer in this repo; the existing
-[dmarx/luria](https://github.com/dmarx/luria) remains a separate shipping
-implementation. The clean-slate effort deliberately did not inherit the
-experimental [luria-substrate](https://github.com/dmarx/luria-substrate)
+interaction layer in this repo; [dmarx/luria](https://github.com/dmarx/luria)
+remains a separate shipping implementation. The clean-slate effort did not
+inherit the experimental [luria-substrate](https://github.com/dmarx/luria-substrate)
 journal or use [FancyDoc](https://github.com/dmarx/fancydoc) as a second
 material authority. The project profile is an example, not a canonical
-ontology. The native record has three Active decisions: ADR-001 Oxigraph,
-ADR-002 native material, ADR-003 pilot SDK here. PROP-001 through PROP-004 remain Proposed. Scheme and standing are
-separate: GL-001 is a Proposed guideline, not governing policy.
+ontology. Scheme and standing are separate: a Proposed entry is filed,
+not adopted, and Active is adoption, not fulfillment.
+
+Two independent native records live here, each with its own grammar,
+history and publication chain:
+
+- [`project-record/`](../project-record/README.md): the backend project
+  journal (decisions, requirements, observations, procedures, …).
+- [`sdk-record/`](../sdk-record/README.md): the Luria SDK design journal.
+  Cross-record references are explicit pinned citations, not shared standing.
 
 | Path | Responsibility |
 | --- | --- |
 | `simple_substrate/store.py`, `material.py` | Generic graph/material/history kernel; one owning handle and atomic native update |
 | `luria_sdk/runtime.py` | Profile validation, action plan/stage, views, captures, additive amendments |
-| `luria_sdk/revision.py`, `relabel.py` | Bounded explicit vocabulary-term and display-label migration |
+| `luria_sdk/documents.py` | Named Markdown documents rendered from a descriptor, index rows and native views |
+| `luria_sdk/revision.py`, `relabel.py`, `reclassify.py` | Bounded explicit vocabulary-term, display-label and scheme migrations |
+| `luria_sdk/insertion.py`, `mediate.py` | Configured typed edge insertion and optional advisory mediation |
 | `luria_sdk/reconciliation.py` | Historical profile recovery, additive reconciliation and opt-in create compatibility |
 | `luria_sdk/transport.py` | Trusted canonical snapshot/restore, native review veto, exact-delta apply |
 | `luria_sdk/concurrent.py` | Format 3 intents, immutable inspected base, stable identities, guards/dependencies and review differences |
-| `luria_sdk/cli.py`, `catalog.py` | Installable CLI; optional legacy catalog normalization |
-| `scripts/publish_record.py`, `submissions.py` | Configured projections, UUID inbox, candidate generation and exact transition verification |
-| `scripts/authorization.py`, `integrate_submission.py`, `review_inbox.py` | Content-bound attestation, local guarded Git staging/recovery and read-only authoritative inbox |
-| `project-record/` | Actual native publication, immutable integrated archives, submissions, configured projections |
-| `experiments/nucleation-migration/`, `nucleation-storage/` | Pinned corpus projection, exact held/support parity, storage reconstruction and cadence measurements |
-| `experiments/workflow-observability/`, `git-file-sensor/` | Separate telemetry records, pinned remotes, external source observations and advisory reliance findings; experimental adapters, not installed SDK contracts |
-| `experiments/` | Other historical probes, fixtures, legacy corpus comparison and benchmarks; not parallel production SDKs |
-| `tests/`, `scripts/test_*.py`, `.github/workflows/` | Kernel, installed SDK, publication, concurrent authoring, migration and integration regression coverage |
+| `luria_sdk/cli.py`, `catalog.py` | Installable `luria-record` CLI; optional legacy catalog normalization |
+| `scripts/publish_record.py`, `direct_publication.py` | Configured projections, candidate generation, exact transition and projection-refresh verification |
+| `scripts/refresh_projections.py` | Regenerate derived baseline files after a config or projection-code change |
+| `scripts/burn_preview.py` | Disposable Markdown filing previews in `burn/` (never authoritative) |
+| `scripts/record_site.py` | Static human record for GitHub Pages ([guide](human-record.md)) |
+| `scripts/authorization.py`, `integrate_submission.py`, `batch_publication.py`, `review_inbox.py` | Legacy authorization/inbox path, retained for historical replay |
+| `experiments/` | Pinned corpus migration, storage, telemetry and sensor rehearsals; historical probes. Not installed SDK contracts |
+| `tests/`, `scripts/test_*.py`, `.github/workflows/` | Kernel, installed SDK, publication, concurrent authoring, migration and integration regressions |
 
-Read [architecture](architecture.md), [SDK](sdk.md),
+Further design notes: [architecture](architecture.md), [SDK](sdk.md),
 [concurrent authorship](concurrent-authorship.md),
-[profile reconciliation](profile-reconciliation.md), [schema revision](schema-revision.md),
-[scheme and standing](scheme-standing.md), and the
-[project record runbook](../project-record/README.md).
+[dependent authoring](dependent-authoring.md),
+[profile reconciliation](profile-reconciliation.md),
+[schema revision](schema-revision.md), [scheme and standing](scheme-standing.md),
+[CI publication verification](ci-publication-verification.md).
 Some experimental READMEs describe their original PR-era scope; use the
 current code and native profile for the actual interface.
 
-## Current record and work in flight
-
-The G17 developer handoff is historical. The label-allocation amendment
-was published at G19, additive and opted-in create reconciliation were
-exercised against live main, and the corresponding evidence is in OBS-007
-and OBS-008. Closed unmerged [#25](https://github.com/dmarx/simple-substrate/pull/25)
-is not adopted; intrinsic history audit remains a gap.
-[#26](https://github.com/dmarx/simple-substrate/issues/26) is the historical
-concurrent-authorship design discussion.
-
-| Item | Value at inspected Git head |
-| --- | --- |
-| Authority | `refs/heads/main` (unprotected; no repository rulesets at inspection) |
-| Native generation | 28 |
-| Native head | `464db9e1-aac6-4dda-a1b5-2767cfc43f87` |
-| Snapshot SHA-256 | `814e227fe9b831554c69e7c9ce398d4c5bca176a7c6af16b6d2c4895b980a001` |
-| Profile SHA-256 | `e7112ceaf761d5a4605ed05ca9d0d9a6dc7addf51c1b98cbf02de3707d2df2c0` |
-| Entries | 19: 3 Active decisions, 3 Defined concepts, 1 Proposed guideline, 8 observations, 4 Proposed decisions |
-| Submitted envelopes | 4; inspect current inbox for eligibility, not merely file presence |
-
-The [G28 inbox run after #65](https://github.com/dmarx/simple-substrate/actions/runs/49670960252)
-completed successfully. The four submitted envelopes at the inspected
-head concern workflow cadence (`671f2e40-46e8-46c6-bbf5-bb362123ae74`),
-telemetry partitioning (`0f6a0f4f-0ec0-454a-91b1-2c9d66cf75f3`),
-perspectival inquiry grammar and hypothesis
-(`a03222e1-3ec8-472d-be40-d7c01f51e053`), and Git file sensor rationale
-(`af51d223-bc87-4cd2-93f1-a06a5b3d2cc3`). These are not published or
-approved by the existence of this handoff. Inspect a fresh exact-head
-review packet before any authorization; a docs-only merge invalidates
-an old Git-head-bound packet even if the native descriptor is unchanged.
-
-The published [index](../project-record/baseline/index.json) resolves
-display labels to UUIDs; [context](../project-record/baseline/CONTEXT.md)
-is a generated brief. At G28 the G13 governing capture matches current
-selected material, but not current text, view or profile. Keep the
-capture intact and use freshness metadata rather than rewriting history.
-
-Discover current actions from the native profile. `observe-auto` and
-`propose-auto` are installed; for new decisions prefer
-`propose-decision`, with separate `propose-guideline` and `propose-policy`
-where their semantics apply. Existing labels and legacy creators remain
-until an explicit reviewed migration publishes; [#56](https://github.com/dmarx/simple-substrate/pull/56)
-implemented bounded label reallocation, not a live renumbering at G28.
-
 ## Install and test
 
-Use separate environments for stock and checked-update PyOxigraph.
-The stock package is enough for ordinary kernel writes and many tests.
+Use separate environments for stock and checked-update PyOxigraph. The
+stock wheel is enough for ordinary kernel writes, the kernel unit tests
+and read-only projections (`burn_preview`, `record_site`).
 
 ```sh
 python3 -m venv .venv
@@ -109,51 +87,57 @@ python -m unittest discover -s tests -v
 luria-record capabilities
 ```
 
-Strict profiles, portable review/apply and publication need the
-experimental fork, not stock 0.5.14. Source:
-[dmarx/oxigraph PR #1](https://github.com/dmarx/oxigraph/pull/1), pinned
-commit `19d3e5d2908b543a12af334c7ef4b2972479588c`. Verified Linux wheel
-artifacts: [installed SDK run 49430898424](https://github.com/dmarx/simple-substrate/actions/runs/49430898424),
-`installed-sdk-patched`. Check SHA256SUMS from the artifact root,
-platform compatibility and provenance. The fork has the same package
-version as stock, so do not rely on version alone. If artifacts expire,
-rebuild from the pinned commit with recursive submodules and locked
-Cargo dependencies:
+Strict profiles, portable review/apply and publication need the patched
+fork ([dmarx/oxigraph PR #1](https://github.com/dmarx/oxigraph/pull/1),
+pinned commit `19d3e5d2908b543a12af334c7ef4b2972479588c`), which has the
+**same version string** as stock 0.5.14: never identify it by version.
+
+**Prefer the prebuilt wheel** over a local Rust build (slow). Publication
+CI pins the `installed-sdk-patched` artifact of
+[run 49430898424](https://github.com/dmarx/simple-substrate/actions/runs/49430898424)
+(Linux x86_64, manylinux_2_38, so glibc ≥ 2.38; expires 2027-03-15). Any
+later successful `Installed SDK wheel` run uploads an equivalent artifact.
 
 ```sh
-# In a separate clone of dmarx/oxigraph and the desired Python environment:
+gh run download 49430898424 -R dmarx/simple-substrate -n installed-sdk-patched -D verified-build
+(cd verified-build && sha256sum -c dist/SHA256SUMS)
+python3 -m venv .venv-patched
+. .venv-patched/bin/activate
+python -m pip install verified-build/native-wheels/pyoxigraph*.whl
+python -m pip install -e '.[sdk]'
+python -c 'from pyoxigraph import Store; assert hasattr(Store, "checked_update")'
+luria-record capabilities   # expect "checked_update": true
+```
+
+Without `gh`, download the artifact zip through the GitHub REST API
+(`actions/artifacts/{id}/zip`). Only if no artifact is available, build
+from the pinned commit with recursive submodules and locked dependencies:
+
+```sh
+# In a separate clone of dmarx/oxigraph, inside the target environment:
 git checkout 19d3e5d2908b543a12af334c7ef4b2972479588c
 git submodule update --init --recursive
 python -m pip install 'maturin>=1,<2'
 maturin build --manifest-path python/Cargo.toml --interpreter python \
   --out wheels --locked --features abi3
 python -m pip install --force-reinstall wheels/*.whl
-python -c 'from pyoxigraph import Store; assert hasattr(Store, "checked_update")'
 ```
 
-Return to the substrate checkout, install SDK extra in the same environment,
-and verify capability again. This is a pinned-source development recipe,
-not a supported distribution or bit-reproducibility guarantee.
+This is a pinned-source development recipe, not a supported distribution
+or bit-reproducibility guarantee. Run the complete suite with the patched
+binding; the script regressions are standalone programs, not unittest
+modules (`python -m unittest scripts/...` runs no tests):
 
 ```sh
-python -m pip check
-python -m unittest discover -s tests -v
-python -I scripts/test_publish_record.py
-python -I scripts/test_concurrent_intents.py
-python -I scripts/test_profile_reconciliation.py
-python -I scripts/test_profile_extension_intents.py
-python -I scripts/test_integrate_submission.py
-python -I scripts/test_schema_revision.py
-python -I scripts/test_scheme_standing.py
-python -I scripts/test_label_reallocation.py
+python -m unittest discover -s tests
+for t in scripts/test_*.py; do python -I "$t" || echo "FAILED $t"; done
 ```
 
-The scripts create disposable databases/Git repositories. Do not replace
-the real record with their fixture outputs. For installed-package testing,
-use the `Installed SDK wheel` workflow, which builds both arms and tests
-the actual console command outside the checkout without legacy Luria.
-Core CI covers Python 3.11, 3.12 and 3.13; installed/native verification
-is Linux, not a Windows/macOS support claim.
+On stock PyOxigraph most script regressions stop with
+`CapabilityUnavailable`; that is expected, not a regression. The scripts
+create disposable databases and Git repositories; never replace the real
+record with fixture outputs. Kernel CI covers Python 3.11–3.13; installed
+and native verification is Linux only, not a Windows/macOS support claim.
 
 ## Safe local inquiry
 
@@ -180,77 +164,73 @@ the published authority. Use `query --sparql FILE`, `inspect UUID --at N`,
 `profile --at N`, and `commit N` for inquiry/history. Historical arbitrary
 SPARQL is intentionally unsupported.
 
-## Contributor and integrator workflow
+## Contributing knowledge
 
-**Submission:** fetch main, inspect the current profile and context, and
-draft against the exact descriptor. Use format 1 for exact-base action
-or additive profile amendment, format 2 for bounded migration, format 3
-(`draft --concurrent --allow-rebase`) for single-action concurrent intents.
-A format-1 additive amendment may receive bounded reconciliation against a
-new head. Format-3 creates can explicitly opt in to unchanged action and
-scheme compatibility across additive profiles with
-`--allow-profile-extension`; this does not cover arbitrary edits or schema
-migration. See [profile reconciliation](profile-reconciliation.md).
-Use `--depends-on UUID` for unpublished contribution dependencies and
-`--requires FILE` for exact effective-field preconditions (required when
-rebasing set-field). `identity UUID` predicts the first allocated identity
-for an action that actually allocates an entity, including create.
-A contribution's UUID is distinct from its created entry UUID. Preserve
-original inspected base, action and reason. Never change its base merely
-to get a green check.
+The [record runbook](../project-record/README.md) is the operative source;
+the native PROC-002/PROT-002 entries describe the filing workflow and
+PROC-003 the optional "file as you go" participation mode (see the
+generated state for their current standing). In brief:
 
-Submit only `project-record/submitted/<contribution UUID>.json` in a PR to
-main. Do not include a successor snapshot, modify prior receipts, or
-merge a stack of dependent knowledge PRs. Missing declared dependencies
-are blocked, not necessarily invalid. An accepted submission remains
-unpublished.
+1. Fetch main and orient on the generated state, context and live profile
+   (`luria-record discover/profile` on a restored replica). Check for
+   duplicates among existing entries.
+2. Draft a portable intent against `project-record/baseline/base.json`
+   with `luria-record draft`. Format 1: exact-base action or additive
+   profile amendment (a grammar change plus its first use, atomically).
+   Format 2: bounded migration. Format 3 (`--concurrent --allow-rebase`):
+   single-action concurrent intents; add `--allow-profile-extension` for
+   creates that may cross additive profile changes, `--depends-on UUID`
+   for unpublished prerequisites and `--requires FILE` for exact field
+   preconditions. See [dependent authoring](dependent-authoring.md) and
+   [profile reconciliation](profile-reconciliation.md). A contribution
+   UUID is distinct from the entry UUID it creates (`luria-record identity`).
+3. Generate the complete checked candidate with
+   `python -I scripts/direct_publication.py --record project-record --output DIR --contribution INTENT.json`
+   (repeat `--contribution` in dependency order), copy it into one branch
+   and open one PR. GitHub-only authors can instead add temporary
+   `submitted/<id>.json` files and use the PR's candidate-integration
+   artifact, replacing them with the generated baseline and archives on the
+   same PR before merge.
+4. CI replays the transition against the actual target and verifies every
+   derived file, including the generated documents. Publication is the
+   receipt reachable from main, not a green check or a ready PR. Filing a
+   Proposed entry does not adopt it; standing changes are separate actions.
 
-**Review:** inspect the `authoritative-review` artifact on the main push
-or manually triggered main workflow. It contains `inbox.json`, and each
-eligible submission's packet/candidate. GitHub-only agents can recover
-exact files from `PUBLICATION_NEXT_CHUNK` log records (validate path,
-contiguous offsets, complete file count and descriptors; never invent
-snapshot data). A stale review is not transferable to a new Git head.
+No explicit authorization artifact is required for direct filing; POL-001
+is Withdrawn and the persistent inbox is being retired
+([#120](https://github.com/dmarx/simple-substrate/issues/120)). Files left in
+`project-record/submitted/` are unpublished drafts, many authored against
+older bases: presence is neither eligibility nor publication. Re-review
+them against the current baseline before relying on them.
 
-**Authorization and staging:** the trusted local integrator can produce
-the same packet and stage an integration branch. Follow the
-[record runbook](../project-record/README.md#serialized-integration-trusted-local-integrator):
+**Merge hazards:** main has no branch protection or required checks. Local
+ref guards do not lock the remote. Do not force-push to repair ancestry,
+hand-merge competing successor snapshots, or relax exact-base checks. If
+main advances, regenerate against the new baseline (only native
+reconciliation may accept a stale authored intent). Keep code-only work,
+publication-config changes and native knowledge integrations in separate
+PRs: the verifier refuses a config change combined with a native transition.
 
-```sh
-git fetch origin main
-id=SUBMISSION_UUID  # replace with actual eligible ID from fresh inbox
-python scripts/integrate_submission.py review "$id" \
-  --expected-git-head "$(git rev-parse refs/remotes/origin/main)" > packet.json
-# Inspect exact review. Only an authorized reviewer performs this next step.
-python scripts/integrate_submission.py authorize --packet packet.json \
-  --actor "REVIEWER" --reason "ACTUAL APPROVAL BASIS" > authorization.json
-python scripts/integrate_submission.py stage --authorization authorization.json
-```
+## Generated documents
 
-These are instructions, not an authorization. Keep scratch artifacts
-outside the committed record. Stage returns a local integration branch
-and commit; push it and open a separate PR to main. CI requires the
-preexisting exact submission, archived authorization, exact actual target
-Git head, native replay, correct successor, and unchanged prior archives.
-The submitted file is removed in that integration. No push/merge is
-performed by the staging tool. For GitHub-only integration, the equivalent
-candidate archive must include the real reviewer's content-bound
-authorization; never fabricate a reviewer's identity or decision.
+`project-record/publication.json` may declare `documents`: named Markdown
+files written next to `CONTEXT.md` on every publication and hashed in
+`index.json`. Each document has a `path` (`UPPER.md`), `title`, optional
+`intro` and ordered `sections`:
 
-Publication is established only by the receipt reachable from main.
-`integrate_submission.py status UUID` and a retry of the same authorization
-recover published state from fetched main. Re-fetch first. A candidate
-branch or CI fixture success is not publication. Publishing a decision
-proposal does not make it Active.
+| Kind | Fields | Renders |
+| --- | --- | --- |
+| `descriptor` | `label` | Generation, head, digests, entry counts by scheme and standing |
+| `entries` | `label`, optional `status`, `schemes`, `empty` | Table of matching index rows (label, scheme, standing, title, UUID) |
+| `view` | `name`, `parameters`, optional `preferred_views`, `optional`, `label` | An installed native view, exactly as `luria-record preview` renders it |
 
-**Merge hazards:** main is not protected. Configure and verify owner-approved
-required checks/reviews and strict target freshness; local ref transactions
-do not lock the remote. The CI check is run on every PR and supports
-merge-group checks for one integration at a time. Do not enable an
-unreviewed privileged bot, use force-push to repair ancestry, or relax
-exact-base checks. If a branch diverges, recover from the authoritative
-record and re-review the immutable intent. Do not recreate identities.
-Even docs-only changes to main invalidate an old Git-head-bound packet.
+To change what is generated, edit `publication.json` (or the projection
+code), run `python -I scripts/refresh_projections.py --record project-record`
+with the SDK installed, and open a PR containing only that change. CI
+verifies it as a *projection refresh*: the native snapshot must be
+unchanged and every derived file must equal what the new configuration
+produces. To change *content*, file native knowledge instead; the
+documents follow at the next publication.
 
 ## Contracts to preserve
 
@@ -280,7 +260,7 @@ Even docs-only changes to main invalidate an old Git-head-bound packet.
   requires the same profile by default. Opted-in create intents may cross
   verified additive changes when the action, source/target/guard schemes
   and checks remain unchanged. Format-1 additive amendments have a separate
-  bounded reconciliation contract. Changed review needs renewed authorization;
+  bounded reconciliation contract. A changed review must be re-inspected;
   this is not automatic semantic equivalence or dependency inference.
   Current snapshot export and rebase are full-scan small-record mechanisms.
 - External material pins, sensor findings, selective migration and pinned
@@ -295,8 +275,8 @@ Even docs-only changes to main invalidate an old Git-head-bound packet.
 ## Evidence and experimental runbooks (implementation, not standing)
 
 The [acceptance ledger](acceptance.md#evidence-index) is the maintained
-per-requirement evidence index. At the inspected head it contains E1–E17,
-including the following newer verified slices:
+per-requirement evidence index (E1–E17 at its last update). Newer verified
+slices worth reusing:
 
 | Evidence | What to reuse / limits |
 | --- | --- |
@@ -314,24 +294,9 @@ authoritative source records. The scale workflow has a manual 1m option,
 not yet verified here; inspect output status for timeout rather than
 treating CI success alone as performance evidence.
 
-## First tasks for the next developer
+## Maintaining this page
 
-1. Re-fetch main; inspect inbox, current settings and CI. Confirm with
-   owner how main protection and authenticated approval should work.
-2. The no-code action amendment is published. Build on live reconciliation
-   evidence with the independent collaborator/dependency/conflict and
-   recovery exercise in the roadmap; do not repeat the old G17 prerequisite.
-   Any pending rationale or telemetry contribution needs a fresh review and
-   explicit authorization. Keep sensor observations separate from adoption.
-3. Reconcile intrinsic history auditing (#25) with the current adapter.
-   Use measured native query/storage results and explicit-reliance sensor
-   findings as starting points for general incrementality; run the 1M
-   workload before broad architectural expansion. Generalize interfaces
-   only as actual workloads justify them.
-
-Use small direct-to-main PRs. Keep code-only work separate from native
-knowledge integrations. Include tests for changed behavior and failure
-cases; preserve old artifacts; identify fixture-only evidence as such.
-Do not merge on behalf of an owner without actual approval. Update this
-handoff with inspected commit, record generation, unresolved blockers
-and next steps when the work changes.
+Update this page only when the way of working changes (install, test,
+contribution mechanics, contracts). Record state, priorities and decisions
+belong in the native record, where they are generated into the documents
+above. Do not merge on behalf of the owner without actual approval.

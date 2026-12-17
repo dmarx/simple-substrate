@@ -351,7 +351,12 @@ def preview(view,name,params):
     entries=[]
     for row in rows:
         ref=uid(row["ref"])
-        entries.append({"reference":str(ref),"text":view.material(ref).text})
+        entry={"reference":str(ref),"text":view.material(ref).text}
+        # Other projected variables (e.g. priority, standing) reach templates
+        # as plain strings; views selecting only ?ref render unchanged.
+        extra={k:(v.value if isinstance(v,Literal) else str(v)) for k,v in row.items() if k!="ref" and v is not None}
+        if extra:entry["fields"]=extra
+        entries.append(entry)
     env=SandboxedEnvironment(loader=DictLoader(p["templates"]),undefined=StrictUndefined,autoescape=False)
     text=env.get_template(v["template"]).render(entries=entries,parameters=params)
     return {"view":name,"parameters":params,"generation":view.generation,"digest":digest(p),
