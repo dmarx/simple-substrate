@@ -114,3 +114,9 @@ from the native protocol, and a newly filed disposable policy as the
 positive move. It checks review rollback, delta, exact material and evidence
 retention, historical readback, stale/tampered review refusal and deterministic
 replay on a restored replica. No published project entry is moved by the test.
+
+## Move profile checks onto native check entries
+
+`{"kind": "nativize-checks", "checks": {"<profile check name>": "<entry UUID>"}}`
+removes named profile checks once each is matched exactly by an Active
+native check entry. See [native checks](native-checks.md).
