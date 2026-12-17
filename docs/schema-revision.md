@@ -35,7 +35,10 @@ Labels are ordinary data. To relabel individual entries, a profile can
 declare a `set-field` action on the label field with `allocate_label`
 (same `field`, `prefix`, `width` as the create allocator): invoked with
 only `entry`, it assigns the next free label against the current base in
-the same transaction, so no unlabeled state commits. A plain `set-field`
+the same transaction, so the relabel itself never passes through an
+unlabeled state. Labels remain optional data: whether an entry may lack
+one is the project's call through its checks (here `missing-code`), not
+the action's. A plain `set-field`
 on the label field sets a chosen value; the project's uniqueness check
 still applies. Rebasing intents guard the label they replace, as for any
 `set-field`. The migration below remains for whole-scheme normalization
