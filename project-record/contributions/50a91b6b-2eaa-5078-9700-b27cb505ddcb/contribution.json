@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "50a91b6b-2eaa-5078-9700-b27cb505ddcb",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt PROP-001 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "approve",
+    "inputs": {
+      "entry": "49368207-30f5-41b8-9132-836aa1ca4fdc"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "ab0f8218-1f4a-59eb-bd07-8cf2fc15bf42"
+  ],
+  "requires": [
+    {
+      "entry": "49368207-30f5-41b8-9132-836aa1ca4fdc",
+      "scheme": "DECISION",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

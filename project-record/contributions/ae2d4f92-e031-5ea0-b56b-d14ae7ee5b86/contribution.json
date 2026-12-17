@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "id": "ae2d4f92-e031-5ea0-b56b-d14ae7ee5b86",
+  "base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Record how publication CI chooses its verifier; it bounds when code and filings can share a PR.",
+  "action": {
+    "name": "observe-auto",
+    "inputs": {
+      "title": "Publication CI verifies a pull request with that pull request's own verifier",
+      "source": "https://github.com/dmarx/simple-substrate/blob/a75de30/.github/workflows/project-publication.yml (first checkout has no ref: the PR merge commit; scripts/publish_record.py and the SDK are run and installed from it); https://github.com/dmarx/simple-substrate/blob/a75de30/.github/workflows/burn-preview.yml (checks out main as trusted tooling); inspected 2026-12-17.",
+      "body": "# Publication CI verifies a pull request with that pull request's own verifier\n\nThe \"Verify project publication\" workflow checks out the pull request's merge commit without\nan explicit ref, installs the SDK from that checkout (`pip install '.[sdk]'`) and runs that\ncheckout's `scripts/publish_record.py`. A pull request that changes the verifier, the replay\ncode (direct publication, submissions), the SDK runtime or the workflow is therefore checked by\nthe code it changes. If the same pull request also advances the native record, the filing is\nverified by code under review. By contrast, the burn-preview workflow deliberately checks out\nmain as trusted tooling.\n\nWS-001 already names the risk (\"a PR changing the verifier together with record artifacts\ncannot weaken its own check\"). The same shape, a change to how things are verified arriving\nwith the thing being verified, is a candidate rationale for the rule recorded without\nrationale in OBS-019 (publication configuration may not change together with integration).\nThat is the assistant's interpretation, not recorded intent.\n\nOrdinary code outside that path (the kernel, burn tooling, documentation tooling) does not\nverify the record, so a filing in the same pull request is verified by unchanged trusted code."
+    }
+  },
+  "profile": null,
+  "depends_on": [],
+  "requires": [],
+  "rebase": true,
+  "allow_profile_extension": true
+}

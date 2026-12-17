@@ -196,7 +196,48 @@ def intent_text(c, authored_profile=None):
     return "\n".join(lines)
 
 
-def entry_text(id, old, new):
+# Field values are usually short; cap pathological ones without hiding a typical basis.
+SHORT = 1000
+
+
+def brief(value):
+    text = line(", ".join(map(str, value)) if isinstance(value, list) else value)
+    return text if len(text) <= SHORT else text[:SHORT - 1].rstrip() + "…"
+
+
+def change_summary(old, new, labels):
+    """Readable account of what differs between two versions of one entry.
+
+    Reference fields are reported once, from live assertions, by target label.
+    """
+    links = lambda v: {(p.rsplit("/", 1)[-1], t) for _, p, t in v["assertions"]}
+    before, after = links(old), links(new)
+    relations = {p for p, _ in before | after}
+    lines = []
+    if old["title"] != new["title"]:
+        lines.append(f"- **title:** {brief(old['title'])} → {brief(new['title'])}")
+    a, b = old["fields"], new["fields"]
+    for k in sorted((a.keys() | b.keys()) - relations):
+        if a.get(k) == b.get(k):
+            continue
+        if k not in a:
+            lines.append(f"- **{k}:** added: {brief(b[k])}")
+        elif k not in b:
+            lines.append(f"- **{k}:** removed (was: {brief(a[k])})")
+        else:
+            lines.append(f"- **{k}:** {brief(a[k])} → {brief(b[k])}")
+    for rel in sorted(relations):
+        added = sorted(labels.get(t, t) for p, t in after - before if p == rel)
+        removed = sorted(labels.get(t, t) for p, t in before - after if p == rel)
+        parts = (["added " + ", ".join(added)] if added else []) + (["removed " + ", ".join(removed)] if removed else [])
+        if parts:
+            lines.append(f"- **{rel} link:** " + "; ".join(parts))
+    if old["bodies"] != new["bodies"]:
+        lines.append("- **body:** revised")
+    return lines or ["No field, link or body changes."]
+
+
+def entry_text(id, old, new, labels=None):
     entry = new or old
     kind = "Added" if old is None else "Removed" if new is None else "Changed"
     lines = [f"# {kind}: {line(entry['fields'].get('code', id))} — {line(entry['title'])}", "",
@@ -204,6 +245,8 @@ def entry_text(id, old, new):
              f"- **Scheme:** {line(entry['scheme'])}",
              f"- **Standing ({'after' if new is not None else 'before'}):** {line(entry['fields'].get('status', 'not specified'))}",
              f"- Native identity: {id}"]
+    if old is not None and new is not None:
+        lines += ["", "## What changed", ""] + change_summary(old, new, labels or {})
     for name, version in (("Before", old), ("After", new)):
         if version is None:
             continue
@@ -223,6 +266,7 @@ def changes(out, before, after, label):
     ad, ap, new = after
     lines = [f"# {label}", "", "**Disposable native snapshot comparison — not a publication verdict.**", "",
              f"- Before: {stamp(bd)}", f"- After: {stamp(ad)}", ""]
+    labels = {id: str(e["fields"]["code"]) for e_map in (old, new) for id, e in e_map.items() if e["fields"].get("code")}
     groups = {}
     for id in sorted(old.keys() | new.keys()):
         a, b = old.get(id), new.get(id)
@@ -236,9 +280,11 @@ def changes(out, before, after, label):
             e = b or a
             name = page_name(used.setdefault(scheme, set()), code, e["title"], id)
             path = folder(scheme) + "/" + name
-            write(out / path, entry_text(id, a, b))
+            write(out / path, entry_text(id, a, b, labels))
             kind = "Added" if a is None else "Removed" if b is None else "Changed"
-            lines.append(f"- [{kind}: {line(code or id)}]({path}) — {line(e['title'])}")
+            moved = (a and b and a["fields"].get("status") != b["fields"].get("status"))
+            standing = f" ({line(a['fields'].get('status'))} → {line(b['fields'].get('status'))})" if moved else ""
+            lines.append(f"- [{kind}: {line(code or id)}]({path}) — {line(e['title'])}{standing}")
         lines.append("")
     if not groups:
         lines.append("No projected entry changes.")

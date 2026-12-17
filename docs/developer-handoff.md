@@ -213,9 +213,12 @@ them against the current baseline before relying on them.
 ref guards do not lock the remote. Do not force-push to repair ancestry,
 hand-merge competing successor snapshots, or relax exact-base checks. If
 main advances, regenerate against the new baseline (only native
-reconciliation may accept a stale authored intent). Keep code-only work,
-publication-config changes and native knowledge integrations in separate
-PRs: the verifier refuses a config change combined with a native transition.
+reconciliation may accept a stale authored intent). File the reasons for a
+code change in the same PR as the code by default (GL-007). Separate them
+when the code is on the verification path (`publish_record.py` and its
+replay modules, the SDK runtime, the publication workflow), since CI
+verifies a PR with that PR's own code, and when `publication.json` changes:
+the verifier refuses a config change combined with a native transition.
 
 ## Generated documents
 

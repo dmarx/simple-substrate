@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt WS-013 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-workstream",
+    "inputs": {
+      "entry": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "fc371135-188e-5c61-8284-63b2aab35c1d"
+  ],
+  "requires": [
+    {
+      "entry": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
+      "scheme": "WORKSTREAM",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

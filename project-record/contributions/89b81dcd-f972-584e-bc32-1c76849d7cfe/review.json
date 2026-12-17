@@ -1,0 +1,170 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Owner direction of 2026-12-17: separating code from filings \"is generally a good idea for keeping CI approval fast, but we shouldn't let that be a hard and fast rule ... if we want to file justifications alongside new code, that shouldn't require two separate PRs\"; after discussing the trade-offs the owner said to record this convention.",
+      "body": "# Combine filings with the code they justify; separate verification-path changes\n\nWhen a pull request changes code and the reasons for the change belong on the record\n(an observation that motivated it, a decision it implements, a guideline it follows), file\nthem in the same pull request by default. The justification is then reviewed with what it\njustifies and lands with it; nobody has to cite a future pull request or attach rationale\nlater. Cite the pull request number where a source would otherwise need the merge commit.\n\nKeep them in separate pull requests when:\n\n- the code is on the verification path: `scripts/publish_record.py` and the replay modules it\n  uses, the Luria SDK runtime, or the publication workflow. CI verifies a pull request with that\n  pull request's own code (see the linked observation), so a filing must not depend on the\n  verifier it is changing;\n- `publication.json` changes (enforced by the verifier).\n\nOtherwise splitting is the author's call on cost: code changes run every regression suite,\nand a long code review can force an exact-base filing to be regenerated when main moves.\nThis replaces the earlier blanket advice to keep code-only work and native integrations in\nseparate pull requests.",
+      "condition": "Pull requests to the Simple Substrate repository that change code and also file native knowledge. Does not relax the verifier's refusal of publication configuration changes with integration.",
+      "evidence": [
+        "49e817d3-1193-5d31-bb9e-97f6389f5609",
+        "aa329af5-0eba-5456-8079-7a4899f4d978"
+      ],
+      "title": "Combine filings with the code they justify; separate verification-path changes"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "authored_base": {
+    "format": 1,
+    "generation": 163,
+    "head": "a12f236c-337c-5b97-94ba-30cd04b06d9a",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1656c1ad4180ef00b554a690253d1e41443c1dcd1752395d7d387f4062314d64"
+  },
+  "base": {
+    "format": 1,
+    "generation": 164,
+    "head": "ae2d4f92-e031-5ea0-b56b-d14ae7ee5b86",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "edeea0e0bf8c84de67f8a35f4c810f560e91d4a7af5abbcc19947de98a81bf99"
+  },
+  "candidate_generation": 165,
+  "candidate_profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "62f3fe164786f94e3fafdbda624dc5d22df567ec9227a6f766799eda63205ada",
+  "delta": {
+    "added": 27,
+    "removed": 0,
+    "sha256": "87d01aa5caf8936e00a92a6cbaf63828f056a035aebf8fa029a782ecb1dadfb9"
+  },
+  "depends_on": [
+    "ae2d4f92-e031-5ea0-b56b-d14ae7ee5b86"
+  ],
+  "eligible": true,
+  "format": 3,
+  "identity": "13dd265e-5b88-5999-8409-32f18b01cb36",
+  "reason": "Owner asked to record the convention for combining filings with code.",
+  "rebased": true,
+  "requires": []
+}

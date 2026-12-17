@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "17356791-6fbf-57c7-95aa-bbb159ef3586",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt REQ-002 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-requirement",
+    "inputs": {
+      "entry": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "8e50f77a-b189-5e4f-9245-207679bf9c3c"
+  ],
+  "requires": [
+    {
+      "entry": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
+      "scheme": "REQUIREMENT",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

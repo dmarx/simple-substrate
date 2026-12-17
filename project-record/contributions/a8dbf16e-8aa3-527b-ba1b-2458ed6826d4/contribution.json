@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "a8dbf16e-8aa3-527b-ba1b-2458ed6826d4",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt GL-005 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-guideline",
+    "inputs": {
+      "entry": "d009886f-4f14-5901-b14f-7eeede232fd9"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "885f7d48-b18a-5db5-bb04-a01c3f9152d8"
+  ],
+  "requires": [
+    {
+      "entry": "d009886f-4f14-5901-b14f-7eeede232fd9",
+      "scheme": "GUIDELINE",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

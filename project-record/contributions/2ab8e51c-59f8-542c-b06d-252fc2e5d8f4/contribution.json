@@ -1,0 +1,33 @@
+{
+  "format": 3,
+  "id": "2ab8e51c-59f8-542c-b06d-252fc2e5d8f4",
+  "base": {
+    "format": 1,
+    "generation": 117,
+    "head": "ff9e54a0-4c0f-5ec4-b373-5db164d9decc",
+    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "aca15c1e2122184f8d794d204d4715f98df08ecd47172fa82af92ac217e317b4"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "reason": "Adopt DP-003 under the owner's batch approval (GL-006).",
+  "action": {
+    "name": "adopt-principle",
+    "inputs": {
+      "entry": "e1f93533-791a-568c-b276-423106760259"
+    }
+  },
+  "profile": null,
+  "depends_on": [
+    "d280b0dc-4bb9-533b-8fa8-9a2d4ad2df4d"
+  ],
+  "requires": [
+    {
+      "entry": "e1f93533-791a-568c-b276-423106760259",
+      "scheme": "PRINCIPLE",
+      "field": "status",
+      "equals": "Proposed"
+    }
+  ],
+  "rebase": true
+}

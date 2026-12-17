@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 117 (head ff9e54a0-4c0f-5ec4-b373-5db164d9decc). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 166 (head 60703449-a9c8-58c7-a5a1-1d927840651b). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -26,7 +26,7 @@ record artifacts cannot weaken its own check (trusted workflow boundary).
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P0 · WS-001 · Proposed.* **Exit criteria:** An unauthorized, stale, duplicate, wrong-target or divergent integration cannot advance main through the supported path, demonstrated on a disposable repository; a retry distinguishes a staged candidate from a published receipt; what the host enforces versus the SDK is documented.
+*P0 · WS-001 · Active.* **Exit criteria:** An unauthorized, stale, duplicate, wrong-target or divergent integration cannot advance main through the supported path, demonstrated on a disposable repository; a retry distinguishes a staged candidate from a published receipt; what the host enforces versus the SDK is documented.
 
 Reference: 49a1c64b-88f5-5d1a-8cab-6ba39410a099
 
@@ -44,7 +44,7 @@ No SDK edit, concretization sweep or stacked knowledge PR should be needed.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P0 · WS-002 · Proposed.* **Exit criteria:** A real reviewed, owner-integrated exercise (not a fixture) with its evidence and limitations recorded as native observations.
+*P0 · WS-002 · Active.* **Exit criteria:** A real reviewed, owner-integrated exercise (not a fixture) with its evidence and limitations recorded as native observations.
 
 Reference: 12e964c3-3308-51a1-9328-4a959d253dd2
 
@@ -62,7 +62,7 @@ experiment wrapper regressions rather than adding another runtime.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P0 · WS-003 · Proposed.* **Exit criteria:** A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.
+*P0 · WS-003 · Active.* **Exit criteria:** A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.
 
 Reference: 632d68f6-332a-5be6-a8f4-246b7b8ffc84
 
@@ -80,7 +80,7 @@ defer to native entries, as the roadmap and handoff now do.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P1 · WS-004 · Proposed.* **Exit criteria:** Every requirement ID in docs/requirements.md has a published native REQUIREMENT entry or a recorded reason for omission; no stale requirement intent remains in submitted/; workstreams link the requirements they address.
+*P1 · WS-004 · Active.* **Exit criteria:** Every requirement ID in docs/requirements.md has a published native REQUIREMENT entry or a recorded reason for omission; no stale requirement intent remains in submitted/; workstreams link the requirements they address.
 
 Reference: 3f6ed055-d0fe-5ac5-96c0-1c33ec4fd0c3
 
@@ -217,7 +217,7 @@ ROADMAP.md) remove the hand-maintained state that previously drifted.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 
-*P1 · WS-013 · Proposed.* **Exit criteria:** Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay.
+*P1 · WS-013 · Active.* **Exit criteria:** Ordinary filing needs one PR with no inbox step, routine CI cost is measured and bounded, and no check is weakened; legacy paths remain only for historical replay.
 
 Reference: e7ae395b-b8b6-59cf-996a-57caf130096d
 
@@ -240,12 +240,12 @@ Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
-| GOAL-001 | GOAL | Proposed | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
+| GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 
 ## Requirements
 
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
-| REQ-001 | REQUIREMENT | Proposed | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
-| REQ-002 | REQUIREMENT | Proposed | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
-| REQ-003 | REQUIREMENT | Proposed | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |
+| REQ-001 | REQUIREMENT | Active | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
+| REQ-002 | REQUIREMENT | Active | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
+| REQ-003 | REQUIREMENT | Active | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |

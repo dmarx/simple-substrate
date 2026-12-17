@@ -1,6 +1,6 @@
 # Simple Substrate
 
-Generated from native generation 117 (head ff9e54a0-4c0f-5ec4-b373-5db164d9decc). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 166 (head 60703449-a9c8-58c7-a5a1-1d927840651b). Derived projection: do not edit; the native record is authoritative.
 
 Simple Substrate is the embedded graph and attributed-material foundation
 for a configurable Luria knowledge environment for people and agents.
@@ -9,7 +9,7 @@ standard graph inquiry, sound incremental validation and reproducible
 history at collaborative scale. The present implementation is an early
 working substrate and SDK, not the complete end state.
 
-<sub>SEC-001 · grounded in ADR-001 (Active), ADR-002 (Active), ADR-003 (Active), GOAL-001 (Proposed), PROP-003 (Active)</sub>
+<sub>SEC-001 · grounded in ADR-001 (Active), ADR-002 (Active), ADR-003 (Active), GOAL-001 (Active), PROP-003 (Active)</sub>
 
 ## Start here
 
@@ -22,7 +22,7 @@ working substrate and SDK, not the complete end state.
 - [Acceptance and implementation gaps](docs/acceptance.md) records evidence against each
   requirement. It is hand-maintained; check the generation it states before relying on it.
 
-<sub>SEC-002 · grounded in DEC-001 (Proposed), OBS-018 (Observed), PROP-003 (Active), WS-004 (Proposed)</sub>
+<sub>SEC-002 · grounded in DEC-001 (Active), OBS-018 (Observed), PROP-003 (Active), WS-004 (Active)</sub>
 
 ## Records and dependent projects
 
@@ -140,7 +140,7 @@ Without the patched binding, registering a check raises
 CapabilityUnavailable, rather than silently skipping it.
 Ordinary transactions work on the released wheel.
 
-<sub>SEC-008 · grounded in OBS-003 (Observed), PROP-002 (Proposed), WS-003 (Proposed)</sub>
+<sub>SEC-008 · grounded in OBS-003 (Observed), PROP-002 (Active), WS-003 (Active)</sub>
 
 ## About this page
 
@@ -152,4 +152,4 @@ knowledge's current standing. To change the page, file `revise-section`, `add-se
 [direct filing procedure](docs/developer-handoff.md); editing README.md by hand fails
 publication verification.
 
-<sub>SEC-009 · grounded in DEC-001 (Proposed), DEC-002 (Active), OBS-020 (Observed)</sub>
+<sub>SEC-009 · grounded in DEC-001 (Active), DEC-002 (Active), OBS-020 (Observed)</sub>
