@@ -1,8 +1,11 @@
 """Observe justified Git document clauses using the existing source sensor.
 
 Historical Git pins and native evidence are checked at an exact observed
-commit. Reports are advisory: no automatic repin, adoption, or primary
-record writes. Each run may persist source observations in a separate DB.
+commit. Reports are advisory unless a clause sets "enforcement" (see
+enforcement.py): warn and blocking clauses that need review are annotated,
+and with --enforce a blocking one fails the run. No automatic repin,
+adoption, or primary record writes. Each run may persist source
+observations in a separate DB.
 """
 import argparse
 from dataclasses import asdict
@@ -25,6 +28,7 @@ ROOT = HERE.parents[1]
 REPOSITORY_ID = "04e5b554-66a8-5334-a1b8-67cbcd559298"
 SENSOR_ID = str(uuid5(UUID(REPOSITORY_ID), "document-justification-sensor"))
 RELATIONS = {"governed-by", "evidence", "proposed-scope", "standing-of", "executed-by", "interpreted-by"}
+LEVELS = ("advisory", "warn", "blocking")
 
 
 def require(ok, message):
@@ -92,6 +96,7 @@ def checked_manifest(repo, manifest):
         pin = make_pin(repo, REPOSITORY_ID, anchor, path, [interval], clause["scope"])
         require(display_lines(text, interval) == clause["lines"], "wrong display lines")
         require(bool(clause["justifications"]), "unjustified selected clause")
+        require(clause.get("enforcement", "advisory") in LEVELS, "unknown clause enforcement")
         seen = set()
         for link in clause["justifications"]:
             key, relation = link["source"], link["relation"]
@@ -120,8 +125,8 @@ def native_entry(view, source):
     """Conservative direct entry/owned material/outgoing assertion fingerprint.
 
     This is not the transitive dependency of arbitrary SPARQL. Include
-    the local scheme declaration and resolved text hashes without copying
-    native text into the report.
+    the scheme declaration parts the entry relies on and resolved text
+    hashes without copying native text into the report.
     """
     uid = UUID(source["entry"])
     view.entity(uid)
@@ -139,8 +144,15 @@ def native_entry(view, source):
                        sha256(view.material(UUID(r["ref"].value.rsplit("/", 1)[1]))
                               .text.encode("utf-8")).hexdigest()] for r in refs)
     spec = load(view)["catalog"]["schemes"][scheme[0]]
+    # Only the scheme parts this entry relies on: its own description and the
+    # definitions of fields that occur in its triples. Additive growth (a new
+    # field the entry does not use) is not a change to the cited entry; a
+    # changed or removed definition of a used field still is.
+    terms = {term for row in triples for term in row}
+    used = {name: d for name, d in spec.get("fields", {}).items() if "<" + field(name) + ">" in terms}
+    relied = {k: v for k, v in spec.items() if k != "fields"} | {"fields": used}
     return {"scheme": scheme, "standing": standing,
-            "fingerprint": digest({"triples": triples, "material": material, "scheme": spec})}
+            "fingerprint": digest({"triples": triples, "material": material, "scheme": relied})}
 
 
 def executed_action(repo, commit, view, source):
@@ -226,6 +238,7 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
         obs = sense(pin)
         changed = [x["source"] for x in clause["justifications"] if states[x["source"]]["review_required"]]
         clause_results.append({"id": clause["id"], "document": clause["document"],
+                               "enforcement": clause.get("enforcement", "advisory"),
                                "lines_at_anchor": clause["lines"], "pin": pin, "observation": obs,
                                "justifications": clause["justifications"], "sources_needing_review": changed,
                                "review_required": obs["review_required"] or bool(changed) or not ancestry})
@@ -259,7 +272,7 @@ def scan(repo, manifest, observed, ref, event, out, sensor_db=None, sensor_recor
 
 
 def summary(report):
-    result = ["## Git document sensor (advisory)", "",
+    result = ["## Git document sensor", "",
               "- Observed commit: `"+report["observed_head"]+"`",
               "- Event: "+report["event"]+"; ref: `"+report["observed_ref"]+"`",
               "- Native generation: "+str(report["observed_native_base"]["generation"]),
@@ -273,7 +286,7 @@ def summary(report):
     result += ["", "### Selected clauses requiring review", ""]
     for c in report["clauses"]:
         if c["review_required"]:
-            result.append("- `"+c["id"]+"`: "+c["observation"]["state"]+
+            result.append("- `"+c["id"]+"` ["+c["enforcement"]+"]: "+c["observation"]["state"]+
                           ("; evidence changed/unknown: "+", ".join(c["sources_needing_review"])
                            if c["sources_needing_review"] else ""))
     if not any(c["review_required"] for c in report["clauses"]):
@@ -294,14 +307,22 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--sensor-db", type=Path, help="separate local sensor store, never primary record")
     parser.add_argument("--sensor-record-id", help="explicit identity of the separate record (unique per fresh CI batch)")
+    parser.add_argument("--enforce", action="store_true", help="exit nonzero when a blocking clause needs review")
     args = parser.parse_args()
     report = scan(args.repo, json.loads(args.manifest.read_text(encoding="utf-8")),
                   args.head, args.ref, args.event, args.output, args.sensor_db, args.sensor_record_id)
     text = summary(report)
     (args.output/"summary.md").write_text(text, encoding="utf-8")
     print(text)
+    from enforcement import annotations, blocking
+    for line in annotations(args.repo, report):
+        print(line)
+    blocked = blocking(report)
     print("DOCUMENT_SENSOR_OK", json.dumps({"documents": len(report["documents"]),
-          "clauses": len(report["clauses"]), "review_required": report["review_required"]}))
+          "clauses": len(report["clauses"]), "review_required": report["review_required"],
+          "blocking": blocked}))
+    if args.enforce and blocked:
+        sys.exit("blocking clauses out of sync: " + ", ".join(blocked))
 
 
 if __name__ == "__main__":

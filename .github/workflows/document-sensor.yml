@@ -37,12 +37,16 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           record_id=$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://github.com/dmarx/simple-substrate/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/attempts/"+os.environ["GITHUB_RUN_ATTEMPT"]))')
+          status=0
           python -I experiments/git-file-sensor/document_sensor.py \
             --head "$GITHUB_SHA" --ref "$GITHUB_REF" --event "$GITHUB_EVENT_NAME" \
             --output results/document-sensor --sensor-db "$RUNNER_TEMP/document-sensor-db" \
-            --sensor-record-id "$record_id"
+            --sensor-record-id "$record_id" \
+            ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
           cat results/document-sensor/summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Archive advisory report and separate observation batch
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: document-sensor-${{ github.run_attempt }}

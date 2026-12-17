@@ -115,6 +115,43 @@ When those changes land, the sensor should flag whole-document changes
 and changed/ambiguous selections; review the affected mappings rather
 than automatically transferring the old justifications.
 
+## Enforcement and re-pinning
+
+Each clause may set `"enforcement"`: `advisory` (the default: report and
+artifact only), `warn` (a GitHub annotation at the clause's current line,
+or its anchor line when its text is not found again) or `blocking` (an
+error annotation, and on pull requests, where the workflow passes
+`--enforce`, a failing check). All clauses start at `warn`: at their G28
+anchor, 13 of 26 needed review and nothing had surfaced it.
+
+A finding clears only by re-pinning, which is the recorded act of review
+(`enforcement.py repin`). It moves the whole manifest's anchor to the
+reviewed commit and refuses unless every flagged clause is acknowledged.
+Clauses whose text is found again follow it; a changed or unresolved
+clause needs an explicit new interval or removal. Alignment is per line,
+so an edit beside an untouched clause on the same line leaves it
+unresolved too. Native sources' recorded standing and labels are
+refreshed at the new anchor, and the result must pass the same manifest
+checks (a governing source must still be Active). Promote a clause to
+`blocking` only once it is re-pinned and clean, so adoption never fails
+on old drift.
+
+### First re-pin (G28 to G234)
+
+All 13 flagged clauses were reviewed and re-pinned at G234. Six cited
+observations had byte-identical content; they were flagged only because
+the source fingerprint includes the whole scheme declaration, which an
+additive OBSERVATION amendment changed. Four clauses had only moved.
+PROP-003 and PROP-004 had been adopted, so links naming PROP-003 as
+proposed scope now name it as governing. `acceptance/E14-standing`
+("PROP-004 remains Proposed") is kept: it records standing at E14 in an
+evidence ledger, which is not rewritten. Two clauses re-wrapped or
+reworded without changing meaning were located explicitly. The fingerprint
+now covers only the scheme parts an entry relies on (the scheme's own
+description and the definitions of fields the entry uses), so additive
+growth no longer flags it; rescanned from the G28 anchor, only the four
+real findings remain (`test_fingerprint.py`).
+
 ## Regression
 
     python -I experiments/git-file-sensor/test_document_sensor.py
