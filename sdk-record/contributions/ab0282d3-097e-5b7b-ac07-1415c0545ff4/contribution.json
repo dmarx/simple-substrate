@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The specific GUIDELINE–OBSERVATION relationship exposed a need for node insertion and advisory witnesses. The reusable mechanism need not know the domain vocabulary; the profile declares admissible endpoints and the named action binds the transformation to the domain. Hard checks govern validity; advisory findings can identify opportunities without implying that every finding must be repaired. This distinction motivates a configurable SDK, not an unbounded rewrite language or automatic interpretation.",
+      "evidence": [
+        "cb56749a-8ddd-5e42-8894-83104ffc556b"
+      ],
+      "scope": "SDK action and constraint authoring; scoped to demonstrated transformations.",
+      "source": "ChatGPT interpretation of the owner's grounding and insertion discussion, 2026-12-16.",
+      "title": "Workflow friction can reveal a configurable operation rather than a fixed domain feature"
+    },
+    "name": "propose-judgement"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 5,
+    "head": "b37941fe-da89-50e6-a3e8-f427256fd9ce",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "9c26b3ece54cad74384170ff812a7785e11f8ee7186ca8c3c2467967cb6beb72"
+  },
+  "format": 1,
+  "id": "ab0282d3-097e-5b7b-ac07-1415c0545ff4",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: config-judgement"
+}

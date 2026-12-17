@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The owner distinguished typed grounding through a judgement, atomic schema/data reconfiguration, then a configurable edge insertion and non-vetoing opportunity check. #137 rehearsed strict migration; #139 merged SDK implementation and an authored soft-profile intent. At the inspected main the primary native baseline remains G84, so the soft-profile intent is not represented as installed primary grammar. The insertion implementation derives endpoints from an exact live assertion and stages retirement and new typed links. Its current bounded scope is one selected indexed assertion, distinct source fields and a fresh intermediary. The domain-specific grounding vocabulary motivated a general operation; the observation does not establish full generic rewrite support.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/project-record/baseline/base.nq (G84; primary record, not SDK standing); OBS-016 92957d61-293d-5d29-b740-d0ca0b017d01; OBS-017 c3d55301-e93e-52b1-9120-7f9bad261c7b; PROP-005 b8b6e5b3-cf5f-5431-9492-a905d03ea198; HYP-004 02a9bffc-cc59-50c7-9200-c84971319798. https://github.com/dmarx/simple-substrate/pull/137; https://github.com/dmarx/simple-substrate/pull/139; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/insertion.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/mediate.py.",
+      "title": "A project-specific grounding problem elicited a reusable SDK transformation"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "ChatGPT",
+  "base": {
+    "format": 1,
+    "generation": 3,
+    "head": "148cbcad-43ce-536b-a73d-5d3ef7e688a2",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "37ce129b1ad837b9f66883daf878b1fe8b0868485a75df41a4631971837b2bcb"
+  },
+  "format": 1,
+  "id": "ed3ab5bb-e0c7-5c59-a35d-694456c3315a",
+  "profile": null,
+  "reason": "Reviewed SDK journal bootstrap: mediation"
+}

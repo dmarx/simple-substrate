@@ -1,0 +1,243 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The owner distinguished typed grounding through a judgement, atomic schema/data reconfiguration, then a configurable edge insertion and non-vetoing opportunity check. #137 rehearsed strict migration; #139 merged SDK implementation and an authored soft-profile intent. At the inspected main the primary native baseline remains G84, so the soft-profile intent is not represented as installed primary grammar. The insertion implementation derives endpoints from an exact live assertion and stages retirement and new typed links. Its current bounded scope is one selected indexed assertion, distinct source fields and a fresh intermediary. The domain-specific grounding vocabulary motivated a general operation; the observation does not establish full generic rewrite support.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/project-record/baseline/base.nq (G84; primary record, not SDK standing); OBS-016 92957d61-293d-5d29-b740-d0ca0b017d01; OBS-017 c3d55301-e93e-52b1-9120-7f9bad261c7b; PROP-005 b8b6e5b3-cf5f-5431-9492-a905d03ea198; HYP-004 02a9bffc-cc59-50c7-9200-c84971319798. https://github.com/dmarx/simple-substrate/pull/137; https://github.com/dmarx/simple-substrate/pull/139; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/insertion.py; https://github.com/dmarx/simple-substrate/blob/0089abb9f817aa004bc624de7a6d1ae7a840ef9b/luria_sdk/mediate.py.",
+      "title": "A project-specific grounding problem elicited a reusable SDK transformation"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "ChatGPT",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 3,
+    "head": "148cbcad-43ce-536b-a73d-5d3ef7e688a2",
+    "profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "37ce129b1ad837b9f66883daf878b1fe8b0868485a75df41a4631971837b2bcb"
+  },
+  "candidate_generation": 4,
+  "candidate_profile": "83f304968d7c960c43b81ba37ce3dc73d9c74fb0bf4a468f6de5595343b98f02",
+  "checks": [
+    {
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "d973b700e37d72a1623ff0f2745f20650860384140fb8ff3e5d0568929b8623e",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "38674e5a65c19afca09dcf8c00af1175934435215b01d9f995bf4b8927c758f0",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 10,
+      "query_sha256": "57c04bc2ad49e4a773fa9fa9a47ea9da9dfef765807bcc52faa192cae4d7ab94",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 11,
+      "query_sha256": "4592ba1cde8fb94cedb54c9d40bf7cfc28f8d30c93cc5e55ae9028b0e97f68e6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 12,
+      "query_sha256": "b1d372103945dcdcab613081c84def6b0404b9ec0e41181e2fea75f62aeb1fb7",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 13,
+      "query_sha256": "32836c46cf135ad327ef80cf9ce37304792efe9d7d4b3cafa7549b724cc68336",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 14,
+      "query_sha256": "8ed15a4faef8754e4e5f9d8b5b98dbf5e1f4f4f69a8b868c8e3c5b58cba42ce3",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true
+    },
+    {
+      "expect": "empty",
+      "index": 15,
+      "query_sha256": "cde8b35e585731f8d38d6e4eed30c02c2119cbf21996804441bed402d5c2103d",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "a"
+        ]
+      },
+      "satisfied": true
+    }
+  ],
+  "contribution_sha256": "2a1baaef892683b52af59e799bf9610e12585405a24ca6d6d93e3ae444655d3e",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "a51f4872d90163ce6de2fa4ec3ae844eb7e99cb44e36a11aafbdfe0bda8feb35"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "cb56749a-8ddd-5e42-8894-83104ffc556b",
+  "reason": "Reviewed SDK journal bootstrap: mediation"
+}
