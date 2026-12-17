@@ -1,22 +1,22 @@
 # experiments/in-force-conversion/convert.py
-"""Convert legacy Luria "in force" semantics into native data and native checks.
+"""Convert a legacy Luria record's citations into native data, with designed checks (DEC-012).
 
-Legacy Luria decides, per scheme, which statuses are "in force" (`active`)
-or citable anyway (`also_citable`), scans prose for cited codes, and excuses
-a citation with an `inactive-ok` or `mention-ok` directive, optionally until
-a date. Its `retired-citations` warning is the result. Here the converted
-record holds the inputs as data and the rule as a native check (DEC-011):
+The conversion does not translate the legacy linter's in-force findings or
+the acknowledgements that excuse them (OBS-038: most of them cite pending
+entries, which is not a defect). It carries the data, and imports only the
+checks the converted record should have:
 
 - each legacy document is an entry with its scheme, code, status and path;
   a scanned file that is not a document is a FILE entry;
+- `superseded_by` is a `superseded-by` assertion from the retired entry to
+  each successor the record holds;
 - each cited (file, code) pair is a `cites` assertion carrying the cited
   lines;
-- each directive is an ACKNOWLEDGEMENT entry: kind, scope, lines, reason,
-  `until`, any defect, `in` the file it sits in, `names` the entries it names;
-- the record's clock is a CLOCK entry, so expiry is read against data
-  rather than the wall clock, and replay stays deterministic;
-- citability is the check's own query, generated once from the legacy
-  configuration and thereafter the record's to change.
+- a file or entry the legacy gate covered by path prefix gets
+  `role: working-document`, so the check reads a property, not a path;
+- the check `retired-in-working-documents` (blocking): a retired entry cited
+  from a working document, unless that document also cites one of the
+  entry's successors, which makes the mention history.
 
 Input is a plain inventory (see `legacy.py` for reading it out of a
 checkout). No Luria import here.
@@ -26,8 +26,8 @@ from uuid import NAMESPACE_URL, uuid5
 from luria_sdk.runtime import PREFIX, SCHEME, TITLE, canonical, field, predicate
 
 SOURCE = uuid5(NAMESPACE_URL, "https://github.com/dmarx/nucleation")
-CITES, IN, NAMES = predicate("cites"), predicate("in"), predicate("names")
-EXCUSING = ("inactive-ok", "mention-ok")
+CITES, SUCCEEDED = predicate("cites"), predicate("superseded-by")
+WORKING = "working-document"
 
 
 def ident(*parts):
@@ -42,50 +42,27 @@ def literal(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-# ── Checks, as queries the converted record owns ─────────────────────────
-
-def excused():
-    """Subtract every (citing file, cited entry, line) that a usable, unexpired acknowledgement covers.
-
-    Two MINUS blocks, one per scope, each self-contained and ordered from the
-    acknowledgements outward. Oxigraph evaluates patterns in the order written
-    and evaluates a UNION or MINUS group on its own before joining it, so a
-    per-row FILTER NOT EXISTS or a UNION inside the group did not finish on
-    nucleation."""
-    usable = (f'?k {SCHEME_P} "ACKNOWLEDGEMENT" ; {f("kind")} ?kind . '
-              f'FILTER (?kind IN ({", ".join(map(literal, EXCUSING))})) '
-              f'FILTER NOT EXISTS {{ ?k {f("problem")} ?problem }} '
-              f'?clock {SCHEME_P} "CLOCK" ; {f("as_of")} ?today . '
-              f'OPTIONAL {{ ?k {f("until")} ?until }} FILTER (!BOUND(?until) || ?until >= ?today) '
-              f'?i ss:source ?k ; ss:predicate <{IN}> ; ss:target ?from ; a ss:Assertion . '
-              f'?n ss:source ?k ; ss:predicate <{NAMES}> ; ss:target ?to ; a ss:Assertion . ')
-    whole_file = (f'?k {f("scope")} "file" . ?x ss:source ?from ; ss:predicate <{CITES}> ; ss:target ?to ; '
-                  f'a ss:Assertion ; {f("line")} ?line . ')
-    some_lines = f'?k {f("line")} ?line . '
-    return f"MINUS {{ {usable}{whole_file}}} MINUS {{ {usable}{some_lines}}}"
-
-
 SCHEME_P = "<" + SCHEME + ">"
-# The cited entry first, so a status filter placed right after it prunes before the citations are joined.
-CITED = f'?to {SCHEME_P} ?scheme ; {f("status")} ?status ; {f("code")} ?code . '
-CITING = (f'?c ss:target ?to ; ss:predicate <{CITES}> ; ss:source ?from ; a ss:Assertion ; {f("line")} ?line . '
-          f'?from {f("path")} ?path . ')
 
 
-def retired_citations(config):
-    """Legacy `retired-citations`: a citation of an entry whose status its scheme does not make citable."""
-    pairs = sorted(f"{s} {w}" for s, c in config.items() for w in [c["active"], *c.get("also_citable", [])])
-    return (PREFIX + "SELECT ?path ?code ?line WHERE { " + CITED
-            + f'FILTER (CONCAT(?scheme, " ", ?status) NOT IN ({", ".join(map(literal, pairs))})) '
-            + CITING + excused() + " }")
+# ── The designed check ───────────────────────────────────────────────────
 
+def retired_in_working_documents(statuses):
+    """A retired entry cited from a working document whose successor that document does not also cite.
 
-def gated(statuses, prefixes):
-    """A local gate: unacknowledged citations of entries in STATUSES from files under PREFIXES."""
-    starts = " || ".join(f"STRSTARTS(?path, {literal(p)})" for p in prefixes)
-    return (PREFIX + "SELECT ?path ?code ?line WHERE { " + CITED
-            + f'FILTER (?status IN ({", ".join(map(literal, statuses))})) ' + CITING
-            + f'FILTER ({starts}) ' + excused() + " }")
+    Both halves start from the few working documents. The successor test is a
+    MINUS sharing ?from and ?to with the outer pattern: Oxigraph evaluates it
+    on its own, so it must be small on its own. On nucleation a FILTER NOT
+    EXISTS without that start took 4 s, and this shape 0.08 s (OBS-037)."""
+    return (PREFIX + "SELECT ?path ?code ?line WHERE { "
+            f'?from {f("role")} {literal(WORKING)} ; {f("path")} ?path . '
+            f'?c ss:source ?from ; ss:predicate <{CITES}> ; ss:target ?to ; a ss:Assertion ; {f("line")} ?line . '
+            f'?to {f("status")} ?status ; {f("code")} ?code . '
+            f'FILTER (?status IN ({", ".join(map(literal, statuses))})) '
+            f'MINUS {{ ?from {f("role")} {literal(WORKING)} . '
+            f'?h ss:source ?from ; ss:predicate <{CITES}> ; ss:target ?next ; a ss:Assertion . '
+            f'?s ss:source ?to ; ss:predicate <{SUCCEEDED}> ; ss:target ?next ; a ss:Assertion . '
+            "} }")
 
 
 # ── Writing the converted record ─────────────────────────────────────────
@@ -95,13 +72,16 @@ def batches(seq, n=5000):
         yield seq[i:i + n]
 
 
-def convert(db, inputs, *, gate=None, actor="in-force conversion"):
-    """Write the inventory and the checks into DB, an empty store. Returns counts."""
+def convert(db, inputs, *, gate=None, actor="legacy conversion"):
+    """Write the inventory and the designed checks into DB, an empty store. Returns counts."""
     docs = {d["code"]: d for d in inputs["docs"]}
     nodes = {d["path"]: ident("entry", d["code"]) for d in docs.values()}
-    files = sorted({x["path"] for x in inputs["sites"] + inputs["annotations"]} - set(nodes))
+    files = sorted({x["path"] for x in inputs["sites"]} - set(nodes))
     nodes.update({p: ident("file", p) for p in files})
-    with db.transaction(actor=actor, message="Legacy documents, other scanned files and the record clock") as tx:
+    prefixes = tuple(gate["prefixes"]) if gate else ()
+    working = sorted(p for p in nodes if prefixes and p.startswith(prefixes))
+    successions = sorted((c, s) for c, d in docs.items() for s in d.get("superseded_by", ()) if s in docs)
+    with db.transaction(actor=actor, message="Legacy documents, other scanned files and successions") as tx:
         for d in docs.values():
             id = tx.create(id=nodes[d["path"]])
             tx.set_values(id, SCHEME, [d["scheme"]])
@@ -110,8 +90,10 @@ def convert(db, inputs, *, gate=None, actor="in-force conversion"):
         for p in files:
             id = tx.create(id=nodes[p])
             tx.set_values(id, SCHEME, ["FILE"]); tx.set_values(id, field("path"), [p])
-        clock = tx.create(id=ident("clock"))
-        tx.set_values(clock, SCHEME, ["CLOCK"]); tx.set_values(clock, field("as_of"), [inputs["as_of"]])
+        for p in working:
+            tx.set_values(nodes[p], field("role"), [WORKING])
+        for old, new in successions:
+            tx.connect(nodes[docs[old]["path"]], SUCCEEDED, nodes[docs[new]["path"]], id=ident("succession", old, new))
     pairs = {}
     for s in inputs["sites"]:
         if s["code"] in docs:
@@ -121,45 +103,27 @@ def convert(db, inputs, *, gate=None, actor="in-force conversion"):
             for (path, code), lines in chunk:
                 id = tx.connect(nodes[path], CITES, nodes[docs[code]["path"]], id=ident("cites", path, code))
                 tx.set_values(id, field("line"), sorted(lines))
-    for chunk in batches(list(enumerate(inputs["annotations"])), 2000):
-        with db.transaction(actor=actor, message="Legacy acknowledgements as data") as tx:
-            for i, a in chunk:
-                id = tx.create(id=ident("ack", a["path"], a["line"], a["kind"], i))
-                tx.set_values(id, SCHEME, ["ACKNOWLEDGEMENT"])
-                tx.set_values(id, field("kind"), [a["kind"]]); tx.set_values(id, field("scope"), [a["scope"]])
-                if a["scope"] != "file":
-                    tx.set_values(id, field("line"), sorted(a["lines"]))
-                for k in ("reason", "until", "problem"):
-                    if a.get(k):
-                        tx.set_values(id, field(k), [str(a[k])])
-                tx.set_values(id, field("names_code"), sorted(a["codes"]))
-                tx.connect(id, IN, nodes[a["path"]], id=ident("ack-in", i))
-                for c in sorted(set(a["codes"]) & set(docs)):
-                    tx.connect(id, NAMES, nodes[docs[c]["path"]], id=ident("ack-names", i, c))
-    checks = {"retired-citations": ("advisory", retired_citations(inputs["config"]),
-                                    "Converted from the legacy `retired-citations` warning and the scheme "
-                                    "configuration's `active` and `also_citable` words (DEC-011).")}
     if gate:
-        checks[gate["name"]] = ("blocking", gated(gate["statuses"], gate["prefixes"]),
-                                "Converted from a gate the legacy record kept outside its linter.")
-    with db.transaction(actor=actor, message="Native checks replacing the legacy in-force rules") as tx:
-        for name, (severity, query, basis) in checks.items():
-            id = tx.create(id=ident("check", name))
-            tx.set_values(id, SCHEME, ["CHECK"]); tx.set_values(id, TITLE, [name])
-            for k, v in (("code", name), ("query", query), ("expect", "empty"), ("severity", severity),
-                         ("status", "Active"), ("basis", basis)):
+        with db.transaction(actor=actor, message="The designed working-documents gate") as tx:
+            id = tx.create(id=ident("check", gate["name"]))
+            tx.set_values(id, SCHEME, ["CHECK"]); tx.set_values(id, TITLE, [gate["name"]])
+            basis = ("Designed from the legacy record's working-documents gate (DEC-012): its statuses, and its path "
+                     "prefixes read once into `role: working-document`. A mention beside the successor is history.")
+            for k, v in (("code", gate["name"]), ("query", retired_in_working_documents(gate["statuses"])),
+                         ("expect", "empty"), ("severity", "blocking"), ("status", "Active"), ("basis", basis)):
                 tx.set_values(id, field(k), [v])
-    return {"entries": len(docs), "files": len(files), "citations": len(pairs),
-            "cited_lines": sum(map(len, pairs.values())), "acknowledgements": len(inputs["annotations"])}
+    return {"entries": len(docs), "files": len(files), "working_documents": len(working),
+            "successions": len(successions), "citations": len(pairs),
+            "cited_lines": sum(map(len, pairs.values()))}
 
 
 # ── Reading it back ──────────────────────────────────────────────────────
 
 def checks(r):
-    """{code: query} for the record's Active CHECK entries."""
-    rows = r.query(PREFIX + f'SELECT ?code ?query WHERE {{ ?c {SCHEME_P} "CHECK" ; {f("status")} "Active" ; '
-                   f'{f("code")} ?code ; {f("query")} ?query }}')
-    return {row["code"].value: row["query"].value for row in rows}
+    """{code: (severity, query)} for the record's Active CHECK entries."""
+    rows = r.query(PREFIX + f'SELECT ?code ?severity ?query WHERE {{ ?c {SCHEME_P} "CHECK" ; '
+                   f'{f("status")} "Active" ; {f("code")} ?code ; {f("severity")} ?severity ; {f("query")} ?query }}')
+    return {row["code"].value: (row["severity"].value, row["query"].value) for row in rows}
 
 
 def findings(r, query):

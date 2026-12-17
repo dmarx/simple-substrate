@@ -1,14 +1,17 @@
 # experiments/in-force-conversion/parity.py
-"""Convert a legacy checkout's in-force semantics and compare findings site by site.
+"""Convert a legacy checkout and compare the designed gate with the legacy gate, site by site.
 
-    python -I experiments/in-force-conversion/parity.py --root PATH/TO/nucleation --output DIR
+    python -I experiments/in-force-conversion/parity.py --root PATH/TO/nucleation --output DIR [--plant] [--enforce]
 
 Run with the luria version the checkout pins, and the SDK, installed. The
-checkout must be clean. Writes DIR/report.json and DIR/inventory-summary.json;
-`--enforce` exits 1 unless every converted check matches its legacy verdict.
+checkout must be clean. Writes DIR/report.json: the conversion counts, both
+gates' findings on the checkout, and the volume of every legacy in-force
+class not imported (DEC-012). `--plant` then appends retired citations to
+one working document, compares again, and restores the file: both gates
+must flag the bare ones, and only the legacy gate the history mention.
+`--enforce` exits 1 unless both comparisons hold.
 """
 import argparse
-import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -32,48 +35,70 @@ def compare(legacy, native, sample=20):
             "equal": legacy == native}
 
 
+def run(root, legacy, spec, t, tag):
+    t0 = perf_counter()
+    inputs, (docs, result) = legacy.inventory(root)
+    t[f"{tag}_legacy_scan_s"] = perf_counter() - t0
+    verdict = legacy.oracle(root, docs, result, spec)
+    with TemporaryDirectory() as tmp, Store(Path(tmp) / "db") as db:
+        t0 = perf_counter()
+        counts = convert.convert(db, inputs, gate=spec)
+        t[f"{tag}_convert_s"] = perf_counter() - t0
+        with db.read() as r:
+            (severity, query), = convert.checks(r).values()
+            t0 = perf_counter()
+            native = convert.findings(r, query)
+            t[f"{tag}_check_s"] = perf_counter() - t0
+    return inputs, (docs, result), verdict, native, counts, query
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--root", required=True)
     p.add_argument("--output", required=True)
+    p.add_argument("--plant", action="store_true")
     p.add_argument("--enforce", action="store_true")
     a = p.parse_args(argv)
     root, out = Path(a.root).resolve(), Path(a.output).resolve()  # before chdir below
     assert not git(root, "status", "--porcelain"), "source checkout must be clean"
     out.mkdir(parents=True, exist_ok=False)
-    # Luria's scan reads the wall clock for directive expiry, so the converted
-    # record's clock is set to the same day: parity holds for that day.
-    today = dt.date.today()
     os.chdir(root)  # luria reads its configuration from the working directory
     import legacy
+    spec, _ = legacy.gate_spec(root)
+    assert spec, "the checkout has no working-documents gate to convert"
     t = {}
-    t0 = perf_counter()
-    inputs, (docs, result, _) = legacy.inventory(root, today)
-    t["legacy_scan_s"] = perf_counter() - t0
-    t0 = perf_counter()
-    verdicts, gate = legacy.oracle(root, docs, result)
-    t["legacy_verdict_s"] = perf_counter() - t0
-    with TemporaryDirectory() as tmp, Store(Path(tmp) / "db") as db:
-        t0 = perf_counter()
-        counts = convert.convert(db, inputs, gate=gate)
-        t["convert_s"] = perf_counter() - t0
-        checks, native = {}, {}
-        with db.read() as r:
-            checks = convert.checks(r)
-            for name, query in checks.items():
-                t0 = perf_counter()
-                native[name] = convert.findings(r, query)
-                t[f"check_{name}_s"] = perf_counter() - t0
-    report = {"source": {"head": git(root, "rev-parse", "HEAD")}, "as_of": inputs["as_of"],
-              "counts": counts, "expired_acknowledgements": sum(1 for x in inputs["annotations"]
-                                                               if x["until"] and x["until"] < inputs["as_of"]),
-              "checks": {name: compare(verdicts[name], native[name]) for name in checks},
-              "queries": checks, "timings": {k: round(v, 2) for k, v in t.items()}}
-    (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    for name, c in report["checks"].items():
-        print(f"{name}: legacy {c['legacy']}, native {c['native']}, matched {c['matched']}, equal {c['equal']}")
+    inputs, (docs, result), verdict, native, counts, query = run(root, legacy, spec, t, "corpus")
+    report = {"source": {"head": git(root, "rev-parse", "HEAD")}, "gate": spec, "counts": counts,
+              "corpus": compare(verdict, native), "query": query,
+              "not_imported": legacy.not_imported(root, docs, result)}
+    ok = report["corpus"]["equal"]
+    if a.plant:
+        plan = legacy.plan(inputs, spec)
+        try:
+            made = legacy.apply(root, plan)
+            _, _, verdict2, native2, _, _ = run(root, legacy, spec, t, "planted")
+        finally:
+            git(root, "checkout", "--", plan["path"])
+        assert not git(root, "status", "--porcelain"), "planted file was not restored"
+        planted = {"plan": plan, "bare_sites": sorted(made["bare"]), "history_site": made["history"],
+                   "legacy_new": sorted(verdict2 - verdict), "native_new": sorted(native2 - native),
+                   "lost": sorted((verdict | native) - (verdict2 | native2))}
+        planted["holds"] = (set(map(tuple, planted["native_new"])) == made["bare"]
+                            and set(map(tuple, planted["legacy_new"])) == made["bare"] | {made["history"]}
+                            and not planted["lost"])
+        report["planted"] = planted
+        ok = ok and planted["holds"]
+    report["timings"] = {k: round(v, 2) for k, v in t.items()}
+    (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True, default=list) + "\n")
+    c = report["corpus"]
+    print(f"corpus: legacy {c['legacy']}, native {c['native']}, matched {c['matched']}, equal {c['equal']}")
+    if a.plant:
+        pl = report["planted"]
+        print(f"planted: bare {len(pl['bare_sites'])}, legacy new {len(pl['legacy_new'])}, "
+              f"native new {len(pl['native_new'])}, holds {pl['holds']}")
     print(json.dumps(report["counts"]), json.dumps(report["timings"]))
-    return 1 if a.enforce and not all(c["equal"] for c in report["checks"].values()) else 0
+    print(json.dumps({k: {x: y for x, y in v.items() if x != "reason"} for k, v in report["not_imported"].items()}))
+    return 1 if a.enforce and not ok else 0
 
 
 if __name__ == "__main__":

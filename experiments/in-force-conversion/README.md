@@ -1,116 +1,121 @@
-# In-force conversion: legacy citation rules as native checks (WS-007, DEC-011)
+# In-force conversion: designed checks, not the legacy linter's findings (WS-007, DEC-012)
 
-This is the first conversion slice for WS-007, testing the conversion DEC-011
-proposes. Legacy Luria marks some statuses of each scheme as "in force"
-(`active`) or citable anyway (`also_citable`). It scans prose for cited codes
-and excuses a citation with an `inactive-ok` or `mention-ok` directive,
-optionally `until` a date. The result is its `retired-citations` warning.
-Nucleation also keeps a second rule outside the linter:
-`.github/scripts/retired_citations.py` fails CI when a working document cites
-a Superseded, Rejected, Retracted or Dissolved entry.
+This is the first conversion slice for WS-007. Legacy Luria marks some
+statuses of each scheme as "in force" (`active`) or citable anyway
+(`also_citable`), and its linter reports citations of anything else
+(`retired-citations`), excused file by file with `inactive-ok` directives.
+On nucleation that is mostly noise: 91% of the citations it considers, and 87%
+of the 5,841 it reports, cite a pending entry (Proposed, Deferred, Draft),
+which in a research record is normal (OBS-038). Nucleation's CI does not act
+on them. What it enforces is a separate gate,
+`.github/scripts/retired_citations.py`: a working document must not cite a
+Superseded, Rejected, Retracted or Dissolved entry.
 
-Here both rules become native checks on a converted record. Their inputs are
-held as native data rather than as an attribute of statuses (OBS-036 lists
-the legacy notions).
+So the conversion carries the data and imports a designed check instead of
+translating the linter (DEC-012, replacing DEC-011's finding-for-finding
+proposal).
 
 ## Representation
 
 | Legacy | Native |
 | --- | --- |
 | A document: code, status, file | An entry with the legacy scheme, `code`, `status`, `path`. A scanned file that is not a document is a `FILE` entry. |
+| `superseded_by:` | A `superseded-by` assertion to each successor the record holds. |
 | Codes cited in a file's prose | One `cites` assertion per (file, cited entry), carrying every cited `line`. |
-| `inactive-ok` / `mention-ok` directive | An `ACKNOWLEDGEMENT` entry: `kind`, `scope`, `line`s, `reason`, `until`, any defect (`problem`), `in` its file, `names` each entry it names. Expired directives are kept. |
-| The wall clock that expires directives | A `CLOCK` entry, `as_of`. Expiry is read from data, so replay stays deterministic, and advancing the clock is a filing. |
-| `active` + `also_citable` per scheme | The `retired-citations` check's own query. It lists the citable (scheme, status) pairs, generated once from `luria.yaml` and then the record's to change. Advisory, as the legacy warning is. |
-| The working-documents gate script | A second, separate check (`retired-in-working-documents`) with its own statuses and paths. Blocking, as the script is. |
+| The gate's path prefixes | `role: working-document` on each file or entry under them, read once, so the check reads a property. |
+| The gate script | The `retired-in-working-documents` CHECK (blocking): a retired entry cited from a working document, **unless that document also cites one of its successors**. |
 
-Both checks are CHECK entries in the converted record (`convert.py`). There is
-no generic notion of standing: each rule says what it treats as out of force.
+Not converted: acknowledgements and the record clock they needed.
+
+## The successor rule replaces acknowledgements
+
+At `85ec15fd`, 8 citations in working documents name a retired entry. The
+legacy gate passes them only because `inactive-ok` directives excuse them.
+They are history: "ADR-057, which superseded ADR-047", a changelog line "v2:
+ADR-047 is Superseded", "ADR-104 is the superseded rule; read its reasons". In
+each case the document also cites the successor (ADR-057, ADR-178,
+CLAIM-1270). The designed check uses that, so it needs no exceptions.
+
+Its one deliberate difference from the legacy gate: a retired entry
+mentioned beside its successor, with no acknowledgement, is a legacy finding
+and not a native one. A retired entry with no recorded successor (Rejected,
+Retracted, Dissolved) is always a finding.
+
+## Not imported
+
+`parity.py` measures each legacy in-force class the conversion leaves behind
+(nucleation `85ec15fd`, luria 2.0.0):
+
+| Legacy class | Volume | Why not imported |
+| --- | --- | --- |
+| `retired-citations` (advisory) | 5,841 findings; 5,149 cite pending entries | Mostly citations of pending entries, which are not defects (OBS-038). |
+| `inactive-ok` / `mention-ok` acknowledgements | 11,560 directives | They excuse the findings of checks not imported. |
+| `stale-directives` (in-force part) | 18 | About acknowledgements. |
+| `expired-directives` | 0 | About acknowledgements. |
+| `unbounded-acknowledgements` | 0 | About acknowledgements. Reliance on a retired premise is a candidate designed check once reliance relations are converted. |
+
+Out of this slice, not yet measured: `load-bearing`, `retired-transclusions`,
+`inert-status`, `unresolved-ok`, dangling citations and remote codes.
 
 ## Parity
 
-`parity.py` runs luria on a clean checkout, converts its inventory into a
-fresh store, evaluates the converted checks and compares findings site by
-site (file, code, line) with luria's own verdicts:
-- `ref_status.flagged`, the unexcused sites behind `retired-citations`;
-- the gate script's rule.
+`parity.py` reads a clean checkout with luria, converts it into a fresh
+store, and compares the designed check with the legacy gate site by site
+(file, code, line). With `--plant` it then appends three lines to one working
+document, compares again, and restores the file:
+- a retired entry with no successor;
+- a superseded entry whose successor the document does not cite;
+- a superseded entry beside its successor (history).
 
-`--enforce` exits 1 on any difference.
+Both gates must flag the first two, and only the legacy gate the third.
+`--enforce` exits 1 unless both comparisons hold.
 
 **Nucleation staging `85ec15fd`, luria 2.0.0, 2026-12-17:**
 
-| Check | Legacy | Native | Equal |
+| Comparison | Legacy gate | Designed check | Holds |
 | --- | --- | --- | --- |
-| `retired-citations` | 5,841 sites | 5,841 sites | yes |
-| `retired-in-working-documents` | 0 | 0 | yes |
-
-The converted record holds:
-- 14,380 entries and 67 other files;
-- 123,881 citation assertions, carrying 210,603 cited lines;
-- 11,560 acknowledgements.
+| Checkout as is | 0 | 0 | yes |
+| Planted in `.claude/briefs/README.md` | 3 new: ADR-056, ADR-047, and ADR-064 beside ADR-074 | 2 new: ADR-056, ADR-047 | yes |
 
 | Step | Time |
 | --- | --- |
-| Legacy scan | 59 s |
-| Conversion | 71 s |
-| `retired-citations` check | 6.1 s |
-| Gate check | 5.4 s |
+| Legacy scan | 58 s |
+| Conversion | 50 s |
+| Designed check | 0.10 s |
 
 Times are from one run on the development container.
 
-**Mutation run.** The gate's zero, and an expiry that no live directive
-reaches yet, prove little on their own. So a local, unpushed commit added
-four lines to a brief:
-- an unacknowledged citation of a Superseded entry;
-- a citation under an acknowledgement that expired on 2026-12-01;
-- a citation covered by a line-scoped acknowledgement;
-- an uncovered citation further down.
+The converted record holds 14,380 entries, 67 other files, 47 working
+documents (files or entries under the gate's prefixes), 148 successions and 123,881 citation assertions,
+carrying 210,603 cited lines.
 
-Both sides moved together: `retired-citations` reported 5,844 sites on each
-side, and the gate 3 on each. That covers the two unexcused citations and the
-expired acknowledgement, while the line-scoped acknowledgement still excused
-its citation.
+## Query shape
 
-## What parity does and does not show
-
-- **The inventory is read by luria itself** (`legacy.py`), so the
-  representation matches the legacy one by construction. What parity tests is
-  the converted rule: citability per scheme, file and line coverage, defects,
-  mentions and expiry.
-- **Parity holds for the day it runs.** Luria's scan reads the wall clock, so
-  the converted record's `CLOCK` is set to the same day.
-- **Out of scope:**
-  - the other in-force classes in OBS-036 (`stale-directives`,
-    `unbounded-acknowledgements`, `load-bearing`, `retired-transclusions`,
-    `inert-status`);
-  - `unresolved-ok` and dangling citations;
-  - remote codes.
-
-  Each is a later slice.
-- **Query shape matters on Oxigraph.** Patterns run in the order written, and a
-  UNION or MINUS group is evaluated on its own before it is joined. The first
-  formulation, with a correlated `FILTER NOT EXISTS`, ran out of memory (13 GB)
-  or did not finish in 10 minutes. The second, with a UNION inside a MINUS,
-  also did not finish. Two self-contained MINUS blocks, one per acknowledgement
-  scope, take 6 s. A check author has to know this today, and it bears on
-  WS-005 and WS-006.
+The check starts from the 47 working documents. Its successor test is a
+`MINUS` that shares `?from` and `?to` with the outer pattern and also starts
+from the working documents. Oxigraph evaluates the group on its own before
+joining it, so it has to be small on its own. Written as a `FILTER NOT EXISTS`
+from the retired entry, the same test took 4 s with only 8 candidate rows;
+starting it from the citing side took 26 s. This shape takes 0.08 s (OBS-037).
 
 ## Running
 
 ```bash
 pip install '.[sdk]' 'luria==2.0.0'
 python -I experiments/in-force-conversion/test_convert.py
-python -I experiments/in-force-conversion/parity.py --root PATH/TO/nucleation --output results --enforce
+python -I experiments/in-force-conversion/parity.py --root PATH/TO/nucleation --output results --plant --enforce
 ```
 
-`test_convert.py` needs no luria. It covers seven cases:
-- per-scheme citability, including `also_citable`;
-- file-scoped acknowledgements;
-- line-scoped acknowledgements;
-- defective acknowledgements and ones naming other codes;
-- mentions;
-- expiry against the clock, where the `until` date itself still counts;
-- the gate as its own check.
+`test_convert.py` needs no luria. Its eight cases:
+- a retired entry cited from a working document is a finding;
+- citing the successor in the same document makes it history;
+- any one recorded successor is enough;
+- a successor cited elsewhere does not count;
+- pending entries, and other documents, are not the check's business;
+- an entry under a working prefix is a working document;
+- only the designed check is imported;
+- no gate, no check.
 
-Four converted rules were each broken once on purpose, and the tests failed
-every time: expiry, the defect filter, line coverage and `also_citable`.
+Four parts of the check were each broken once on purpose, and the tests
+failed every time: the successor test, its same-document condition, the
+status filter, and the role on entries.
