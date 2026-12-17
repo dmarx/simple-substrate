@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from burn_preview import collect, generate, changes, intent_text, slug, page_name
+from burn_preview import collect, generate, changes, intent_text, slug, page_name, change_summary
 from luria_sdk.runtime import digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,41 @@ class BurnPreviewTests(unittest.TestCase):
             index = (p / "README.md").read_text()
             self.assertIn("## OBSERVATION", index)
             self.assertIn("(observation/OBS-001-a-filing.md)", index)
+
+    def test_change_summary(self):
+        rel = "urn:luria:surface:v1:relation/"
+        before = {"scheme": "DECISION", "title": "T", "fields": {"code": "DEC-001", "status": "Proposed",
+                  "evidence": ["obs-1", "obs-2"]}, "bodies": {"b1": "x"},
+                  "assertions": [["a1", rel + "evidence", "obs-1"], ["a2", rel + "evidence", "obs-2"]]}
+        after = {**before, "fields": {"code": "DEC-001", "status": "Active", "basis": "Owner | approved\nit",
+                 "evidence": ["obs-1", "obs-3"]},
+                 "assertions": [["a1", rel + "evidence", "obs-1"], ["a3", rel + "evidence", "obs-3"]]}
+        labels = {"obs-1": "OBS-001", "obs-2": "OBS-002"}
+        text = "\n".join(change_summary(before, after, labels))
+        self.assertIn("- **status:** Proposed → Active", text)
+        self.assertIn("- **basis:** added: Owner | approved it", text)
+        # Reference lists are summarized once, from the live assertions, by label.
+        self.assertIn("- **evidence link:** added obs-3; removed OBS-002", text)
+        self.assertNotIn("**evidence:**", text)
+        self.assertNotIn("body", text)
+        revised = {**after, "title": "U", "bodies": {"b2": "y"}}
+        text = "\n".join(change_summary(after, revised, labels))
+        self.assertIn("- **title:** T → U", text)
+        self.assertIn("- **body:** revised", text)
+        self.assertEqual(change_summary(after, after, labels), ["No field, link or body changes."])
+        long = {**after, "fields": {**after["fields"], "basis": "w " * 2000}}
+        self.assertLess(len("\n".join(change_summary(after, long, labels))), 1200)
+        with TemporaryDirectory() as tmp:
+            d = {"generation": 1, "head": "a", "sha256": "a", "profile": "p"}
+            obs = {"scheme": "OBSERVATION", "title": "O", "fields": {"code": "OBS-001"}, "bodies": {}, "assertions": []}
+            changes(Path(tmp), (d, {}, {"id": before, "obs-1": obs}), (d, {}, {"id": after, "obs-1": obs}), "C")
+            page = (Path(tmp) / "decision/DEC-001-t.md").read_text()
+            self.assertLess(page.index("## What changed"), page.index("## Before"))
+            index = (Path(tmp) / "README.md").read_text()
+            self.assertIn("— T (Proposed → Active)", index)
+            # Labels come from the compared snapshots; unknown targets keep their identity.
+            self.assertIn("- **evidence link:** added obs-3; removed obs-2", page)
+            self.assertIn("(OBS-001", "(" + labels["obs-1"])
 
     def test_readable_names(self):
         self.assertEqual(slug("Separating publication-config changes: no rationale!"),
