@@ -1,4 +1,4 @@
-name: Git document sensor
+name: Documentation sensors
 on:
   push:
     branches: [main]
@@ -33,19 +33,39 @@ jobs:
           python -m pip install verified-build/native-wheels/pyoxigraph*.whl
           python -m pip install '.[sdk]'
           python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
-      - name: Observe exact event commit (read-only)
+      - name: Verify the checkout is the exact event commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Observe the test suite against its base (read-only on the repository)
+        if: always()
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          record_id=$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://github.com/dmarx/simple-substrate/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/attempts/"+os.environ["GITHUB_RUN_ATTEMPT"]))')
+          record_id=$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://github.com/dmarx/simple-substrate/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/attempts/"+os.environ["GITHUB_RUN_ATTEMPT"]+"/test-suite"))')
+          base_args=()
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then base_args=(--base "$BASE"); fi
           status=0
-          python -I experiments/git-file-sensor/document_sensor.py \
-            --head "$GITHUB_SHA" --ref "$GITHUB_REF" --event "$GITHUB_EVENT_NAME" \
-            --output results/document-sensor --sensor-db "$RUNNER_TEMP/document-sensor-db" \
-            --sensor-record-id "$record_id" \
+          python -I experiments/git-file-sensor/suite_sensor.py \
+            --head "$GITHUB_SHA" "${base_args[@]}" --output results/document-sensor/suite \
+            --sensor-db "$RUNNER_TEMP/suite-sensor-db" --sensor-record-id "$record_id" \
             ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
-          cat results/document-sensor/summary.md >> "$GITHUB_STEP_SUMMARY"
+          cat results/document-sensor/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
-      - name: Archive advisory report and separate observation batch
+      - name: Observe citation spans (read-only)
+        if: always()
+        run: |
+          status=0
+          python -I experiments/git-file-sensor/span_sensor.py scan \
+            --head "$GITHUB_SHA" --output results/document-sensor/spans \
+            ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
+          cat results/document-sensor/spans/summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Report native attribution of citation spans (advisory, read-only)
+        if: always()
+        run: |
+          python -I experiments/git-file-sensor/span_attribution.py status \
+            --head "$GITHUB_SHA" --output results/document-sensor/attribution
+          cat results/document-sensor/attribution/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive reports and the test-sensor record
         if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -28,13 +28,13 @@ are being transcribed into native REQUIREMENT entries; where a native entry
 exists it is authoritative over the Markdown wording.
 
 Simple Substrate is an embedded Python 3.11+ graph and attributed-material
-kernel backed by Oxigraph 0.5.14. Luria SDK is the optional configurable
+<!-- cite native-engine: governed-by ADR-001 #d97371c9c699 — Engine choice; binding pin is implementation-specific. -->kernel backed by Oxigraph 0.5.14.<!-- /cite native-engine --> Luria SDK is the optional configurable
 interaction layer in this repo; [dmarx/luria](https://github.com/dmarx/luria)
 remains a separate shipping implementation. The clean-slate effort did not
 inherit the experimental [luria-substrate](https://github.com/dmarx/luria-substrate)
-journal or use [FancyDoc](https://github.com/dmarx/fancydoc) as a second
-material authority. The project profile is an example, not a canonical
-ontology. Scheme and standing are separate: a Proposed entry is filed,
+journal <!-- cite separate-material: governed-by ADR-002 #5a59efc7403d — Adopted native material authority. -->or use [FancyDoc](https://github.com/dmarx/fancydoc) as a second
+material authority.<!-- /cite separate-material --> <!-- cite sdk: governed-by ADR-003 #ecdb6a1add88 — Project-specific SDK pilot, not universal ontology. -->The project profile is an example, not a canonical
+ontology.<!-- /cite sdk --> Scheme and standing are separate: a Proposed entry is filed,
 not adopted, and Active is adoption, not fulfillment.
 
 Two independent native records live here, each with its own grammar,
@@ -268,7 +268,7 @@ relative links and refuses a stale-ground flag.
 - UUIDs identify objects, assertions, references and material. Display
   labels are properties, not identity. Native actions can allocate
   serial labels within the candidate; projects must constrain uniqueness
-  and reuse. Never rewrite historical material to concretize a label.
+  and reuse. <!-- cite immutable-labels: evidence OBS-007 #dda112c67080, executed-by contribution:5ba28774-cdb0-4cf9-b6bd-f88d7a84df41 #b0d3f5b7d6df — The live label amendment retained original bytes; Native amendment introduced no-code label allocation. -->Never rewrite historical material to concretize a label.<!-- /cite immutable-labels -->
 - Assertions are individually addressable (parallel and meta-assertions
   allowed); retiring changes the live structural type, not its historical
   descriptor. Queries must select live types explicitly.
@@ -278,7 +278,7 @@ relative links and refuses a stale-ground flag.
   composition editing. Capture selected material and rendered text
   separately.
 - Graph, material, commit metadata and net add/remove history commit in
-  one native update. Missing checked-update capability fails closed.
+  one native update. <!-- cite native-checks: evidence OBS-003 #06971dd2ed78, specified-by tests/test_checks.py::StockBoundary::test_missing_capability_poisons_transaction #1a6609350a25 — Native checked-update capability verification; the test asserts that a check without checked_update raises CapabilityUnavailable and commits nothing. -->Missing checked-update capability fails closed.<!-- /cite native-checks -->
   Checked candidates see final staged state; no interactive candidate
   query API. Native acknowledgement errors may be ambiguous: reopen and
   reconcile commit UUID; never assume rollback.

@@ -24,16 +24,16 @@ grammar, and collaborate without maintaining their own invalidation machinery.
 
 Identity is allocated locally; knowledge is authored concurrently;
 integration is authorized and serialized; ordering is assigned at publication.
-Use Git as a transport and review surface, not as the knowledge transaction
-model. Luria's shipping implementation and actual Nucleation/Anthology
+<!-- cite transport: governed-by ADR-003 #ecdb6a1add88, evidence OBS-004 #b1e355a77314, evidence OBS-005 #1466bc5266ca — Pilot uses the native substrate rather than importing the old custom journal; Legacy collaboration workflows informed the boundary; First actual reviewed Git-mediated native contribution. -->Use Git as a transport and review surface, not as the knowledge transaction
+model.<!-- /cite transport --> Luria's shipping implementation and actual Nucleation/Anthology
 workflows are evidence of user needs, not a mandate to preserve old mechanics.
 
 Keep these boundaries:
 
-- **Substrate:** independent identity, attributed material, native graph
-  inquiry, atomic transactions, history and generic candidate validation.
+<!-- cite native-kernel: governed-by ADR-001 #d97371c9c699, governed-by ADR-002 #5a59efc7403d, evidence OBS-003 #06971dd2ed78 — Native graph engine; Native material; Checked native candidate verification. -->- **Substrate:** independent identity, attributed material, native graph
+  inquiry, atomic transactions, history and generic candidate validation.<!-- /cite native-kernel -->
 - **Luria SDK:** configurable schemes, fields, relationships, actions, views,
-  standing, review, intent and preconditions. No universal knowledge ontology.
+  standing, review, intent and preconditions. <!-- cite sdk-boundary: governed-by ADR-003 #ecdb6a1add88 — The SDK pilot is configured per project. -->No universal knowledge ontology.<!-- /cite sdk-boundary -->
 - **Publication adapter:** authorized transition of a named authoritative
   head, receipts, independent review, reproducible replicas.
 - **Computation:** sound incremental evaluation and freshness over graph
@@ -53,6 +53,6 @@ File native knowledge rather than editing Markdown (see the
 | Relate | `link-`/`retire-workstream-requirement`, `-goal`, `-evidence` |
 
 Use `luria-record discover` on a restored replica for the exact action
-contracts. The generated roadmap follows at the next publication. Do not
+contracts. The generated roadmap follows at the next publication. <!-- cite proposed-gates: governed-by PROP-003 #73a837892f70 — Preserve the proposed general requirements when evaluating a bounded pilot; proposal is not adopted. PROP-003 was adopted after this pin; re-pinned as governing. -->Do not
 silently drop the incremental (I1–I5) or scale (S1–S2) requirements to
-declare an MVP; withdrawing a workstream is an explicit, reviewable action.
+declare an MVP;<!-- /cite proposed-gates --> withdrawing a workstream is an explicit, reviewable action.
