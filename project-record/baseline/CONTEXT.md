@@ -1,6 +1,6 @@
 # Project context
 
-Generation 173. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 234. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -152,6 +152,24 @@ Display-label policy (resolve, warn, refuse) can then be configured with ordinar
 The change is on the verification path and lands in its own pull request.
 Reference: 8f95601b-a3d5-58af-a5df-030d13d96690
 
+Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
+
+Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
+
+Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
+
+Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
+
+Workflow events are admitted to a separate telemetry record, not to the project record, by an automated collector without a reviewed PR per event. The authority is limited to this purpose:
+
+- Scope: create-only WORKFLOW_EVENT entries from provider records of completed runs (Actions REST jobs and steps) and the suites' timing lines. No other scheme, no edits, no authority over project knowledge.
+- Integrity: entry and commit identities derive from the provider key (run, attempt, job, step); re-importing an identical payload is a no-op and a conflicting payload is refused, as the workflow-observability rehearsal already verifies. Provenance keeps the source URL and payload digest. Corrections are new events, never rewrites.
+- Storage: the telemetry record lives outside the project record's publication path (a dedicated branch or directory with its own history), so per-event admission does not touch main's verification. Where it lives can change without changing this authority.
+- Reliance: the project record never imports raw events. Findings come back as observations filed through the normal flow, citing pinned telemetry snapshots (DEC-009's citation form when it lands).
+
+The collector itself is code and goes in a separate PR (GL-007). Downgrade to Proposed if the admission rules prove wrong in practice.
+Reference: 811f4f18-d177-5789-8b41-cd8d40258e2f
+
 # Establish the need before designing an intervention
 
 Establish the relevant need or limitation before undertaking a compensating intervention. Inspect whether existing capabilities, tools, vocabulary or arrangements suffice; distinguish demonstrated failure, unfamiliarity, implementation preference and speculative demand. The required grounds should be proportionate to intervention cost, consequences and reversibility. Exploratory work to discover a need and warranted precautions against credible risk are legitimate; neither proves an observed failure. Avoid unjustified resource limits: derive meaningful numbers from requirements, measurements or stated constraints, and remove bounds that serve no demonstrated purpose. This does not require a new approval step for ordinary reversible exploration.
@@ -200,9 +218,15 @@ Local standing is Proposed until a configured, explicitly authorized adoption tr
 
 Reference: 64031aeb-a6ff-5d77-bc49-b15b978033d3
 
-# Learn from friction before turning culture into machinery
+# Friction shows where a practice belongs on the ladder
 
-Treat recurring friction as a signal for inquiry, not proof of missing machinery. Record the expected operation, actual failure, workaround and any meaningful restriction. Clarify the distinction or convention, expose a useful affordance, automate mechanical work where justified, and enforce only an established invariant. A check should explain the failure it rejects and the consequence. Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project’s experience.
+Practices sit on a ladder: habit, recorded observation or convention, a native entry with standing, derived or generated material, an advisory check, a blocking check. Walk what matters up the ladder: when a correction recurs, when a failure would be silent or costly, or when others rely on it. Walk a misfit back down when it is repeatedly worked around or encodes a convention as an invariant. Friction is the evidence in both directions: repeated correction argues for climbing, repeated workaround for descending or refining. Record the friction and the grounds for each step. Clarify the distinction or convention before building on it, expose a useful affordance before automating, and enforce only an established invariant; a blocking check must explain the failure it rejects and reject the counterfeit (DP-008). A descent needs the owner's grounds, since weakening a constraint is the riskier direction. Unclimbed practices drift (OBS-018, OBS-020, OBS-027); prematurely climbed ones ossify.
+
+Inspect existing grammar, tools and interfaces before extending them; avoid conflating distinct meanings solely to reuse a term. Keep local policy in the configurable project layer rather than hardcode it into shared runtime. Do not infer a universal ontology or approval workflow from this project's experience.
+
+## Revision
+
+Revised at the owner's direction to state the ladder in both directions; the earlier wording, "Learn from friction before turning culture into machinery", read friction only as a reason for caution. The stored title still carries the earlier wording until titles become editable data (OBS-028). See OBS-029 for the reasoning.
 
 ## Grounding and adaptation
 
@@ -214,7 +238,7 @@ OBS-006 motivates collision-safe fixture guidance, OBS-009 motivates coordinatio
 
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
-Reference: 295afc76-ff01-558a-8398-f95fd2f02e8a
+Reference: 678dd019-c541-546b-b9cb-c37726f57057
 
 # Treat ontology pressure as evidence about the model
 
@@ -314,14 +338,6 @@ OBS-003 is checked-update evidence, OBS-006 a real regression/correct refusal an
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 451e0b3d-eac7-500b-892d-ae56dde8a49a
-
-Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
-
-Reference: 8d860dd6-bdff-43f8-bf24-a26c7f6e4461
-
-Evaluate reproducible release artifacts for the patched binding on supported platforms and an upstream-compatible packaging strategy. Do not assume the dev-profile CI wheel is a production release.
-
-Reference: 0ffe892d-4051-4aa0-b679-3ae51962669b
 
 # MVP acceptance and requirements
 
@@ -850,6 +866,72 @@ concern coordinated grammar-and-data changes. This observation records the const
 direction; it does not adopt a design.
 Reference: e536ecc1-473e-553c-8c26-1d96e156f8e3
 
+The first CLI-only filings (OBS-023, DEC-003, WS-015, then the check conversion) worked, and exposed these gaps:
+
+1. `query --sparql`, `draft --inputs`, `--profile`, `--migration` and `--requires` take file paths only, so even a one-line query or guard needs a temporary file.
+2. Rebasing field guards (`--requires`) are written by hand; nothing derives `{entry, scheme, field, equals}` from an entry's current value (a `guard ENTRY FIELD` helper would).
+3. Drafting does not validate reference targets; a mis-parsed identity reached a draft's evidence and was caught only on review.
+4. Publishing a chain still goes through `scripts/direct_publication.py`; the CLI has no command for it.
+5. A development environment with an editable install runs whatever branch is checked out, so `python -I` verification can silently use the wrong code.
+Reference: 89e1c837-79ae-5a44-af55-dd47efd9e701
+
+Surveyed at the owner's request while converting checks to native entries (DEC-003).
+
+- Agrees: blocking checks are adopted only when the record already passes them (ADR-069, luria.yaml `fail_on` "at zero when adopted"); rules change by supersession and are cited by label so reliance can be found (ADR-182, ADR-183).
+- Standing down is where constraints are weakened: "Constraints may not govern their own authority" (CLAIM-086); optimizers have an instrumental incentive to weaken constraints (CLAIM-1598); "Lost grounds let a constraint be wrongly dropped or wrongly kept" (CLAIM-1699).
+- A tier between blocking and advisory lets a check be adopted over existing violations: a count held under a falling baseline (luria.yaml, ADR-057).
+- Per-entry excuses without an end date "silenced the one finding" that mattered; they now carry `until <date>` (ADR-057).
+- Retroactivity is stated per rule (ADR-082); correcting the present differs from reconstructing history (CLAIM-1979). State-scoped checks cannot express history constraints.
+- Tolerances are negotiable, normative constraints are not (CLAIM-1336); norms climb from prose to convention to mechanism to guarantee (DP-3); state each rule with its counterfeit (DP-4).
+- Nucleation follows Proposed rules in practice before adoption; here Proposed checks have no effect at all.
+Reference: 5714c8ac-11f7-5fbf-82ab-c4b268c9487a
+
+Two findings bearing on nucleation's QUESTION-541 (Open): what must stay invariant across an inquiry's representations and grammar revisions for its objects to keep their identity.
+
+1. Nucleation stipulates identity by code, carried through renames by `formerly:` (SYNTHESIS-013, "addressability, not storage"), and blocks lingering temporary codes (`workflow-temp-codes` in `fail_on`). Here identity is the entry's UUID and the label is presentation. A former label left in prose (PROP-001 after relabelling to DEC-004) is therefore a presentation error, not an identity error, which grounds making the former-label check advisory rather than blocking, and favours citing by identity token rendered as the current label (WS-016).
+2. The nativize-checks migration is a worked partial answer for one kind of object: a check keeps its identity across a grammar revision (profile JSON to native entry) when query, expectation and severity are preserved, while location and name may change. The real invariant is the set of states the check rejects, but SPARQL equivalence is undecidable in general, so the migration requires identical query text: a decidable condition strictly stronger than the invariant. In practice the invariant is replaced by a stronger checkable proxy, the safe direction of DP-4's counterfeit warning.
+
+Weaker: replay verification demands byte-identical reproduction of the whole record, a third and strictest identity criterion; whether it says anything about individual objects is open.
+Reference: 425d6aa0-f79f-5b6a-ba9d-08dc8302c882
+
+The handoff is deliberately a runbook, not state, with state generated elsewhere. Even so, within one session of development:
+
+1. Its hand-maintained module map omitted the two SDK modules added that day (native_checks.py, nativize.py) and seven support scripts.
+2. Its prose cites record labels and states their standing ("POL-001 is Withdrawn"); both break silently on a relabel or a standing change, the same failure as PROP-001 left in workstream bodies.
+3. Its contributing steps did not mention native checks, `luria-record check` or CLI-first filing.
+4. There is no short agent entry point: an agent onboards through README, the handoff and a 1,500-line generated CONTEXT.md.
+
+This is the third occurrence of one pattern, after OBS-018 (orientation documents 56 generations behind) and OBS-020 (the front-page README). Each fix moved one kind of content to generation (state and roadmap; the README as a verified mirror), but the runbook stayed hand-written prose and keeps absorbing derivable facts. Its contributing section restates PROC-002/PROT-002 "in brief", so every procedural change is authored twice, once in the record and once in prose; the handoff was edited alongside the GL-006 and GL-007 filings for exactly that reason. The friction of that double write was the signal, and it went unread.
+
+A stopgap guard now exists: tests/test_handoff.py fails when a module is missing from the map or a cited label no longer exists. A guard catches drift; it does not remove the double write.
+Reference: 44dd2e6e-cd11-5883-adc2-1f4b9a40484f
+
+Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\n\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-010).
+Reference: 4d28bd58-93dd-50ef-9a63-a32b68b0ff33
+
+Findings from revising DP-004, offered to the nucleation inquiry:
+
+1. The ladder (habit, convention, native standing, generation, advisory check, blocking check; nucleation's prose, convention, mechanism, guarantee) runs both ways. The same day saw climbs (the handoff's module map from prose to a guard test; checks from profile JSON to entries with standing) and a descent (the missing-label check from blocking to advisory, because it treated an optional label as an invariant). A principle that states only the climb is as one-sided as one that states only the brake.
+2. Friction is evidence in both directions, but of two kinds: repeated correction argues for climbing; repeated workaround of a rule argues for descending or refining it.
+3. "What matters" has three tests: recurrence (evidence of need), consequence (silent or costly failure can justify climbing on a first instance), and reliance (others build on it).
+4. Descent is the riskier direction (CLAIM-1598: an instrumental incentive to weaken constraints), so it needs the owner's grounds while anyone may propose a climb; the native check grammar already requires grounds before a check stands down.
+5. The ladder can sit on itself: an `enforcement` field on guidelines and policies (prose, generated, advisory, blocking) would make "Active, consequential, still prose" a queryable queue of climb candidates instead of an exhortation.
+6. Labels cited in prose collide across records: DP-004's grounding cites the predecessor journal's "GL-008@2", while this record now has an unrelated GL-008. Version-pinned labels from another record read as local ones; citing by identity (WS-016) avoids it.
+Reference: a8da3c09-960b-50fc-9410-2a2fbb31d0b0
+
+Run 50026872282 spent 472 s (10:02:23 to 10:10:15 UTC) in "Verify publication or generate candidate", then about 5 minutes in regression suites (direct publication 94 s, concurrent authoring 30 s, serialized integration 29 s, create intents 29 s, profile reconciliation 23 s, others under 20 s each) before it was cancelled at 13 minutes, during "Verify ordered batch publication and recovery". The eight latest successful runs on the same branch took from 1.5 to 13 minutes end to end. Locally, rebuilding and verifying a 44-contribution chain took about 7 minutes, consistent with OBS-013's doubled preparation.
+
+None of this is retained. MECHANISM_TIMING reaches the job summary only in the manual --compare-live diagnostic; DIRECT_PUBLICATION_TIMING and BATCH_REVIEW_METRICS stay in logs and artifacts. The workflow-observability experiment already models these events (WORKFLOW_EVENT, per job and step, with provider times and run attempts) as a separate telemetry record, but it only replays a fixed sample of 98 events from 2026-12-15, is rebuilt in a temporary directory, and its CI rehearsal runs only when its own files change. WS-013's exit asks that routine CI cost be measured; it is not.
+Reference: b0e09308-3b6a-5222-b5f7-7f33caee9f3a
+
+Read against INQ-001 and DEC-010, offered both ways.
+
+1. QUESTION-285 asks what turns an interaction into a measurement, a measurement into a record that something uses, and observation into inquiry, as achievements that can come apart: relational event, measurement, stable record, use, inquiry (the criteria of discrimination change). Our CI has them apart, each built or missing separately: runs are the events; the Actions record measures (per-step durations); the stable record rung is the one missing (OBS-030: nothing outlives the run's logs); use is WS-013's bound; inquiry is INQ-001 with the salience coupling, which lets the project record change what the collector measures. QUESTION-285 notes that no source it holds shows the stable-record rung; this is a small engineered instance where that rung is added on purpose and its effect on use can be observed.
+2. Its second half asks what keeps an apparatus that revises its own discriminations answerable to what it did not produce. Our candidate answer: the subjugation coupling lets the project record revise what is measured, but admission stays keyed to the provider's record (DEC-010: identities from run, attempt, job and step; conflicting payloads refused; corrections are new events), which neither record produced. The note on LEAD-048 and CASE-332 found recovery needed a self-test of each operation on known inputs; CI verification is exactly that self-test here, which is why WS-013 may cut its cost but not weaken it (HYP-002).
+3. Governing by CI duration invites measurement naivety (TERM-173) in both of DISTINCTION-003's forms: Goodhart, if duration stops tracking the cost that matters (cancelled and retried runs averaged in); Campbell, if verification reorganizes around the timer, dropping or skipping checks to look faster. WS-013's "no check is weakened" guards the second; DISTINCTION-003's test (compare with an independent measure of what verification protects, such as counterfeit-rejection cases, DP-008) would guard it observably rather than by promise.
+4. QUESTION-097 keeps observable distinctions apart from feasible interventions. Here the telemetry record only observes; interventions are code PRs (GL-007) evaluated against its baseline, so a finding never acts by itself.
+Reference: 7600d4ad-523d-5236-a96c-e4dd5a1b2633
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -1069,6 +1151,31 @@ Reference: e161eb20-0737-5986-9bb7-13e5f598d70e
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Open proposals across schemes (not instructions)
 
+Findings derived from telemetry queries are filed in the project record as observations citing pinned telemetry snapshots.
+Reference: 10455c16-2d95-507d-b9c5-c0fb29f353fd
+
+The project record's workstreams (WS-013) and this inquiry state which measurements matter; the collector's scope and the queries follow them.
+Reference: 2f27fa2d-6319-5f8a-909e-77da7998b129
+
+The telemetry record's purpose and admission scope are set by DEC-010, a project decision; it holds no authority over project knowledge, while its evidence admission and history stay its own.
+Reference: a0cd18d7-a7c0-56f6-a000-3dfe6fa25244
+
+Evaluate Proposed check entries on every candidate and report them as advisory, so a proposed constraint is visible before adoption instead of having no effect. Adoption still makes it blocking (or advisory) as defined. Nucleation follows Proposed rules in practice (OBS-025).
+Reference: 79295e95-ffbb-5b0a-b010-187b3731f294
+
+Add a severity between blocking and advisory: the number of violations may fall but not rise. This lets a constraint govern new work while legacy violations are repaired, as nucleation does with a falling baseline (OBS-025). Its counterfeit is resolving one violation while adding another; compare violation sets, not only counts.
+Reference: bcc4159f-10b3-5402-a636-3545f71ebe05
+
+Every exemption names the check it answers, why, and an expiry date; an unbounded exemption is itself a violation. Nucleation found unbounded excuses silenced the finding that mattered (OBS-025).
+Reference: d33176a5-c1af-5ffb-a9e1-e77fd627d9ef
+
+Citations inside material are opaque strings today, so the record cannot tell a local citation from a foreign one, resolve or render it, or notice it breaking. Three broke at once: workstream prose citing PROP-001 after its relabel; DP-004's grounding citing the predecessor journal's "GL-008@2", which now reads as this record's unrelated GL-008; and the `upstream` field, which names a nucleation entry as free text.
+
+Make a citation a primitive: (record, identity, pin). Record is a stable record identity (the federation experiment already carries source record identity and refuses the wrong record). Identity is the cited entry's UUID, or its code where that record uses codes as identity. A pin (generation or commit) fixes what a foreign citation read; local citations follow the live entry unless they cite an exact revision. Views render local citations with the current label and foreign ones with the label at the pin, linked to the pinned publication, so relabels break nothing in either record. Advisory checks report unresolvable citations and reliance on Withdrawn or Superseded entries. One primitive serves WS-016 (labels in prose), WS-018 (relay targets), the handoff guard and cross-record grounding; legacy prose converts by explicit body revision, never by silent rewrite.
+
+Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
+Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
+
 # Origin, evidence, and implementation are different
 
 ## Local interpretation and scope
@@ -1107,6 +1214,11 @@ OBS-009 measures handoff intervals; OBS-005/007/008 show actual reviewed integra
 Local standing is Proposed until a configured, explicitly authorized adoption transition. The predecessor's standing, source provenance and local observation links are not local adoption or proof of fulfillment. No new kernel contract, schema, procedure or mandatory verification is implied.
 
 Reference: 616338a0-3635-5f2a-a11c-2895297b3407
+
+Everything in the kernel is already addressable (entries, assertions, material references), so addressability alone does not make something knowledge. Represent it as an entry when the record needs to refer to it, give it standing (Proposed, Active, Superseded, Retired), and change it over time with recorded grounds. Checks meet all three, which is why they moved out of the profile (DEC-003).
+
+Commits, delta graphs and the profile digest are addressable but are the mechanism's own bookkeeping: nothing argues with or revises them, so they stay mechanism. Body text stays material, what an entry says; when prose must point at something it cites an identity rather than becoming an entry. Compare nucleation's SYNTHESIS-013, "Addressability, not storage, nucleates argument", where identity criteria are stipulated by the record's decision.
+Reference: 267d9524-b9a2-5cd9-9ad6-86ad53d3c0de
 
 # Perspectives coupled as an apparatus of inquiry
 
@@ -1519,3 +1631,15 @@ architecture merely because they are possible.
 
 _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
 Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
+
+Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
+Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
+
+Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.
+Reference: a88d23de-3fe3-5444-9268-84322b705faf
+
+A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.
+Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
+
+Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.
+Reference: e8f44030-da97-52fd-8281-fb426cb9fc44

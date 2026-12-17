@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 234 (head 014d797a-d07c-53f1-a63c-2ef55c755424). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -237,6 +237,18 @@ Related: WS-010 (schema lifecycle) would extend the pattern to fields, actions a
 
 Reference: b3be2ee1-8260-593c-b0d3-d7de61d1a989
 
+Labels are optional data. When an entry has none, its display label resolves according to logic configured for the record or scheme, defaulting to the identity, with an easy switch to resolve empty, warn (softly encouraging a label) or error (requiring one). The missing-label check is already advisory.
+
+*P1 · WS-016 · Proposed.* **Exit criteria:** A record or scheme configures how a null label resolves: identity (default), empty, warn or error; views and publications use the resolved label; the configured warn/error behaviour is enforced through native checks; a resolved identity is never treated as a meaningful label (the counterfeit DP-4 warns about). Body prose cites entries by identity token (for example `[[<uuid>]]`), rendered as the current resolved label in views and publications, so a relabel needs no text edit; drafting through the CLI converts a typed label into a token. Relabelling keeps the old label in a `formerly` field, and one advisory native check reports any current body that still mentions a former label (current body references only, not superseded fragments); the PROP-001/PROP-002 mentions in existing workstream bodies are resolved.
+
+Reference: 35d79b9d-06e9-5aea-b5c5-7b6e85e0b3a8
+
+Onboarding fails quietly: stale prose is read and trusted. Move each kind of onboarding fact up the ladder from prose to a guard or generation, so drift fails a check instead of a newcomer.
+
+*P1 · WS-019 · Proposed.* **Exit criteria:** Nothing in onboarding material is authored twice. The contributing procedure is rendered from the native procedure, protocol and guideline entries rather than restated; the module map is generated from module docstrings; entry standing is linked to generated documents, never restated; cited labels become identity tokens (WS-016). What cannot be generated is guarded (tests/test_handoff.py; CLI commands named in the runbook checked against the parser). A short generated agent briefing, mirrored to a root AGENTS.md through publication.json, lists Active guidelines and policies and current priorities with links into the generated documents. Experiment READMEs that describe superseded interfaces are marked historical.
+
+Reference: e8f44030-da97-52fd-8281-fb426cb9fc44
+
 # Deferred expansions: only after evidence
 
 Consider automated authorized publication, checkpoint/incremental transport, broader SHACL
@@ -251,6 +263,18 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 *P2 · WS-014 · Proposed.* **Exit criteria:** A specific expansion is proposed as its own workstream with the workload evidence that motivates it.
 
 Reference: f5f11468-5efe-575f-8f6b-87db9da391bd
+
+Mediate agent access to the record through a toolkit built on the CLI/SDK, so agents dogfood the tooling and cannot bypass it.
+
+*P2 · WS-017 · Proposed.* **Exit criteria:** An MCP server or toolkit exposes read, draft, review and publication-preparation operations over the CLI/SDK; agents file without hand-written payloads or temporary files; the gaps in OBS-024 are closed or recorded as declined.
+
+Reference: a88d23de-3fe3-5444-9268-84322b705faf
+
+A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.
+
+*P2 · WS-018 · Proposed.* **Exit criteria:** Tagging covers every scheme that can carry consequential findings, not only observations; a relay step drafts the upstream entry (nucleation's own intake: a note or lead citing this record by identity) and records where it landed; nucleation can tag its entries for this record the same way, so the relay runs both directions; the advisory pending-relay check reports zero for relays older than an agreed window, or each exception carries an expiry (DEC-008).
+
+Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
 
 ## Goals
 

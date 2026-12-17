@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Labels are an ordinary profile-declared field (`code`): set-field actions can set or reallocate them, so relabelling PROP-001 to DEC-004 was a plain data change. Titles are a reserved predicate (`sf:title`) written once at create beside scheme and body; they are not in the field catalog, so no action can change one, and unlike bodies they have no revision path. Rephrasing an Active principle's title (DP-004) therefore needs either supersession, which misrepresents a wording change as a change of meaning, or new SDK machinery.\\n\\nNothing depends on titles being stable: identity is the UUID, and generated documents and burn previews read the current title. Nucleation's QUESTION-541 asks whether a claim's revised title is the same claim; here the answer is yes by construction. The asymmetry is an accident of the kernel, and another instance of friction marking a design smell (GL-010).",
+      "code": "OBS-028",
+      "source": "Attempt to rephrase DP-004's title in the Claude Code session; luria_sdk/runtime.py create staging",
+      "title": "Titles are frozen like identity although they are presentation like labels"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 212,
+    "head": "29995475-fd02-5df5-b7da-9da12b5111ed",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "207321e5f4c786c4fbc3c365dfc099288719a01a6a84fb7a7f1f3d4c76fb9778"
+  },
+  "format": 1,
+  "id": "b294cb5d-cbe0-566a-b4a7-476d71416a17",
+  "profile": null,
+  "reason": "Owner asked why titles differ from labels; record the finding."
+}

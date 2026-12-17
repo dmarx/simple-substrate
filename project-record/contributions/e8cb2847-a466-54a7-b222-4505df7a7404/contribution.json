@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `active-reliance`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects an Active decision whose `depends_on` target is not an Active decision.\n\nConverted unchanged from the profile check `active-reliance`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id ?p WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/depends_on> ; ss:target ?p . FILTER NOT EXISTS { ?p sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" } }",
+      "severity": "blocking",
+      "title": "Active decisions rely only on Active decisions"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 182,
+    "head": "13623737-43d5-5698-9965-af479c09d220",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a547d5c98fd16cf2ae447034b42ab0d01bdf997fbe10cdc09f6d6bcf4e932554"
+  },
+  "format": 1,
+  "id": "e8cb2847-a466-54a7-b222-4505df7a7404",
+  "profile": null,
+  "reason": "Convert profile check active-reliance to a native check entry."
+}

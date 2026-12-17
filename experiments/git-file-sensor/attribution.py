@@ -195,7 +195,7 @@ def main():
         with Store(path) as db:
             c = prepare(db,m)
             v = review(db,c)
-            if not v["eligible"] or not all(x["satisfied"] for x in v["checks"]):
+            if not v["eligible"] or not all(x["satisfied"] or x.get("severity") == "advisory" for x in v["checks"]):
                 raise Conflict("attribution candidate not eligible")
             print(json.dumps(c,ensure_ascii=False,indent=2,sort_keys=True))
 

@@ -1,0 +1,32 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The telemetry record's purpose and admission scope are set by DEC-010, a project decision; it holds no authority over project knowledge, while its evidence admission and history stay its own.",
+      "condition": "The telemetry record's purpose and admission scope are set by DEC-010, a project decision; it holds no authority over project knowledge, while its evidence admission and history stay its own.",
+      "evidence": [
+        "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+      ],
+      "from_perspective": "753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1",
+      "inquiry": "8f4eeb00-b0eb-5041-b722-b33647b30bb7",
+      "role": "functional-subjugation",
+      "scope": "Routine CI verification cost (WS-013)",
+      "source": "Owner formulation of 2026-12-15, preserved verbatim in the context note \"Perspectives coupled as an apparatus of inquiry\"; filed at the owner's direction on 2026-12-17",
+      "title": "Functional subjugation between the telemetry and project records",
+      "to_perspective": "90c7a219-efe8-5ff5-895a-324720a11322"
+    },
+    "name": "propose-perspectival-coupling"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 225,
+    "head": "b8303f08-da6d-5776-aec4-a4b0d5988c7e",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "60feea88f7c04d1c3abd1bdaafa034492853d79971be096e72296dd1d665c6ef"
+  },
+  "format": 1,
+  "id": "57c24bb1-17bb-5ee8-8dbb-f093b1b855b2",
+  "profile": null,
+  "reason": "Owner direction: record the couplings in the owner's formulation."
+}

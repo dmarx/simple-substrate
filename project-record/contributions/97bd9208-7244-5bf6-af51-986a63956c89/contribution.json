@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
+      "target": "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 218,
+    "head": "ce548fa7-bad5-5eeb-ba13-0ccd811b4f2d",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "38bad644531ab78bd0459bcfbb5010a9133b140af68e675579dc6748b063c5cd"
+  },
+  "format": 1,
+  "id": "97bd9208-7244-5bf6-af51-986a63956c89",
+  "profile": null,
+  "reason": "The unmeasured cost bears on WS-013's exit."
+}

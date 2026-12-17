@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
+      "target": "98d63e11-cf81-5e27-bd1f-bb309d9f2652"
+    },
+    "name": "record-hypothesis-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 229,
+    "head": "7c4d3d7e-ca1e-50fe-aceb-92740079f857",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "26f1c9a0a3411e22865c0e4e05a9f72e4edd5ff994be45b7c46ef70407b93b5b"
+  },
+  "format": 1,
+  "id": "6acfaafb-2caa-52ad-819a-c01a42356bbb",
+  "profile": null,
+  "reason": "The first live sensor inquiry bears on HYP-001."
+}

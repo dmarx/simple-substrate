@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Draft, review and apply contributions with `luria-record` (or the SDK it wraps) rather than hand-writing contribution payloads, so filing dogfoods the tooling. Where the CLI falls short, work around it and record the gap as an observation instead of bypassing the tooling silently.",
+      "condition": "Any agent authoring contributions to a Luria record.",
+      "evidence": [
+        "c05dc7d4-b265-55f4-80f4-8f4072fd1677"
+      ],
+      "title": "Agents file through the luria-record CLI and SDK, and record the gaps"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 192,
+    "head": "802ae73c-b928-5dad-90af-738955f643d1",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d95bec7a9e100c1baeca0717c7f353b9e17800e0bd9badc74a2204ef7cf56eca"
+  },
+  "format": 1,
+  "id": "c4e2fef9-85a3-51e1-b318-14b740b5c5fa",
+  "profile": null,
+  "reason": "Owner direction: agents file through the CLI."
+}

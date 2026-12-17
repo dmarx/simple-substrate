@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "c289e103-dd2f-5744-a450-35ba2e0ae1f6",
+      "value": "Superseded by an advisory check with the identical query: labels are optional data, so a missing label is a prompt to add one, not a rejection (owner direction; WS-015)."
+    },
+    "name": "record-check-grounds"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 185,
+    "head": "bac0eb6c-b87a-5859-a571-52b5f15cea38",
+    "profile": "c68cfe4e357ec0c5f6b929ec621291002fda8b32cb430f85c475dab999dada9b",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a885c61b7f9794f43ed3890b569a9f89f452caff663e29e5f8cae215984c6586"
+  },
+  "format": 1,
+  "id": "a75dc156-41df-538d-9b19-076305356216",
+  "profile": null,
+  "reason": "Record why the blocking missing-label check stands down."
+}

@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Applies DP-004 (learn from friction) to one recurring kind of friction: a hand-maintained copy of something an authoritative source already knows. When a routine step means writing the same fact twice or remembering to keep two things in sync, treat that friction as a design smell and record it when noticed, even mid-task.\n\nRemedies, strongest first (after nucleation's design principle 2, \"A hand-maintained projection of a source of truth will drift — derive it\", seeded from the first Luria design): derive the copy; or guard the property rather than the list; or, if a hand list must remain, make it fail loudly rather than stale. The handoff drifted three times (OBS-018, OBS-020, OBS-027) because each repair treated the symptom while the double write that caused it went unread.",
+      "condition": "Whenever the same fact must be written in two places, kept in sync by hand, or repaired again.",
+      "evidence": [
+        "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
+        "a55b6ec3-9fac-5bf8-9013-e2d04488e308",
+        "0477359d-c67a-5a3d-b7ea-15510e98bba8"
+      ],
+      "title": "Derive what is authored twice; a double write is the friction to look for"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 209,
+    "head": "accb7140-52e5-543a-8628-753b20f5436d",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f98c2706f6d7395f404caba1ade6c9a523fab0b1768eeb3e184228ecba8c41d1"
+  },
+  "format": 1,
+  "id": "59c76fa7-c06d-59ba-aad4-f98061d4bb9f",
+  "profile": null,
+  "reason": "Owner direction: treat workflow friction as a design smell; apply DP-004 to double writes."
+}

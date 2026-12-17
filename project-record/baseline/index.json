@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 173,
-    "head": "68f60772-8e33-5916-b533-2aea1b5e949d",
-    "profile": "1685ff4ded44dd72c9c53d40b92943309ea4d0f3660fa9227b0bd7bf09b9063f",
+    "generation": 234,
+    "head": "014d797a-d07c-53f1-a63c-2ef55c755424",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "22116a324262f698da68c984d13a9c9a6c1b67208c9cd7dccbb463480d6e959c"
+    "sha256": "399f978515c32f5f6d6509075d3fbcfdbce617c27a8d50151e14b66052d230ec"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "a69b75638362ce5fb6e49e3798296d9d43fc218ba9bb5d2e8df8fe0754352298",
-    "ROADMAP.md": "c3210d5ce3d082e293546abac36573ad06fc0610a170ee8f05a0f73c4a613327",
-    "STATE.md": "a5f64f516e770edf9cede364406515838eb9d4a5fe334b4673cd25889e925316"
+    "README.md": "27317f1d76570f3bf0c5107312da48370b5bc88d70c636a825ef86137c20d3e8",
+    "ROADMAP.md": "16a6d5ee60788b40b3eec025f41888b0f93094b66494fd817b3b5afb798a756b",
+    "STATE.md": "abf1749abe9f55d86ac24536a6a3a5bbb592935a0a3b43afe36a58c3a8ffc526"
   },
   "entries": [
     {
@@ -44,6 +44,83 @@
       "title": "\"Pilot the Luria SDK here\""
     },
     {
+      "code": "\"CHK-001\"",
+      "id": "<urn:simple-substrate:v3:entity/c289e103-dd2f-5744-a450-35ba2e0ae1f6>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Superseded\"",
+      "title": "\"Every entry carries a display label\""
+    },
+    {
+      "code": "\"CHK-002\"",
+      "id": "<urn:simple-substrate:v3:entity/93e7944c-c51d-5a79-a856-e011d70342dd>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Display labels are unique\""
+    },
+    {
+      "code": "\"CHK-003\"",
+      "id": "<urn:simple-substrate:v3:entity/870f966d-da5b-56b2-b4a2-d7f83f010a49>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Every labelled entry has a body\""
+    },
+    {
+      "code": "\"CHK-004\"",
+      "id": "<urn:simple-substrate:v3:entity/62d31232-86ab-5f2b-a4b9-a3baf5acdc01>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Every labelled entry has exactly one body\""
+    },
+    {
+      "code": "\"CHK-005\"",
+      "id": "<urn:simple-substrate:v3:entity/50c75c46-7c42-5cea-b168-e428dcc8e5de>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Observations record their source\""
+    },
+    {
+      "code": "\"CHK-006\"",
+      "id": "<urn:simple-substrate:v3:entity/09ef6c09-c436-5fdc-a51b-1b22d879d921>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Proposed decisions state their condition\""
+    },
+    {
+      "code": "\"CHK-007\"",
+      "id": "<urn:simple-substrate:v3:entity/15fcfc4e-23c6-5f08-b9f1-ab9627785439>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions record their basis\""
+    },
+    {
+      "code": "\"CHK-008\"",
+      "id": "<urn:simple-substrate:v3:entity/2ae5cbb5-3241-53ea-acee-f9d710c3f54c>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions cite an observation\""
+    },
+    {
+      "code": "\"CHK-009\"",
+      "id": "<urn:simple-substrate:v3:entity/069d7619-7207-5277-be80-f3b99f9ad290>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions rely only on Active decisions\""
+    },
+    {
+      "code": "\"CHK-010\"",
+      "id": "<urn:simple-substrate:v3:entity/77ce9142-895c-529c-97e8-750956f84353>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Entries should carry a display label\""
+    },
+    {
+      "code": "\"CHK-011\"",
+      "id": "<urn:simple-substrate:v3:entity/e1af09a0-d174-53d1-974a-ee90ee2a219f>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Observations tagged for upstream are relayed\""
+    },
+    {
       "code": "\"CON-001\"",
       "id": "<urn:simple-substrate:v3:entity/082cd110-4d74-5107-9e9b-27243c9dbc90>",
       "scheme": "\"CONCEPT\"",
@@ -65,6 +142,27 @@
       "title": "\"Standing\""
     },
     {
+      "code": "\"CPL-001\"",
+      "id": "<urn:simple-substrate:v3:entity/ca12a50a-5803-5bd9-af3e-63000254ec51>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Sensory access between the telemetry and project records\""
+    },
+    {
+      "code": "\"CPL-002\"",
+      "id": "<urn:simple-substrate:v3:entity/6d6241da-6bcf-50c0-81b1-794553a0dd95>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Salience specification between the telemetry and project records\""
+    },
+    {
+      "code": "\"CPL-003\"",
+      "id": "<urn:simple-substrate:v3:entity/b17ae812-0a22-57cb-a6af-ffb4afa62b20>",
+      "scheme": "\"PERSPECTIVAL_COUPLING\"",
+      "status": "\"Proposed\"",
+      "title": "\"Functional subjugation between the telemetry and project records\""
+    },
+    {
       "code": "\"DEC-001\"",
       "id": "<urn:simple-substrate:v3:entity/26a12058-8d53-5819-8432-9c3be99bffb4>",
       "scheme": "\"DECISION\"",
@@ -84,6 +182,55 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Treat grammar elements as native knowledge, starting with checks\""
+    },
+    {
+      "code": "\"DEC-004\"",
+      "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Benchmark affected-subject lookup\""
+    },
+    {
+      "code": "\"DEC-005\"",
+      "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Distribute a reproducible checked-update binding\""
+    },
+    {
+      "code": "\"DEC-006\"",
+      "id": "<urn:simple-substrate:v3:entity/34aec13d-912a-5f68-857c-7f1dc989372e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Report Proposed checks as advisory\""
+    },
+    {
+      "code": "\"DEC-007\"",
+      "id": "<urn:simple-substrate:v3:entity/dccc428a-c680-525f-ad13-50c49abc3bae>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Add a no-new-violations tier for checks\""
+    },
+    {
+      "code": "\"DEC-008\"",
+      "id": "<urn:simple-substrate:v3:entity/321bf979-a271-5ae5-8e4d-f8441e2c9779>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Exemptions from checks must expire\""
+    },
+    {
+      "code": "\"DEC-009\"",
+      "id": "<urn:simple-substrate:v3:entity/106f7d01-30f6-5f8e-80f0-81339109b95f>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Citations are data: record, identity and pin\""
+    },
+    {
+      "code": "\"DEC-010\"",
+      "id": "<urn:simple-substrate:v3:entity/049e7eeb-6555-586a-851c-6f90df29d9bb>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Telemetry events enter a separate record under a purpose-limited append authority\""
     },
     {
       "code": "\"DP-001\"",
@@ -191,6 +338,27 @@
       "title": "\"Combine filings with the code they justify; separate verification-path changes\""
     },
     {
+      "code": "\"GL-008\"",
+      "id": "<urn:simple-substrate:v3:entity/5b4e692a-728e-50db-95c1-1059b5576a17>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Agents file through the luria-record CLI and SDK, and record the gaps\""
+    },
+    {
+      "code": "\"GL-009\"",
+      "id": "<urn:simple-substrate:v3:entity/f0fd7459-d4da-5b35-9f2f-27ec78c552b9>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Make something an entry when the record must refer to it, give it standing and revise it\""
+    },
+    {
+      "code": "\"GL-010\"",
+      "id": "<urn:simple-substrate:v3:entity/cfbc1100-f1d2-579c-933d-d0c85b916636>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Derive what is authored twice; a double write is the friction to look for\""
+    },
+    {
       "code": "\"GOAL-001\"",
       "id": "<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166>",
       "scheme": "\"GOAL\"",
@@ -224,6 +392,13 @@
       "scheme": "\"HYPOTHESIS\"",
       "status": "\"Proposed\"",
       "title": "\"Epistemic reconfiguration can connect viable states inaccessible through elementary changes\""
+    },
+    {
+      "code": "\"INQ-001\"",
+      "id": "<urn:simple-substrate:v3:entity/8f4eeb00-b0eb-5041-b722-b33647b30bb7>",
+      "scheme": "\"INQUIRY\"",
+      "status": "\"Specified\"",
+      "title": "\"What does routine verification cost, and where does the time go?\""
     },
     {
       "code": "\"OBS-001\"",
@@ -387,6 +562,62 @@
       "title": "\"Grammar elements have no identity or lifecycle, so retiring a check requires a migration\""
     },
     {
+      "code": "\"OBS-024\"",
+      "id": "<urn:simple-substrate:v3:entity/c05dc7d4-b265-55f4-80f4-8f4072fd1677>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Filing through the luria-record CLI exposes five gaps\""
+    },
+    {
+      "code": "\"OBS-025\"",
+      "id": "<urn:simple-substrate:v3:entity/145aadc7-176d-57f2-92b8-2c024f81ceac>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The nucleation record's guidance on invariants bears on native checks\""
+    },
+    {
+      "code": "\"OBS-026\"",
+      "id": "<urn:simple-substrate:v3:entity/478f4f31-fa85-5bcd-8f17-242314eb78af>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Where identity lives decides whether a stale label is an identity error\""
+    },
+    {
+      "code": "\"OBS-027\"",
+      "id": "<urn:simple-substrate:v3:entity/2c50ae98-1b54-5d22-aa3a-d31eb3bcb349>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Onboarding material drifts as the code and record change\""
+    },
+    {
+      "code": "\"OBS-028\"",
+      "id": "<urn:simple-substrate:v3:entity/21efffaa-e7ff-56b3-a6b3-2749ac5dd292>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Titles are frozen like identity although they are presentation like labels\""
+    },
+    {
+      "code": "\"OBS-029\"",
+      "id": "<urn:simple-substrate:v3:entity/118046a3-53fe-5552-8990-f6174ee7f2ff>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The ladder runs both ways, and friction says which way\""
+    },
+    {
+      "code": "\"OBS-030\"",
+      "id": "<urn:simple-substrate:v3:entity/98d63e11-cf81-5e27-bd1f-bb309d9f2652>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"CI verification cost is visible per run but nothing keeps it\""
+    },
+    {
+      "code": "\"OBS-031\"",
+      "id": "<urn:simple-substrate:v3:entity/fb640923-9424-56c5-9666-482afa77eb7f>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The telemetry sensor is an engineered case of nucleation's measurement ladder\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -457,6 +688,20 @@
       "title": "\"Metatype classification is distinct but its governance is deferred\""
     },
     {
+      "code": "\"PER-001\"",
+      "id": "<urn:simple-substrate:v3:entity/753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1>",
+      "scheme": "\"PERSPECTIVE\"",
+      "status": "\"Described\"",
+      "title": "\"The project knowledge record\""
+    },
+    {
+      "code": "\"PER-002\"",
+      "id": "<urn:simple-substrate:v3:entity/90c7a219-efe8-5ff5-895a-324720a11322>",
+      "scheme": "\"PERSPECTIVE\"",
+      "status": "\"Described\"",
+      "title": "\"The CI telemetry record\""
+    },
+    {
       "code": "\"POL-001\"",
       "id": "<urn:simple-substrate:v3:entity/e6413584-aee4-5ba0-a8f2-b032163f1c37>",
       "scheme": "\"POLICY\"",
@@ -497,20 +742,6 @@
       "scheme": "\"PROCEDURE\"",
       "status": "\"Described\"",
       "title": "\"File as you go — proactive knowledge participation mode\""
-    },
-    {
-      "code": "\"PROP-001\"",
-      "id": "<urn:simple-substrate:v3:entity/49368207-30f5-41b8-9132-836aa1ca4fdc>",
-      "scheme": "\"DECISION\"",
-      "status": "\"Active\"",
-      "title": "\"Benchmark affected-subject lookup\""
-    },
-    {
-      "code": "\"PROP-002\"",
-      "id": "<urn:simple-substrate:v3:entity/20c11162-4a13-4b86-91ee-bf6d054cb161>",
-      "scheme": "\"DECISION\"",
-      "status": "\"Active\"",
-      "title": "\"Distribute a reproducible checked-update binding\""
     },
     {
       "code": "\"PROP-003\"",
@@ -735,6 +966,34 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Active\"",
       "title": "\"Checks as native entries with standing and lifecycle\""
+    },
+    {
+      "code": "\"WS-016\"",
+      "id": "<urn:simple-substrate:v3:entity/04af3433-80d1-573f-8408-8fbe14010daa>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Resolve missing display labels by configured logic\""
+    },
+    {
+      "code": "\"WS-017\"",
+      "id": "<urn:simple-substrate:v3:entity/b91d27e2-e870-5b1f-8d06-6378a5964f05>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Agent toolkit mediating access to the record\""
+    },
+    {
+      "code": "\"WS-018\"",
+      "id": "<urn:simple-substrate:v3:entity/a9721e71-3243-50d0-9668-c2411ec6c4d2>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Reciprocal relay between this record and the nucleation inquiry\""
+    },
+    {
+      "code": "\"WS-019\"",
+      "id": "<urn:simple-substrate:v3:entity/05230a07-3467-59d9-a0d7-44205a3f5854>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Proposed\"",
+      "title": "\"Onboarding that stays correct under ongoing development\""
     }
   ],
   "governing_capture": {
@@ -746,12 +1005,33 @@
     "ADR-001": "9671270e-61f1-41af-8de3-57064aa8d288",
     "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+    "CHK-001": "c289e103-dd2f-5744-a450-35ba2e0ae1f6",
+    "CHK-002": "93e7944c-c51d-5a79-a856-e011d70342dd",
+    "CHK-003": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+    "CHK-004": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+    "CHK-005": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+    "CHK-006": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+    "CHK-007": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+    "CHK-008": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+    "CHK-009": "069d7619-7207-5277-be80-f3b99f9ad290",
+    "CHK-010": "77ce9142-895c-529c-97e8-750956f84353",
+    "CHK-011": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+    "CPL-001": "ca12a50a-5803-5bd9-af3e-63000254ec51",
+    "CPL-002": "6d6241da-6bcf-50c0-81b1-794553a0dd95",
+    "CPL-003": "b17ae812-0a22-57cb-a6af-ffb4afa62b20",
     "DEC-001": "26a12058-8d53-5819-8432-9c3be99bffb4",
     "DEC-002": "ed389756-4c87-5477-a97b-ec0d03b34a2b",
     "DEC-003": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+    "DEC-004": "49368207-30f5-41b8-9132-836aa1ca4fdc",
+    "DEC-005": "20c11162-4a13-4b86-91ee-bf6d054cb161",
+    "DEC-006": "34aec13d-912a-5f68-857c-7f1dc989372e",
+    "DEC-007": "dccc428a-c680-525f-ad13-50c49abc3bae",
+    "DEC-008": "321bf979-a271-5ae5-8e4d-f8441e2c9779",
+    "DEC-009": "106f7d01-30f6-5f8e-80f0-81339109b95f",
+    "DEC-010": "049e7eeb-6555-586a-851c-6f90df29d9bb",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
@@ -767,11 +1047,15 @@
     "GL-005": "d009886f-4f14-5901-b14f-7eeede232fd9",
     "GL-006": "d083f41e-0892-5123-b88b-2c0d8114d339",
     "GL-007": "13dd265e-5b88-5999-8409-32f18b01cb36",
+    "GL-008": "5b4e692a-728e-50db-95c1-1059b5576a17",
+    "GL-009": "f0fd7459-d4da-5b35-9f2f-27ec78c552b9",
+    "GL-010": "cfbc1100-f1d2-579c-933d-d0c85b916636",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
     "HYP-003": "be067fbf-b43b-5207-a13d-2b580c3d2058",
     "HYP-004": "02a9bffc-cc59-50c7-9200-c84971319798",
+    "INQ-001": "8f4eeb00-b0eb-5041-b722-b33647b30bb7",
     "OBS-001": "840f695a-b6db-46e0-a737-ff9a68a8e58d",
     "OBS-002": "826824bf-c846-4156-8e22-439be10d7703",
     "OBS-003": "56e7a5e2-c6c2-4bde-9439-7df2186f3c13",
@@ -795,6 +1079,14 @@
     "OBS-021": "0491ae2f-0d04-50e6-9ef2-6df58a1bf85f",
     "OBS-022": "49e817d3-1193-5d31-bb9e-97f6389f5609",
     "OBS-023": "a917381c-69c5-5672-9678-d570805fb165",
+    "OBS-024": "c05dc7d4-b265-55f4-80f4-8f4072fd1677",
+    "OBS-025": "145aadc7-176d-57f2-92b8-2c024f81ceac",
+    "OBS-026": "478f4f31-fa85-5bcd-8f17-242314eb78af",
+    "OBS-027": "2c50ae98-1b54-5d22-aa3a-d31eb3bcb349",
+    "OBS-028": "21efffaa-e7ff-56b3-a6b3-2749ac5dd292",
+    "OBS-029": "118046a3-53fe-5552-8990-f6174ee7f2ff",
+    "OBS-030": "98d63e11-cf81-5e27-bd1f-bb309d9f2652",
+    "OBS-031": "fb640923-9424-56c5-9666-482afa77eb7f",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -805,14 +1097,14 @@
     "OBS-LURIA-065": "a2ed21e4-aaeb-554f-83be-46361cb2c102",
     "OBS-LURIA-072": "cfd9795a-e722-59e1-a04b-8f28b491f457",
     "OBS-LURIA-074": "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
+    "PER-001": "753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1",
+    "PER-002": "90c7a219-efe8-5ff5-895a-324720a11322",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",
     "POL-002": "5713c05e-8af6-50a3-b337-92b330595778",
     "POL-003": "228aeb17-2ad3-5159-a5aa-caef84bd0616",
     "PROC-001": "4c6564e3-c582-5123-999b-3dc708e48d97",
     "PROC-002": "3e7f6905-65be-5c0a-aac1-d1f8088c5d8f",
     "PROC-003": "e69bd878-48a3-54c5-9415-4a7fe9a81103",
-    "PROP-001": "49368207-30f5-41b8-9132-836aa1ca4fdc",
-    "PROP-002": "20c11162-4a13-4b86-91ee-bf6d054cb161",
     "PROP-003": "bbe766ab-85d4-548f-be0f-361e0e1e4bc3",
     "PROP-004": "95acacc8-1fae-5293-9346-7dd7a151b0b7",
     "PROP-005": "b8b6e5b3-cf5f-5431-9492-a905d03ea198",
@@ -844,6 +1136,10 @@
     "WS-012": "39d43e32-137d-5c2c-a77e-9a90b4a6fd4b",
     "WS-013": "4b0e5783-6952-533f-9bc3-61e3cc6d3e28",
     "WS-014": "7997a41b-e8d9-5486-9a60-c0f4b231da5e",
-    "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb"
+    "WS-015": "db4781ec-562b-575d-9dd7-c98b970bf0bb",
+    "WS-016": "04af3433-80d1-573f-8408-8fbe14010daa",
+    "WS-017": "b91d27e2-e870-5b1f-8d06-6378a5964f05",
+    "WS-018": "a9721e71-3243-50d0-9668-c2411ec6c4d2",
+    "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854"
   }
 }

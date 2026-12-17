@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "body": "A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an advisory check listing tagged but unrelayed observations. This workstream makes the relay reciprocal and less manual: agreeing the intake on each side, generating drafts from tagged entries, and relaying in both directions. Tags are not relays: the debt stays visible until the receiving inquiry has the finding.",
+      "evidence": [
+        "478f4f31-fa85-5bcd-8f17-242314eb78af",
+        "145aadc7-176d-57f2-92b8-2c024f81ceac"
+      ],
+      "exit": "Tagging covers every scheme that can carry consequential findings, not only observations; a relay step drafts the upstream entry (nucleation's own intake: a note or lead citing this record by identity) and records where it landed; nucleation can tag its entries for this record the same way, so the relay runs both directions; the advisory pending-relay check reports zero for relays older than an agreed window, or each exception carries an expiry (DEC-008).",
+      "priority": "P2",
+      "source": "Owner direction in the Claude Code session that converted checks to native entries.",
+      "title": "Reciprocal relay between this record and the nucleation inquiry"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 206,
+    "head": "131321c7-7eb3-5676-ad36-e8cf4068b371",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3d595a060e11fa75ce7ef57132013c3b28ddd392a29de298cd89deb83a140b5f"
+  },
+  "format": 1,
+  "id": "3da9a443-1677-5081-8057-2f8d58c9d9a1",
+  "profile": null,
+  "reason": "Owner asked to start designing a reciprocal relay; held Proposed."
+}

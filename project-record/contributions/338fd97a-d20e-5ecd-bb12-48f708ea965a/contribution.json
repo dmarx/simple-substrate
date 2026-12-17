@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "118046a3-53fe-5552-8990-f6174ee7f2ff",
+      "value": "dmarx/nucleation docs/design-principles.md principle 3 (Culture must be compiled)"
+    },
+    "name": "mark-upstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 214,
+    "head": "83b4421c-a879-508c-971c-400f88adf92d",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "167da4bfe56bed51be0f58859423aa9948c0374ef72890a4948de7e597cb58f1"
+  },
+  "format": 1,
+  "id": "338fd97a-d20e-5ecd-bb12-48f708ea965a",
+  "profile": null,
+  "reason": "Tag the ladder findings for relay to nucleation."
+}

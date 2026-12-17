@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The first CLI-only filings (OBS-023, DEC-003, WS-015, then the check conversion) worked, and exposed these gaps:\n\n1. `query --sparql`, `draft --inputs`, `--profile`, `--migration` and `--requires` take file paths only, so even a one-line query or guard needs a temporary file.\n2. Rebasing field guards (`--requires`) are written by hand; nothing derives `{entry, scheme, field, equals}` from an entry's current value (a `guard ENTRY FIELD` helper would).\n3. Drafting does not validate reference targets; a mis-parsed identity reached a draft's evidence and was caught only on review.\n4. Publishing a chain still goes through `scripts/direct_publication.py`; the CLI has no command for it.\n5. A development environment with an editable install runs whatever branch is checked out, so `python -I` verification can silently use the wrong code.",
+      "code": "OBS-024",
+      "source": "Claude Code session, December 2026; filings G166-G173 and the check conversion chain",
+      "title": "Filing through the luria-record CLI exposes five gaps"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 190,
+    "head": "2ce5ca3b-8f12-5c82-8fb4-b5a23fb65301",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2cdedbf637c04de61efda09dd23ec8e5bb0058d5395fbec8eff70ab582c626e0"
+  },
+  "format": 1,
+  "id": "5200161a-8bce-5fe0-8c48-e6b5523416eb",
+  "profile": null,
+  "reason": "Record the gaps found filing through the luria-record CLI."
+}

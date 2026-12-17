@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "c289e103-dd2f-5744-a450-35ba2e0ae1f6"
+    },
+    "name": "supersede-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 186,
+    "head": "a75dc156-41df-538d-9b19-076305356216",
+    "profile": "c68cfe4e357ec0c5f6b929ec621291002fda8b32cb430f85c475dab999dada9b",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "06d57c593fc1a7bbcc89a49e68a765dc7b376884dc7a910916c3081b35546a81"
+  },
+  "format": 1,
+  "id": "40b731e0-ef8e-5704-bd43-48fde65f4650",
+  "profile": null,
+  "reason": "The advisory successor now governs missing display labels."
+}

@@ -91,7 +91,8 @@ def project(root):
         new,_=expected_profile(p,migration)
         c=revision_contribution(base,actor="Fixture",reason="Reallocate decisions",profile=new,migration=migration)
         v=review(db,c)
-        assert v["eligible"] and all(x["satisfied"] for x in v["checks"])
+        # Advisory checks report without blocking (live record: e.g. unrelayed upstream tags).
+        assert v["eligible"] and all(x["satisfied"] or x.get("severity")=="advisory" for x in v["checks"])
         rows=v["amendment"]["labels"]
         assert rows and all(x["new"].startswith("DEC-") for x in rows)
         apply(db,c,v)

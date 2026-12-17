@@ -1,6 +1,6 @@
 # Simple Substrate
 
-Generated from native generation 173 (head 68f60772-8e33-5916-b533-2aea1b5e949d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 234 (head 014d797a-d07c-53f1-a63c-2ef55c755424). Derived projection: do not edit; the native record is authoritative.
 
 Simple Substrate is the embedded graph and attributed-material foundation
 for a configurable Luria knowledge environment for people and agents.
@@ -140,7 +140,7 @@ Without the patched binding, registering a check raises
 CapabilityUnavailable, rather than silently skipping it.
 Ordinary transactions work on the released wheel.
 
-<sub>SEC-008 · grounded in OBS-003 (Observed), PROP-002 (Active), WS-003 (Active)</sub>
+<sub>SEC-008 · grounded in DEC-005 (Active), OBS-003 (Observed), WS-003 (Active)</sub>
 
 ## About this page
 

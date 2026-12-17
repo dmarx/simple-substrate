@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Already in force as profile check `missing-code`; converted unchanged per DEC-003, adopted by the owner (\"yes, file the decision and workstream\"; \"Start check conversion\").",
+      "body": "Rejects any schemed entry without a `code` field (display label).\n\nConverted unchanged from the profile check `missing-code`, which governed every filing before this conversion. The query is identical, so the constraint is unchanged; only where it lives changes (DEC-003).",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?scheme . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/code> ?code } }",
+      "severity": "blocking",
+      "title": "Every entry carries a display label"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 174,
+    "head": "ea43ed62-986f-5e18-96d3-a667cf711b0f",
+    "profile": "7a9202b096493cb028af3dfc4debefd660ec0e533da43d9a3b35500f9ea2dfe0",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "6408f9669a892ba8b0b4c0f0000a769c970be5a053541131281862a29753f9cf"
+  },
+  "format": 1,
+  "id": "a209a91c-0f9b-5140-8728-13ca0029b4db",
+  "profile": null,
+  "reason": "Convert profile check missing-code to a native check entry."
+}

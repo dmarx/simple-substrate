@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Owner direction: \"mechanise ensuring that consequential information like this makes it back upstream to the nucleation inquiry. some kind of tag at least.\"",
+      "body": "Reports, without blocking, any observation tagged with an upstream relay target but no record of where the relay landed. Advisory by design: relaying happens outside this record, so the check keeps the debt visible on every review rather than blocking unrelated work.",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"OBSERVATION\" ; <urn:luria:surface:v1:field/upstream> ?u . FILTER NOT EXISTS { ?id <urn:luria:surface:v1:field/relayed> ?r } }",
+      "severity": "advisory",
+      "title": "Observations tagged for upstream are relayed"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 204,
+    "head": "ee1f4f01-6286-5559-9f5f-8c0049e8ec8c",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "6dca31dc3d1386cc45301c74f27ab8288a0c8233a55a264845c1ec0db49c36d3"
+  },
+  "format": 1,
+  "id": "3b8de355-736b-52f6-a432-510986196e0f",
+  "profile": null,
+  "reason": "Surface tagged observations not yet relayed on every review."
+}

@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "049e7eeb-6555-586a-851c-6f90df29d9bb"
+    },
+    "name": "approve"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 228,
+    "head": "6c51a62a-234e-5a32-8db2-cd1a1edabadf",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8775354072a014afa42f4a04549cf98df4511befc6dda1dfd96ad6b0d4c7a52e"
+  },
+  "format": 1,
+  "id": "7c4d3d7e-ca1e-50fe-aceb-92740079f857",
+  "profile": null,
+  "reason": "Adopt per the owner's direction."
+}

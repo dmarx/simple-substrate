@@ -1,0 +1,172 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Surveyed at the owner's request while converting checks to native entries (DEC-003).\n\n- Agrees: blocking checks are adopted only when the record already passes them (ADR-069, luria.yaml `fail_on` \"at zero when adopted\"); rules change by supersession and are cited by label so reliance can be found (ADR-182, ADR-183).\n- Standing down is where constraints are weakened: \"Constraints may not govern their own authority\" (CLAIM-086); optimizers have an instrumental incentive to weaken constraints (CLAIM-1598); \"Lost grounds let a constraint be wrongly dropped or wrongly kept\" (CLAIM-1699).\n- A tier between blocking and advisory lets a check be adopted over existing violations: a count held under a falling baseline (luria.yaml, ADR-057).\n- Per-entry excuses without an end date \"silenced the one finding\" that mattered; they now carry `until <date>` (ADR-057).\n- Retroactivity is stated per rule (ADR-082); correcting the present differs from reconstructing history (CLAIM-1979). State-scoped checks cannot express history constraints.\n- Tolerances are negotiable, normative constraints are not (CLAIM-1336); norms climb from prose to convention to mechanism to guarantee (DP-3); state each rule with its counterfeit (DP-4).\n- Nucleation follows Proposed rules in practice before adoption; here Proposed checks have no effect at all.",
+      "code": "OBS-025",
+      "source": "dmarx/nucleation: record/decisions.d ADR-057, ADR-068, ADR-069, ADR-082, ADR-182, ADR-183; luria.yaml fail_on; record/claims.d CLAIM-086, CLAIM-1336, CLAIM-1598, CLAIM-1699, CLAIM-1979; docs/design-principles.md DP-3, DP-4",
+      "title": "The nucleation record's guidance on invariants bears on native checks"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 191,
+    "head": "5200161a-8bce-5fe0-8c48-e6b5523416eb",
+    "profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "9a38b0062e60abbd0b19634387fcf5682f33e28a5aae936b3c0c3ebc07267b25"
+  },
+  "candidate_generation": 192,
+  "candidate_profile": "4b634293e6259eb4544badd78208fbc1dbe33f1ee7cb5afc2d66cc9fa97179b3",
+  "check_set": "5474cbc56eea01c8043a79fb6dfa72c07fb46e7b2dd53d29d2f667689a026e2d",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    }
+  ],
+  "contribution_sha256": "61efc81175bbf0f3ade4abf512c33a37d5d21ee264fc702ef0ae6178d9dc5721",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "98dfa589b04cef0c9ec93739390ece70c3a577a14bfb236013822e3d52a5ecfe"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "145aadc7-176d-57f2-92b8-2c024f81ceac",
+  "reason": "Record guidance on constraints surveyed in the nucleation record."
+}

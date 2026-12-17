@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
+      "target": "fb640923-9424-56c5-9666-482afa77eb7f"
+    },
+    "name": "record-hypothesis-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 232,
+    "head": "13ffd32d-51fc-59a3-84e5-23ed9be4ea53",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d3a35b3b1acf2068368c2cb794e64280a5f239a0bef87fe0afafd4cb5f772ffe"
+  },
+  "format": 1,
+  "id": "e3487ed4-a283-5a86-9993-9510d0c3901c",
+  "profile": null,
+  "reason": "QUESTION-285's answerability condition bears on HYP-001."
+}

@@ -50,7 +50,8 @@ history and publication chain:
 | `simple_substrate/store.py`, `material.py` | Generic graph/material/history kernel; one owning handle and atomic native update |
 | `luria_sdk/runtime.py` | Profile validation, action plan/stage, views, captures, additive amendments |
 | `luria_sdk/documents.py` | Named Markdown documents rendered from a descriptor, index rows and native views |
-| `luria_sdk/revision.py`, `relabel.py`, `reclassify.py` | Bounded explicit vocabulary-term, display-label and scheme migrations |
+| `luria_sdk/native_checks.py` | Checks as native entries: validation, the governing set (base Active plus checks a filing activates), blocking vs advisory ([native checks](native-checks.md)) |
+| `luria_sdk/revision.py`, `relabel.py`, `reclassify.py`, `nativize.py` | Bounded explicit vocabulary-term, display-label, scheme and profile-check-to-entry migrations |
 | `luria_sdk/insertion.py`, `mediate.py` | Configured typed edge insertion and optional advisory mediation |
 | `luria_sdk/reconciliation.py` | Historical profile recovery, additive reconciliation and opt-in create compatibility |
 | `luria_sdk/transport.py` | Trusted canonical snapshot/restore, native review veto, exact-delta apply |
@@ -60,7 +61,10 @@ history and publication chain:
 | `scripts/refresh_projections.py` | Regenerate derived baseline files after a config or projection-code change |
 | `scripts/burn_preview.py` | Disposable Markdown filing previews in `burn/` (never authoritative) |
 | `scripts/record_site.py` | Static human record for GitHub Pages ([guide](human-record.md)) |
-| `scripts/authorization.py`, `integrate_submission.py`, `batch_publication.py`, `review_inbox.py` | Legacy authorization/inbox path, retained for historical replay |
+| `scripts/authorization.py`, `integrate_submission.py`, `batch_publication.py`, `review_inbox.py`, `submissions.py` | Legacy authorization/inbox path and submitted-file rules, retained for historical replay |
+| `scripts/project_publication.py`, `integrate_project_contribution.py`, `verify_project_publication.py`, `mechanism_fixture.py` | Initial publication and pinned historical mechanism inputs, retained for replay regressions |
+| `scripts/sdk_record.py` | Bootstrap and verify the separate SDK journal |
+| `scripts/ci_regression_scope.py` | CI regression scope from exact Git trees |
 | `experiments/` | Pinned corpus migration, storage, telemetry and sensor rehearsals; historical probes. Not installed SDK contracts |
 | `tests/`, `scripts/test_*.py`, `.github/workflows/` | Kernel, installed SDK, publication, concurrent authoring, migration and integration regressions |
 
@@ -172,8 +176,11 @@ PROC-003 the optional "file as you go" participation mode (see the
 generated state for their current standing). In brief:
 
 1. Fetch main and orient on the generated state, context and live profile
-   (`luria-record discover/profile` on a restored replica). Check for
-   duplicates among existing entries.
+   (`luria-record discover/profile` on a restored replica;
+   `luria-record check` reports every governing check, including advisory
+   ones). Check for duplicates among existing entries. Draft, review and
+   apply through the CLI or SDK rather than hand-writing payloads, and
+   record any gap you hit as an observation (GL-008).
 2. Draft a portable intent against `project-record/baseline/base.json`
    with `luria-record draft`. Format 1: exact-base action or additive
    profile amendment (a grammar change plus its first use, atomically).
@@ -320,6 +327,9 @@ treating CI success alone as performance evidence.
 ## Maintaining this page
 
 Update this page only when the way of working changes (install, test,
-contribution mechanics, contracts). Record state, priorities and decisions
+contribution mechanics, contracts). `tests/test_handoff.py` fails when a
+module is missing from the map above or a cited record label no longer
+exists; prefer linking the generated documents to restating an entry's
+standing here. Record state, priorities and decisions
 belong in the native record, where they are generated into the documents
 above. Do not merge on behalf of the owner without actual approval.
