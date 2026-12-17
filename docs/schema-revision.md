@@ -31,6 +31,16 @@ record, with no change to actual project standing or vocabulary.
 
 ## Reallocate display labels
 
+Labels are ordinary data. To relabel individual entries, a profile can
+declare a `set-field` action on the label field with `allocate_label`
+(same `field`, `prefix`, `width` as the create allocator): invoked with
+only `entry`, it assigns the next free label against the current base in
+the same transaction, so no unlabeled state commits. A plain `set-field`
+on the label field sets a chosen value; the project's uniqueness check
+still applies. Rebasing intents guard the label they replace, as for any
+`set-field`. The migration below remains for whole-scheme normalization
+and for retiring competing label-writing create actions.
+
 Format 2 also supports this explicit exact-base migration descriptor:
 
     {"kind":"reallocate-labels","action":"propose-decision","retire_actions":["propose","propose-auto"]}
