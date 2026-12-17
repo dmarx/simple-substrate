@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Extending the designed working-documents gate (dmarx/simple-substrate#162) so that citing *any* later successor makes a retired entry's mention history, not only its direct successor, needs a transitive walk over `superseded-by`. That walk cannot be written as a SPARQL property path here. The owner asked:\n\n> why isn't it just stored as a single triple of the form (source, supersession relation, target)? are there other path-query-shaped things on nucleation that aren't expressible as path queries the way we're structuring the data on simple substrate?\n\n**Why relations are entities.** `tx.connect` creates an Assertion with its own UUID; source, predicate and target are three triples on it (docs/architecture.md, K1). A plain triple cannot carry properties (the converted `cites` assertions hold their `line` numbers), cannot exist twice as parallel assertions with different standing, cannot be retired while staying addressable (retirement changes the type to `RetiredAssertion`), and cannot be the subject of meta-assertions.\n\n**The cost.** A relation is not an edge a property path can follow. `(^ss:source/ss:target)+` walks every assertion, and a path cannot test `ss:predicate` at each step. Today a transitive walk needs a bounded union of hops, data precomputed at conversion, or code outside SPARQL.\n\n**Path-shaped features in nucleation** (luria.yaml at staging 85ec15fd, luria 2.0.0 logic):\n\n| Feature | Shape | As a property path, given direct triples |\n| --- | --- | --- |\n| Supersession (`superseded_by`) | transitive, one relation | yes |\n| Reliance (`rests_on`, `grounds`, `uses`, `presupposes`): `load-bearing` counts transitive dependents; `unbounded-acknowledgements` uses it | transitive, four relations, either side (`held/4` reads a relation stated only on its converse) | yes, an alternation with inverses, counted with `COUNT(DISTINCT)` |\n| Chains `lineage`, `theory` (`extends`, `corrects`), `term-revisions` (`supersedes`), `revisions` (a one-hop alias) | transitive walks rendered as lines | yes (`lineage` also has a `sibling` step) |\n| Chain `argument` (`rests_on` + `argued_from`) | `argued_from` is CLAIM ←concludes– ARG –rests_on→ CLAIM where the ARG is not Rejected, walked transitively | no: a property path cannot test an intermediate node; the composed relation would have to be materialised, or evaluated recursively outside SPARQL |\n| 13 patterns (e.g. a Current SYNTHESIS integrating a Superseded CLAIM) | fixed one or two hops with status tests | already expressible as joins (four triples per hop) |\n| Converses (32 relations) | either side counts | yes, as `p\\|^p` |\n\nEvery transitive feature is out of reach as a path query today; with direct triples all but `argument` would be expressible.\n\n**Supersession data** in the converted record: 148 successions; 27 point at a successor that is itself retired, affecting 22 entries; the longest chain is 11 claims (CLAIM-055 to CLAIM-220, which is Proposed); 5 chains end only in retired entries; no cycles. With the direct-successor rule, a working document citing CLAIM-055 beside CLAIM-220 is a false finding; no stale pointer ever passes, because the last retired entry cited still needs its successor.\n\n**Candidate remedies, none evaluated:**\n1. A derived direct triple per live assertion: `connect` writes it, `retire` removes it unless a parallel live assertion holds it; kept in a separate graph, rebuilt on restore and excluded from snapshot digests, since it is derivable.\n2. RDF 1.2 reifiers, which model an asserted triple plus named reifiers that carry properties. pyoxigraph 0.5 support not checked.\n3. Materialised composed relations (for `argument`) as derived data with their own rule.\n4. Recursive evaluation outside SPARQL, as luria does with its logic programs.\n\n**Not measured:** the cost of Oxigraph's `+` paths at nucleation's scale (14,380 entries); OBS-037 shows how sensitive the engine is to shape, so this is the first thing to measure.",
+      "code": "OBS-039",
+      "source": "Claude Code session of 2026-12-17, extending dmarx/simple-substrate#162; dmarx/nucleation staging 85ec15fd luria.yaml and luria 2.0.0 logic; simple_substrate/store.py connect; docs/architecture.md",
+      "title": "Relations stored as assertions are out of reach of SPARQL property paths"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 277,
+    "head": "391ddccd-befb-5b4f-898b-a49ddcbf2130",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e51db1a3ec3575d652f4ffbc652724d5652524df98ad940dac67876d81c7ec01"
+  },
+  "candidate_generation": 278,
+  "candidate_profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "4c5dd43ab5a74fdfc3e76262d239a7b8ea8b95d158bd29282873e4c7015783a7",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "fe80df0ab6bd5629079e3b1fc22ae9d8a48600ab81748a1847dd373dc3088b18"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+  "reason": "Owner asked to file the path-query finding as an observation."
+}

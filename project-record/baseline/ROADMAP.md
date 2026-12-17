@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 277 (head 391ddccd-befb-5b4f-898b-a49ddcbf2130). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 280 (head 22dfde46-bfca-57d2-b1f7-cbd85d8ab7db). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -271,6 +271,14 @@ A first mechanism exists: OBSERVATION's `upstream` tag, `relayed` record, and an
 *P2 · WS-018 · Proposed.* **Exit criteria:** Tagging covers every scheme that can carry consequential findings, not only observations; a relay step drafts the upstream entry (nucleation's own intake: a note or lead citing this record by identity) and records where it landed; nucleation can tag its entries for this record the same way, so the relay runs both directions; the advisory pending-relay check reports zero for relays older than an agreed window, or each exception carries an expiry (DEC-008).
 
 Reference: cc6daded-9a59-51d2-bec7-1c9b7b6f5bd0
+
+Relations are Assertion entities with identity, so they can carry properties, exist in parallel, be retired without erasure and be talked about (K1). That makes them unreachable by SPARQL property paths, and every transitive feature of nucleation's record (supersession, reliance and load-bearing counts, lines of work, argument chains) needs one (OBS-039). This workstream finds a representation and query form that gives path queries over relations without giving up what assertions provide, and measures it at nucleation's scale.
+
+In scope: transitive and alternation paths over one or several predicates, either direction, over live assertions only; how the choice affects snapshots, replay and digests; cost at scale (WS-006). Out of scope: a general graph query language, queries across records (WS-012), and converting nucleation's relations themselves (WS-007), which this unblocks.
+
+*P2 · WS-022 · Proposed.* **Exit criteria:** A check or query can follow relations transitively over one or several predicates, in either direction, over live assertions only, while assertions keep their identity, properties, parallel assertions and retirement. A decision records the representation chosen, including its effect on snapshots, replay and digests. On the converted nucleation record, the supersession closure and the reliance closure are computed this way, the reliance dependents count equals luria's `load-bearing` count for every document, and the cost is measured and recorded against the scale envelope (WS-006). Composed relations that test an intermediate node (nucleation's `argued_from`) are either supported or listed as out of scope with the reason.
+
+Reference: ef535deb-9fd2-5946-8d66-64ba6a9524da
 
 ## Goals
 
