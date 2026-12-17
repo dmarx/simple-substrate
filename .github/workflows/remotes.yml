@@ -1,0 +1,26 @@
+name: Remote records
+on:
+  pull_request:
+    paths:
+      - 'experiments/remotes/**'
+      - '.github/workflows/remotes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install the SDK (for the disposable test record) and the adapter's YAML reader
+        run: python -m pip install '.[sdk]' 'omegaconf>=2.3,<3'
+      - name: Exercise native and legacy remotes (register, cite, lock, check, refresh, pin filing)
+        run: |
+          python -I experiments/remotes/test_native.py
+          python -I experiments/remotes/test_remotes.py
+      - name: Check this record's registered remotes and citations
+        run: python -I experiments/remotes/remotes.py check --record project-record --lock "$RUNNER_TEMP/remotes.lock.json"
