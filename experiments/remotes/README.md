@@ -18,12 +18,18 @@ pin, so it can say whether a cited entry is in force, which Luria cannot.
 
 | Piece | What it holds |
 | --- | --- |
-| `remotes.json` (manifest) | Each remote: name, repository, layout, pinned commit. |
+| `REMOTE` entry (`remote-scheme.json`) | A native entry per remote: name, repository, layout, pin, standing (Active or Retired). Actions `register-remote`, `move-remote-pin`, `retire-remote`. |
 | `[[NUC:QUESTION-285]]` (token) | A citation in material or a field value: remote name, then the remote's own code. |
 | `remotes.lock.json` (lock) | Per remote, the commit; per cited entry, path, Git blob, title, status and whether the status is in force at the pin. |
 | `remotes.py lock` | Resolve every cited entry from a local mirror at the pin, and write the lock. |
-| `remotes.py check` | Offline. Findings: `unlocked` (cited, not in the lock), `pin-moved` (manifest and lock disagree), `not-in-force`. `--enforce` exits 1 on any finding. |
-| `remotes.py refresh --to NAME=COMMIT` | Re-resolve at a new pin that descends from the old one, and report `new`, `moved`, `left-force` and `changed`. Writes the manifest and lock only with `--acknowledge`. |
+| `remotes.py check` | Offline. Findings: `unlocked` (cited, not in the lock), `pin-moved` (the record's pin and the lock disagree), `not-in-force`. `--enforce` exits 1 on any finding. |
+| `remotes.py refresh --to NAME=COMMIT` | Re-resolve at a new pin that descends from the old one, report `new`, `moved`, `left-force` and `changed`, and print the `move-remote-pin` inputs to file. Rewrites the lock only with `--acknowledge`. |
+
+Every command takes `--record DIR`, a published record directory. It reads the
+Active `REMOTE` entries and the citing text from the record's current state
+(`baseline/base.nq`), with no SDK and no database. Moving a pin is an ordinary,
+reviewed filing. `check` reports `pin-moved` until the lock and the record
+agree.
 
 Layout `luria-files` is a file-based Luria record: each scheme's `dir` and
 `active` statuses come from the remote's `luria.yaml` at the pin. An entry is
@@ -44,9 +50,11 @@ project-record` over this record's current state finds no citations yet.
 
 ## Not done
 
-- **Declarations are a committed file, not native entries.** Moving them into
-  the record (a scheme with standing), like checks under DEC-003, is a later
-  decision.
+- **The project record has no `REMOTE` scheme yet.** Adding it is a profile
+  amendment, so it goes in a separate filing, with `NUC` registered (GL-007).
+- **The lock is a committed file.** It caches what was observed at the pin
+  rather than declaring anything. It could become native material attached to
+  the pin filing.
 - **No rendering.** Views and publications still show the token, not the
   foreign title at the pin.
 - **Findings are printed, not native.** WS-020's exit asks for advisory native
@@ -61,9 +69,12 @@ project-record` over this record's current state finds no citations yet.
 
 ## Tests
 
-`python -I experiments/remotes/test_remotes.py` (also runs under pytest):
-token parsing, locking from the remote's configuration, offline check
+`python -I experiments/remotes/test_remotes.py` (also runs under pytest). The
+citing record is a disposable native record built through the SDK with
+`remote-scheme.json`. Covered: reading Active remotes (a retired one is
+excluded), token parsing from the record's state, locking from the remote's configuration, offline check
 findings, refusal of an unresolvable code, refresh across a concretization and
-a retirement, refusal of a pin that does not descend from the old one, and the
-CLI round trip. The `formerly:` lookup, the in-force computation and the
-descent check were each sabotaged once and the tests failed.
+a retirement, refusal of a pin that does not descend from the old one, a pin filing that
+brings the record and the lock back into agreement, and the CLI round trip. The `formerly:` lookup, the in-force computation and the
+descent check, the Active filter and the pin-filing inputs were each
+sabotaged once and the tests failed.

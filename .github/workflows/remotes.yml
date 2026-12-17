@@ -16,11 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Install the adapter's dependencies
-        run: python -m pip install 'pyoxigraph==0.5.14' 'omegaconf>=2.3,<3'
-      - name: Exercise declare, cite, lock, offline check and acknowledged refresh
+      - name: Install the SDK (for the disposable test record) and the adapter's YAML reader
+        run: python -m pip install '.[sdk]' 'omegaconf>=2.3,<3'
+      - name: Exercise register, cite, lock, offline check, refresh and pin filing
         run: python -I experiments/remotes/test_remotes.py
-      - name: Scan this record's current state for remote citations
-        run: |
-          printf '{"remotes": {"NUC": {"repository": "https://github.com/dmarx/nucleation", "layout": "luria-files", "commit": "%s"}}}\n' "$(printf '0%.0s' $(seq 40))" > "$RUNNER_TEMP/remotes.json"
-          python -I experiments/remotes/remotes.py check --manifest "$RUNNER_TEMP/remotes.json" --lock "$RUNNER_TEMP/remotes.lock.json" --record project-record
+      - name: Check this record's registered remotes and citations
+        run: python -I experiments/remotes/remotes.py check --record project-record --lock "$RUNNER_TEMP/remotes.lock.json"

@@ -1,19 +1,22 @@
 # experiments/remotes/remotes.py
 """Remote records cited by identity, pinned and resolved offline (WS-020, first slice).
 
-A record declares each remote it cites in a committed manifest (`remotes.json`):
-a name, the repository, the layout and the pinned commit. Material cites a
-foreign entry with a token, `[[NUC:QUESTION-285]]`. A committed lock
-(`remotes.lock.json`) records, for every cited entry, where it was found at the
-pin: path, Git blob, title, status and whether that status is in force by the
-remote's own configuration.
+A record registers each remote it cites as a native REMOTE entry
+(remote-scheme.json): a name, the repository, the layout and the pinned commit,
+with standing (Active or Retired). Material cites a foreign entry with a token,
+`[[NUC:QUESTION-285]]`. A committed lock (`remotes.lock.json`) records, for
+every cited entry, where it was found at the pin: path, Git blob, title, status
+and whether that status is in force by the remote's own configuration.
 
-Only `lock` and `refresh` read a remote, and only from a local mirror the
-caller supplies; `check` reads nothing but the manifest, the lock and the
-citing text, so CI and an offline checkout answer the same way. Moving a pin is
-`refresh`, which reports what changed for each cited entry and writes only
-with `--acknowledge`. No network access, no authority over the remote, no
-cross-record query.
+The adapter reads remotes and citing text from the record's published state
+(`baseline/base.nq`). Only `lock` and `refresh` read a remote, and only from a
+local mirror the caller supplies; `check` reads nothing but the record, the
+lock and any extra citing text, so CI and an offline checkout answer the same
+way. Moving a pin is an ordinary filing (`move-remote-pin`): `refresh` reports
+what changed for each cited entry and the inputs for that filing, and rewrites
+the lock only with `--acknowledge`. Until the filing lands, `check` reports
+`pin-moved`. No network access, no authority over the remote, no cross-record
+query.
 
 Layout `luria-files`: a file-based Luria record. Each scheme's directory and
 in-force statuses are read from the remote's `luria.yaml` at the pin; an entry
@@ -118,6 +121,39 @@ def resolve(repo, commit, code, known):
 
 # ── Citations, lock, check, refresh ──────────────────────────────────────
 
+# ── Remotes registered in the citing record ──────────────────────────────
+
+SURFACE = "urn:luria:surface:v1:"
+ENTITY = "urn:simple-substrate:v3:entity/"
+
+
+def state(record):
+    """The record's current state: the default graph of baseline/base.nq."""
+    from pyoxigraph import DefaultGraph, RdfFormat, parse
+    path = Path(record) / "baseline" / "base.nq"
+    return [q for q in parse(path=str(path), format=RdfFormat.N_QUADS) if isinstance(q.graph_name, DefaultGraph)]
+
+
+def declared(record):
+    """Active REMOTE entries, as {"remotes": {name: {entry, repository, layout, commit}}}."""
+    fields = {}
+    for q in state(record):
+        p = q.predicate.value
+        if p == SURFACE + "scheme" or p.startswith(SURFACE + "field/"):
+            key = "scheme" if p == SURFACE + "scheme" else p[len(SURFACE + "field/"):]
+            fields.setdefault(q.subject.value, {}).setdefault(key, []).append(q.object.value)
+    out = {}
+    for subject, f in sorted(fields.items()):
+        if f.get("scheme") != ["REMOTE"] or f.get("status") != ["Active"]:
+            continue
+        require(subject.startswith(ENTITY), f"{subject}: not an entity")
+        one = {k: f.get(k, [None])[0] for k in ("name", "repository", "layout", "pin")}
+        require(one["name"] not in out, f"{one['name']}: registered twice")
+        out[one["name"]] = {"entry": subject[len(ENTITY):], "repository": one["repository"],
+                            "layout": one["layout"], "commit": one["pin"]}
+    return {"remotes": out}
+
+
 def citations(texts, manifest):
     declared = set(manifest["remotes"])
     return {(r, c) for t in texts for r, c in TOKEN.findall(t) if r in declared}
@@ -150,7 +186,7 @@ def check(manifest, lock, cited):
             continue
         if held["commit"] != spec["commit"]:
             findings.append({"kind": "pin-moved", "remote": name, "code": None,
-                             "detail": f"manifest {spec['commit']} but lock {held['commit']}"})
+                             "detail": f"record pins {spec['commit']} but lock {held['commit']}"})
         for r, c in sorted(cited):
             if r != name:
                 continue
@@ -164,7 +200,7 @@ def check(manifest, lock, cited):
 
 
 def refresh(mirrors, manifest, lock, cited, pins):
-    """Re-resolve every cited entry at new pins and report what changed. Pure: writes nothing."""
+    """Re-resolve every cited entry at new pins; report what changed and the pin filings. Pure: writes nothing."""
     for name, commit in pins.items():
         require(name in manifest["remotes"], f"{name}: not a declared remote")
         repo = mirrors[name]
@@ -186,27 +222,21 @@ def refresh(mirrors, manifest, lock, cited, pins):
                 changes.append({"remote": name, "code": code, "kind": "left-force", "status": now["status"]})
             elif was["blob"] != now["blob"]:
                 changes.append({"remote": name, "code": code, "kind": "changed"})
-    new_manifest = json.loads(json.dumps(manifest))
-    for name, commit in pins.items():
-        new_manifest["remotes"][name]["commit"] = commit
-    return {"changes": changes, "manifest": new_manifest, "lock": new_lock}
+    filings = [{"action": "move-remote-pin", "inputs": {"entry": manifest["remotes"][name]["entry"], "value": commit}}
+               for name, commit in sorted(pins.items())]
+    return {"changes": changes, "filings": filings, "lock": new_lock}
 
 
 # ── Reading citing text ──────────────────────────────────────────────────
 
 def record_texts(record):
-    """Every literal of the record's current state (default graph of baseline/base.nq)."""
-    from pyoxigraph import DefaultGraph, Literal, RdfFormat, parse
-    path = Path(record) / "baseline" / "base.nq"
-    return [q.object.value for q in parse(path=str(path), format=RdfFormat.N_QUADS)
-            if isinstance(q.graph_name, DefaultGraph) and isinstance(q.object, Literal)]
+    """Every literal of the record's current state."""
+    from pyoxigraph import Literal
+    return [q.object.value for q in state(record) if isinstance(q.object, Literal)]
 
 
 def texts(args):
-    out = [Path(p).read_text() for p in args.text or []]
-    if args.record:
-        out += record_texts(args.record)
-    return out
+    return record_texts(args.record) + [Path(p).read_text() for p in args.text or []]
 
 
 def dump(path, value):
@@ -216,16 +246,15 @@ def dump(path, value):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("command", choices=["lock", "check", "refresh"])
-    p.add_argument("--manifest", required=True)
+    p.add_argument("--record", required=True, help="a published record directory: its remotes and citing text")
     p.add_argument("--lock", required=True)
-    p.add_argument("--record", help="a published record directory whose current state cites remotes")
-    p.add_argument("--text", action="append", help="a file whose text cites remotes; repeatable")
+    p.add_argument("--text", action="append", help="another file whose text cites remotes; repeatable")
     p.add_argument("--mirror", action="append", default=[], help="NAME=PATH of a local Git mirror")
     p.add_argument("--to", action="append", default=[], help="refresh: NAME=COMMIT, the new pin")
-    p.add_argument("--acknowledge", action="store_true", help="refresh: write the new manifest and lock")
+    p.add_argument("--acknowledge", action="store_true", help="refresh: rewrite the lock at the new pins")
     p.add_argument("--enforce", action="store_true", help="check: exit 1 on any finding")
     a = p.parse_args(argv)
-    manifest = json.loads(Path(a.manifest).read_text())
+    manifest = declared(a.record)
     cited = citations(texts(a), manifest)
     mirrors = dict(m.split("=", 1) for m in a.mirror)
     if a.command == "lock":
@@ -242,10 +271,11 @@ def main(argv=None):
     report = refresh(mirrors, manifest, lock, cited, dict(t.split("=", 1) for t in a.to))
     for c in report["changes"]:
         print(f"{c['kind']}: {c['remote']}:{c['code']} {c.get('path') or c.get('status') or ''}".rstrip())
+    for f in report["filings"]:
+        print(f"file: {f['action']} {json.dumps(f['inputs'], sort_keys=True)}")
     if a.acknowledge:
-        dump(a.manifest, report["manifest"])
         dump(a.lock, report["lock"])
-        print("acknowledged: manifest and lock rewritten")
+        print("acknowledged: lock rewritten; check reports pin-moved until the pin filings land")
     else:
         print("not written: review the changes, then rerun with --acknowledge")
     return 0

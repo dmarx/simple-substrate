@@ -1,8 +1,11 @@
 # experiments/remotes/test_remotes.py
-"""Remote records: declare, cite, lock offline, check, refresh with acknowledgement.
+"""Remote records: register natively, cite, lock offline, check, refresh.
 
 Runs under pytest or as `python -I experiments/remotes/test_remotes.py`.
-The remote is a throwaway Git repository laid out as a file-based Luria record.
+The remote is a throwaway Git repository laid out as a file-based Luria
+record. The citing record is a disposable native record built through the SDK,
+with the REMOTE scheme from remote-scheme.json; the adapter reads it only from
+its published state (baseline/base.nq).
 """
 import json
 from pathlib import Path
@@ -13,6 +16,16 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import remotes  # noqa: E402
+from luria_sdk import install, invoke, snapshot  # noqa: E402
+from simple_substrate import Store  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+FRAGMENT = json.loads((HERE / "remote-scheme.json").read_text())
+PROFILE = {"format": 1, "checks": [],
+           "catalog": {"schemes": {"ITEM": {"title": "Item", "fields": {}}, **FRAGMENT["schemes"]}},
+           "actions": {"add": {"operation": "create", "scheme": "ITEM", "inputs": []}, **FRAGMENT["actions"]},
+           "views": {}, "templates": {}}
+ACTOR = "Test fixture"
 
 CONFIG = """\
 schemes:
@@ -62,19 +75,46 @@ class RemotesTest(unittest.TestCase):
             "record/claims.d/CLAIM-tmpabc12.md": entry("CLAIM-tmpabc12", "A new claim", "Proposed"),
             "record/claims.d/CLAIM-342.md": entry("CLAIM-342", "Unselected evidence stops lock-in", "Active"),
         }, "first")
-        self.manifest = {"remotes": {"NUC": {"repository": "https://github.com/dmarx/nucleation",
-                                             "layout": "luria-files", "commit": self.c1}}}
         self.text = ("See [[NUC:QUESTION-285]], [[NUC:CLAIM-tmpabc12]] and [[NUC:CLAIM-342]]; "
                      "not a citation: NUC:CLAIM-342 or [[OTHER:X-1]].")
+        self.record = Path(self.tmp.name) / "record"
+        self.db = Store(Path(self.tmp.name) / "db").__enter__()
+        install(self.db, PROFILE, actor=ACTOR)
+        self.nuc = self.act("register-remote", {"title": "Nucleation", "body": "The nucleation inquiry.",
+                                                "name": "NUC", "repository": "https://github.com/dmarx/nucleation",
+                                                "layout": "luria-files", "pin": self.c1})
+        self.act("add", {"title": "Citing", "body": self.text})
+        self.manifest = self.publish()
+
+    def act(self, name, inputs):
+        return str(invoke(self.db, name, inputs, actor=ACTOR, reason="fixture"))
+
+    def publish(self):
+        """Write the record's current state where the adapter reads it, and read its remotes back."""
+        with self.db.read() as r:
+            _, data = snapshot(r)
+        (self.record / "baseline").mkdir(parents=True, exist_ok=True)
+        (self.record / "baseline" / "base.nq").write_bytes(data)
+        return remotes.declared(self.record)
 
     def tearDown(self):
+        self.db.__exit__(None, None, None)
         self.tmp.cleanup()
 
     def mirrors(self):
         return {"NUC": self.repo}
 
+    def test_remotes_are_read_from_native_entries(self):
+        nuc = self.manifest["remotes"]["NUC"]
+        self.assertEqual((nuc["entry"], nuc["commit"], nuc["layout"]), (self.nuc, self.c1, "luria-files"))
+        other = self.act("register-remote", {"title": "Other", "body": "b", "name": "OTH",
+                                             "repository": "https://example.invalid/oth", "layout": "luria-files",
+                                             "pin": self.c1})
+        self.act("retire-remote", {"entry": other})
+        self.assertEqual(set(self.publish()["remotes"]), {"NUC"})
+
     def test_citations_are_tokens_of_declared_remotes(self):
-        cited = remotes.citations([self.text], self.manifest)
+        cited = remotes.citations(remotes.record_texts(self.record), self.manifest)
         self.assertEqual(cited, {("NUC", "QUESTION-285"), ("NUC", "CLAIM-tmpabc12"), ("NUC", "CLAIM-342")})
 
     def test_lock_reads_schemes_from_the_remote_at_its_pin(self):
@@ -97,9 +137,9 @@ class RemotesTest(unittest.TestCase):
         more = cited | {("NUC", "QUESTION-999")}
         kinds = {(f["kind"], f["code"]) for f in remotes.check(self.manifest, lock, more)}
         self.assertIn(("unlocked", "QUESTION-999"), kinds)
-        moved = json.loads(json.dumps(self.manifest))
-        moved["remotes"]["NUC"]["commit"] = "0" * 40
-        kinds = {f["kind"] for f in remotes.check(moved, lock, cited)}
+        # Moving the pin is an ordinary filing; until the lock follows, check says so.
+        self.act("move-remote-pin", {"entry": self.nuc, "value": "0" * 40})
+        kinds = {f["kind"] for f in remotes.check(self.publish(), lock, cited)}
         self.assertIn("pin-moved", kinds)
 
     def test_missing_entry_refuses_to_lock(self):
@@ -122,9 +162,15 @@ class RemotesTest(unittest.TestCase):
         self.assertEqual(by["CLAIM-tmpabc12"]["path"], "record/claims.d/CLAIM-2100.md")
         self.assertEqual(by["CLAIM-342"]["kind"], "left-force")
         self.assertNotIn("QUESTION-285", by)
-        self.assertEqual(report["manifest"]["remotes"]["NUC"]["commit"], c2)
+        self.assertEqual(report["filings"], [{"action": "move-remote-pin", "inputs": {"entry": self.nuc, "value": c2}}])
         self.assertEqual(report["lock"]["NUC"]["commit"], c2)
-        self.assertIsNone(report.get("written"))
+        # Filing the pin move brings the record and the refreshed lock back into agreement.
+        self.act("move-remote-pin", report["filings"][0]["inputs"])
+        self.assertEqual(remotes.check(self.publish(), report["lock"], cited),
+                         [{"kind": "not-in-force", "remote": "NUC", "code": "CLAIM-342",
+                           "detail": "Superseded: Unselected evidence stops lock-in"},
+                          {"kind": "not-in-force", "remote": "NUC", "code": "CLAIM-tmpabc12",
+                           "detail": "Proposed: A new claim"}])
 
     def test_refresh_refuses_a_pin_that_is_not_a_descendant(self):
         cited = remotes.citations([self.text], self.manifest)
@@ -136,16 +182,14 @@ class RemotesTest(unittest.TestCase):
 
     def test_cli_round_trip(self):
         work = Path(self.tmp.name)
-        (work / "remotes.json").write_text(json.dumps(self.manifest))
-        (work / "material.md").write_text(self.text)
-        args = ["--manifest", str(work / "remotes.json"), "--lock", str(work / "remotes.lock.json"),
-                "--text", str(work / "material.md")]
+        args = ["--record", str(self.record), "--lock", str(work / "remotes.lock.json")]
         self.assertEqual(remotes.main(["lock", *args, "--mirror", f"NUC={self.repo}"]), 0)
         self.assertTrue((work / "remotes.lock.json").exists())
         self.assertEqual(remotes.main(["check", *args]), 0)
-        (work / "material.md").write_text(self.text + " [[NUC:QUESTION-999]]")
-        self.assertEqual(remotes.main(["check", *args]), 0)
-        self.assertEqual(remotes.main(["check", *args, "--enforce"]), 1)
+        (work / "material.md").write_text("[[NUC:QUESTION-999]]")
+        more = [*args, "--text", str(work / "material.md")]
+        self.assertEqual(remotes.main(["check", *more]), 0)
+        self.assertEqual(remotes.main(["check", *more, "--enforce"]), 1)
 
 
 if __name__ == "__main__":
