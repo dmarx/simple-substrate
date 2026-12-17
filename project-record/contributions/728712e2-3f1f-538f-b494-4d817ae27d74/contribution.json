@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "fb640923-9424-56c5-9666-482afa77eb7f",
+      "value": "dmarx/nucleation#1121, merged into staging 2026-12-17 (squash 056697d3), curation entry record/curation.d/2026/12/17/172524.md; temporary codes stay resolvable through formerly: after promotion. Filed as CASE-tmpnkam0 (verification CI with the stable-record rung missing; illustrates CLAIM-342), with notes on QUESTION-285, QUESTION-097, DISTINCTION-003 and TERM-173."
+    },
+    "name": "record-relay"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 240,
+    "head": "06119079-50b9-5da4-8679-62f590637fcc",
+    "profile": "8bd61de6bf855b4d37ee00cd8dbadac8bdab14d5a83a5f6f4cdc9bfb6a266864",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e740adf07ef1836f3ea633380405386bddec6c45240408beff053d783a9b131a"
+  },
+  "format": 1,
+  "id": "728712e2-3f1f-538f-b494-4d817ae27d74",
+  "profile": null,
+  "reason": "The upstream relay landed in nucleation (owner asked to relay the tagged observations)."
+}
