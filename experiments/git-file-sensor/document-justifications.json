@@ -188,12 +188,10 @@
     },
     "test:source-sensor": {
       "kind": "test",
-      "test": "fbf3612e-b8c7-484e-902d-88dfceb999cf",
       "locator": "experiments/git-file-sensor/test_sensor.py"
     },
     "test:missing-capability": {
       "kind": "test",
-      "test": "d65fd46d-1941-4c37-9f4b-25d95b11dd00",
       "locator": "tests/test_checks.py::StockBoundary::test_missing_capability_poisons_transaction"
     }
   },

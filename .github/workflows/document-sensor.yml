@@ -45,12 +45,18 @@ jobs:
             ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
           cat results/document-sensor/summary.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
-      - name: Observe test identities and documentation coverage
+      - name: Observe the test suite against its base (read-only on the repository)
         if: always()
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
+          record_id=$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://github.com/dmarx/simple-substrate/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/attempts/"+os.environ["GITHUB_RUN_ATTEMPT"]+"/test-suite"))')
+          base_args=()
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then base_args=(--base "$BASE"); fi
           status=0
-          python -I experiments/git-file-sensor/suite_sensor.py scan \
-            --head "$GITHUB_SHA" --output results/document-sensor/suite \
+          python -I experiments/git-file-sensor/suite_sensor.py \
+            --head "$GITHUB_SHA" "${base_args[@]}" --output results/document-sensor/suite \
+            --sensor-db "$RUNNER_TEMP/suite-sensor-db" --sensor-record-id "$record_id" \
             ${{ github.event_name == 'pull_request' && '--enforce' || '' }} || status=$?
           cat results/document-sensor/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
