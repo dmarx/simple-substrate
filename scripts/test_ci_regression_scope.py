@@ -14,7 +14,7 @@ NONE = dict.fromkeys(ALL, False)
 
 class ScopeTests(unittest.TestCase):
     def test_submission_and_prose_only(self):
-        self.assertEqual(scope([SUB, "docs/requirements.md"]), NONE)
+        self.assertEqual(scope([SUB, "docs/requirements.md", "burn/intents/example.md"]), NONE)
         self.assertEqual(scope([]), NONE)
         self.assertEqual(scope([SCHEME_FIXTURE]), {"mechanism":False,"live":True,"pages":False})
 
@@ -22,7 +22,7 @@ class ScopeTests(unittest.TestCase):
         for path in ("simple_substrate/store.py", "luria_sdk/runtime.py", "scripts/publish_record.py",
                      "scripts/test_ci_regression_scope.py", "tests/fixtures/profile-reconciliation/baseline/base.nq",
                      "pyproject.toml", "README.md", ".github/workflows/project-publication.yml",
-                     "new_dependency.lock", "project-record/submitted/unexpected.py"):
+                     "new_dependency.lock", "project-record/submitted/unexpected.py", "burn/unexpected.py"):
             with self.subTest(path=path):
                 self.assertEqual(scope([SUB, path]), ALL)
 
