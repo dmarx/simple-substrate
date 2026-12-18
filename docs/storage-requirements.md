@@ -23,7 +23,7 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 **SR-2 — Every row has its own identity and timestamps** (owner, 2026-12-18). Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique `id`, `created_at` and `updated_at`. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 - **Parallel relations** follow from this: two assertions of the same (source, predicate, target) are two rows. Neither the record nor the nucleation corpus has one today, so the design allows them rather than any use case demanding them.
 - **Timestamps must replay** (the constraint behind the earlier avoidance of wall-clock time, `docs/schema-revision.md`). Each transaction records one timestamp with its commit, and every row it creates or updates takes that value. Replaying a contribution reuses the recorded value instead of reading the clock, so replay and publication stay deterministic (SR-10). Generation remains the logical order; timestamps are metadata, never used to order anything.
-- **Retirement becomes removal** (proposed). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
+- **Retirement becomes removal** (owner, 2026-12-18). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
 *Test:* a schema check that every table has `id`, `created_at` and `updated_at`. A replayed contribution yields byte-identical publication, timestamps included. Parallel relations are stored and traversed as distinct rows.
 
 **SR-3 — Stable identity independent of display codes** (A1, K1, unchanged). Entity and assertion identities survive the migration unchanged. Display codes such as OBS-056 remain separate, editable data.
@@ -103,5 +103,6 @@ The migration is complete when all of the following hold, each shown in CI or in
 5. **Representation:** one generic relations table (SR-1), as measured in WS-022.
 6. **Added:** batch updates (SR-14).
 7. **Row identity:** every row in every table has a unique id plus `created_at` and `updated_at`. There are no natural keys, and assertions can be the subject of assertions (SR-1, SR-2).
+8. **Retirement:** a relation is retired by removing it, and exact history records that it existed (SR-2, SR-8). There is no retained "retired" state.
 
 Next: file these as REQUIREMENT revisions and additions, the exit criteria as a WORKSTREAM, and the engine choice as a DECISION superseding ADR-001.
