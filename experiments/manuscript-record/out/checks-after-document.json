@@ -1,0 +1,22 @@
+{
+ "checks": [
+  {
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true
+  },
+  {
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true
+  }
+ ],
+ "eligible": true,
+ "generation": 52
+}

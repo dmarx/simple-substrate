@@ -1,0 +1,4190 @@
+[
+ {
+  "generation": 2,
+  "reason": "Take in DP-006 from the project record",
+  "filings": [
+   {
+    "key": "DP-006",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 3,
+  "reason": "Take in DP-007 from the project record",
+  "filings": [
+   {
+    "key": "DP-007",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 4,
+  "reason": "Take in DP-008 from the project record",
+  "filings": [
+   {
+    "key": "DP-008",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 5,
+  "reason": "Take in DP-010 from the project record",
+  "filings": [
+   {
+    "key": "DP-010",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 6,
+  "reason": "Take in DP-014 from the project record",
+  "filings": [
+   {
+    "key": "DP-014",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 7,
+  "reason": "Take in GL-012 from the project record",
+  "filings": [
+   {
+    "key": "GL-012",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 8,
+  "reason": "Take in GL-014 from the project record",
+  "filings": [
+   {
+    "key": "GL-014",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 9,
+  "reason": "Take in GL-016 from the project record",
+  "filings": [
+   {
+    "key": "GL-016",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 10,
+  "reason": "Take in GL-017 from the project record",
+  "filings": [
+   {
+    "key": "GL-017",
+    "action": "record-principle"
+   }
+  ]
+ },
+ {
+  "generation": 11,
+  "reason": "File manuscript part 00",
+  "filings": [
+   {
+    "key": "part-00",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 12,
+  "reason": "File manuscript part 01",
+  "filings": [
+   {
+    "key": "part-01",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 13,
+  "reason": "File manuscript part 02",
+  "filings": [
+   {
+    "key": "part-02",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 14,
+  "reason": "File manuscript part 03",
+  "filings": [
+   {
+    "key": "part-03",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 15,
+  "reason": "File manuscript part 04",
+  "filings": [
+   {
+    "key": "part-04",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 16,
+  "reason": "File manuscript part 05",
+  "filings": [
+   {
+    "key": "part-05",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 17,
+  "reason": "File manuscript part 06",
+  "filings": [
+   {
+    "key": "part-06",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 18,
+  "reason": "File manuscript part 07",
+  "filings": [
+   {
+    "key": "part-07",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 19,
+  "reason": "File manuscript part 08",
+  "filings": [
+   {
+    "key": "part-08",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 20,
+  "reason": "File manuscript part 09",
+  "filings": [
+   {
+    "key": "part-09",
+    "action": "file-section"
+   }
+  ]
+ },
+ {
+  "generation": 21,
+  "reason": "Mirror the cited entries (1\u201340 of 281)",
+  "filings": [
+   {
+    "key": "CASE-105",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-116",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-138",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-170",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-175",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-176",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-180",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-189",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-198",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-200",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-209",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-210",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-211",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-212",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-233",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-237",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-280",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-285",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-289",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-294",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-304",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-315",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-316",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-341",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-343",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-345",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-377",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-380",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-383",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-390",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-396",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-397",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-402",
+    "action": "import-case"
+   },
+   {
+    "key": "CASE-412",
+    "action": "import-case"
+   },
+   {
+    "key": "CLAIM-025",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-075",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-079",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-086",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-099",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-280",
+    "action": "import-claim"
+   }
+  ]
+ },
+ {
+  "generation": 22,
+  "reason": "Mirror the cited entries (41\u201380 of 281)",
+  "filings": [
+   {
+    "key": "CLAIM-284",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-287",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-327",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-328",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-329",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-331",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-342",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-344",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-345",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-347",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-349",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-357",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-361",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-362",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-386",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-388",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-390",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-400",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-403",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-404",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-407",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-410",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-414",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-421",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-422",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-423",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-445",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-462",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-464",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-466",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-475",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-478",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-481",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-517",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-521",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-523",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-531",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-546",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-547",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-554",
+    "action": "import-claim"
+   }
+  ]
+ },
+ {
+  "generation": 23,
+  "reason": "Mirror the cited entries (81\u2013120 of 281)",
+  "filings": [
+   {
+    "key": "CLAIM-556",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-558",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-559",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-560",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-561",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-562",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-566",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-567",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-568",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-569",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-571",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-572",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-575",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-577",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-579",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-580",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-582",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-583",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-584",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-585",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-586",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-587",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-588",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-589",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-591",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-593",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-600",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-602",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-603",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-605",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-611",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-615",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-617",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-619",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-626",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-632",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-646",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-654",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-662",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-673",
+    "action": "import-claim"
+   }
+  ]
+ },
+ {
+  "generation": 24,
+  "reason": "Mirror the cited entries (121\u2013160 of 281)",
+  "filings": [
+   {
+    "key": "CLAIM-675",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-677",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-679",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-684",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-685",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-686",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-687",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-700",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-704",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-705",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-710",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-711",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-719",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-724",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-725",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-727",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-728",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-730",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-731",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-732",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-736",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-739",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-740",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-745",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-746",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-747",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-749",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-754",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-755",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-756",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-757",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-758",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-760",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-761",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-781",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-875",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-878",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-879",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-915",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-916",
+    "action": "import-claim"
+   }
+  ]
+ },
+ {
+  "generation": 25,
+  "reason": "Mirror the cited entries (161\u2013200 of 281)",
+  "filings": [
+   {
+    "key": "CLAIM-917",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-921",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-922",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-982",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-983",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-986",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-998",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1010",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1014",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1015",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1024",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1029",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1040",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1044",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1051",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1060",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1061",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1066",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1070",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1079",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1082",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1084",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1093",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1097",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1099",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1104",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1108",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1114",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1121",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1125",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1131",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1135",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1137",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1144",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1149",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1152",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1173",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1175",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1180",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1183",
+    "action": "import-claim"
+   }
+  ]
+ },
+ {
+  "generation": 26,
+  "reason": "Mirror the cited entries (201\u2013240 of 281)",
+  "filings": [
+   {
+    "key": "CLAIM-1185",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1188",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1192",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1193",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1194",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1198",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1201",
+    "action": "import-claim"
+   },
+   {
+    "key": "CLAIM-1202",
+    "action": "import-claim"
+   },
+   {
+    "key": "QUESTION-118",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-129",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-132",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-364",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-371",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-373",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-386",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-388",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-392",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-395",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-404",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-440",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-480",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-481",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-482",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-484",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-485",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-495",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-500",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-522",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-523",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-525",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-526",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-527",
+    "action": "import-question"
+   },
+   {
+    "key": "QUESTION-528",
+    "action": "import-question"
+   },
+   {
+    "key": "TERM-055",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-070",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-071",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-085",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-088",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-105",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-106",
+    "action": "import-term"
+   }
+  ]
+ },
+ {
+  "generation": 27,
+  "reason": "Mirror the cited entries (241\u2013280 of 281)",
+  "filings": [
+   {
+    "key": "TERM-107",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-115",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-124",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-125",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-126",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-128",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-130",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-131",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-161",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-162",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-164",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-166",
+    "action": "import-term"
+   },
+   {
+    "key": "TERM-167",
+    "action": "import-term"
+   },
+   {
+    "key": "THEORY-132",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-134",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-149",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-152",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-153",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-178",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-429",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-856",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-858",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-859",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-863",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-885",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-919",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1052",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1073",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1079",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1468",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1480",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1496",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1518",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1523",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1542",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1543",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1809",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1918",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1931",
+    "action": "import-reading"
+   },
+   {
+    "key": "THEORY-1957",
+    "action": "import-reading"
+   }
+  ]
+ },
+ {
+  "generation": 28,
+  "reason": "Mirror the cited entries (281\u2013281 of 281)",
+  "filings": [
+   {
+    "key": "THEORY-2221",
+    "action": "import-reading"
+   }
+  ]
+ },
+ {
+  "generation": 29,
+  "reason": "Mirror their relations, round 1 (1\u201340 of 333)",
+  "filings": [
+   {
+    "key": "CASE-116/illustrates/CLAIM-287",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-138/illustrates/CLAIM-403",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-176/illustrates/CLAIM-328",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-180/illustrates/CLAIM-478",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-198/illustrates/CLAIM-571",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-200/illustrates/CLAIM-571",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-209/illustrates/CLAIM-347",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-210/illustrates/CLAIM-414",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-211/illustrates/CLAIM-571",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-212/illustrates/CLAIM-586",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-237/illustrates/CLAIM-632",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-280/illustrates/CLAIM-464",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-285/illustrates/CLAIM-731",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-289/illustrates/CLAIM-725",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-304/illustrates/CLAIM-521",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-315/illustrates/CLAIM-577",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-316/illustrates/CLAIM-462",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-343/illustrates/CLAIM-921",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-377/illustrates/CLAIM-685",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-380/illustrates/CLAIM-462",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-383/illustrates/CLAIM-344",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-390/illustrates/CLAIM-342",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-396/illustrates/CLAIM-662",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-397/illustrates/CLAIM-361",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-412/illustrates/CLAIM-577",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CLAIM-025/bears_on/QUESTION-388",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-025/complements/CLAIM-445",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-075/complements/CLAIM-523",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-079/complements/CLAIM-521",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-079/grounds/THEORY-134",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-280/complements/CLAIM-287",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-284/rests_on/CLAIM-025",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-287/complements/CLAIM-280",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-327/complements/CLAIM-331",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-327/grounds/CASE-116",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-328/complements/CLAIM-329",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-328/grounds/CASE-105",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-329/complements/CLAIM-280",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-329/grounds/CASE-105",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-331/complements/CLAIM-327",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 30,
+  "reason": "Mirror their relations, round 1 (41\u201380 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-331/grounds/CASE-116",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-342/complements/CLAIM-357",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-344/bears_on/QUESTION-440",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-344/complements/CLAIM-523",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-344/rests_on/CLAIM-331",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-345/complements/CLAIM-562",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-347/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-349/complements/CLAIM-523",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-349/rests_on/CLAIM-025",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-357/complements/CLAIM-342",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-361/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-403/rests_on/CLAIM-349",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-404/complements/CLAIM-466",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-404/grounds/THEORY-856",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-404/rests_on/CLAIM-342",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-407/complements/CLAIM-414",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-410/grounds/THEORY-149",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-410/rests_on/CLAIM-086",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-414/complements/CLAIM-407",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-414/uses/TERM-070",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-421/complements/CLAIM-287",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-421/uses/TERM-055",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-422/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-422/grounds/CASE-138",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-422/rests_on/CLAIM-025",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-423/bears_on/QUESTION-440",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-423/complements/CLAIM-445",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-423/rests_on/CLAIM-331",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-445/complements/CLAIM-025",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-445/grounds/THEORY-885",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-462/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-462/grounds/CASE-176",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-462/rests_on/CLAIM-422",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-462/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-464/complements/CLAIM-422",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-464/grounds/CASE-176",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-466/complements/CLAIM-404",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-475/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-478/complements/CLAIM-327",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-478/rests_on/CLAIM-331",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 31,
+  "reason": "Mirror their relations, round 1 (81\u2013120 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-478/uses/TERM-070",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-481/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-517/complements/CLAIM-407",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-517/grounds/THEORY-134",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-521/complements/CLAIM-414",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-521/grounds/CASE-189",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-523/bears_on/QUESTION-364",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-523/complements/CLAIM-349",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-523/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-531/uses/TERM-070",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-546/bears_on/QUESTION-132",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-546/complements/CLAIM-547",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-547/bears_on/QUESTION-371",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-547/complements/CLAIM-546",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-554/bears_on/QUESTION-132",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-554/complements/CLAIM-546",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-554/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-556/bears_on/QUESTION-392",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-556/complements/CLAIM-575",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-556/rests_on/CLAIM-568",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-558/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-558/complements/CLAIM-602",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-559/rests_on/CLAIM-561",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-560/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-560/rests_on/CLAIM-586",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-561/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-561/complements/CLAIM-572",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-562/complements/CLAIM-345",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-566/complements/CLAIM-079",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-566/uses/TERM-070",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-567/complements/CLAIM-357",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-567/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-568/bears_on/QUESTION-392",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-568/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-568/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-569/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-569/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-569/uses/TERM-105",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-571/complements/CLAIM-575",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-571/grounds/CASE-233",
+    "action": "link-claim-grounds"
+   }
+  ]
+ },
+ {
+  "generation": 32,
+  "reason": "Mirror their relations, round 1 (121\u2013160 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-572/complements/CLAIM-561",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-575/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-577/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-577/complements/CLAIM-079",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-577/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-577/uses/TERM-106",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-579/complements/CLAIM-562",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-579/uses/TERM-106",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-580/complements/CLAIM-585",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-580/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-582/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-583/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-583/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-584/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-585/complements/CLAIM-580",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-585/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-586/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-586/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-587/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-587/complements/CLAIM-422",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-587/uses/TERM-115",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-588/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-589/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-589/rests_on/CLAIM-345",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-591/complements/CLAIM-560",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-600/complements/CLAIM-605",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-600/rests_on/CLAIM-602",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-602/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-602/complements/CLAIM-558",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-603/complements/CLAIM-554",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-603/grounds/THEORY-1480",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-603/rests_on/CLAIM-602",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-605/complements/CLAIM-600",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-605/rests_on/CLAIM-602",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-611/rests_on/CLAIM-025",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-615/bears_on/QUESTION-118",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-611",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-617/bears_on/QUESTION-118",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-617/complements/CLAIM-328",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-619/complements/CLAIM-445",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 33,
+  "reason": "Mirror their relations, round 1 (161\u2013200 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-626/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-626/grounds/CASE-189",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-632/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-632/rests_on/CLAIM-587",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-632/uses/TERM-115",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-654/complements/CLAIM-560",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-662/complements/CLAIM-619",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-662/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-673/complements/CLAIM-462",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-673/rests_on/CLAIM-605",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-675/rests_on/CLAIM-605",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-677/grounds/THEORY-863",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-679/complements/CLAIM-579",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-679/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-679/uses/TERM-106",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-684/bears_on/QUESTION-526",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-684/complements/CLAIM-677",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-686/rests_on/CLAIM-523",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-686/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-687/bears_on/QUESTION-480",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-687/complements/CLAIM-684",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-700/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-700/complements/CLAIM-577",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-700/rests_on/CLAIM-679",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-700/uses/TERM-106",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-704/rests_on/CLAIM-705",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-704/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-705/complements/CLAIM-462",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-705/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-710/complements/CLAIM-523",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-711/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-711/objects_to/CLAIM-710",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-719/uses/TERM-128",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-724/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-724/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-725/bears_on/QUESTION-485",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-727/bears_on/QUESTION-482",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-727/complements/CLAIM-619",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-728/uses/TERM-124",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-730/complements/CLAIM-711",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 34,
+  "reason": "Mirror their relations, round 1 (201\u2013240 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-730/rests_on/CLAIM-478",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-730/uses/TERM-124",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-731/complements/CLAIM-710",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-731/rests_on/CLAIM-462",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-731/uses/TERM-124",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-732/bears_on/QUESTION-480",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-732/complements/CLAIM-403",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-732/rests_on/CLAIM-523",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-732/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-736/complements/CLAIM-686",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-736/uses/TERM-124",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-739/answers/QUESTION-480",
+    "action": "link-claim-answers"
+   },
+   {
+    "key": "CLAIM-739/complements/CLAIM-687",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-739/uses/TERM-126",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-740/complements/CLAIM-705",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-740/rests_on/CLAIM-523",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-745/grounds/CASE-289",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-745/rests_on/CLAIM-725",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-746/bears_on/QUESTION-485",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-746/rests_on/CLAIM-560",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-746/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-747/rests_on/CLAIM-464",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-749/bears_on/QUESTION-480",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-749/objects_to/CLAIM-687",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-754/bears_on/QUESTION-495",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-754/complements/CLAIM-758",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-754/rests_on/CLAIM-569",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-754/uses/TERM-131",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-755/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-755/grounds/CASE-116",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-756/bears_on/QUESTION-495",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-756/complements/CLAIM-605",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-756/uses/TERM-131",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-757/bears_on/QUESTION-495",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-757/rests_on/CLAIM-605",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-757/uses/TERM-131",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-758/bears_on/QUESTION-495",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-758/complements/CLAIM-605",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-758/rests_on/CLAIM-675",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-758/uses/TERM-131",
+    "action": "link-claim-uses"
+   }
+  ]
+ },
+ {
+  "generation": 35,
+  "reason": "Mirror their relations, round 1 (241\u2013280 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-760/complements/CLAIM-603",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-761/bears_on/QUESTION-392",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-761/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-761/rests_on/CLAIM-475",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-781/rests_on/CLAIM-478",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-875/bears_on/QUESTION-132",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-878/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-878/complements/CLAIM-561",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-878/grounds/CASE-315",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-878/rests_on/CLAIM-577",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-879/grounds/CASE-316",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-915/rests_on/CLAIM-916",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-916/grounds/THEORY-134",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-916/uses/TERM-070",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-917/rests_on/CLAIM-916",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-921/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-921/complements/CLAIM-577",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-921/grounds/CASE-343",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-922/bears_on/QUESTION-392",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-922/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-922/grounds/CASE-345",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-922/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-922/uses/TERM-115",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-982/bears_on/QUESTION-440",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-982/grounds/CASE-383",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-983/bears_on/QUESTION-118",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-983/complements/CLAIM-615",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-983/objects_to/CLAIM-986",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-983/rests_on/CLAIM-329",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-986/bears_on/QUESTION-118",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-986/complements/CLAIM-615",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-986/objects_to/CLAIM-983",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-986/rests_on/CLAIM-329",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-998/complements/CLAIM-1192",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-998/rests_on/CLAIM-345",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1014/rests_on/CLAIM-1015",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1014/uses/TERM-162",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1015/uses/TERM-162",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1024/rests_on/CLAIM-1183",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1040/complements/CLAIM-361",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 36,
+  "reason": "Mirror their relations, round 1 (281\u2013320 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-1044/rests_on/CLAIM-284",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1051/complements/CLAIM-1010",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1060/complements/CLAIM-1070",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1060/rests_on/CLAIM-475",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1061/complements/CLAIM-1144",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1061/rests_on/CLAIM-1135",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1066/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1066/rests_on/CLAIM-1104",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1070/complements/CLAIM-1152",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1070/rests_on/CLAIM-1066",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1079/rests_on/CLAIM-589",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1082/rests_on/CLAIM-1192",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1084/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1093/bears_on/QUESTION-395",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-1093/rests_on/CLAIM-577",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1097/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1099/objects_to/CLAIM-1093",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-1099/rests_on/CLAIM-577",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1104/complements/CLAIM-1144",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1104/rests_on/CLAIM-478",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1108/objects_to/CLAIM-1201",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-1108/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1114/complements/CLAIM-922",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1114/uses/TERM-085",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1121/rests_on/CLAIM-582",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1125/complements/CLAIM-1194",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1131/bears_on/QUESTION-525",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-1131/complements/CLAIM-357",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1135/complements/CLAIM-1070",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1135/rests_on/CLAIM-1104",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1137/complements/CLAIM-1010",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1137/rests_on/CLAIM-1152",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1137/uses/TERM-115",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1152/complements/CLAIM-1104",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1173/complements/CLAIM-025",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1173/rests_on/CLAIM-1121",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1175/rests_on/CLAIM-284",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1175/uses/TERM-088",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1180/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1183/grounds/CASE-390",
+    "action": "link-claim-grounds"
+   }
+  ]
+ },
+ {
+  "generation": 37,
+  "reason": "Mirror their relations, round 1 (321\u2013333 of 333)",
+  "filings": [
+   {
+    "key": "CLAIM-1185/complements/CLAIM-1183",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1185/grounds/CASE-390",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-1185/objects_to/CLAIM-1024",
+    "action": "link-claim-objects_to"
+   },
+   {
+    "key": "CLAIM-1188/complements/CLAIM-1070",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1192/complements/CLAIM-589",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1192/rests_on/CLAIM-345",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1193/complements/CLAIM-357",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1193/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1198/bears_on/QUESTION-525",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-1198/rests_on/CLAIM-556",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "QUESTION-482/refines/QUESTION-485",
+    "action": "link-question-refines"
+   },
+   {
+    "key": "QUESTION-527/refines/QUESTION-525",
+    "action": "link-question-refines"
+   },
+   {
+    "key": "TERM-106/refines/TERM-107",
+    "action": "link-term-refines"
+   }
+  ]
+ },
+ {
+  "generation": 38,
+  "reason": "Mirror their relations, round 2 (1\u201340 of 122)",
+  "filings": [
+   {
+    "key": "CASE-116/illustrates/CLAIM-329",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-176/illustrates/CLAIM-410",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-209/illustrates/CLAIM-567",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-237/illustrates/CLAIM-587",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-280/illustrates/CLAIM-462",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-285/illustrates/CLAIM-730",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-316/illustrates/CLAIM-710",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-380/illustrates/CLAIM-414",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-397/illustrates/CLAIM-727",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-412/illustrates/CLAIM-1099",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CLAIM-025/complements/CLAIM-566",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-075/complements/CLAIM-547",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-079/complements/CLAIM-566",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-079/grounds/THEORY-132",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-280/complements/CLAIM-329",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-287/complements/CLAIM-421",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-327/complements/CLAIM-478",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-328/complements/CLAIM-617",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-329/complements/CLAIM-328",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-344/rests_on/CLAIM-099",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-347/complements/CLAIM-587",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-357/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-361/rests_on/CLAIM-284",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-404/rests_on/CLAIM-410",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-407/complements/CLAIM-517",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-414/complements/CLAIM-521",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-421/uses/TERM-071",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-422/complements/CLAIM-587",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-445/complements/CLAIM-423",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-462/grounds/CASE-175",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-462/rests_on/CLAIM-099",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-464/complements/CLAIM-462",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-464/grounds/CASE-175",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-478/complements/CLAIM-475",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-481/complements/CLAIM-521",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-521/complements/CLAIM-079",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-523/complements/CLAIM-344",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-546/complements/CLAIM-554",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-547/complements/CLAIM-075",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-554/complements/CLAIM-603",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 39,
+  "reason": "Mirror their relations, round 2 (41\u201380 of 122)",
+  "filings": [
+   {
+    "key": "CLAIM-554/rests_on/CLAIM-361",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-556/rests_on/CLAIM-566",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-560/complements/CLAIM-591",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-560/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-562/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-566/complements/CLAIM-025",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-567/complements/CLAIM-347",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-568/bears_on/QUESTION-404",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-568/complements/CLAIM-586",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-569/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-571/complements/CLAIM-591",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-575/complements/CLAIM-556",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-577/bears_on/QUESTION-373",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-579/complements/CLAIM-586",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-582/complements/CLAIM-589",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-583/complements/CLAIM-560",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-584/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-586/complements/CLAIM-579",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-587/bears_on/QUESTION-386",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-587/complements/CLAIM-347",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-589/complements/CLAIM-582",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-591/complements/CLAIM-571",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-600/rests_on/CLAIM-566",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-611/rests_on/CLAIM-079",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-329",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-619/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-626/complements/CLAIM-521",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-632/rests_on/CLAIM-558",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-654/complements/CLAIM-567",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-662/complements/CLAIM-475",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-673/complements/CLAIM-675",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-679/complements/CLAIM-587",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-705/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-710/complements/CLAIM-462",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-711/complements/CLAIM-730",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-727/bears_on/QUESTION-480",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-727/complements/CLAIM-739",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-730/rests_on/CLAIM-423",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-732/complements/CLAIM-632",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-736/complements/CLAIM-404",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 40,
+  "reason": "Mirror their relations, round 2 (81\u2013120 of 122)",
+  "filings": [
+   {
+    "key": "CLAIM-739/complements/CLAIM-727",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-746/bears_on/QUESTION-129",
+    "action": "link-claim-bears_on"
+   },
+   {
+    "key": "CLAIM-746/rests_on/CLAIM-075",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-754/rests_on/CLAIM-675",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-755/complements/CLAIM-475",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-756/complements/CLAIM-761",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-757/rests_on/CLAIM-758",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-758/complements/CLAIM-754",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-758/rests_on/CLAIM-569",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-760/complements/CLAIM-731",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-761/complements/CLAIM-675",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-761/rests_on/CLAIM-582",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-781/rests_on/CLAIM-386",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-921/complements/CLAIM-878",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-922/complements/CLAIM-586",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-983/rests_on/CLAIM-280",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-986/rests_on/CLAIM-611",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1014/uses/TERM-161",
+    "action": "link-claim-uses"
+   },
+   {
+    "key": "CLAIM-1024/rests_on/CLAIM-1202",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1040/complements/CLAIM-403",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1060/rests_on/CLAIM-761",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1061/complements/CLAIM-758",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1066/rests_on/CLAIM-331",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1070/rests_on/CLAIM-099",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1079/rests_on/CLAIM-345",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1082/rests_on/CLAIM-1051",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1084/rests_on/CLAIM-1121",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1093/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1097/rests_on/CLAIM-560",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1099/rests_on/CLAIM-679",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1104/rests_on/CLAIM-758",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1108/rests_on/CLAIM-1193",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1121/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1135/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1135/rests_on/CLAIM-099",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1152/complements/CLAIM-1192",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1173/rests_on/CLAIM-1193",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1180/rests_on/CLAIM-577",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1188/complements/CLAIM-1173",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1192/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 41,
+  "reason": "Mirror their relations, round 2 (121\u2013122 of 122)",
+  "filings": [
+   {
+    "key": "CLAIM-1193/complements/CLAIM-1121",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1198/rests_on/CLAIM-075",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 42,
+  "reason": "Mirror their relations, round 3 (1\u201340 of 45)",
+  "filings": [
+   {
+    "key": "CASE-285/illustrates/CLAIM-710",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-316/illustrates/CLAIM-711",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-397/illustrates/CLAIM-1180",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-412/illustrates/CLAIM-878",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CLAIM-079/complements/CLAIM-577",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-361/rests_on/CLAIM-287",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-445/complements/CLAIM-619",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-462/grounds/CASE-170",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-464/complements/CLAIM-523",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-464/grounds/CASE-170",
+    "action": "link-claim-grounds"
+   },
+   {
+    "key": "CLAIM-478/complements/CLAIM-481",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-481/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-521/complements/CLAIM-481",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-523/complements/CLAIM-075",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-556/rests_on/CLAIM-347",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-560/complements/CLAIM-583",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-562/complements/CLAIM-579",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-567/complements/CLAIM-560",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-568/complements/CLAIM-575",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-575/complements/CLAIM-571",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-591/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-611/rests_on/CLAIM-567",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-593",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-626/complements/CLAIM-481",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-705/complements/CLAIM-740",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-710/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-727/complements/CLAIM-724",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-732/complements/CLAIM-724",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-739/complements/CLAIM-749",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-754/rests_on/CLAIM-475",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-756/complements/CLAIM-754",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-760/complements/CLAIM-761",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-761/complements/CLAIM-755",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-921/complements/CLAIM-602",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-986/rests_on/CLAIM-328",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1024/rests_on/CLAIM-1029",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1040/complements/CLAIM-466",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1061/complements/CLAIM-711",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-1066/rests_on/CLAIM-1192",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1099/rests_on/CLAIM-571",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 43,
+  "reason": "Mirror their relations, round 3 (41\u201345 of 45)",
+  "filings": [
+   {
+    "key": "CLAIM-1104/rests_on/CLAIM-025",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1121/rests_on/CLAIM-361",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1135/rests_on/CLAIM-916",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1173/rests_on/CLAIM-410",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1180/rests_on/CLAIM-1099",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 44,
+  "reason": "Mirror their relations, round 4 (1\u201312 of 12)",
+  "filings": [
+   {
+    "key": "CASE-316/illustrates/CLAIM-730",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CASE-412/illustrates/CLAIM-1180",
+    "action": "link-case-illustrates"
+   },
+   {
+    "key": "CLAIM-464/complements/CLAIM-619",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-478/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-521/complements/CLAIM-626",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-523/complements/CLAIM-464",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-556/rests_on/CLAIM-586",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-567/complements/CLAIM-562",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-568/complements/CLAIM-591",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-611/rests_on/CLAIM-566",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-328",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1024/rests_on/CLAIM-1194",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 45,
+  "reason": "Mirror their relations, round 5 (1\u20134 of 4)",
+  "filings": [
+   {
+    "key": "CLAIM-567/complements/CLAIM-568",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-611/rests_on/CLAIM-478",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-287",
+    "action": "link-claim-rests_on"
+   },
+   {
+    "key": "CLAIM-1024/rests_on/CLAIM-342",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 46,
+  "reason": "Mirror their relations, round 6 (1\u20132 of 2)",
+  "filings": [
+   {
+    "key": "CLAIM-567/complements/CLAIM-582",
+    "action": "link-claim-complements"
+   },
+   {
+    "key": "CLAIM-615/rests_on/CLAIM-280",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 47,
+  "reason": "Mirror their relations, round 7 (1\u20131 of 1)",
+  "filings": [
+   {
+    "key": "CLAIM-567/complements/CLAIM-583",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 48,
+  "reason": "Mirror their relations, round 8 (1\u20131 of 1)",
+  "filings": [
+   {
+    "key": "CLAIM-567/complements/CLAIM-589",
+    "action": "link-claim-complements"
+   }
+  ]
+ },
+ {
+  "generation": 49,
+  "reason": "File the manuscript's thesis GP-1",
+  "filings": [
+   {
+    "key": "GP-1",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 50,
+  "reason": "File the manuscript's thesis GP-2",
+  "filings": [
+   {
+    "key": "GP-2",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 51,
+  "reason": "File the manuscript's thesis GP-3",
+  "filings": [
+   {
+    "key": "GP-3",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 52,
+  "reason": "File the manuscript's headline",
+  "filings": [
+   {
+    "key": "GP-0",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 53,
+  "reason": "File check K-1 (GL-017)",
+  "filings": [
+   {
+    "key": "K-1",
+    "action": "file-check"
+   }
+  ]
+ },
+ {
+  "generation": 54,
+  "reason": "File check K-2 (DP-014)",
+  "filings": [
+   {
+    "key": "K-2",
+    "action": "file-check"
+   }
+  ]
+ },
+ {
+  "generation": 55,
+  "reason": "File check K-3 (DP-006)",
+  "filings": [
+   {
+    "key": "K-3",
+    "action": "file-check"
+   }
+  ]
+ },
+ {
+  "generation": 56,
+  "reason": "File check K-4 (DP-014)",
+  "filings": [
+   {
+    "key": "K-4",
+    "action": "file-check"
+   }
+  ]
+ },
+ {
+  "generation": 57,
+  "reason": "File check K-5 (DP-007)",
+  "filings": [
+   {
+    "key": "K-5",
+    "action": "file-check"
+   }
+  ]
+ },
+ {
+  "generation": 58,
+  "reason": "Note N-1: Citations restated to the pinned standings",
+  "filings": [
+   {
+    "key": "N-1",
+    "action": "file-note"
+   }
+  ]
+ },
+ {
+  "generation": 59,
+  "reason": "Restate 80 citations to their pinned standing (N-1)",
+  "filings": [
+   {
+    "key": "CASE-209/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-210/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-211/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-237/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-280/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-285/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-304/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-316/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-341/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-377/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-380/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CASE-383/restated",
+    "action": "restate-case"
+   },
+   {
+    "key": "CLAIM-362/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-423/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-445/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-478/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-611/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-615/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-617/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-619/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-646/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-677/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-685/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-704/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-705/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-710/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-719/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-724/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-731/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-732/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-736/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-739/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-745/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-746/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-875/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-879/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-916/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-982/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-998/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1014/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1015/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1060/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1066/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1070/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1079/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1082/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1097/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1104/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1108/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1135/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1137/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1173/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1188/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1198/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "CLAIM-1201/restated",
+    "action": "restate-claim"
+   },
+   {
+    "key": "QUESTION-480/restated",
+    "action": "restate-question"
+   },
+   {
+    "key": "TERM-107/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-125/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-126/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-128/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-130/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-161/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-162/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-164/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-166/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "TERM-167/restated",
+    "action": "restate-term"
+   },
+   {
+    "key": "THEORY-152/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-429/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-858/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-859/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-885/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-919/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1052/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1542/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1543/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1809/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1918/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1931/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-1957/restated",
+    "action": "restate-reading"
+   },
+   {
+    "key": "THEORY-2221/restated",
+    "action": "restate-reading"
+   }
+  ]
+ },
+ {
+  "generation": 60,
+  "reason": "Resolve N-1: citations restated",
+  "filings": [
+   {
+    "key": "N-1/resolved",
+    "action": "resolve-note"
+   }
+  ]
+ },
+ {
+  "generation": 61,
+  "reason": "Split CLAIM-1144: the strong reading",
+  "filings": [
+   {
+    "key": "C-1144S",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 62,
+  "reason": "Split CLAIM-1144: the weak reading",
+  "filings": [
+   {
+    "key": "C-1144W",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 63,
+  "reason": "A38's answer (CLAIM-1104) objects to the strong reading",
+  "filings": [
+   {
+    "key": "CLAIM-1104/objects_to/C-1144S",
+    "action": "link-claim-objects_to"
+   }
+  ]
+ },
+ {
+  "generation": 64,
+  "reason": "GP-2 answers the weak reading, not the undivided claim (repointed before D-1 splits it, or K-3 refuses D-1)",
+  "filings": [
+   {
+    "key": "GP-2/rests_on/C-1144W",
+    "action": "repoint-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 65,
+  "reason": "Distinguish the readings of CLAIM-1144",
+  "filings": [
+   {
+    "key": "D-1",
+    "action": "propose-distinction"
+   }
+  ]
+ },
+ {
+  "generation": 66,
+  "reason": "Revise GP-2 to name the reading it answers (GL-016: prompted by D-1)",
+  "filings": [
+   {
+    "key": "GP-2/body-1",
+    "action": "revise-claim"
+   }
+  ]
+ },
+ {
+  "generation": 67,
+  "reason": "Note N-2: Owner's ruling: which reading of U20",
+  "filings": [
+   {
+    "key": "N-2",
+    "action": "file-note"
+   }
+  ]
+ },
+ {
+  "generation": 68,
+  "reason": "Split TERM-167: T-Vpi",
+  "filings": [
+   {
+    "key": "T-Vpi",
+    "action": "propose-term"
+   }
+  ]
+ },
+ {
+  "generation": 69,
+  "reason": "Split TERM-167: T-Vadm",
+  "filings": [
+   {
+    "key": "T-Vadm",
+    "action": "propose-term"
+   }
+  ]
+ },
+ {
+  "generation": 70,
+  "reason": "GP-3's separating case holds for V_\u03c0 only (repointed before D-2 splits TERM-167, or K-3 refuses D-2)",
+  "filings": [
+   {
+    "key": "GP-3/uses/T-Vpi",
+    "action": "repoint-claim-uses"
+   }
+  ]
+ },
+ {
+  "generation": 71,
+  "reason": "Distinguish the two kernels of TERM-167",
+  "filings": [
+   {
+    "key": "D-2",
+    "action": "propose-distinction"
+   }
+  ]
+ },
+ {
+  "generation": 72,
+  "reason": "Note N-4: GP-3: which kernel, and how many retunings",
+  "filings": [
+   {
+    "key": "N-4",
+    "action": "file-note"
+   }
+  ]
+ },
+ {
+  "generation": 73,
+  "reason": "Revise GP-3: the kernel it means and the retunings it secures (N-4)",
+  "filings": [
+   {
+    "key": "GP-3/body-1",
+    "action": "revise-claim"
+   }
+  ]
+ },
+ {
+  "generation": 74,
+  "reason": "Resolve N-4: GP-3 revised",
+  "filings": [
+   {
+    "key": "N-4/resolved",
+    "action": "resolve-note"
+   }
+  ]
+ },
+ {
+  "generation": 75,
+  "reason": "File what a change of governance can save",
+  "filings": [
+   {
+    "key": "C-GOV",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 76,
+  "reason": "Note N-3: Owner's ruling: which kernel TERM-167 means",
+  "filings": [
+   {
+    "key": "N-3",
+    "action": "file-note"
+   }
+  ]
+ },
+ {
+  "generation": 77,
+  "reason": "Make GP-1's empirical premise explicit (CLAIM-1173, Admission)",
+  "filings": [
+   {
+    "key": "C-REAL",
+    "action": "propose-claim"
+   }
+  ]
+ },
+ {
+  "generation": 78,
+  "reason": "GP-1 rests on the premise CLAIM-1173's admission names",
+  "filings": [
+   {
+    "key": "GP-1/rests_on/C-REAL",
+    "action": "link-claim-rests_on"
+   }
+  ]
+ },
+ {
+  "generation": 79,
+  "reason": "Note N-5: GP-1's synthesis rests on an ungrounded empirical premise",
+  "filings": [
+   {
+    "key": "N-5",
+    "action": "file-note"
+   }
+  ]
+ }
+]
