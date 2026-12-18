@@ -127,7 +127,7 @@ from the pinned commit with recursive submodules and locked dependencies:
 git checkout 19d3e5d2908b543a12af334c7ef4b2972479588c
 git submodule update --init --recursive
 python -m pip install 'maturin>=1,<2'
-maturin build --manifest-path python/Cargo.toml --interpreter python \
+maturin build --release --manifest-path python/Cargo.toml --interpreter python \
   --out wheels --locked --features abi3
 python -m pip install --force-reinstall wheels/*.whl
 ```

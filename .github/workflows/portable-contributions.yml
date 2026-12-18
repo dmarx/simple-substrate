@@ -47,10 +47,9 @@ jobs:
         if: matrix.binding == 'patched'
         env:
           CARGO_BUILD_JOBS: '4'
-          CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           pip install 'maturin>=1,<2'
-          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out wheels --locked --features abi3
+          maturin build --release --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out wheels --locked --features abi3
           pip install --force-reinstall wheels/*.whl
           python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
       - name: Verify exact-base review and transport

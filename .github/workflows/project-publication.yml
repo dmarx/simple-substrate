@@ -59,10 +59,9 @@ jobs:
         if: steps.wheel.outcome != 'success'
         env:
           CARGO_BUILD_JOBS: '4'
-          CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           pip install 'maturin>=1,<2'
-          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
+          maturin build --release --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
       - name: Install SDK and exact binding in fresh environment
         run: |
           python -m venv "${{ runner.temp }}/record-env"
