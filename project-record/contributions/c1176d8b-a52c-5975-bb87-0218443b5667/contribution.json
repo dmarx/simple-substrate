@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+      "target": "78c0ab61-dd2f-5fc2-b503-a68539b265d4"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 286,
+    "head": "a8f7c5d3-8a82-551c-aca7-efc228c789fb",
+    "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3751dca8a8b252c61afebe8e22f652a3c456ad506d686efdee0c08652094b345"
+  },
+  "format": 1,
+  "id": "c1176d8b-a52c-5975-bb87-0218443b5667",
+  "profile": null,
+  "reason": "Link the measurement to DEC-012 as evaluation evidence (not adoption)."
+}

@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 285 (head aef8b2b9-846c-528c-8d47-08b1b78ac33d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 287 (head c1176d8b-a52c-5975-bb87-0218443b5667). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 

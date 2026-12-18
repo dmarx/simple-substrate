@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 285,
-    "head": "aef8b2b9-846c-528c-8d47-08b1b78ac33d",
+    "generation": 287,
+    "head": "c1176d8b-a52c-5975-bb87-0218443b5667",
     "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "2f777396ab5c2edb29cc797da3f01f495c85a19ddb5f5acb55d586b27e7a204c"
+    "sha256": "875901708b83e13d860bc06c9907412f10c73df168e74eae1b126b2fbe854f5a"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "fbbbc2c0fa22168a36f010c620f9474c10f255cbe9f7074a26b1e102b7d8084a",
-    "ROADMAP.md": "8cf36040652e199a908ca2c0bac3bfa701b5fbbded90b1491e48bd47fd10095a",
-    "STATE.md": "fcb23e4252b4978fc586c2857b1fc8079bc4da8ac8fd496c06d2ceb23359ab76"
+    "README.md": "4276d1a8de6c937be5d30e4cedcb519a252a537b7b90b40e27aced34528350e3",
+    "ROADMAP.md": "a520221327cdeab8a9f9aa04c0a22ef99e3595c498b570cbf843cb9943494822",
+    "STATE.md": "3d22be1f8fdf5472a955be0a2f8bc65f60037214b5019e35fef57e3f7b05b97c"
   },
   "entries": [
     {
@@ -688,6 +688,13 @@
       "title": "\"Relations stored as assertions are out of reach of SPARQL property paths\""
     },
     {
+      "code": "\"OBS-040\"",
+      "id": "<urn:simple-substrate:v3:entity/78c0ab61-dd2f-5fc2-b503-a68539b265d4>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"DEC-012's condition, measured: the designed gate holds by design, not finding for finding, and every in-force class is accounted for\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1195,6 +1202,7 @@
     "OBS-037": "17a155e0-61c1-5d20-98c2-f72ab487e5e4",
     "OBS-038": "a850691b-9e69-5cce-bf6c-d43467ffcb6b",
     "OBS-039": "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+    "OBS-040": "78c0ab61-dd2f-5fc2-b503-a68539b265d4",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
