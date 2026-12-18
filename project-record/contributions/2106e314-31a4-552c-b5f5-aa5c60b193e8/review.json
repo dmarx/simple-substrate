@@ -1,0 +1,191 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Pilot before sweeping\n\n## Local interpretation and scope\n\nPilot representative awkward cases, missingness and history before expanding; #90–92/#104 provide scoped examples. Not a count cap on staging or approval. #76/#84/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Pilot before sweeping\n\nBefore a bulk migration, new ontology interpretation or corpus-wide policy change, exercise a representative sample including awkward cases, missing values, and historical references. Ask the owner to review the sample when the change entails a substantive semantic choice. Expand only once the interpretation is clear; measure rather than assume the cost.\n\n\n## Provenance and limits\n\nLuria Substrate GL-003@2; UUID dca5e000-0000-4000-8000-000000000092; transaction 78; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000092.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000090 / dca5e000-0000-4000-8000-000000000091 [0, 384). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 9ed3dee6-701c-59e0-8635-2a4acb176c21 (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Before broad semantic migration or ontology changes.",
+      "evidence": [
+        "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
+        "c28788c1-3fb5-5556-95ec-92116538a559",
+        "8929d196-a7da-530e-bf72-16dd2ffbc8af"
+      ],
+      "title": "Pilot before sweeping"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 430,
+    "head": "5a30e2c1-f249-5a6a-85f1-360dae8d9499",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b78a3f5ab2c6eeecd0400bd16cfebbfbde4465ef9420de6b42f05ab66280aa93"
+  },
+  "candidate_generation": 431,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "db4a047455370cfbf1be8db9d279c5710e31438b2bedd394fbf92ca3568b04d9",
+  "delta": {
+    "added": 32,
+    "removed": 0,
+    "sha256": "bd77a63b9ebe76cab576117b8ed5469141d0ccb20dad370b15b05f4550d9c1a9"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "2bf150c8-78b1-5bcf-bc2a-a1aa7619e7e5",
+  "reason": "Refile submitted intent 9ed3dee6-701c-59e0-8635-2a4acb176c21 (G68) under #120."
+}

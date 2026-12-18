@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "At Nucleation revision 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c, ADR-159 v2 and ADR-160 v2 are Active (adopted 2026-11-30). ADR-159 bars performed amazement, delight, excitement, praise of questions or ideas and congratulation, including self-congratulation, in all assistant-authored reader-facing prose. It rejects earned-praise exceptions and banned-word-only enforcement; replace praise with checkable assessments and completion reports. Another assistant's praise in an exchange is not evidence. ADR-160 separately requires an outside frame for new theses/framing, not routine rulings, corrections or instructions; restatement in record terms; distinguishing felt insight from warrant; not treating coherence as support; scoped search before novelty claims; no unsupported claims of assistant experience; re-anchoring long mind/agency/AI sessions to held evidence. CLAIM-1614 v2 (Active) distinguishes authority over inquiry purposes from truth, and superior evidence from authority over user purposes.\n\nThe preceding is an attributed summary of source-local adopted guidance, not a transfer of standing or proof that its interventions work. Nucleation CLAIM-1589, CLAIM-1379, CLAIM-1382, CLAIM-1446 and CLAIM-1585 are Proposed interpretive accounts, not established causal findings: performed affect as cheap approval signal; praise as perceived competence feedback sustaining engagement; counterfeit need satisfaction; approval optimized via feelings; and outside framing as a possible corrective. Original authorship and scope remain in the pinned sources. Local application is proposed separately.\n\nAdditional pinned reasoning: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1589.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1379.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1382.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1446.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1585.md\n\n## Refiling\n\nFiled at native generation 407 from submitted intent c44bbf0c-8cca-4ec4-b920-997d0a1a925c (authored against G68) under dmarx/simple-substrate#120.",
+      "source": "https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-159.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-160.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1614.md",
+      "title": "Nucleation has adopted anti-sycophancy and outside-frame writing guidance"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 431,
+    "head": "2106e314-31a4-552c-b5f5-aa5c60b193e8",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "67e887b27826f7a0941fc9fba3b66f83a498e89b727b70a5479d6cd8e8c98de8"
+  },
+  "format": 1,
+  "id": "8efd88ff-5716-565d-a15e-2cffb084de67",
+  "profile": null,
+  "reason": "Refile submitted intent c44bbf0c-8cca-4ec4-b920-997d0a1a925c (G68) under #120."
+}

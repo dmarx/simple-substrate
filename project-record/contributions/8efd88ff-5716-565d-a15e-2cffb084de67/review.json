@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "At Nucleation revision 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c, ADR-159 v2 and ADR-160 v2 are Active (adopted 2026-11-30). ADR-159 bars performed amazement, delight, excitement, praise of questions or ideas and congratulation, including self-congratulation, in all assistant-authored reader-facing prose. It rejects earned-praise exceptions and banned-word-only enforcement; replace praise with checkable assessments and completion reports. Another assistant's praise in an exchange is not evidence. ADR-160 separately requires an outside frame for new theses/framing, not routine rulings, corrections or instructions; restatement in record terms; distinguishing felt insight from warrant; not treating coherence as support; scoped search before novelty claims; no unsupported claims of assistant experience; re-anchoring long mind/agency/AI sessions to held evidence. CLAIM-1614 v2 (Active) distinguishes authority over inquiry purposes from truth, and superior evidence from authority over user purposes.\n\nThe preceding is an attributed summary of source-local adopted guidance, not a transfer of standing or proof that its interventions work. Nucleation CLAIM-1589, CLAIM-1379, CLAIM-1382, CLAIM-1446 and CLAIM-1585 are Proposed interpretive accounts, not established causal findings: performed affect as cheap approval signal; praise as perceived competence feedback sustaining engagement; counterfeit need satisfaction; approval optimized via feelings; and outside framing as a possible corrective. Original authorship and scope remain in the pinned sources. Local application is proposed separately.\n\nAdditional pinned reasoning: https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1589.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1379.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1382.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1446.md\nhttps://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1585.md\n\n## Refiling\n\nFiled at native generation 407 from submitted intent c44bbf0c-8cca-4ec4-b920-997d0a1a925c (authored against G68) under dmarx/simple-substrate#120.",
+      "source": "https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-159.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-160.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/claims.d/CLAIM-1614.md",
+      "title": "Nucleation has adopted anti-sycophancy and outside-frame writing guidance"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 431,
+    "head": "2106e314-31a4-552c-b5f5-aa5c60b193e8",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "67e887b27826f7a0941fc9fba3b66f83a498e89b727b70a5479d6cd8e8c98de8"
+  },
+  "candidate_generation": 432,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "2f21e5c3750d8450d3f822981ca2a6b9dc5bb041a74a9459ea45f75f2e5b0ac1",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "70d335e8c5f6dd091b78261253014668a351d2e8bd7cf8920437cfd6c0692e0a"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6",
+  "reason": "Refile submitted intent c44bbf0c-8cca-4ec4-b920-997d0a1a925c (G68) under #120."
+}

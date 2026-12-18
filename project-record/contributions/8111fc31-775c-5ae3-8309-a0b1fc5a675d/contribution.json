@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Owner identifies potential reinforcement effects of emotive agent responses\n\nThe project owner requested a guideline against sycophancy, explicitly including avoidance of emotive agent behavior such as acting surprised or impressed. The motivation is that these responses may act as maladaptive behavioral reward signals for the human interlocutor.\n\nWhat is observed is the owner's expressed concern and requested interaction practice. The existence, magnitude, or causal mechanism of any reinforcement effect has not been established by this observation. No clinical inference or behavioral measurement is asserted. The requested practice is a precaution and a preference for project collaboration, not a finding about all users.\n\nAttributed to the project owner; summarized by ChatGPT for the local native record.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 232c13f0-61d6-44d4-bef5-80afd4cabe5d (authored against G68) under dmarx/simple-substrate#120.",
+      "source": "Project owner, direct ChatGPT collaboration conversation, 2026-12-16 UTC; request to author and file an anti-sycophancy guideline. Source is an attributed paraphrase of the request, not a publicly addressable transcript.",
+      "title": "Owner identifies potential reinforcement effects of emotive agent responses"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 412,
+    "head": "feda60d2-9ef1-549c-bd60-559151dc1e8d",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "45dd1ea45f65f080ce2a73636c6a4b487131ad0d3f91a3f1495425cfa125db41"
+  },
+  "format": 1,
+  "id": "8111fc31-775c-5ae3-8309-a0b1fc5a675d",
+  "profile": null,
+  "reason": "Refile submitted intent 232c13f0-61d6-44d4-bef5-80afd4cabe5d (G68) under #120."
+}

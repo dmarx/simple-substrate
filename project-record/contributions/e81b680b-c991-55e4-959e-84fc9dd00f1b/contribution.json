@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Shared record, human-readable mind\n\n## Local interpretation and scope\n\nKeep consequential choices, grounds, standing and unresolved work in the shared native record. Derive machine and human contexts; not a ban on independent projects or private scratch work. #80/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Shared record, human-readable mind\n\nThe record is for humans and agents together. Put durable project knowledge here, not in a private session or harness-specific instruction file. A fresh collaborator must be able to discover the current choice, its rationale, its standing and what remains open without reconstructing the whole conversation. Render concise human-readable context from the same record that machines query.\n\n\n## Provenance and limits\n\nLuria Substrate DP-001@1; UUID dca5e000-0000-4000-8000-000000000041; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000041.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-00000000003f / dca5e000-0000-4000-8000-000000000040 [0, 428). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 780823a9-7b85-5a4e-a11a-7436e8e4c231 (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Shared inquiry, onboarding and durable handoff.",
+      "evidence": [
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "5d5baeb0-2e01-584e-a706-87552046b79e"
+      ],
+      "title": "Shared record, human-readable mind"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 421,
+    "head": "1f409a48-f800-578f-8ac1-8f9facb5ac92",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "877c3f1155e4cde5ae2ded7970e6cb1aefeca4c0ea081e0fa092221bf1713fda"
+  },
+  "format": 1,
+  "id": "e81b680b-c991-55e4-959e-84fc9dd00f1b",
+  "profile": null,
+  "reason": "Refile submitted intent 780823a9-7b85-5a4e-a11a-7436e8e4c231 (G68) under #120."
+}

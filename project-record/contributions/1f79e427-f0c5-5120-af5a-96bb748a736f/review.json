@@ -1,0 +1,189 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The projection should preserve the semantic identity of the entry, not merely render its material.\n\nMake the relevant native classification and standing immediately legible: scheme, identity or resolvable source, display code where known, and the distinction between authored intent, reviewed candidate state and published native state. Show intended standing or transition for an intent and actual standing for a snapshot; do not assign a final allocated label before native allocation. Include the action and relevant subject, relations, grounds or revision/provenance when needed to understand the change. Derive metadata from the corresponding native profile, authored grammar or state. If it is unavailable or unresolved, say so rather than guessing from prose, naming conventions or a different grammar.\n\nA useful witness is a reviewer who can identify the kind and standing of the entry without reconstructing its classification from the body or reading the submission JSON. The PR #132 omission is a counterexample. An opaque action name with a matching profile must still yield the correct scheme; a missing or mismatched grammar must not produce counterfeit certainty. Actual candidate effects and author intentions remain distinguishable.\n\nThis is review-surface guidance, not a requirement to preserve every triple or impose a particular Markdown layout. Disposable projections retain no independent authority; semantic identity is not the same as material identity or a human display label. Related proposed DP-003 (discoverable addresses) and GL-003 (actionable handoffs). The owner explicitly requested documentation of this criterion; recording it as Proposed does not silently adopt a binding rule or assert full implementation.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 1d45583a-5a68-4e4a-82c3-6df9016d6bb2 (authored against G80) under dmarx/simple-substrate#120. The motivating case is resolved: burn previews group entries by scheme (scripts/burn_preview.py). This guideline generalises it to every human-facing projection.",
+      "condition": "Applies to entry-oriented filing/review projections (including burn/) and comparable human views when the reader needs to understand what an entry is, what is being proposed or changed, and how to locate its native source. Apply proportionately to the view's purpose; not a full-fidelity interchange requirement.",
+      "evidence": [
+        "0afcec1b-46d5-572b-b872-9fd95cfb4f1d"
+      ],
+      "title": "Preserve semantic identity in human-facing knowledge projections"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 409,
+    "head": "ae646542-68e4-5ba9-a3a3-7ee2517b61df",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "6410c1f1198a3ce2072aff1fcdd89ba37a01006c77765b6640af81fa0efe5ae5"
+  },
+  "candidate_generation": 410,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "2d84f2cfa3ce02464c8e0e804525759cc3f020c1564957fc720f9a0b104e35d9",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "752e5f64305e758927cca54262c869730cc468eb8a21b7afc59fb51d67e3a429"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "6613a1ba-aca1-55bb-bbc7-bba11aab0ddd",
+  "reason": "Refile submitted intent 1d45583a-5a68-4e4a-82c3-6df9016d6bb2 (G80) under #120."
+}

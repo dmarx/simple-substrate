@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Separate lossless source evidence from translated native semantics\n\n## Local interpretation and scope\n\nHistorical decision evidence: separate original source bytes and attributed translated semantics; account for omitted and unresolved references, do not invent native history. This records the old decision, not a governing local ADR. #76/#80/#85/#99.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Separate lossless source evidence from translated native semantics\n\nUse immutable original source fragments for exact recovery and separate native compositions, metadata, and typed reference assertions for interpretation. Preserve source standing and version notes without inventing historical native transactions or conflating epistemic retirement with structural withdrawal. Scope predicates and observed standing terms by scheme, preserve omitted/unresolved/inadmissible normalized references as records, and compute converse projections separately from authored assertions. The pilot uses deterministic namespace/code identities for repeated observations of the same sample, not a cross-renumbering identity policy. The proposed next extension is field/vocabulary/contract translation and explicit source snapshot reconciliation; packed metadata and on-demand converse evaluation are bounded pilot choices, not the target full native representation. Rejected for the pilot: copying generated held rows as authored assertions, fabricating absent targets, and treating source metadata as proof of full native governance equivalence.\n\n\n## Provenance and limits\n\nLuria Substrate ADR-009@2; UUID dca5e002-0000-4000-8000-000000000013; transaction 10; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (native import pilot); revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e002-0000-4000-8000-000000000013.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e002-0000-4000-8000-000000000011 / dca5e002-0000-4000-8000-000000000012 [0, 1139). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent f2e72b6a-d2e1-56d6-a4a4-143a01d736a4 (authored against G68) under dmarx/simple-substrate#120.",
+      "code": "OBS-LURIA-ADR-009",
+      "source": "Luria Substrate ADR-009@2; UUID dca5e002-0000-4000-8000-000000000013; transaction 10; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (native import pilot); revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e002-0000-4000-8000-000000000013.html.",
+      "title": "Historical decision: Separate lossless source evidence from translated native semantics"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 426,
+    "head": "0aecacd5-70e5-5236-8be2-765125656373",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "21f4a6ce621ff50718ed86114d9520802b472a9347fc065753b2b865bc30f06a"
+  },
+  "format": 1,
+  "id": "44b94d1c-4b14-5800-9828-addf676da5d2",
+  "profile": null,
+  "reason": "Refile submitted intent f2e72b6a-d2e1-56d6-a4a4-143a01d736a4 (G68) under #120."
+}

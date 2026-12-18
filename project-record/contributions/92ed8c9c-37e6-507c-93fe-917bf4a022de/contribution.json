@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Equal grouped counts can hide incorrect derived field semantics\n\n## Local interpretation and scope\n\nCompare ordered derived values and witnesses as well as counts; reordering can change answers without changing membership. Scoped published-row agreement is not import fidelity. #76/#84/#94/#99.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Equal grouped counts can hide incorrect derived field semantics\n\nThe #139 source oracle at the pinned Nucleation commit matched 1304 published line/reading/user-count tuples, 27 declared line counts and 33 work group tuples, but initially misassigned all 139 no-line readings to no primary topic despite matching their exact identities and headline count. The authored configuration defines primary_topic by tags[0]; THEORY-1005 and THEORY-636 have ordered tags but no authored primary_topic. The corrected run checks the pinned declaration and computes the first tag without changing authored frontmatter; all 139 topic tuples then match, as do the other grouped comparisons. A tag reorder counterexample changes the derived topic without changing membership. The artifact retains source-derived individual users, but the generated page does not expose their identities; this is scoped published-row agreement, not native import or full user-identity parity. NOTE also derives fields from a referenced paper. REQ-032 addresses ordered multivalues and REQ-021 addresses preservation of source mapping, but neither explicitly requires versioned derived-field definitions, dependencies and provenance for native consumers. #140 investigates that gap; no arbitrary template evaluation or legacy compatibility promise follows.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-057@1; UUID 303839ea-e263-4bef-b5ca-0e847375f6fd; transaction 115; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-303839ea-e263-4bef-b5ca-0e847375f6fd.html.\n\nSource fragment / occurrence identifiers and bounds: c82bbc1d-4a2d-4194-b8cc-53682ebb29bc / 4fe84af2-d5e7-4116-9a9d-187d77c25c6d [0, 1327). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent a09bebc0-2569-5cb9-ad23-4cf4ce2dfaf6 (authored against G68) under dmarx/simple-substrate#120. REQ-021 and REQ-032 above are Luria Substrate codes. In this record REQ-021 is a different requirement (B1), and there is no REQ-032.",
+      "code": "OBS-LURIA-057",
+      "source": "Luria Substrate OBS-057@1; UUID 303839ea-e263-4bef-b5ca-0e847375f6fd; transaction 115; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-303839ea-e263-4bef-b5ca-0e847375f6fd.html.",
+      "title": "Equal grouped counts can hide incorrect derived field semantics"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 416,
+    "head": "2f41134b-d58b-5684-b4e5-f1c0a35a4079",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f8462a48c1bfde54d088671c60bb43ebe40bcec1c212a21b9bed4a96fa054070"
+  },
+  "format": 1,
+  "id": "92ed8c9c-37e6-507c-93fe-917bf4a022de",
+  "profile": null,
+  "reason": "Refile submitted intent a09bebc0-2569-5cb9-ad23-4cf4ce2dfaf6 (G68) under #120."
+}

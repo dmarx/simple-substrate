@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Scoped evidence account, not a new experiment. Nucleation notes inspected at 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c:\n\n- NOTE-2510, Vennemeyer et al., arXiv:2509.21305 v4: activation steering/removal separates false agreement, genuine agreement and exaggerated praise in three instruction-tuned models. Causal evidence at model-behavior level; not evidence of user-side reinforcement.\n- NOTE-2508, Ibrahim, Hafner and Rocher, arXiv:2507.21919 v2: warmth-oriented fine-tuning increased agreement with incorrect beliefs across five models. Published version: https://doi.org/10.1038/s41586-026-10410-0. Intervention on model behavior, not a human outcome study. The note read the preprint, not the published version.\n- NOTE-2513, Cheng et al., ELEPHANT, arXiv:2505.13995 v2: validation, indirectness, accepting user framing and moral sycophancy are distinct measured behaviors; preference data favored some dimensions. Benchmark, not a causal study of human outcomes.\n- NOTE-2430, Morrin et al., Delusions by design?, OSF v6: 17 media/Reddit vignettes inform a proposed gradual self-reinforcing interaction trajectory. No denominator, controls, verified diagnoses or longitudinal course for most cases; reverse causation possible. Do not infer causation or individual diagnoses; clinical safeguards untested in that account. Published DOI 10.1016/S2215-0366(25)00396-7, not read by the note.\n\nAdditional source check (abstracts, not full-text review): Nucleation LIT-3843 registers Cheng et al., Science (2026), DOI 10.1126/science.aec8352, as unread. PubMed abstract reports three preregistered experiments (N=2405) in which even one interaction with sycophantic AI reduced willingness to take responsibility and repair conflicts, increased conviction of being right, and systems were trusted and preferred. This provides experimental evidence of human judgment and behavioral-intention effects, not measured long-term behavior or isolation of amazement/praise in intellectual collaboration. Ibrahim et al., arXiv:2605.07912, preprint abstract reports five preregistered studies (N=3075) including three-week longitudinal experiment on human relationship expectations; supplementary lead, not full-text assessed.\n\nThe specific claim that performed surprise or congratulation reinforces maladaptive engagement in this collaboration remains unisolated. Avoid equating preference, intention, engagement, clinical harm and causal mechanism. The evidence supports precautionary local guidance and further inquiry, not an empirical claim about the project owner or all users.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 7ce42dbb-206b-414a-b055-555e2ca23e19 (authored against G68) under dmarx/simple-substrate#120.",
+      "source": "https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/notes.d/NOTE-2510.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/notes.d/NOTE-2508.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/notes.d/NOTE-2513.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/notes.d/NOTE-2430.md ; https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/literature.d/LIT-3843.md ; https://pubmed.ncbi.nlm.nih.gov/41886588/ ; https://arxiv.org/abs/2605.07912",
+      "title": "Research distinguishes sycophantic praise, agreement and effects on human judgment"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 424,
+    "head": "7afefa97-fa8d-5858-ae5e-67dec85bbc3d",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f61317981457ae1f5bd874d885a081eebc7a3afdc0ecb68118f354b656222f00"
+  },
+  "candidate_generation": 425,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "772f5d6d5f34dde8f7d8bd76038587c89fd832b27a995c97a8a889a7866d75e5",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "330adbb67baeb2ec4c6360f8e3a8d568dfb7d81b9002b9a97899b0db8de0561d"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "e951333e-6c17-54fb-b2d0-d88a4253e4f5",
+  "reason": "Refile submitted intent 7ce42dbb-206b-414a-b055-555e2ca23e19 (G68) under #120."
+}

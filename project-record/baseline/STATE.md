@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 407 (head 52c3d114-78f0-595a-8afe-0380c1e8b5e6). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 441 (head 3ff559f8-e642-50fa-b73c-1702a04c5892). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 407 |
-| Head | 52c3d114-78f0-595a-8afe-0380c1e8b5e6 |
-| Snapshot SHA-256 | b7ff16cc569f8487a4b4fda833e4bbd4566d92ad7e30697dd78c31196664ba6f |
+| Generation | 441 |
+| Head | 3ff559f8-e642-50fa-b73c-1702a04c5892 |
+| Snapshot SHA-256 | 2671affe5b3405083402fc1986e2aab231ab0f4307ae9de6c1663e0f9c5e7ee5 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 183 |
+| Indexed entries | 211 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -23,18 +23,18 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DECISION | Proposed | 5 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
-| GUIDELINE | Active | 8 |
-| GUIDELINE | Proposed | 2 |
+| GUIDELINE | Active | 11 |
+| GUIDELINE | Proposed | 7 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 51 |
+| OBSERVATION | Observed | 65 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
 | POLICY | Proposed | 1 |
 | POLICY | Withdrawn | 1 |
 | PRINCIPLE | Active | 7 |
-| PRINCIPLE | Proposed | 1 |
+| PRINCIPLE | Proposed | 7 |
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
 | REMOTE | Active | 1 |
@@ -56,8 +56,19 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
+| DP-009 | PRINCIPLE | Proposed | Derive projections; serialize publication | d10a24b0-e507-54d7-9a3a-892a68228679 |
+| DP-010 | PRINCIPLE | Proposed | Absence is observable | 000dbc8e-8ff8-5fe0-be2c-49e8484ecfae |
+| DP-011 | PRINCIPLE | Proposed | Locality is a correctness property before it is a speed claim | 8ff85fbe-fb77-5729-b3eb-4519a5428355 |
+| DP-012 | PRINCIPLE | Proposed | Shared record, human-readable mind | 124538c6-f222-5f59-8f43-c92535b4b62f |
+| DP-013 | PRINCIPLE | Proposed | Persistent material, independently evolving organization | 49c90870-36a9-5940-b238-418eaecd53a4 |
+| DP-014 | PRINCIPLE | Proposed | Filing is not endorsement | 4c5340af-6e53-504c-b0e2-3e7c254a0a40 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |
+| GL-012 | GUIDELINE | Proposed | Proposals state their promotion condition | 4bac649c-543a-5695-8610-f03f21e53036 |
+| GL-013 | GUIDELINE | Proposed | Express ontology constraints as tests where native machinery is insufficient | d12e33e7-14c6-55d7-8a35-64f82fe04a50 |
+| GL-014 | GUIDELINE | Proposed | Pilot before sweeping | 2bf150c8-78b1-5bcf-bc2a-a1aa7619e7e5 |
+| GL-016 | GUIDELINE | Proposed | Attribute corrections | 12391db1-e6bf-5208-b92e-05ce4a994894 |
+| GL-017 | GUIDELINE | Proposed | Use identities for references; pin what you rely on | 2d7c7ab1-39d7-5635-9226-0068995ff465 |
 | HYP-001 | HYPOTHESIS | Proposed | Neighbor perspectives can participate as sensors in a primary inquiry | 3b0b53a5-2c02-590f-b35c-55caf0a052bb |
 | HYP-002 | HYPOTHESIS | Proposed | A successful intervention can conceal the evidence of its own necessity | 3936dff6-9a73-5e9a-9bc6-75433ba795cd |
 | HYP-003 | HYPOTHESIS | Proposed | Collaboration friction can reveal a misplaced division of labor between contributor and substrate | be067fbf-b43b-5207-a13d-2b580c3d2058 |
@@ -121,6 +132,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GL-007 | GUIDELINE | Active | Combine filings with the code they justify; separate verification-path changes | 13dd265e-5b88-5999-8409-32f18b01cb36 |
 | GL-008 | GUIDELINE | Active | Agents file through the luria-record CLI and SDK, and record the gaps | 5b4e692a-728e-50db-95c1-1059b5576a17 |
 | GL-010 | GUIDELINE | Active | Derive what is authored twice; a double write is the friction to look for | cfbc1100-f1d2-579c-933d-d0c85b916636 |
+| GL-011 | GUIDELINE | Active | Preserve semantic identity in human-facing knowledge projections | 6613a1ba-aca1-55bb-bbc7-bba11aab0ddd |
+| GL-015 | GUIDELINE | Active | Supply an outside frame for epistemic collaboration | 25e9bb62-2004-55f8-b2db-5da4fddb7934 |
+| GL-018 | GUIDELINE | Active | Avoid sycophancy and performative emotional reinforcement | e976a0b5-e30e-5042-a7ab-86b58f790d5d |
 | GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |
