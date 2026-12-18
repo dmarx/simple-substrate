@@ -331,3 +331,13 @@ Median ms per checked write at 100×, global check against scoped check:
   - checks written against them.
 
   A check that must hold globally, but can only be broken by what a write adds, can be written this way. Not every check has that property.
+
+## Follow-up (2026-12-18): FILTER NOT EXISTS in the record's checks
+
+`not_exists.py` times every check on this repository's record whose query uses `FILTER NOT EXISTS`, both as written and rewritten to `OPTIONAL { … } FILTER(!BOUND(?v))`. It then plants violations and fails if the two forms ever return different rows. Results are in `results/not-exists.json`. Filed as OBS-056; the owner adopted GL-019 on that basis.
+
+- The two slowest checks, missing-body and active-evidence, are each defined twice, once as a profile check and once as a CHECK entry. Those four queries cost about 225 of the roughly 237 ms of checks a publication transaction runs. Rewritten, missing-body takes 3.4–3.7 ms instead of about 95, and active-evidence about 4 ms instead of 16–21.
+- Every other check took 0.5–1.3 ms either way.
+- Reordering the inner pattern did not help, so the cost is in `NOT EXISTS` itself. It appears to grow with the rows that reach it.
+- Both forms returned the same rows on every planted violation. Most checks had no planted violations, though, so for them this only shows agreement on an empty result.
+- Two queries nest a `FILTER` inside the `NOT EXISTS` and are not rewritten by the script.

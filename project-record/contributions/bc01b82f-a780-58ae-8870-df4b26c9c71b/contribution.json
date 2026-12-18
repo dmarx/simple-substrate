@@ -1,0 +1,26 @@
+{
+  "action": {
+    "inputs": {
+      "body": "In SPARQL that Oxigraph evaluates (checks, profile checks, SDK-generated queries and updates), express \"no matching X\" as\n\n    OPTIONAL { P } FILTER(!BOUND(?v))\n\nwhere ?v is a variable that P always binds and the outer pattern does not. Do not write FILTER NOT EXISTS { P }.\n\n- Why: on the record's own checks, FILTER NOT EXISTS was up to 28× slower and never meaningfully faster (OBS-056). The cost grows with the rows that reach it, so a check that is cheap today gets slower as the record grows.\n- Don't substitute MINUS. It is a different operator: it removes nothing when the two sides share no variable.\n- A FILTER inside the absent pattern that refers to outer variables can stay inside the OPTIONAL, where it acts as the join condition. Check the rewrite against planted violations, as experiments/path-queries/not_exists.py does.\n- Existing queries are rewritten as they are next touched, starting with the costly ones. A CHECK definition is immutable, so its rewrite is filed as a new check that supersedes the old one. Changes to verification-path code (luria_sdk/transport.py) go in their own PR (GL-007).\n- Revisit this if a later Oxigraph evaluates NOT EXISTS as an anti-join. The probe script re-measures it.",
+      "condition": "A query that Oxigraph evaluates tests for the absence of a pattern.",
+      "evidence": [
+        "32de801c-4c36-5033-b935-f66ea70b9d98"
+      ],
+      "title": "Write absence as OPTIONAL with !BOUND, not FILTER NOT EXISTS, in queries Oxigraph evaluates"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 467,
+    "head": "aafdc3c1-6ef1-580a-8b19-57e7ba518d7e",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1e6160baf05821f76e9b2770f5cddebfe30385b42800e86034d0d0fcdd1c5cb1"
+  },
+  "format": 1,
+  "id": "bc01b82f-a780-58ae-8870-df4b26c9c71b",
+  "profile": null,
+  "reason": "Owner direction: stop using NOT EXISTS with Oxigraph."
+}

@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 466,
-    "head": "670a76ee-9a0e-5f46-a9f7-c7deee1f55ac",
+    "generation": 470,
+    "head": "41cf7b9d-77da-53e3-9266-a1cca51863bb",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "c2be6a0c0b5d1ef3c184c50a21cad5ca6c0acc9474a31d6446a2d3b75939cb95"
+    "sha256": "4fca84947baefbb4c33c2d11e872e621b9dcfe7d4f77e860666c0fd21c598fb9"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "48fa91a5754595c27f7753d6f85d676be6be898a94640391c79e42dc8f37543b",
-    "ROADMAP.md": "7303e8b4d399229af63e1a33e9b4cd26801df5be154be58b84984cb9ef8d7d56",
-    "STATE.md": "6470b1403973a19df2af9d26e81c533783b8862427b0458c81e2c55f7e38d915"
+    "README.md": "996f981236b7762f863544d4708b02ee9dceca3692fb953f0505d2c509d21ae4",
+    "ROADMAP.md": "f5a6889aa6f2c58b4034ad15e33c094a437b0b926b372f6c5bd2efc67e8b0262",
+    "STATE.md": "0b0dc582a70ef6322028c53fe9d63fdc009c2f57f21a8cc96c44212a0748df29"
   },
   "entries": [
     {
@@ -485,6 +485,13 @@
       "title": "\"Avoid sycophancy and performative emotional reinforcement\""
     },
     {
+      "code": "\"GL-019\"",
+      "id": "<urn:simple-substrate:v3:entity/5a36ef4f-3e72-5385-93c5-93641386cb24>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Write absence as OPTIONAL with !BOUND, not FILTER NOT EXISTS, in queries Oxigraph evaluates\""
+    },
+    {
       "code": "\"GOAL-001\"",
       "id": "<urn:simple-substrate:v3:entity/f795e183-69c2-5c8a-842d-921f72e14166>",
       "scheme": "\"GOAL\"",
@@ -910,6 +917,13 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Path queries over relations, run 3: rollback costs what commit costs, and checks scoped to the write cut Oxigraph's checked-write cost by about 99%\""
+    },
+    {
+      "code": "\"OBS-056\"",
+      "id": "<urn:simple-substrate:v3:entity/32de801c-4c36-5033-b935-f66ea70b9d98>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"On Oxigraph, FILTER NOT EXISTS costs up to 28× more than OPTIONAL with !BOUND in the record's own checks, and is never meaningfully cheaper\""
     },
     {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
@@ -1656,6 +1670,7 @@
     "GL-016": "12391db1-e6bf-5208-b92e-05ce4a994894",
     "GL-017": "2d7c7ab1-39d7-5635-9226-0068995ff465",
     "GL-018": "e976a0b5-e30e-5042-a7ab-86b58f790d5d",
+    "GL-019": "5a36ef4f-3e72-5385-93c5-93641386cb24",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -1717,6 +1732,7 @@
     "OBS-053": "54ae95b7-c3ed-5ee2-a237-db1d0e8ede44",
     "OBS-054": "0f571e48-ca89-56a1-b11a-2bea54fda700",
     "OBS-055": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
+    "OBS-056": "32de801c-4c36-5033-b935-f66ea70b9d98",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
