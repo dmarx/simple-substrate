@@ -2,6 +2,7 @@
 """Behaviour of the experimental SQLite store (docs/storage-requirements.md, #206)."""
 import sqlite3
 import tempfile
+from datetime import datetime, timedelta, timezone
 import unittest
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -19,6 +20,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.db = Store(Path(self.dir.name) / "record.db")
+        self.clock = datetime(2026, 12, 18, 10, tzinfo=timezone.utc)
 
     def tearDown(self):
         self.db.close()
@@ -28,7 +30,9 @@ class Base(unittest.TestCase):
         kw.setdefault("id", str(uuid4()))
         kw.setdefault("actor", "test")
         kw.setdefault("message", "test")
-        kw.setdefault("at", AT)
+        if "at" not in kw:
+            self.clock += timedelta(seconds=1)
+            kw["at"] = self.clock.isoformat()
         return self.db.transaction(**kw)
 
     def rows(self, sql, *params):
@@ -128,17 +132,32 @@ class ValueTests(Base):
 
 
 class TransactionTests(Base):
-    def test_one_timestamp_per_transaction_and_generations(self):
+    def test_one_timestamp_per_transaction(self):
         a, b, r = ids(3)
-        c1 = str(uuid4())
-        with self.tx(id=c1, at="2026-12-18T01:02:03Z") as t:
+        with self.tx(at="2026-12-18T01:02:03+00:00") as t:
             t.entity(a); t.entity(b); t.relate(r, a, "x", b)
         stamps = {(x["created_at"], x["updated_at"]) for x in self.rows("SELECT created_at, updated_at FROM node")}
-        self.assertEqual(stamps, {("2026-12-18T01:02:03Z", "2026-12-18T01:02:03Z")})
-        with self.tx() as t:
+        self.assertEqual(stamps, {("2026-12-18T01:02:03.000000Z", "2026-12-18T01:02:03.000000Z")})
+
+    def test_commits_are_ordered_by_strictly_increasing_time(self):
+        c1, c2, late = ids(3)
+        with self.tx(id=c1, at="2026-12-18T01:00:00Z") as t:
             t.entity(str(uuid4()))
-        self.assertEqual([x["generation"] for x in self.rows("SELECT generation FROM commits ORDER BY generation")], [1, 2])
-        self.assertEqual(self.rows("SELECT generation FROM commits WHERE id=?", c1)[0]["generation"], 1)
+        with self.tx(id=c2, at="2026-12-18T02:00:00.5+01:00") as t:  # 01:00:00.5 UTC
+            t.entity(str(uuid4()))
+        self.assertEqual([x["id"] for x in self.rows("SELECT id FROM commits ORDER BY at")], [c1, c2])
+        self.assertNotIn("generation", {r["name"] for r in self.rows("SELECT name FROM pragma_table_info('commits')")})
+        for at in ("2026-12-18T01:00:00.500000Z", "2026-12-18T00:59:59Z"):
+            with self.assertRaises(Conflict):
+                with self.tx(id=late, at=at) as t:
+                    t.entity(str(uuid4()))
+        self.assertEqual(len(self.rows("SELECT id FROM commits")), 2)
+
+    def test_time_must_be_an_aware_timestamp(self):
+        for at in ("2026-12-18T01:00:00", "yesterday", ""):
+            with self.assertRaises(SubstrateError):
+                with self.tx(at=at) as t:
+                    t.entity(str(uuid4()))
 
     def test_failed_check_rolls_back_and_reports(self):
         a, v = ids(2)

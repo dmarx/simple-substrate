@@ -10,6 +10,7 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID, uuid5
 
@@ -53,6 +54,17 @@ def uid(value):
 
 def _no_id():
     raise SubstrateError("an id is required; the store never allocates one")
+
+
+def stamp(value):
+    """Canonical UTC timestamp text with microseconds, or SubstrateError. Text order is then time order."""
+    try:
+        moment = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise SubstrateError(f"not an ISO 8601 timestamp: {value!r}") from None
+    if moment.tzinfo is None:
+        raise SubstrateError(f"timestamp needs a time zone: {value!r}")
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def _connect(target, **kw):
@@ -164,7 +176,7 @@ class Transaction(Reader):
         row = self._db.execute("SELECT updated_at FROM node WHERE id=?", (uid(id),)).fetchone()
         if row is None:
             raise Missing(f"no row {id}")
-        if row["updated_at"] != updated_at:
+        if row["updated_at"] != stamp(updated_at):
             raise Conflict(f"row {id} changed: read at {updated_at}, now {row['updated_at']}")
 
     def _referenced_by(self, id):
@@ -229,10 +241,14 @@ class Store:
 
     @contextmanager
     def transaction(self, *, id, actor, message, at, checks=()):
-        """One commit. id comes from the author (Luria); `at` is the one timestamp every written row takes."""
+        """One commit. id comes from the author (Luria); `at` is the one timestamp every written row takes.
+
+        Commits are ordered by `at`, which must be later than every earlier commit's.
+        """
         id = uid(id)
-        if not (actor and message and at):
-            raise SubstrateError("actor, message and at are required")
+        at = stamp(at)
+        if not (actor and message):
+            raise SubstrateError("actor and message are required")
         db = self._db
         db.execute("BEGIN IMMEDIATE")
         try:
@@ -240,9 +256,11 @@ class Store:
             db.execute("DELETE FROM changed")
             if db.execute("SELECT 1 FROM node WHERE id=?", (id,)).fetchone():
                 raise Conflict(f"commit identity already used: {id}")
-            generation = db.execute("SELECT coalesce(max(generation), 0) + 1 FROM commits").fetchone()[0]
+            latest = db.execute("SELECT max(at) FROM commits").fetchone()[0]
+            if latest is not None and at <= latest:
+                raise Conflict(f"commit time {at} is not later than the latest commit, {latest}")
             db.execute("INSERT INTO node VALUES (?,?,?,?)", (id, "commit", at, at))
-            db.execute("INSERT INTO commits VALUES (?,?,?,?,?,?,?)", (id, generation, actor, message, at, at, at))
+            db.execute("INSERT INTO commits VALUES (?,?,?,?,?,?)", (id, actor, message, at, at, at))
             tx = Transaction(db, id, at)
             yield tx
             missing = db.execute("PRAGMA foreign_key_check").fetchall()
