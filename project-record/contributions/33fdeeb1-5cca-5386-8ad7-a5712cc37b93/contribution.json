@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+      "value": "Owner adopted it explicitly on 2026-12-18 (\"approve DEC-012\") in a Claude Code session, after the evidence filing and condition revision merged (dmarx/simple-substrate#170, G285 → G289). The evaluation evidence is OBS-040: on nucleation 85ec15fd the designed working-documents gate equals the legacy gate on the corpus (0 and 0) and on planted citations except the designed difference the revised condition permits (a retired entry cited beside a recorded successor), and every legacy in-force class is imported or listed with its volume and reason. The converted record is a disposable store rebuilt per run (parity.py in CI), not a published converted nucleation record; the owner adopted with that noted. Adopted as published, without revision."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 289,
+    "head": "16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "117fda95f32d734a868d325ef0f64c18ffa4d3baa331d58890d166e9d2e4f740"
+  },
+  "format": 1,
+  "id": "33fdeeb1-5cca-5386-8ad7-a5712cc37b93",
+  "profile": null,
+  "reason": "Record the owner's adoption basis for DEC-012."
+}

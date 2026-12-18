@@ -1,6 +1,6 @@
 # Project context
 
-Generation 289. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 291. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -169,6 +169,17 @@ Workflow events are admitted to a separate telemetry record, not to the project 
 
 The collector itself is code and goes in a separate PR (GL-007). Downgrade to Proposed if the admission rules prove wrong in practice.
 Reference: 811f4f18-d177-5789-8b41-cd8d40258e2f
+
+When a legacy Luria record is converted, the importing machinery does not translate the linter's in-force findings, or the acknowledgements that excuse them, into native form. It implements the checks the converted record should have: queries over the converted record's own schemes, statuses and citations, configured locally, with their own severity (blocking or advisory), standing and lifecycle (DEC-003). Legacy finding volumes inform which checks not to import.
+
+For nucleation (OBS-038):
+- The working-documents gate is imported as a blocking check: an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document. Whether an entry is a working document is a property of the converted entry, not a path prefix.
+- `retired-citations` is not imported. Citing a pending (Proposed, Deferred, Draft) entry is not a finding.
+- Acknowledgements are not converted, and `stale-directives`, `expired-directives` and `unbounded-acknowledgements` are not imported; they exist to manage the noise of the check not imported.
+- An advisory check about retired entries, if any, reports once per retired entry, and only where a successor is recorded.
+
+This replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.
+Reference: c683c63b-9687-5e45-98b1-008ffb411b9b
 
 # Establish the need before designing an intervention
 
@@ -1388,17 +1399,6 @@ Make a citation a primitive: (record, identity, pin). Record is a stable record 
 
 Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
 Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
-
-When a legacy Luria record is converted, the importing machinery does not translate the linter's in-force findings, or the acknowledgements that excuse them, into native form. It implements the checks the converted record should have: queries over the converted record's own schemes, statuses and citations, configured locally, with their own severity (blocking or advisory), standing and lifecycle (DEC-003). Legacy finding volumes inform which checks not to import.
-
-For nucleation (OBS-038):
-- The working-documents gate is imported as a blocking check: an entry that is Superseded, Rejected, Retracted or Dissolved, cited from a working document. Whether an entry is a working document is a property of the converted entry, not a path prefix.
-- `retired-citations` is not imported. Citing a pending (Proposed, Deferred, Draft) entry is not a finding.
-- Acknowledgements are not converted, and `stale-directives`, `expired-directives` and `unbounded-acknowledgements` are not imported; they exist to manage the noise of the check not imported.
-- An advisory check about retired entries, if any, reports once per retired entry, and only where a successor is recorded.
-
-This replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.
-Reference: c683c63b-9687-5e45-98b1-008ffb411b9b
 
 # Origin, evidence, and implementation are different
 
