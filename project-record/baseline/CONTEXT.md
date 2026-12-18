@@ -1,6 +1,6 @@
 # Project context
 
-Generation 291. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 293. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -127,14 +127,16 @@ be retired and superseded by an ordinary filing.
    list.
 2. Severity replaces enforcement modes: a blocking check refuses a candidate, an advisory check
    reports without refusing (today's `expect: null`), and the absence of an Active check means no
-   constraint. Changing severity, retiring or superseding a check are ordinary actions with a
-   recorded basis.
+   constraint. Retiring or superseding a check are ordinary actions with a recorded basis. A
+   check's definition (query, expectation, severity) is immutable, so changing its severity means
+   superseding it with a new check (revised in implementation; see Revisions).
 3. Initial design, revisable during implementation:
    - A filing that changes checks is governed by the base's Active checks plus any checks it
      newly adds, so a retirement takes effect only once committed and weakening a check is
      always its own visible transition.
-   - The profile identity compared by reviews and concurrent intents covers the Active check
-     set, so a governance change between authoring and integration is detected.
+   - ~~The profile identity compared by reviews and concurrent intents covers the Active check
+     set, so a governance change between authoring and integration is detected.~~ Revised in
+     implementation; see Revisions.
    - Existing profile checks are converted to check entries once; earlier generations replay
      under their original path.
 4. Checks are the first slice. Fields, actions, views and templates may follow the same pattern
@@ -150,7 +152,15 @@ be retired and superseded by an ordinary filing.
 
 Display-label policy (resolve, warn, refuse) can then be configured with ordinary filings.
 The change is on the verification path and lands in its own pull request.
-Reference: 8f95601b-a3d5-58af-a5df-030d13d96690
+
+## Revisions
+
+Recorded 2026-12-18 (dmarx/simple-substrate#160). Item 3's check-set design was marked revisable and was revised in implementation. Item 2's statement that severity can be changed by an action was not marked revisable; it is corrected here to match the implementation. The decision itself is unchanged.
+
+- **Check-set identity (item 3).** Reviews do not fold the Active check set into the profile identity. A review binds a separate `check_set` digest of the governing checks' identities, query hashes, expectations and severities, and apply must match it. A rebased intent is re-evaluated against the current check set rather than refused. Folding the check set into the profile digest would have blocked every rebasing intent in flight on any check change, and broken the historical-profile proof (`concurrent.verify_intent`). Because checks constrain only the candidate's final state, re-evaluation is safe. See docs/native-checks.md, "Review identity", at 76ab7d166103fa49559918e98882a29d414d058f, and OBS-034 item 3.
+- **Severity (item 2).** Profile validation refuses any action that edits a check's query, expectation or severity in place (`luria_sdk/native_checks.validate_action` at 76ab7d166103fa49559918e98882a29d414d058f). Severity changes by supersession, as CHK-001 was superseded by the advisory CHK-010.
+
+Reference: acb37b6a-5829-5e9f-82a6-e2b03cc2132a
 
 Investigate why the measured affected-subject discovery takes much longer than the bounded local query. Compare alternative native SPARQL join formulations on the actual assertion representation before introducing new indexes or caching.
 

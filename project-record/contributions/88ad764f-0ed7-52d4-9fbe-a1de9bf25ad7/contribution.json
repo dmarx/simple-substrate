@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Treat grammar elements as native knowledge, starting with checks\n\n## Context\n\nThe collaboration grammar is one JSON value; its elements have no identity or lifecycle, so\nretiring or changing a check needs a migration (see the linked observations). The owner\ndirected that checks become addressable objects with standing and lifecycles, so a check can\nbe retired and superseded by an ordinary filing.\n\n## Decision\n\n1. A check is a native entry: a query, a severity (`blocking` or `advisory`), a standing\n   (Active, Superseded, Retired), a basis and a `supersedes` link to the check it replaces.\n   The runtime evaluates the Active checks of the record instead of the profile's `checks`\n   list.\n2. Severity replaces enforcement modes: a blocking check refuses a candidate, an advisory check\n   reports without refusing (today's `expect: null`), and the absence of an Active check means no\n   constraint. Retiring or superseding a check are ordinary actions with a recorded basis. A\n   check's definition (query, expectation, severity) is immutable, so changing its severity means\n   superseding it with a new check (revised in implementation; see Revisions).\n3. Initial design, revisable during implementation:\n   - A filing that changes checks is governed by the base's Active checks plus any checks it\n     newly adds, so a retirement takes effect only once committed and weakening a check is\n     always its own visible transition.\n   - ~~The profile identity compared by reviews and concurrent intents covers the Active check\n     set, so a governance change between authoring and integration is detected.~~ Revised in\n     implementation; see Revisions.\n   - Existing profile checks are converted to check entries once; earlier generations replay\n     under their original path.\n4. Checks are the first slice. Fields, actions, views and templates may follow the same pattern\n   under the schema-lifecycle work once checks prove it.\n\n## Alternatives considered\n\n- A bounded migration kind for changing a check's expectation: works for this case but keeps\n  every later grammar change a migration and records no reason or replacement.\n- Allowing nonadditive profile amendments: loses the distinction between retiring and erasing.\n\n## Consequences\n\nDisplay-label policy (resolve, warn, refuse) can then be configured with ordinary filings.\nThe change is on the verification path and lands in its own pull request.\n\n## Revisions\n\nRecorded 2026-12-18 (dmarx/simple-substrate#160). Item 3's check-set design was marked revisable and was revised in implementation. Item 2's statement that severity can be changed by an action was not marked revisable; it is corrected here to match the implementation. The decision itself is unchanged.\n\n- **Check-set identity (item 3).** Reviews do not fold the Active check set into the profile identity. A review binds a separate `check_set` digest of the governing checks' identities, query hashes, expectations and severities, and apply must match it. A rebased intent is re-evaluated against the current check set rather than refused. Folding the check set into the profile digest would have blocked every rebasing intent in flight on any check change, and broken the historical-profile proof (`concurrent.verify_intent`). Because checks constrain only the candidate's final state, re-evaluation is safe. See docs/native-checks.md, \"Review identity\", at 76ab7d166103fa49559918e98882a29d414d058f, and OBS-034 item 3.\n- **Severity (item 2).** Profile validation refuses any action that edits a check's query, expectation or severity in place (`luria_sdk/native_checks.validate_action` at 76ab7d166103fa49559918e98882a29d414d058f). Severity changes by supersession, as CHK-001 was superseded by the advisory CHK-010.\n",
+      "entry": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "reference": "8f95601b-a3d5-58af-a5df-030d13d96690"
+    },
+    "name": "correct-decision"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 291,
+    "head": "4efa5181-5c19-5e1a-aecc-7587d4033570",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f545951995146e87f927493c90f8bae51c6b5ecc4e3ad30ed735064d192fb6bf"
+  },
+  "format": 1,
+  "id": "88ad764f-0ed7-52d4-9fbe-a1de9bf25ad7",
+  "profile": null,
+  "reason": "Correct DEC-003 to the implemented check-set and severity design (#160)."
+}
