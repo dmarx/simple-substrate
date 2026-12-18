@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 463,
+    "generation": 464,
     "head": "34be1b06-4e9e-57d4-b4b9-99918b4fecff",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "3c00d25f32e2110941cd8d1efa517b025cc1ea06e1bdb7ee58d94b7855cb42b8"
+    "sha256": "4e89ebbf0aa7b0351dcec4e4e77d0c12c6b7d0f795baa69d62f84f6e225bae9b"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "9a82d697c3e7a5f2509e56857136fbc4a42bd89775fd5e0f83290fb1c940799d",
-    "ROADMAP.md": "fe07addf7ab92770384cd035e70e8c0b5685788317f743033c5b559b472e274e",
-    "STATE.md": "ffb0fa2bd1816034a01859e045ecda3b25ae7fdace3b59b3451215f6622be9f3"
+    "README.md": "c65baf1728d7f57520c2eb2aa509dd6f5ef2a5727013d426e03ec0d374447aed",
+    "ROADMAP.md": "b819c6757f6f37e5da6fc9bd960f9e4429356687850d8fe91fa25979985e4d34",
+    "STATE.md": "149437f723716a4754ac2c84ff27a8d0fc4ee6af972641bdca7ff5581f97b12c"
   },
   "entries": [
     {
@@ -892,6 +892,13 @@
     },
     {
       "code": "\"OBS-053\"",
+      "id": "<urn:simple-substrate:v3:entity/54ae95b7-c3ed-5ee2-a237-db1d0e8ede44>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Working with both records' tooling in one session: an assistant's account\""
+    },
+    {
+      "code": "\"OBS-054\"",
       "id": "<urn:simple-substrate:v3:entity/0f571e48-ca89-56a1-b11a-2bea54fda700>",
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
@@ -1700,7 +1707,8 @@
     "OBS-050": "81c6a06f-e9fd-5d65-a068-6655bfd9d2ce",
     "OBS-051": "00fac806-a8c9-553e-ba83-2a414f3a8fa3",
     "OBS-052": "d5692da8-bd18-5d59-ab53-6d84ef513fd0",
-    "OBS-053": "0f571e48-ca89-56a1-b11a-2bea54fda700",
+    "OBS-053": "54ae95b7-c3ed-5ee2-a237-db1d0e8ede44",
+    "OBS-054": "0f571e48-ca89-56a1-b11a-2bea54fda700",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
