@@ -11,13 +11,13 @@
   "amendment": null,
   "base": {
     "format": 1,
-    "generation": 462,
+    "generation": 463,
     "head": "34be1b06-4e9e-57d4-b4b9-99918b4fecff",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "c0ca5234edf0a42a58f134cf14c3ca7b4c964ee2fb60a27d2a135e94e11e948e"
+    "sha256": "3c00d25f32e2110941cd8d1efa517b025cc1ea06e1bdb7ee58d94b7855cb42b8"
   },
-  "candidate_generation": 463,
+  "candidate_generation": 464,
   "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
   "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
   "checks": [
@@ -173,11 +173,11 @@
       "severity": "advisory"
     }
   ],
-  "contribution_sha256": "fd10972f60f31b28811d7827f047651123e8fcad75cfe90ef86f06a563a64df3",
+  "contribution_sha256": "26f63615d80db0115e65a74f30522386b43bd486824f0763b671c8b9d1840938",
   "delta": {
     "added": 14,
     "removed": 0,
-    "sha256": "7c71c2f288d9decaa2488a6dd5b2dc3192cd978c1a5ba14b7573b63dd7c699a1"
+    "sha256": "c6c98ff08ca3346ccc794e27bcb9b2aab539110c1a01602376d7ed47c9f7c273"
   },
   "eligible": true,
   "format": 1,

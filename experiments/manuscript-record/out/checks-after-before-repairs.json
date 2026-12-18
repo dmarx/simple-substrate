@@ -1,0 +1,473 @@
+{
+ "checks": [
+  {
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true
+  },
+  {
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true
+  },
+  {
+   "check": "1b7eb412-fe9c-58bd-a4ba-c4893e770a5d",
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "7d613e3c-49fb-579b-9759-a57f48d6d4ae",
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": [
+     {
+      "code": "\"CASE-210\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1079\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-745\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-237\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-982\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1060\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-859\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-316\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-211\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1201\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"QUESTION-480\"",
+      "stated": "\"Open\"",
+      "status": "\"Answered\""
+     },
+     {
+      "code": "\"CLAIM-1082\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1931\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-916\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-167\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1070\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-705\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1097\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-125\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-732\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1108\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-677\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-161\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-617\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-731\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1188\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1066\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-130\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-998\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1052\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-724\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-875\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1135\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-362\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-377\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-2221\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-304\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-736\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1014\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-423\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-478\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-879\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-445\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-429\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-615\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-164\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-128\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1957\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-919\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-619\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1543\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-710\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-858\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-611\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-166\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-126\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-685\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1198\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1104\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-380\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-285\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-209\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-719\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-746\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-704\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-646\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-341\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-280\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1918\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1173\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-162\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-152\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1809\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CASE-383\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1137\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"TERM-107\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-1015\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-885\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"THEORY-1542\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     },
+     {
+      "code": "\"CLAIM-739\"",
+      "stated": "\"Proposed\"",
+      "status": "\"Active\""
+     }
+    ]
+   },
+   "satisfied": false,
+   "severity": "advisory"
+  },
+  {
+   "check": "a6b89f55-a440-51ed-8b70-fd9c31af3dc7",
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "e10b72e6-1dae-52bc-8721-3554ece0087d",
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true,
+   "severity": "advisory"
+  },
+  {
+   "check": "f46769ae-a4a7-576c-835f-aa359482f021",
+   "expect": "empty",
+   "result": {
+    "kind": "rows",
+    "rows": []
+   },
+   "satisfied": true,
+   "severity": "advisory"
+  }
+ ],
+ "eligible": true,
+ "generation": 57
+}

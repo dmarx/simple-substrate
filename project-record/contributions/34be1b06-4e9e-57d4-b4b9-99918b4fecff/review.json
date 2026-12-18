@@ -10,13 +10,13 @@
   "amendment": null,
   "base": {
     "format": 1,
-    "generation": 461,
+    "generation": 462,
     "head": "bd836822-2559-5fbd-abac-1c3085dc166a",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "d230d346ac8102fd1600a5006dc2721d75871b06e96e54bf288961b92b816b12"
+    "sha256": "37e07d47e5da49fdfa79273b85bb03a894914ac213ae6db996fd8048f61337c7"
   },
-  "candidate_generation": 462,
+  "candidate_generation": 463,
   "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
   "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
   "checks": [
@@ -172,7 +172,7 @@
       "severity": "advisory"
     }
   ],
-  "contribution_sha256": "94555be674ce97515334e2208258d21dc2d021bb33d05a290642d942117598b2",
+  "contribution_sha256": "4a7eda8c8289244b783a710b27de32ff6ba49375ae711209b036bd3dd3c82d81",
   "delta": {
     "added": 6,
     "removed": 0,

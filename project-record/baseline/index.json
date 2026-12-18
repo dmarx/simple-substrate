@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 464,
+    "generation": 465,
     "head": "670a76ee-9a0e-5f46-a9f7-c7deee1f55ac",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "a1b6efaeacc855a2f7821b58e123906b435adc58fc8dae1490536fc9261ed7fe"
+    "sha256": "c76c6280728bc308864eccf98d856ea8ee256a5b6a53dc06fa890cd45b1f6ebb"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "bc26948cd3b6071d19e7bc004274b65042ae16ddb02f213d0be04118abf24111",
-    "ROADMAP.md": "0df0fb3e7d99c7ead4a6dbdcc70415c781ada02c873fa6ce981dbe79dcfe05f4",
-    "STATE.md": "014bb2c1ea42e63e8a060def8cb2910a6888026c14b88ffd8af0e987bcd05be5"
+    "README.md": "eb4509b0efc6649c489c0273f82adbcb9083f045312c7653cb1c093f2cfd4557",
+    "ROADMAP.md": "bfb6dbc0ee4dbec1fcf310193357dc5823956bdba3af78163ec7d3971d558b19",
+    "STATE.md": "2602b96368aaa84a3d5b733fba8dcb54d8a37cd7230635a6c92cf785adda1eee"
   },
   "entries": [
     {
@@ -885,13 +885,20 @@
     },
     {
       "code": "\"OBS-052\"",
+      "id": "<urn:simple-substrate:v3:entity/d5692da8-bd18-5d59-ab53-6d84ef513fd0>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Scripted authoring of a 322-entry record: cost, refusals and requiredness\""
+    },
+    {
+      "code": "\"OBS-053\"",
       "id": "<urn:simple-substrate:v3:entity/0f571e48-ca89-56a1-b11a-2bea54fda700>",
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Path queries over relations, run 2: checked writes cost about 170 ms on Oxigraph and 15-30 ms in SQL at 100x, and the decision waits on a numeric envelope\""
     },
     {
-      "code": "\"OBS-053\"",
+      "code": "\"OBS-054\"",
       "id": "<urn:simple-substrate:v3:entity/edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef>",
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
@@ -1699,8 +1706,9 @@
     "OBS-049": "3ac80837-9340-5173-b009-bdeb8d1edac9",
     "OBS-050": "81c6a06f-e9fd-5d65-a068-6655bfd9d2ce",
     "OBS-051": "00fac806-a8c9-553e-ba83-2a414f3a8fa3",
-    "OBS-052": "0f571e48-ca89-56a1-b11a-2bea54fda700",
-    "OBS-053": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
+    "OBS-052": "d5692da8-bd18-5d59-ab53-6d84ef513fd0",
+    "OBS-053": "0f571e48-ca89-56a1-b11a-2bea54fda700",
+    "OBS-054": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
