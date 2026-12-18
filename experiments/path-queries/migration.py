@@ -54,6 +54,8 @@ def inventory(record: Path) -> dict:
         "A2": {"current_quads_removed": 3 * assertions, "current_quads_added": assertions + len(relations),
                "history_shape_quads_to_rewrite_or_convert": history_shape},
         "checks": {"profile": len(checks), "native_check_entries": len(native_checks),
+                   "native_check_entries_active": sum(1 for e in native_checks if json.loads(e.get("status", '""')) == "Active"),
+                   "profile_using_property_paths": sum(1 for c in checks if "+" in c or "*" in c),
                    "profile_naming_assertion_shape": sum(1 for c in checks if any(s in c for s in SHAPE)),
                    "rewritten_for_sql": len(checks) + len(native_checks)},
         "published_contributions": sum(1 for d in (record / "contributions").iterdir() if d.is_dir()),

@@ -1,8 +1,9 @@
 # Path queries over relations: experiment design (WS-022)
 
-Status: **measures 1–3 run (2026-12-18); measures 4–6 not yet run**, so the
-decision rule cannot be applied yet. Results and deviations from this design
-are under "Run 1" at the end.
+Status: **all six measures run (2026-12-18).** Run 1 covers measures 1–3 and
+run 2 covers measures 4–6; both are at the end. The decision rule still
+cannot be applied, because the envelope it cites has no number (run 2,
+"Against the decision rule").
 
 ## Question
 
@@ -172,3 +173,107 @@ All runs: pyoxigraph 0.5.14 (stock wheel), DuckDB 2.0.1, 4 cores, 20 timed runs 
   - On this workload, the representations that keep one Oxigraph store answer slower than both today's code and the recursion-native engine.
   - Checked transactions are native in A3 (`BEGIN`, write, check queries, `COMMIT` or `ROLLBACK`). On Oxigraph they need the forked binding's `checked_update` (dmarx/simple-substrate#82).
 - Measure 4 should compare exactly that.
+
+## Run 2 (2026-12-18): measures 4–6
+
+How to run:
+- `test_writes.py`: checked writes on the fixture; the A1 and A2 cases need the forked binding.
+- `write_bench.py`: five write workloads per arm, plus the canonical form, against the oracle.
+- `migration.py`: inventory of this repository's record.
+- CI's `writes` job runs all three with the verified patched wheel, at 1× and 10×.
+
+Results:
+- `results/write-path.json`
+- `results/migration.json`
+- `results/path-queries-A3-sqlite-recursive-cte.json`: the read features on SQLite.
+
+### New arm: SQLite
+
+A3 now has two engines running the same SQL. DuckDB is columnar, with a single writer. SQLite, from Python's standard library, is a row store with indexes on `(f, s)` and `s`.
+
+SQLite reads at 100× (median ms):
+
+| F1 | F2 | F3 | F4 |
+| ---: | ---: | ---: | ---: |
+| 37 | 3,614 | 179 | 1,666 |
+
+That is 2–5× slower than DuckDB, and still faster than the best Oxigraph arm on every feature (best Oxigraph F1: 114 ms on A1).
+
+### Measure 4: checked writes
+
+Each write is its own transaction, and the transaction carries one blocking check: no supersession cycle.
+- On Oxigraph, the write is one SPARQL update through the forked `checked_update`. In A1 and A2 that update also maintains the derived or asserted triples and the `argued_from` rule.
+- In SQL, the write is `BEGIN`, the write, a recursive-CTE cycle query, then `COMMIT` or `ROLLBACK`.
+
+Every write's acceptance matched the oracle at every scale, including all 20 cycle-closing writes refused per arm. Every feature matched the oracle afterwards.
+
+Median ms per write at 100× (20 writes per workload):
+
+| Arm | W1 connect | W2 retire | W3 ARG premise | W4 reject ARG | W5 refused cycle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A0 (unchecked) | 0.8 | 1.0 | 0.8 | 1.1 | not run |
+| A1 | 172 | 173 | 175 | 173 | 1.4 |
+| A2 | 172 | 173 | 179 | 176 | 1.3 |
+| A3 DuckDB | 16 | 18 | 16 | 16 | 14 |
+| A3 SQLite | 31 | 30 | 30 | 32 | 32 |
+
+- **A0 cannot carry the check.** No SPARQL query over assertion entities finds a cycle of unbounded length, so today's representation can't express this native check at all.
+- **On Oxigraph, the check is the cost.**
+  - A native check is a fixed query over the final state, not scoped to what the write changed. So every accepted write walks all supersession edges: about 170 ms at 100×, 11 ms at 10×.
+  - A refused write is cheap, because the `ASK` stops at the first cycle it finds.
+  - The SQL arms run the same global check in 15–32 ms.
+- **Maintaining derived triples is correct but full of shape traps.** Each of these was found, then fixed, during this run; each would have been a silent slowdown:
+  - A conditional delete written with `FILTER NOT EXISTS` took about 57 ms per retire at 10× even with every term constant. `OPTIONAL` plus `!BOUND` takes under 1 ms. `MINUS` is as fast but wrong here, because with no shared variable it removes nothing.
+  - A delete whose `VALUES` binding follows the graph pattern scanned every derived triple: 70 ms against under 1 ms.
+  - A2: a variable inside a triple term (`?k rdf:reifies <<( g p ?c )>>`) is unindexed, 191 ms against 0.26 ms for the asserted triple. Before the fix, A2's `argued_from` maintenance took 2.6 s per write at 100×.
+- **The SQL arms maintain nothing.** A retire is `UPDATE … SET live = false`, and `argued_from` is a join at query time. The checked transaction is the engine's own; no fork is needed.
+
+### Measure 5: canonical form and digests
+
+Time to produce the sorted canonical text and hash it, at 100×:
+
+| Arm | seconds | bytes |
+| --- | ---: | ---: |
+| A0 | 21.9 | 929 M |
+| A1 (all) | 24.2 | 1,070 M |
+| A1 (without the derived graph) | 26.9 | 929 M |
+| A2 | 21.4 | 927 M |
+| A3 DuckDB | 2.4 | 66 M |
+| A3 SQLite | 3.5 | 66 M |
+
+The SQL arms identify entries by code and the RDF arms by 70-character UUID IRIs, so the byte counts are not like for like. The times show what a whole-dataset digest costs at this size, which is the cost DEC-013 removes.
+
+- **A1:** the derived graph is rebuildable, so it can be left out of the digest, which then equals A0's. It must also stay out of history, or a commit-chain digest (DEC-013) covers derived triples.
+- **A2:** the digest input changes, since triple terms replace three triples per assertion. `luria_sdk.transport.snapshot` rejects triple terms today, so A2 needs a defined canonical serialization first.
+- **A3:** history and the digest would be designed afresh for tables. A commit-chain digest fits well: a per-commit list of row changes is a natural delta.
+
+### Measure 6: migration (this repository's record, G460)
+
+| Item | Count |
+| --- | ---: |
+| quads (current / history) | 5,763 / 9,242 |
+| assertions (live / retired) | 383 / 0 |
+| A1: derived triples to add | 383 |
+| A2: current-state quads removed / added | 1,149 / 766 |
+| A2: history quads in the assertion shape, to rewrite or convert on replay | 1,149 |
+| checks: profile / native CHECK entries (Active) | 9 / 11 (10) |
+| checks using property paths | 0 |
+| profile checks naming the assertion shape | 2 |
+| checks to rewrite for an SQL engine | 20 |
+| published contributions any format change must keep replaying | 446 |
+
+- **A1** is additive: existing archives replay unchanged, and the derived graph is rebuilt.
+- **A2** changes the data format: a format-2 record, and a converter on the replay path for format-1 archives.
+- **A3** changes the engine (ADR-001):
+  - checks go from SPARQL to SQL (20 queries, none path-shaped today);
+  - the material store, history and canonical form are redesigned;
+  - the published N-Quads archives replay through a converter.
+
+### Against the decision rule
+
+- **First condition:** A1 and A2 express F1–F3 and F5 with exact agreement, for reads and checked writes.
+- **Second condition:** it still cannot be applied. WS-006 states no numeric envelope, and the same numbers read differently under different envelopes:
+  - At 10×, about ten times nucleation today, every Oxigraph arm answers F1, F3 and F4 in under 0.5 s and F2 in 0.5–1.0 s, and checks a write in about 11 ms. DuckDB takes about 5 ms per checked write and SQLite 2.5 ms.
+  - At 100×, F2 takes 6.6–11 s, and every checked write about 170 ms.
+  - DuckDB is 5–30× faster on reads and 10× faster on checked writes, and needs neither a fork nor derived data. Choosing it is ADR-001's decision, not this rule's.
+- **What run 2 needs from the owner:** a numeric envelope, or a restated rule. The SQL candidates now include SQLite, which is slower than DuckDB but supports concurrent readers and is a row store.
