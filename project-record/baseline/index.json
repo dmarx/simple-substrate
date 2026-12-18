@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 454,
-    "head": "72ad32e7-d5ac-5502-b77e-6d3e10585700",
+    "generation": 457,
+    "head": "7cee5468-f6fa-50e9-85c9-8d8e0551ca49",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "43ab7730d71043efd5aee0f062887871e3c9f3b42ca385128951610c19745ba3"
+    "sha256": "539718d13d5d1d0f5082be4cb6d68e8c0b5050f2f550eb4aeea857ae109e58ff"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "671d43bcd7c224614999f148c68c791e82590b6fa21d41d97c16b0bd8dd95c92",
-    "ROADMAP.md": "4d05877c9540a330e4c0010aa6f3b50c8788361965c80af5cf3fdb14ef542ec0",
-    "STATE.md": "d644a8c4b6055e36e368288322913aac5fa5433dd2c242cdb7b962ed95623116"
+    "README.md": "9522614044f3543ec6dca9003e366b2c036acdaa5d9be50b97795048675a61fd",
+    "ROADMAP.md": "b83842624646271774fdbeb4aa533cd032c1ab3255b8c9ba1f166a72a3d8c88b",
+    "STATE.md": "e2aa112bd5729d0cd2567ee8a3bc317ece3133c296e649ea8c5f3cc544684796"
   },
   "entries": [
     {
@@ -870,6 +870,13 @@
       "title": "\"Sequential code allocation reused codes that imported material cites from the predecessor\""
     },
     {
+      "code": "\"OBS-050\"",
+      "id": "<urn:simple-substrate:v3:entity/81c6a06f-e9fd-5d65-a068-6655bfd9d2ce>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"pyoxigraph 0.5.14 supports the RDF 1.2 reifiers that a reifier-based assertion representation needs\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1669,6 +1676,7 @@
     "OBS-047": "e0ae2995-7b70-51d1-815f-63c719fde06c",
     "OBS-048": "3b08a572-e464-5ee1-8875-2b93b4c4bb2a",
     "OBS-049": "3ac80837-9340-5173-b009-bdeb8d1edac9",
+    "OBS-050": "81c6a06f-e9fd-5d65-a068-6655bfd9d2ce",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",

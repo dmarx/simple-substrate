@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Relations are Assertion entities with identity, so they can carry properties, exist in parallel, be retired without erasure and be talked about (K1). That makes them unreachable by SPARQL property paths, and every transitive feature of nucleation's record (supersession, reliance and load-bearing counts, lines of work, argument chains) needs one (OBS-039). This workstream finds a representation and query form that gives path queries over relations without giving up what assertions provide, and measures it at nucleation's scale.\n\nIn scope: transitive and alternation paths over one or several predicates, either direction, over live assertions only; how the choice affects snapshots, replay and digests; cost at scale (WS-006). Out of scope: a general graph query language, queries across records (WS-012), and converting nucleation's relations themselves (WS-007), which this unblocks.\n\n## Comparison, including the engine (added 2026-12-18)\n\nAt the owner's request this workstream also rebaselines the engine on this workload. The original selection (ADR-001) compared Neo4j and Oxigraph on localized validation and never measured recursion over reified relations. Four arms run on the same converted nucleation record and the same independent oracle:\n- **A0:** today's representation, as the baseline.\n- **A1:** a derived direct-triple graph.\n- **A2:** RDF 1.2 reifiers, which make the asserted triple and the assertion's existing URN the reifier.\n- **A3:** a recursion-native embedded engine, with DuckDB recursive CTEs as the first candidate.\n\nEach arm is measured on expressibility, oracle agreement, query and write cost at 1×, 10× and 100×, and its effect on checked transactions, snapshots, digests (DEC-013) and migration. The decision rule is stated before the run: keep one authoritative Oxigraph store (A1 or A2) if it qualifies; choose A3 only if neither does. Replacing the engine would be a decision of its own.\n\nThe design is in experiments/path-queries/README.md. The RDF 1.2 feasibility probe has run: see the linked observation. It found pyoxigraph 0.5.14 supports what A2 needs, and our snapshot code does not yet accept triple terms.",
+      "entry": "c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b",
+      "reference": "ef535deb-9fd2-5946-8d66-64ba6a9524da"
+    },
+    "name": "correct-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 455,
+    "head": "9fe47305-0bcb-53b5-8d00-253380ca9193",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e76b3bd101d651298f6fbd7719eeca80a06a3a46201a8d15bd4079860db530df"
+  },
+  "format": 1,
+  "id": "d642d435-afa7-5233-997a-eb0a24c4ea53",
+  "profile": null,
+  "reason": "Owner request: add the engine comparison to WS-022."
+}
