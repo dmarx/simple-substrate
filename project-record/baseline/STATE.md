@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 451 (head a728c129-f661-5e8f-b64e-d8640692a766). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 453 (head 3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 451 |
-| Head | a728c129-f661-5e8f-b64e-d8640692a766 |
-| Snapshot SHA-256 | f14375cb2d8ebec8a0bb3849ede4d2eac4ac58bb366cf8e19a117c772d43cd38 |
+| Generation | 453 |
+| Head | 3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea |
+| Snapshot SHA-256 | b2c81a13e40ec37f622c538c04ec42cb5beeb7c16ca5d4e1d12720642fc059f5 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 215 |
+| Indexed entries | 216 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
 | DECISION | Active | 12 |
-| DECISION | Proposed | 5 |
+| DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 11 |
@@ -55,6 +55,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
+| DEC-013 | DECISION | Proposed | Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot | 6cd9d33c-f50b-52a2-aa06-d03148821a4e |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | DP-009 | PRINCIPLE | Proposed | Derive projections; serialize publication | d10a24b0-e507-54d7-9a3a-892a68228679 |
 | DP-010 | PRINCIPLE | Proposed | Absence is observable | 000dbc8e-8ff8-5fe0-be2c-49e8484ecfae |

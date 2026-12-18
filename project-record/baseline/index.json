@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 451,
-    "head": "a728c129-f661-5e8f-b64e-d8640692a766",
+    "generation": 453,
+    "head": "3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "f14375cb2d8ebec8a0bb3849ede4d2eac4ac58bb366cf8e19a117c772d43cd38"
+    "sha256": "b2c81a13e40ec37f622c538c04ec42cb5beeb7c16ca5d4e1d12720642fc059f5"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "b72b73334af100a665473cd7b13020fca53d2c88b0096ceb14dc06867f791efa",
-    "ROADMAP.md": "15ddc4fa9c09dcb94d48471c445af396b41a0b81a11b2f60fc47477651edd9fe",
-    "STATE.md": "7e079f73af28b172b7b0afc8ea875cd6db2f7710029a198d4c6d8c2480833df2"
+    "README.md": "17213b1a52f0beee47e24aff3b3dac8debc3a5c3c6b08decac7f24c56369cd5c",
+    "ROADMAP.md": "39cd1824cac9f60fb13349586f5a3bd3f8a2a6c5d9f0430abf59780c10542b7e",
+    "STATE.md": "646dc3d084722469907fb6e745c6b324e039aa4e98fdb0aea166b4f1caffacf3"
   },
   "entries": [
     {
@@ -245,6 +245,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Import designed checks from legacy records, not the linter's in-force findings\""
+    },
+    {
+      "code": "\"DEC-013\"",
+      "id": "<urn:simple-substrate:v3:entity/6cd9d33c-f50b-52a2-aa06-d03148821a4e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot\""
     },
     {
       "code": "\"DP-001\"",
@@ -1566,6 +1573,7 @@
     "DEC-010": "049e7eeb-6555-586a-851c-6f90df29d9bb",
     "DEC-011": "59201fb8-3ea5-513a-a86c-829761792588",
     "DEC-012": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+    "DEC-013": "6cd9d33c-f50b-52a2-aa06-d03148821a4e",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",

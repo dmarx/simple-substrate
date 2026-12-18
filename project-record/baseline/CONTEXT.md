@@ -1,6 +1,6 @@
 # Project context
 
-Generation 451. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 453. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1666,10 +1666,16 @@ Reference: 622ebe0c-a835-5324-a4ec-86a2e09fcaa4
 
 Publishing the 28 requirement rows natively (dmarx/simple-substrate#174, G293 to G407) took 114 actions: 28 rows times three (propose, record basis, adopt), plus the inventory observation and 25 workstream links. GL-006 asks for adoption in the same chain, and the profile has no single action that creates an entry in an adopted standing, so every adopted entry costs three actions and three generations that nobody reviews separately.
 
-Measured locally on that chain: about 8 minutes to author (the drafting helper exports the full snapshot before each step, so authoring cost grows roughly with the square of chain length), about 6 minutes for direct publication, and about 6 minutes for a local publish_record.py replay, which CI then repeats. The chain also left 114 contribution directories in the repository.
+Measured locally on that chain: about 8 minutes to author (see Correction: the cost is mostly in the transport protocol, not the drafting helper), about 6 minutes for direct publication, and about 6 minutes for a local publish_record.py replay, which CI then repeats. The chain also left 114 contribution directories in the repository.
 
 Bears on atomic multi-operation intents (#83) and publication cost (#87). Measured on one machine, once; the timings are indicative, not a benchmark.
-Reference: 51ce0d4e-bae5-5c69-8ca8-d646ed0d12f3
+
+## Correction (2026-12-18)
+
+The cost was attributed above to the drafting helper. Measured afterwards, most of it is in the transport protocol. A contribution's base is a descriptor whose identity is the sha256 of a canonical, sorted N-Quads dump of the whole dataset, history graphs included (luria_sdk/transport.py `snapshot`). `prepare`, run by both `review` and `apply`, recomputes that dump to confirm the base is current, and chain replay (scripts/chain.py `step`) computes it again for each receipt. Every action therefore pays for about three whole-dataset snapshots when authored, three more when published (direct_publication), three when verified locally and three in CI.
+
+At G451 the dataset is 14,692 quads (5.2 MB), 62% of them in history graphs, and one snapshot takes about 0.8 s on the measuring machine (three consecutive runs: 0.80, 0.79, 0.80 s). That accounts for roughly 2.4 s of the measured 4.2 s per authored step and 3.2 s per published or verified step. History only grows, so per-action cost grows with the age of the record, and the cost of a chain grows with chain length times record size. Measured once, on one machine; indicative, not a benchmark.
+Reference: 2ef74ecd-9b74-55e2-bcaa-18bd040b3ae4
 
 # Agents cannot reliably go from a display code to the identifier an action needs
 
@@ -2256,6 +2262,38 @@ Make a citation a primitive: (record, identity, pin). Record is a stable record 
 
 Nucleation already solves part of this, and its form should be reused rather than reinvented. Its luria.yaml declares remotes (ANTH: a repository, a ref and a directory per scheme; arXiv and DOI: a uid pattern and a URL template), and cites across records with a prefixed code (ANTH-LIT-123): "the prefix is what keeps LIT-001 here from being LIT-001 there". A declared remote is the light form of the record part: a namespace plus a resolver. Its remotes follow `ref: main`; a per-citation ref allows either live (where it stands now, for relays) or pinned (what was read, for grounding). Within its own record nucleation keeps prose citations correct by rewriting them mechanically at one serialization point (`luria concretize`, recording `formerly:`), because its codes are identity; citing by identity token makes that rewrite unnecessary here.
 Reference: fa83edc8-fd19-5c08-a50a-03cf3c7d851f
+
+# Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot
+
+## Context
+
+The exact-base check is sound: a contribution names the state it was reviewed against, and apply refuses any other state. Its identity is the expensive part. The base descriptor binds the sha256 of a sorted dump of the entire dataset, history included. That digest is recomputed by `review`, by `apply` and by chain replay, roughly a dozen times per action across authoring, publication and CI (see OBS-046 and its correction). The choice came with the prototype (commit 08e5599, "portable exact-base native contribution review") and was never recorded as a decision.
+
+## Decision (proposed)
+
+1. Each commit records a chain digest: D(n) = sha256(D(n-1) ‖ canonical delta of commit n), where the delta is that commit's sorted added and removed quads, excluding derived graphs (as snapshot digests already do), and D(0) is the snapshot digest of the restored or genesis state. Computing it costs the size of the delta, not the size of the dataset.
+2. A contribution's base binds (generation, head commit, chain digest, profile digest). `prepare` compares it with the recorded digest at the head, in constant time, without rescanning the dataset.
+3. The whole-dataset snapshot digest stays where trust enters: restore of a published baseline (base.json), and once per publication, at the end of a chain. It is not recomputed per step.
+
+## Why this is not weaker
+
+The snapshot already contains the full history graphs, so the current state is a function of the restored base and the sequence of commit deltas. Two replicas that restore the same trusted snapshot and apply the same deltas have the same chain digest; any divergence in a delta changes every later digest. The end-of-chain snapshot digest still cross-checks that the chain digest and the actual state agree.
+
+## Scope
+
+This changes verification-path code (the SDK transport and replay), so under GL-007 it is implemented in its own PR, separate from filings. It needs a new contribution and receipt format: existing archives keep format-1 bases, and replay must accept both. It is related to WS-008 (intrinsic record verification and receipt-chain audit), which a commit-chain digest would also serve.
+
+## Alternatives considered
+
+- **Generation plus head commit id only.** Constant time, but not content-binding: commit ids are chosen by contributions. Rejected.
+- **Separate hot and warm storage (owner's suggestion, 2026-12-18).** Move historical tuples into a separate, colocated store, so the current state can be scanned, digested and checked on its own. History is already logically separate: each commit's delta is written as named graphs (`…/n/add`, `…/n/remove`) beside a history metadata graph, and the current state is the default graph. Checks are already SPARQL over the current state only, since historical SPARQL is refused; historical reads are structured lookups over the delta graphs. What history costs today is the snapshot digest, which hashes the delta graphs too (62% of quads at G451).
+  - *What a physical split adds:* smaller current-state indexes; an append-only warm tier whose digest is naturally this chain digest; and a current-state snapshot about 2.6 times cheaper at today's proportions.
+  - *What it costs:* commits currently write state and history in one atomic update, and the checked-update binding is single-store. Two stores need an ordered write with recovery, for example writing warm first as a log and deriving hot from it.
+  - *What it does not change:* the current state also grows, so a per-step digest of hot state alone still grows with record size.
+  - *Relation to this decision:* complementary, not a substitute. The chain digest removes the per-step whole-dataset scan whatever the layout. The split is worth its own decision if current-state query or index cost becomes measurable, and the prototype for this decision should record check-evaluation time so that question can be answered.
+- **Cache the snapshot per generation inside one process.** Removes the repeats within a step, but not the growth with record size, and does not help separate CLI invocations. Worth doing as a stopgap in the filing helper (#180).
+- **Status quo.** Correct, but each action's cost grows with the age of the record.
+Reference: 92a0e7e5-9ebd-5425-bf45-fc204cec8dbe
 
 # Origin, evidence, and implementation are different
 
