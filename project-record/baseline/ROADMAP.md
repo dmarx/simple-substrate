@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 454 (head 72ad32e7-d5ac-5502-b77e-6d3e10585700). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 457 (head 7cee5468-f6fa-50e9-85c9-8d8e0551ca49). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -258,9 +258,21 @@ Relations are Assertion entities with identity, so they can carry properties, ex
 
 In scope: transitive and alternation paths over one or several predicates, either direction, over live assertions only; how the choice affects snapshots, replay and digests; cost at scale (WS-006). Out of scope: a general graph query language, queries across records (WS-012), and converting nucleation's relations themselves (WS-007), which this unblocks.
 
+## Comparison, including the engine (added 2026-12-18)
+
+At the owner's request this workstream also rebaselines the engine on this workload. The original selection (ADR-001) compared Neo4j and Oxigraph on localized validation and never measured recursion over reified relations. Four arms run on the same converted nucleation record and the same independent oracle:
+- **A0:** today's representation, as the baseline.
+- **A1:** a derived direct-triple graph.
+- **A2:** RDF 1.2 reifiers, which make the asserted triple and the assertion's existing URN the reifier.
+- **A3:** a recursion-native embedded engine, with DuckDB recursive CTEs as the first candidate.
+
+Each arm is measured on expressibility, oracle agreement, query and write cost at 1×, 10× and 100×, and its effect on checked transactions, snapshots, digests (DEC-013) and migration. The decision rule is stated before the run: keep one authoritative Oxigraph store (A1 or A2) if it qualifies; choose A3 only if neither does. Replacing the engine would be a decision of its own.
+
+The design is in experiments/path-queries/README.md. The RDF 1.2 feasibility probe has run: see the linked observation. It found pyoxigraph 0.5.14 supports what A2 needs, and our snapshot code does not yet accept triple terms.
+
 *P2 · WS-022 · Proposed.* **Exit criteria:** A check or query can follow relations transitively over one or several predicates, in either direction, over live assertions only, while assertions keep their identity, properties, parallel assertions and retirement. A decision records the representation chosen, including its effect on snapshots, replay and digests. On the converted nucleation record, the supersession closure and the reliance closure are computed this way, the reliance dependents count equals luria's `load-bearing` count for every document, and the cost is measured and recorded against the scale envelope (WS-006). Composed relations that test an intermediate node (nucleation's `argued_from`) are either supported or listed as out of scope with the reason.
 
-Reference: ef535deb-9fd2-5946-8d66-64ba6a9524da
+Reference: e7c9bab9-fde1-5661-a501-3f5907bdf90e
 
 ## Goals
 

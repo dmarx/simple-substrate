@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# pyoxigraph 0.5.14 supports the RDF 1.2 reifiers that a reifier-based assertion representation needs\n\nChecked on 2026-12-18 for WS-022's arm A2, using experiments/path-queries/test_rdf12_probe.py: 9 tests, all passing on the patched build. The stock PyPI wheel of the same version passes 8, skipping the checked_update test that only the patched build can run.\n\n- Turtle 1.2 reifier syntax (`s p o ~ :r {| … |}`) loads as the asserted triple plus `:r rdf:reifies <<( s p o )>>`.\n- SPARQL: `p+` follows asserted triples. Two reifiers of one triple stay distinct, so parallel assertions are preserved. Reifier properties can be joined along a path. A reifier can be the subject of another assertion.\n- Removing the asserted triple while keeping its reifier leaves the assertion addressable, and paths stop following it. That is retirement without erasure. The rule \"keep the edge while any live reifier remains\" is not the engine's; whoever writes must maintain it, as with a derived direct-triple graph.\n- N-Quads serializes triple terms as `<<( … )>>`.\n- The patched checked_update accepts updates containing triple terms, and rejected a candidate that a property-path check refused (a supersession cycle).\n\nGap in this project's code: luria_sdk.transport.snapshot rejects any term other than IRIs and literals, so a reifier representation needs a defined canonical form for triple terms in snapshots and digests (CON-004).\n\nNot measured: property-path cost at nucleation's scale, or triple-term indexing under load. A toy graph shows capability, not performance. Those are the experiment's measures.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/experiments/path-queries/test_rdf12_probe.py",
+      "title": "pyoxigraph 0.5.14 supports the RDF 1.2 reifiers that a reifier-based assertion representation needs"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 454,
+    "head": "72ad32e7-d5ac-5502-b77e-6d3e10585700",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "43ab7730d71043efd5aee0f062887871e3c9f3b42ca385128951610c19745ba3"
+  },
+  "format": 1,
+  "id": "9fe47305-0bcb-53b5-8d00-253380ca9193",
+  "profile": null,
+  "reason": "Record the RDF 1.2 feasibility probe (owner asked to check)."
+}

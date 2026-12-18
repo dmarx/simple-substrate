@@ -1,6 +1,6 @@
 # Project context
 
-Generation 454. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 457. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1696,6 +1696,21 @@ Reference: 1b664ffc-f9e4-5c74-af17-65cb797d1dbe
 Refiling the remainder of the Luria Substrate import (dmarx/simple-substrate#177) allocated DP-009 to DP-014 and GL-012 to GL-017 sequentially. Several of those codes are also predecessor codes cited by the imported bodies: Luria Substrate DP-009 to DP-013, GL-012 and GL-013 are different entries from the local ones. The predecessor's REQ-021, cited in OBS-LURIA-057, is unrelated to local REQ-021 (B1). Provenance lines qualify the codes as "Luria Substrate", and refiling notes cover the citations in prose. Nothing prevents a reader, or a future citation checker, from resolving a bare code in imported text to the wrong local entry. Issue #182 lists options.
 Reference: ae76d870-dce5-51fa-b5a2-222b1d0a7467
 
+# pyoxigraph 0.5.14 supports the RDF 1.2 reifiers that a reifier-based assertion representation needs
+
+Checked on 2026-12-18 for WS-022's arm A2, using experiments/path-queries/test_rdf12_probe.py: 9 tests, all passing on the patched build. The stock PyPI wheel of the same version passes 8, skipping the checked_update test that only the patched build can run.
+
+- Turtle 1.2 reifier syntax (`s p o ~ :r {| … |}`) loads as the asserted triple plus `:r rdf:reifies <<( s p o )>>`.
+- SPARQL: `p+` follows asserted triples. Two reifiers of one triple stay distinct, so parallel assertions are preserved. Reifier properties can be joined along a path. A reifier can be the subject of another assertion.
+- Removing the asserted triple while keeping its reifier leaves the assertion addressable, and paths stop following it. That is retirement without erasure. The rule "keep the edge while any live reifier remains" is not the engine's; whoever writes must maintain it, as with a derived direct-triple graph.
+- N-Quads serializes triple terms as `<<( … )>>`.
+- The patched checked_update accepts updates containing triple terms, and rejected a candidate that a property-path check refused (a supersession cycle).
+
+Gap in this project's code: luria_sdk.transport.snapshot rejects any term other than IRIs and literals, so a reifier representation needs a defined canonical form for triple terms in snapshots and digests (CON-004).
+
+Not measured: property-path cost at nucleation's scale, or triple-term indexing under load. A toy graph shows capability, not performance. Those are the experiment's measures.
+Reference: eaf930d4-f8e3-54a7-bc29-0ea2b6946535
+
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
 On 2026-12-16, the targeted CI step for #122 used the merged direct publication command on the actual authoritative G69 baseline, selecting the existing G68 intent 111d4c47-9d36-5083-843d-af60a113fd96 (OBS-LURIA-072, predecessor import under #100). It independently generated and replayed G70 (snapshot SHA-256 41864a8c0c6b5818c5f823df789dcb0fbf067c70b31a134b48cdce058a732087). No separate authorization was created; the original authored intent was retained. The candidate was not yet published at that point.
@@ -3061,4 +3076,16 @@ Reference: 66aa8dda-2b7c-5160-b6b8-91123bf14bcd
 Relations are Assertion entities with identity, so they can carry properties, exist in parallel, be retired without erasure and be talked about (K1). That makes them unreachable by SPARQL property paths, and every transitive feature of nucleation's record (supersession, reliance and load-bearing counts, lines of work, argument chains) needs one (OBS-039). This workstream finds a representation and query form that gives path queries over relations without giving up what assertions provide, and measures it at nucleation's scale.
 
 In scope: transitive and alternation paths over one or several predicates, either direction, over live assertions only; how the choice affects snapshots, replay and digests; cost at scale (WS-006). Out of scope: a general graph query language, queries across records (WS-012), and converting nucleation's relations themselves (WS-007), which this unblocks.
-Reference: ef535deb-9fd2-5946-8d66-64ba6a9524da
+
+## Comparison, including the engine (added 2026-12-18)
+
+At the owner's request this workstream also rebaselines the engine on this workload. The original selection (ADR-001) compared Neo4j and Oxigraph on localized validation and never measured recursion over reified relations. Four arms run on the same converted nucleation record and the same independent oracle:
+- **A0:** today's representation, as the baseline.
+- **A1:** a derived direct-triple graph.
+- **A2:** RDF 1.2 reifiers, which make the asserted triple and the assertion's existing URN the reifier.
+- **A3:** a recursion-native embedded engine, with DuckDB recursive CTEs as the first candidate.
+
+Each arm is measured on expressibility, oracle agreement, query and write cost at 1×, 10× and 100×, and its effect on checked transactions, snapshots, digests (DEC-013) and migration. The decision rule is stated before the run: keep one authoritative Oxigraph store (A1 or A2) if it qualifies; choose A3 only if neither does. Replacing the engine would be a decision of its own.
+
+The design is in experiments/path-queries/README.md. The RDF 1.2 feasibility probe has run: see the linked observation. It found pyoxigraph 0.5.14 supports what A2 needs, and our snapshot code does not yet accept triple terms.
+Reference: e7c9bab9-fde1-5661-a501-3f5907bdf90e
