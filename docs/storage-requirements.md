@@ -16,12 +16,15 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 ### Data model
 
-**SR-1 — Relations are first-class and traversable.** An assertion keeps its own identity, standing (live or retired) and the ability to be the subject of other assertions (G1, unchanged). It must also be directly traversable as an edge from source to target, so that a variable-length path query is a single recursive query over relations, with no per-hop join through an assertion entity and no separately maintained derived graph.
-*Representation (owner, 2026-12-18):* one generic relations table, `relation(id, source, predicate, target, live)`, indexed for traversal by predicate and source. Because `id` is the assertion's own identity, another relation can target it. This is the shape WS-022's SQL arms used (`experiments/path-queries/sql_arms.py`), and it met every path feature and checked-write workload there. The pilots didn't try typed per-relation tables, so this choice is "sufficient, as measured", not "best of two".
-*Test:* WS-022 features F1–F4 (supersession closure, reliance dependents, extends/corrects closure, argued-from) are each written as one recursive query. Each matches the oracle on the nucleation corpus, including the planted retirements (F5).
+**SR-1 — Relations are first-class and traversable.** An assertion is a row with its own identity (SR-2). Like any other row, it can be the source or target of another assertion (G1). It must also be directly traversable as an edge from source to target, so that a variable-length path query is a single recursive query over relations, with no per-hop join through an assertion entity and no separately maintained derived graph.
+*Representation (owner, 2026-12-18):* one generic relations table, `relation(id, source, predicate, target, position, profile_digest, created_at, updated_at)`, indexed for traversal by predicate and source. `source` and `target` hold any row's `id`, an entity's or another relation's, so assertions about assertions need nothing special. `position` and `profile_digest` carry today's per-assertion `index` and `digest`. This is the shape WS-022's SQL arms used (`experiments/path-queries/sql_arms.py`), and it met every path feature and checked-write workload there. The pilots didn't try typed per-relation tables, so this choice is "sufficient, as measured", not "best of two".
+*Test:* WS-022 features F1–F4 (supersession closure, reliance dependents, extends/corrects closure, argued-from) are each written as one recursive query. Each matches the oracle on the nucleation corpus, including the planted removals (F5).
 
-**SR-2 — Parallel and retired relations stay distinct.** Two assertions with the same source, predicate and target are two rows, never collapsed (G1). A retired assertion stays in the store but drops out of current traversal unless the query asks for it.
-*Test:* the parallel-live and retired cases in `experiments/path-queries/test_writes.py`, on the new engine.
+**SR-2 — Every row has its own identity and timestamps** (owner, 2026-12-18). Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique `id`, `created_at` and `updated_at`. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
+- **Parallel relations** follow from this: two assertions of the same (source, predicate, target) are two rows. Neither the record nor the nucleation corpus has one today, so the design allows them rather than any use case demanding them.
+- **Timestamps must replay** (the constraint behind the earlier avoidance of wall-clock time, `docs/schema-revision.md`). Each transaction records one timestamp with its commit, and every row it creates or updates takes that value. Replaying a contribution reuses the recorded value instead of reading the clock, so replay and publication stay deterministic (SR-10). Generation remains the logical order; timestamps are metadata, never used to order anything.
+- **Retirement becomes removal** (proposed). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
+*Test:* a schema check that every table has `id`, `created_at` and `updated_at`. A replayed contribution yields byte-identical publication, timestamps included. Parallel relations are stored and traversed as distinct rows.
 
 **SR-3 — Stable identity independent of display codes** (A1, K1, unchanged). Entity and assertion identities survive the migration unchanged. Display codes such as OBS-056 remain separate, editable data.
 *Test:* every identity and code in the exported record appears unchanged after reingest.
@@ -81,7 +84,7 @@ Context: WS-022 run 3 showed a check runs once per transaction and that rollback
 
 The migration is complete when all of the following hold, each shown in CI or in a committed result:
 
-1. **Round-trip.** The current record is exported to markdown, then reingested into the new store and published. Every entity, assertion (parallel and retired included), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
+1. **Round-trip.** The current record is exported to markdown, then reingested into the new store and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
 2. **Checks and views.** Every Active CHECK and profile view has a new-language equivalent with the same results on the reingested record, including planted violations. The superseded Oxigraph forms are retired in the record.
 3. **Path queries.** F1–F5 meet SR-1 against the WS-022 oracle at 1× and 10×.
 4. **Transactions.** The `test_writes.py` cases and the native-check lifecycle tests (`test_native_checks.py`) pass on the stock engine (SR-4). Rollback is correct, and its cost is reported.
@@ -99,5 +102,6 @@ The migration is complete when all of the following hold, each shown in CI or in
 4. **Requirement revisions:** accepted. Q1 retires SPARQL as the adopted surface (SR-6), P1 drops the binding clause (SR-4), and A4 allows a format change at migration (SR-10).
 5. **Representation:** one generic relations table (SR-1), as measured in WS-022.
 6. **Added:** batch updates (SR-14).
+7. **Row identity:** every row in every table has a unique id plus `created_at` and `updated_at`. There are no natural keys, and assertions can be the subject of assertions (SR-1, SR-2).
 
 Next: file these as REQUIREMENT revisions and additions, the exit criteria as a WORKSTREAM, and the engine choice as a DECISION superseding ADR-001.
