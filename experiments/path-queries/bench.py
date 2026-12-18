@@ -66,6 +66,7 @@ def main(argv=None):
     p.add_argument("--scales", default="1,10,100")
     p.add_argument("--runs", type=int, default=20)
     p.add_argument("--plant-every", type=int, default=25)
+    p.add_argument("--arms", help="comma-separated arm names to run (default: all)")
     p.add_argument("--enforce", action="store_true", help="exit 1 unless every check and every answer is correct")
     a = p.parse_args(argv)
     base, luria_dependents = corpus.load(a.corpus)
@@ -75,12 +76,14 @@ def main(argv=None):
         "luria_premises": len(luria_dependents),
     }
     print(json.dumps(checks), flush=True)
+    arms = [arm for arm in ARMS + (A3,) if not a.arms or arm.name in a.arms.split(",")]
     report = {"checks": checks, "plant_every": a.plant_every, "runs": a.runs, "scales": {}}
     for k in [int(s) for s in a.scales.split(",")]:
         print(f"scale {k}x", flush=True)
-        report["scales"][str(k)] = bench(corpus.plant(corpus.scale(base, k), a.plant_every), a.runs, ARMS + (A3,))
+        report["scales"][str(k)] = bench(corpus.plant(corpus.scale(base, k), a.plant_every), a.runs, arms)
     a.output.mkdir(parents=True, exist_ok=True)
-    (a.output / "path-queries.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    name = "path-queries.json" if not a.arms else f"path-queries-{'-'.join(arm.name[:2] for arm in arms)}.json"
+    (a.output / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     ok = checks["oracle_dependents_equal_luria"] and all(
         f["correct"] for s in report["scales"].values() for arm in s["arms"].values() for f in arm["features"].values())
     print("ALL CORRECT" if ok else "MISMATCH")

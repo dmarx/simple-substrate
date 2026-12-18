@@ -1,0 +1,507 @@
+{
+  "checks": {
+    "supersession_profile": {
+      "successions": 148,
+      "retired_successor_pairs": 27,
+      "entries_with_retired_successor": 22,
+      "longest_chain_entries": 12,
+      "chains_ending_only_retired": 5,
+      "cycles": 0
+    },
+    "oracle_dependents_equal_luria": true,
+    "luria_premises": 2303
+  },
+  "plant_every": 25,
+  "runs": 20,
+  "scales": {
+    "1": {
+      "docs": 14380,
+      "assertions": 6573,
+      "retired_assertions": 258,
+      "answer_sizes": {
+        "F1-supersession": 220,
+        "F2-reliance": 2272,
+        "F3-lines": 642,
+        "F4-argument": 5860
+      },
+      "arms": {
+        "A0-assertion-entities": {
+          "build_s": 0.2767,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 0.65,
+              "p95_ms": 0.7
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 35.96,
+              "p95_ms": 48.17
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2.45,
+              "p95_ms": 2.49
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 13.72,
+              "p95_ms": 15.5
+            }
+          }
+        },
+        "A1-derived-direct-graph": {
+          "build_s": 0.3095,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 0.72,
+              "p95_ms": 0.86
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 75.68,
+              "p95_ms": 82.75
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 11.07,
+              "p95_ms": 12.63
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 24.85,
+              "p95_ms": 35.75
+            }
+          }
+        },
+        "A1-derived-direct-graph-unanchored": {
+          "build_s": 0.3201,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 9.74,
+              "p95_ms": 10.2
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 63.63,
+              "p95_ms": 69.13
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 14.59,
+              "p95_ms": 15.22
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 21.61,
+              "p95_ms": 22.12
+            }
+          }
+        },
+        "A2-rdf12-reifiers": {
+          "build_s": 0.3181,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 0.67,
+              "p95_ms": 0.8
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 55.2,
+              "p95_ms": 61.05
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 8.67,
+              "p95_ms": 9.35
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 24.85,
+              "p95_ms": 26.12
+            }
+          }
+        },
+        "A2-rdf12-reifiers-unanchored": {
+          "build_s": 0.3274,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 9.64,
+              "p95_ms": 10.19
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 45.31,
+              "p95_ms": 48.87
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 14.57,
+              "p95_ms": 14.8
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 21.37,
+              "p95_ms": 29.28
+            }
+          }
+        },
+        "A3-duckdb-recursive-cte": {
+          "build_s": 5.1059,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 1.9,
+              "p95_ms": 2.43
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 8.69,
+              "p95_ms": 28.83
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2.17,
+              "p95_ms": 2.42
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 7.22,
+              "p95_ms": 7.69
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "docs": 143800,
+      "assertions": 65729,
+      "retired_assertions": 2578,
+      "answer_sizes": {
+        "F1-supersession": 2118,
+        "F2-reliance": 22799,
+        "F3-lines": 6372,
+        "F4-argument": 58996
+      },
+      "arms": {
+        "A0-assertion-entities": {
+          "build_s": 3.0358,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 6.85,
+              "p95_ms": 9.04
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 605.26,
+              "p95_ms": 627.92
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 31.09,
+              "p95_ms": 39.55
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 169.13,
+              "p95_ms": 183.75
+            }
+          }
+        },
+        "A1-derived-direct-graph": {
+          "build_s": 3.7344,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 8.7,
+              "p95_ms": 9.37
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 1007.26,
+              "p95_ms": 1143.54
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 231.12,
+              "p95_ms": 242.66
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 440.64,
+              "p95_ms": 455.2
+            }
+          }
+        },
+        "A1-derived-direct-graph-unanchored": {
+          "build_s": 4.0265,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 172.81,
+              "p95_ms": 176.85
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 704.38,
+              "p95_ms": 825.91
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 194.62,
+              "p95_ms": 199.4
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 254.64,
+              "p95_ms": 265.8
+            }
+          }
+        },
+        "A2-rdf12-reifiers": {
+          "build_s": 3.4651,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 7.67,
+              "p95_ms": 10.35
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 691.57,
+              "p95_ms": 730.79
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 138.97,
+              "p95_ms": 153.33
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 362.84,
+              "p95_ms": 379.27
+            }
+          }
+        },
+        "A2-rdf12-reifiers-unanchored": {
+          "build_s": 3.5763,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 138.01,
+              "p95_ms": 144.7
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 544.87,
+              "p95_ms": 584.19
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 189.09,
+              "p95_ms": 190.98
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 248.27,
+              "p95_ms": 254.22
+            }
+          }
+        },
+        "A3-duckdb-recursive-cte": {
+          "build_s": 57.8382,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 3.66,
+              "p95_ms": 4.42
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 64.0,
+              "p95_ms": 82.05
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 9.3,
+              "p95_ms": 11.02
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 52.4,
+              "p95_ms": 60.42
+            }
+          }
+        }
+      }
+    },
+    "100": {
+      "docs": 1438000,
+      "assertions": 657288,
+      "retired_assertions": 25776,
+      "answer_sizes": {
+        "F1-supersession": 21356,
+        "F2-reliance": 227888,
+        "F3-lines": 63872,
+        "F4-argument": 587836
+      },
+      "arms": {
+        "A0-assertion-entities": {
+          "build_s": 40.3862,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 115.13,
+              "p95_ms": 121.2
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 6965.87,
+              "p95_ms": 7487.58
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 423.38,
+              "p95_ms": 445.72
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 2404.89,
+              "p95_ms": 2528.45
+            }
+          }
+        },
+        "A1-derived-direct-graph": {
+          "build_s": 45.9452,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 113.74,
+              "p95_ms": 126.62
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 11709.9,
+              "p95_ms": 13925.51
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2142.82,
+              "p95_ms": 2384.16
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 4122.23,
+              "p95_ms": 4397.07
+            }
+          }
+        },
+        "A1-derived-direct-graph-unanchored": {
+          "build_s": 48.3213,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 1630.71,
+              "p95_ms": 1660.18
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 10553.02,
+              "p95_ms": 11687.2
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2517.99,
+              "p95_ms": 2613.28
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 3042.82,
+              "p95_ms": 3245.62
+            }
+          }
+        },
+        "A2-rdf12-reifiers": {
+          "build_s": 44.9524,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 132.03,
+              "p95_ms": 143.95
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 10811.42,
+              "p95_ms": 11109.78
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2155.51,
+              "p95_ms": 2344.81
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 3812.79,
+              "p95_ms": 4292.03
+            }
+          }
+        },
+        "A2-rdf12-reifiers-unanchored": {
+          "build_s": 43.4913,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 1583.02,
+              "p95_ms": 1608.77
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 6600.63,
+              "p95_ms": 6728.07
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2176.24,
+              "p95_ms": 2217.51
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 2768.61,
+              "p95_ms": 2899.12
+            }
+          }
+        },
+        "A3-duckdb-recursive-cte": {
+          "build_s": 552.4216,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 22.78,
+              "p95_ms": 23.97
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 687.11,
+              "p95_ms": 731.49
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 70.07,
+              "p95_ms": 82.12
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 555.59,
+              "p95_ms": 593.7
+            }
+          }
+        }
+      }
+    }
+  }
+}

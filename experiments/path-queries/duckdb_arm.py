@@ -5,6 +5,10 @@
 produced, so a walk terminates on a cycle. `argued_from` is a join inside
 the CTE's base case, not materialised data.
 """
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import duckdb
 
 from corpus import LINES, RELIANCE, SUPERSESSION
@@ -21,8 +25,14 @@ class A3:
         self.db = duckdb.connect()
         self.db.execute("CREATE TABLE docs(code VARCHAR PRIMARY KEY, scheme VARCHAR, status VARCHAR)")
         self.db.execute("CREATE TABLE a(id VARCHAR, s VARCHAR, f VARCHAR, t VARCHAR, live BOOLEAN)")
-        self.db.executemany("INSERT INTO docs VALUES (?, ?, ?)", [(c, s, st) for c, (s, st) in corpus.docs.items()])
-        self.db.executemany("INSERT INTO a VALUES (?, ?, ?, ?, ?)", [list(r) for r in corpus.assertions])
+        with TemporaryDirectory() as tmp:  # bulk COPY; row-by-row executemany took 552 s at 100x
+            self.copy(Path(tmp) / "docs.csv", "docs", ((c, s, st) for c, (s, st) in corpus.docs.items()))
+            self.copy(Path(tmp) / "a.csv", "a", corpus.assertions)
+
+    def copy(self, path, table, rows):
+        with path.open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(rows)
+        self.db.execute(f"COPY {table} FROM '{path}' (HEADER false)")
 
     def walk(self, base, select="SELECT x, y FROM r"):
         return self.db.execute(f"""WITH RECURSIVE e(s, t) AS ({base}),
