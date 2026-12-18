@@ -1,6 +1,6 @@
 # Project context
 
-Generation 285. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 289. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1109,6 +1109,39 @@ Every transitive feature is out of reach as a path query today; with direct trip
 
 **Not measured:** the cost of Oxigraph's `+` paths at nucleation's scale (14,380 entries); OBS-037 shows how sensitive the engine is to shape, so this is the first thing to measure.
 Reference: 0fc076cb-e91b-57f3-8ee1-e1fd3a48e6fa
+
+DEC-012's adoption condition has two parts. This records what the in-force conversion experiment (experiments/in-force-conversion; dmarx/simple-substrate#162 and #165) measured against each, on nucleation staging 85ec15fd with luria 2.0.0. It does not adopt DEC-012; adoption is the owner's call.
+
+**Part 1: the working-documents gate as a blocking native check whose findings equal nucleation's gate, finding for finding, on a pinned corpus and on planted retired citations.**
+
+- The conversion carries nucleation into a fresh native store: 14,380 entries, 47 working documents (a `working-document` role, not a path prefix), 148 successions, and 123,881 citation assertions. It installs `retired-in-working-documents` as a blocking CHECK entry.
+- Pinned corpus: the legacy gate and the designed check both report 0 findings.
+- Planted citations, three lines appended to one working document: the legacy gate reports 3 and the designed check 2. Both flag a retired entry with no successor (ADR-056) and a superseded entry whose successor the document does not cite (ADR-047). Only the legacy gate flags a superseded entry cited beside its successor (ADR-064 beside ADR-074).
+- That difference is deliberate. The designed check treats a retired entry cited together with its successor as history, which replaces the 8 `inactive-ok` acknowledgements the legacy gate needs at 85ec15fd; all 8 are such history lines. CI (`parity.py --plant --enforce`) asserts this exact relation: equal on the corpus, the two shared planted findings, and the history line flagged only by the legacy gate.
+- So, read literally, "finding for finding" is not met on planted citations. What is met is equality everywhere except the one class the check was designed to drop. Whether the condition should be read that way, or its wording revised to say so, is for the owner.
+- The converted record is a disposable store built per run, not a published converted nucleation record.
+
+**Part 2: every legacy in-force finding class imported as a designed check, or listed as not imported with its measured volume and reason.**
+
+Met. Every class that in force drives in luria 2.0.0 (OBS-036) is in one of these lists.
+
+Imported: the working-documents gate, as the designed check above.
+
+Not imported, with measured volume and reason:
+- `retired-citations`: 5,841 findings, 5,149 of them citing pending entries (OBS-038).
+- `inactive-ok` and `mention-ok`: 11,560 directives. They excuse findings of checks that are not imported.
+- `stale-directives` (18), `expired-directives` (0) and `unbounded-acknowledgements` (0): about acknowledgements.
+- `load-bearing`: 84 entries with at least 5 transitive dependents. A candidate designed check once reliance relations are converted; it needs transitive paths over relations (WS-022).
+- `pending-documents`: 4,297 undecided entries. A count, not a finding.
+- `retired-transclusions`: 0. Views are not converted.
+- `inert-status`: 1 (EXEC, 24 of 24 entries at Current). No imported check reads the `active` word.
+
+Belonging elsewhere:
+- `unresolved-codes`: 5 dangling codes and 100 `unresolved-ok` directives, which is citation resolution (WS-021).
+- Foreign codes: 1,355 composed references (ANTH 744, ARXIV 465, MOM 102, LU 43, DOI 1), 0 unresolved. These are WS-020 and WS-021. The count is an upper bound.
+
+**Cost.** In one run on the development container, the legacy scan took 58 s, the conversion 50 s and the designed check 0.10 s. The check's query shape matters (OBS-037): 0.08 s for the successor test as written, and 4 s and 26 s for two other formulations.
+Reference: a767d4c6-57c6-5a19-8fb3-3bfc89c32f4b
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 285 (head aef8b2b9-846c-528c-8d47-08b1b78ac33d). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 289 (head 16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 285 |
-| Head | aef8b2b9-846c-528c-8d47-08b1b78ac33d |
-| Snapshot SHA-256 | 2f777396ab5c2edb29cc797da3f01f495c85a19ddb5f5acb55d586b27e7a204c |
-| Profile SHA-256 | 6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018 |
-| Indexed entries | 153 |
+| Generation | 289 |
+| Head | 16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9 |
+| Snapshot SHA-256 | 117fda95f32d734a868d325ef0f64c18ffa4d3baa331d58890d166e9d2e4f740 |
+| Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
+| Indexed entries | 154 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 2 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 49 |
+| OBSERVATION | Observed | 50 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
