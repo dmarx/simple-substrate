@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+      "target": "9825b229-adc6-517b-a4e4-323af9ccf85a"
+    },
+    "name": "record-evaluation-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 292,
+    "head": "88ad764f-0ed7-52d4-9fbe-a1de9bf25ad7",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "31eccc1b7984c8d5c297ef323a241ef77cc2bd2b768345933266bc550ae2b5d7"
+  },
+  "format": 1,
+  "id": "275855b2-556c-50cc-9799-3d59bf66ee47",
+  "profile": null,
+  "reason": "OBS-034 bears on how DEC-003 was implemented (#160)."
+}

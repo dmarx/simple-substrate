@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 291 (head 4efa5181-5c19-5e1a-aecc-7587d4033570). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 293 (head 275855b2-556c-50cc-9799-3d59bf66ee47). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,9 +8,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 291 |
-| Head | 4efa5181-5c19-5e1a-aecc-7587d4033570 |
-| Snapshot SHA-256 | f545951995146e87f927493c90f8bae51c6b5ecc4e3ad30ed735064d192fb6bf |
+| Generation | 293 |
+| Head | 275855b2-556c-50cc-9799-3d59bf66ee47 |
+| Snapshot SHA-256 | c2fe9a32f74b4843b8b2790a7dd2455fd6fda6c537e7680ff56d64039a2e9180 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
 | Indexed entries | 154 |
 
