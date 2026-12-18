@@ -104,6 +104,7 @@ def main(argv=None):
     p.add_argument("--writes", type=int, default=20)
     p.add_argument("--plant-every", type=int, default=25)
     p.add_argument("--arms", help="comma-separated arm names to run (default: all)")
+    p.add_argument("--label", help="results file suffix: write-path-<label>.json")
     p.add_argument("--enforce", action="store_true")
     a = p.parse_args(argv)
     base, _ = corpus.load(a.corpus)
@@ -115,7 +116,7 @@ def main(argv=None):
         arms = [arm for arm in ARMS if not a.arms or arm.name in a.arms.split(",")]
         report["scales"][str(k)] = {arm.name: bench_arm(arm, data, loads) for arm in arms}
     a.output.mkdir(parents=True, exist_ok=True)
-    name = "write-path.json" if not a.arms else "write-path-" + "+".join(sorted(a.arms.split(","))) + ".json"
+    name = f"write-path-{a.label}.json" if a.label else "write-path.json"
     (a.output / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     ok = all(r["acceptance_matches_oracle"] and r["features_match_oracle_after"]
              for s in report["scales"].values() for r in s.values())

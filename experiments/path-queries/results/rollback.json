@@ -1,0 +1,211 @@
+{
+  "reps": 12,
+  "sizes": [
+    1,
+    100,
+    10000
+  ],
+  "scales": {
+    "1": {
+      "A0-assertion-entities": {
+        "trivial/1/commit": 0.39,
+        "trivial/1/rollback": 0.4,
+        "trivial/100/commit": 5.93,
+        "trivial/100/rollback": 5.88,
+        "trivial/10000/commit": 593.63,
+        "trivial/10000/rollback": 606.97,
+        "global": "not run: no expressible cycle check"
+      },
+      "A1-derived-direct-graph": {
+        "trivial/1/commit": 0.54,
+        "trivial/1/rollback": 0.52,
+        "trivial/100/commit": 8.95,
+        "trivial/100/rollback": 9.34,
+        "trivial/10000/commit": 828.46,
+        "trivial/10000/rollback": 827.98,
+        "global/1/commit": 2.22,
+        "global/1/rollback": 2.2,
+        "global/100/commit": 10.69,
+        "global/100/rollback": 10.53,
+        "global/10000/commit": 886.06,
+        "global/10000/rollback": 857.31
+      },
+      "A2-rdf12-reifiers": {
+        "trivial/1/commit": 0.51,
+        "trivial/1/rollback": 0.48,
+        "trivial/100/commit": 6.6,
+        "trivial/100/rollback": 6.53,
+        "trivial/10000/commit": 641.29,
+        "trivial/10000/rollback": 615.4,
+        "global/1/commit": 2.23,
+        "global/1/rollback": 2.25,
+        "global/100/commit": 8.26,
+        "global/100/rollback": 8.28,
+        "global/10000/commit": 658.2,
+        "global/10000/rollback": 647.15
+      },
+      "A3-duckdb-recursive-cte": {
+        "trivial/1/commit": 1.88,
+        "trivial/1/rollback": 1.68,
+        "trivial/100/commit": 4.46,
+        "trivial/100/rollback": 4.23,
+        "trivial/10000/commit": 379.12,
+        "trivial/10000/rollback": 394.29,
+        "global/1/commit": 3.33,
+        "global/1/rollback": 3.24,
+        "global/100/commit": 6.05,
+        "global/100/rollback": 7.78,
+        "global/10000/commit": 322.19,
+        "global/10000/rollback": 337.32
+      },
+      "A3-sqlite-recursive-cte": {
+        "trivial/1/commit": 0.03,
+        "trivial/1/rollback": 0.03,
+        "trivial/100/commit": 0.35,
+        "trivial/100/rollback": 0.33,
+        "trivial/10000/commit": 30.2,
+        "trivial/10000/rollback": 39.0,
+        "global/1/commit": 0.29,
+        "global/1/rollback": 0.31,
+        "global/100/commit": 1.1,
+        "global/100/rollback": 1.11,
+        "global/10000/commit": 40.4,
+        "global/10000/rollback": 43.01
+      }
+    },
+    "10": {
+      "A0-assertion-entities": {
+        "trivial/1/commit": 0.58,
+        "trivial/1/rollback": 0.57,
+        "trivial/100/commit": 6.5,
+        "trivial/100/rollback": 6.58,
+        "trivial/10000/commit": 586.4,
+        "trivial/10000/rollback": 570.43,
+        "global": "not run: no expressible cycle check"
+      },
+      "A1-derived-direct-graph": {
+        "trivial/1/commit": 0.62,
+        "trivial/1/rollback": 0.65,
+        "trivial/100/commit": 9.17,
+        "trivial/100/rollback": 9.09,
+        "trivial/10000/commit": 905.37,
+        "trivial/10000/rollback": 844.02,
+        "global/1/commit": 16.07,
+        "global/1/rollback": 15.24,
+        "global/100/commit": 23.87,
+        "global/100/rollback": 25.33,
+        "global/10000/commit": 883.38,
+        "global/10000/rollback": 988.71
+      },
+      "A2-rdf12-reifiers": {
+        "trivial/1/commit": 0.59,
+        "trivial/1/rollback": 0.61,
+        "trivial/100/commit": 7.04,
+        "trivial/100/rollback": 7.54,
+        "trivial/10000/commit": 655.74,
+        "trivial/10000/rollback": 672.1,
+        "global/1/commit": 15.2,
+        "global/1/rollback": 14.99,
+        "global/100/commit": 24.29,
+        "global/100/rollback": 22.87,
+        "global/10000/commit": 686.58,
+        "global/10000/rollback": 741.11
+      },
+      "A3-duckdb-recursive-cte": {
+        "trivial/1/commit": 1.78,
+        "trivial/1/rollback": 1.69,
+        "trivial/100/commit": 5.0,
+        "trivial/100/rollback": 4.87,
+        "trivial/10000/commit": 396.58,
+        "trivial/10000/rollback": 334.3,
+        "global/1/commit": 4.64,
+        "global/1/rollback": 4.55,
+        "global/100/commit": 7.44,
+        "global/100/rollback": 7.69,
+        "global/10000/commit": 405.43,
+        "global/10000/rollback": 344.5
+      },
+      "A3-sqlite-recursive-cte": {
+        "trivial/1/commit": 0.03,
+        "trivial/1/rollback": 0.03,
+        "trivial/100/commit": 0.44,
+        "trivial/100/rollback": 0.36,
+        "trivial/10000/commit": 29.95,
+        "trivial/10000/rollback": 34.16,
+        "global/1/commit": 2.95,
+        "global/1/rollback": 2.93,
+        "global/100/commit": 3.74,
+        "global/100/rollback": 3.79,
+        "global/10000/commit": 44.34,
+        "global/10000/rollback": 45.25
+      }
+    },
+    "100": {
+      "A0-assertion-entities": {
+        "trivial/1/commit": 0.71,
+        "trivial/1/rollback": 0.74,
+        "trivial/100/commit": 7.59,
+        "trivial/100/rollback": 6.93,
+        "trivial/10000/commit": 672.72,
+        "trivial/10000/rollback": 666.49,
+        "global": "not run: no expressible cycle check"
+      },
+      "A1-derived-direct-graph": {
+        "trivial/1/commit": 0.74,
+        "trivial/1/rollback": 0.75,
+        "trivial/100/commit": 10.02,
+        "trivial/100/rollback": 9.95,
+        "trivial/10000/commit": 993.44,
+        "trivial/10000/rollback": 940.74,
+        "global/1/commit": 176.49,
+        "global/1/rollback": 179.4,
+        "global/100/commit": 187.8,
+        "global/100/rollback": 203.05,
+        "global/10000/commit": 1173.88,
+        "global/10000/rollback": 1214.45
+      },
+      "A2-rdf12-reifiers": {
+        "trivial/1/commit": 0.74,
+        "trivial/1/rollback": 0.68,
+        "trivial/100/commit": 7.46,
+        "trivial/100/rollback": 7.68,
+        "trivial/10000/commit": 755.03,
+        "trivial/10000/rollback": 713.32,
+        "global/1/commit": 176.71,
+        "global/1/rollback": 183.66,
+        "global/100/commit": 196.81,
+        "global/100/rollback": 211.13,
+        "global/10000/commit": 891.4,
+        "global/10000/rollback": 969.5
+      },
+      "A3-duckdb-recursive-cte": {
+        "trivial/1/commit": 1.77,
+        "trivial/1/rollback": 1.65,
+        "trivial/100/commit": 4.95,
+        "trivial/100/rollback": 4.94,
+        "trivial/10000/commit": 461.76,
+        "trivial/10000/rollback": 399.62,
+        "global/1/commit": 17.09,
+        "global/1/rollback": 15.98,
+        "global/100/commit": 20.12,
+        "global/100/rollback": 21.31,
+        "global/10000/commit": 428.56,
+        "global/10000/rollback": 372.06
+      },
+      "A3-sqlite-recursive-cte": {
+        "trivial/1/commit": 0.06,
+        "trivial/1/rollback": 0.09,
+        "trivial/100/commit": 0.87,
+        "trivial/100/rollback": 0.85,
+        "trivial/10000/commit": 47.77,
+        "trivial/10000/rollback": 56.02,
+        "global/1/commit": 33.83,
+        "global/1/rollback": 35.94,
+        "global/100/commit": 39.05,
+        "global/100/rollback": 40.5,
+        "global/10000/commit": 105.71,
+        "global/10000/rollback": 113.59
+      }
+    }
+  }
+}

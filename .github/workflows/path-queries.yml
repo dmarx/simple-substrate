@@ -75,6 +75,8 @@ jobs:
         run: python -I ../experiments/path-queries/extract.py --output ../corpus.json
       - name: Checked writes against the oracle at 1x and 10x
         run: python -I experiments/path-queries/write_bench.py --corpus corpus.json --output results --scales 1,10 --writes 5 --enforce
+      - name: Rollback against commit, with assertion counts checked, at 1x
+        run: python -I experiments/path-queries/rollback.py --corpus corpus.json --output results --scales 1 --reps 3
       - name: Migration inventory of this repository's record
         run: python -I experiments/path-queries/migration.py --record project-record --output results
       - uses: actions/upload-artifact@v4
