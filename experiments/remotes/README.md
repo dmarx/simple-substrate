@@ -65,8 +65,14 @@ resolves after it, reported as `moved`. The content pin is the Git blob.
   - an Active claim;
   - a design principle;
   - a case cited by its temporary code.
-- **This record.** `check --record project-record` finds no remotes and no
-  citations yet.
+- **This record.** One remote, REM-001 (TEL): this repository's own
+  `telemetry-record/` (DEC-010), cited as if it lived elsewhere, pinned to
+  `9a98ee1`. Seven citations, locked in `project-record/remotes.lock.json`.
+  CI runs `check --enforce` against that lock and re-locks from this
+  repository's history to confirm the committed lock is what the pin
+  resolves to. Moving the pin is a `move-remote-pin` filing plus a
+  re-locked file. dmarx/nucleation is cited as an ordinary Git repository
+  for now.
 
 ## Not done
 
@@ -75,9 +81,6 @@ resolves after it, reported as `moved`. The content pin is the Git blob.
   finding is made. The status is still locked and its changes are reported.
   A remote's profile could declare its in-force statuses, and that probably
   belongs with WS-021.
-- **The project record has no `REMOTE` scheme yet.** Adding it is a profile
-  amendment, so it goes in a separate filing, with remotes registered there
-  (GL-007).
 - **The lock is a committed file.** It caches what was observed at the pin
   rather than declaring anything. It could become native material attached to
   the pin filing.
@@ -85,8 +88,9 @@ resolves after it, reported as `moved`. The content pin is the Git blob.
   foreign title at the pin.
 - **Findings are printed, not native.** WS-020's exit asks for advisory native
   findings; WS-021 asks for the general citation-status machinery.
-- **The record does not cite with tokens yet.** OBSERVATION's `upstream`
-  field holds free text. Converting it is a filing, after this code lands.
+- **Few citations use tokens yet.** Three observations cite seven telemetry
+  jobs by token; every other cross-record citation is still a URL or free
+  text, and `source` fields cannot be revised by any action.
 
 ## Tests
 
