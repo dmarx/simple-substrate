@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 441,
-    "head": "3ff559f8-e642-50fa-b73c-1702a04c5892",
+    "generation": 443,
+    "head": "058b3ac7-9352-546d-9bcc-f30c791e9f12",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "2671affe5b3405083402fc1986e2aab231ab0f4307ae9de6c1663e0f9c5e7ee5"
+    "sha256": "723b3dd8ec76d30e6152cd07c3c9ca008a9d03986e7a60a09f00e7c6ee904f8f"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "faf7d11424f9e99fda08a4830eabda82ac0eeb289c4d39a11fda1acad97b431a",
-    "ROADMAP.md": "236cc24deeebdc2afbf1f0f392bf0612a8308744cc79e9b1ec644cb1b771381e",
-    "STATE.md": "3a9674f27cae1efc7a166168d51844654ea147275d933149a817a13e8efba2c1"
+    "README.md": "2fcaf358163fd85285df30a15574e273b442ae063fb936d3aeaaac1a45800b7b",
+    "ROADMAP.md": "375fd88d018f69fa00ac264c9f31ba50bca72a465f4de975be55c5ba11695723",
+    "STATE.md": "506dd42931739c196041371a51e5c7f4c5898a6f3234ebd1decfa2dd15d77933"
   },
   "entries": [
     {
@@ -1370,7 +1370,7 @@
       "code": "\"WS-004\"",
       "id": "<urn:simple-substrate:v3:entity/d21172d6-1f80-5da3-99e0-ae3d56901510>",
       "scheme": "\"WORKSTREAM\"",
-      "status": "\"Active\"",
+      "status": "\"Completed\"",
       "title": "\"Publish the requirement specification as native knowledge\""
     },
     {

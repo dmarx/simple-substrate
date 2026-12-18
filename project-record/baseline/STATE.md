@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 441 (head 3ff559f8-e642-50fa-b73c-1702a04c5892). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 443 (head 058b3ac7-9352-546d-9bcc-f30c791e9f12). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,9 +8,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 441 |
-| Head | 3ff559f8-e642-50fa-b73c-1702a04c5892 |
-| Snapshot SHA-256 | 2671affe5b3405083402fc1986e2aab231ab0f4307ae9de6c1663e0f9c5e7ee5 |
+| Generation | 443 |
+| Head | 058b3ac7-9352-546d-9bcc-f30c791e9f12 |
+| Snapshot SHA-256 | 723b3dd8ec76d30e6152cd07c3c9ca008a9d03986e7a60a09f00e7c6ee904f8f |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
 | Indexed entries | 211 |
 
@@ -40,8 +40,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REMOTE | Active | 1 |
 | REQUIREMENT | Active | 31 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 7 |
-| WORKSTREAM | Completed | 1 |
+| WORKSTREAM | Active | 6 |
+| WORKSTREAM | Completed | 2 |
 | WORKSTREAM | Proposed | 14 |
 
 ## Awaiting an explicit standing decision (Proposed)
@@ -174,7 +174,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | WS-001 | WORKSTREAM | Active | Enforce authoritative publication on the repository host | 17a01285-3f78-5fe1-bb01-fb6163c5af32 |
 | WS-002 | WORKSTREAM | Active | Exercise two independent collaborators end to end | ce6f1ee9-2699-53b0-8e82-10f4582f61e3 |
 | WS-003 | WORKSTREAM | Active | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
-| WS-004 | WORKSTREAM | Active | Publish the requirement specification as native knowledge | d21172d6-1f80-5da3-99e0-ae3d56901510 |
 | WS-007 | WORKSTREAM | Active | Nucleation migration: semantic, changed-state and workflow parity | f694ed1d-fcdc-5295-8a30-38dd5b5408e3 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
 | WS-020 | WORKSTREAM | Active | Remote records cited by identity, pinned and resolved offline | d466bb2e-d292-524e-9f10-c5f00bb91389 |
