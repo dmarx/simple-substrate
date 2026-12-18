@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "870f966d-da5b-56b2-b4a2-d7f83f010a49"
+    },
+    "name": "supersede-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 473,
+    "head": "2444769a-80e0-5a9f-93ea-f6129c641fa3",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0dd3c4c29ca5616eef082e4fbea4f6f8a16da8c0f2e2d78570fe57c0e5411877"
+  },
+  "format": 1,
+  "id": "e09723e4-d6ad-57b2-b5b5-ded8048bc511",
+  "profile": null,
+  "reason": "Supersede CHK-003; replaced under GL-019 (#202)."
+}

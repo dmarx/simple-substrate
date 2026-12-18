@@ -1,111 +1,64 @@
 {
-  "record_quads": 15283,
+  "record_quads": 15458,
   "checks": [
     {
-      "check": "profile:missing-code",
-      "not_exists_ms": 1.33,
-      "optional_ms": 1.52,
-      "planted_rows": 0,
-      "same_rows": true
-    },
-    {
-      "check": "profile:missing-body",
-      "not_exists_ms": 95.34,
-      "optional_ms": 3.73,
-      "planted_rows": 14,
-      "same_rows": true
-    },
-    {
-      "check": "profile:observation-source",
-      "not_exists_ms": 0.79,
-      "optional_ms": 0.86,
-      "planted_rows": 0,
-      "same_rows": true
-    },
-    {
-      "check": "profile:proposal-condition",
-      "not_exists_ms": 0.49,
-      "optional_ms": 0.49,
-      "planted_rows": 0,
-      "same_rows": true
-    },
-    {
-      "check": "profile:active-basis",
-      "not_exists_ms": 0.53,
-      "optional_ms": 0.52,
-      "planted_rows": 0,
-      "same_rows": true
-    },
-    {
-      "check": "profile:active-evidence",
-      "not_exists_ms": 15.95,
-      "optional_ms": 4.26,
-      "planted_rows": 8,
-      "same_rows": true
-    },
-    {
-      "check": "profile:active-reliance",
-      "not_exists_ms": 0.77,
-      "skipped": "not a single simple FILTER NOT EXISTS"
-    },
-    {
-      "check": "CHECK:2ae5cbb5-3241-53ea-acee-f9d710c3f54c:Active",
-      "not_exists_ms": 16.03,
-      "optional_ms": 4.33,
+      "check": "CHECK:2ae5cbb5-3241-53ea-acee-f9d710c3f54c:Superseded",
+      "not_exists_ms": 16.4,
+      "optional_ms": 4.35,
       "planted_rows": 8,
       "same_rows": true
     },
     {
       "check": "CHECK:15fcfc4e-23c6-5f08-b9f1-ab9627785439:Active",
       "not_exists_ms": 0.57,
-      "optional_ms": 0.56,
+      "optional_ms": 0.65,
       "planted_rows": 0,
       "same_rows": true
     },
     {
       "check": "CHECK:09ef6c09-c436-5fdc-a51b-1b22d879d921:Active",
-      "not_exists_ms": 0.51,
-      "optional_ms": 0.58,
+      "not_exists_ms": 0.54,
+      "optional_ms": 0.53,
       "planted_rows": 0,
       "same_rows": true
     },
     {
       "check": "CHECK:069d7619-7207-5277-be80-f3b99f9ad290:Active",
-      "not_exists_ms": 0.83,
+      "not_exists_ms": 0.82,
       "skipped": "not a single simple FILTER NOT EXISTS"
     },
     {
       "check": "CHECK:e1af09a0-d174-53d1-974a-ee90ee2a219f:Active",
-      "not_exists_ms": 0.53,
-      "optional_ms": 0.55,
+      "not_exists_ms": 0.59,
+      "optional_ms": 0.59,
       "planted_rows": 0,
       "same_rows": true
     },
     {
       "check": "CHECK:c289e103-dd2f-5744-a450-35ba2e0ae1f6:Superseded",
-      "not_exists_ms": 1.33,
-      "optional_ms": 1.51,
+      "not_exists_ms": 1.47,
+      "optional_ms": 1.62,
       "planted_rows": 0,
       "same_rows": true
     },
     {
-      "check": "CHECK:870f966d-da5b-56b2-b4a2-d7f83f010a49:Active",
-      "not_exists_ms": 96.01,
-      "optional_ms": 3.75,
+      "check": "CHECK:870f966d-da5b-56b2-b4a2-d7f83f010a49:Superseded",
+      "not_exists_ms": 98.12,
+      "optional_ms": 4.07,
       "planted_rows": 14,
       "same_rows": true
     },
     {
       "check": "CHECK:77ce9142-895c-529c-97e8-750956f84353:Active",
-      "not_exists_ms": 1.32,
-      "optional_ms": 1.5,
+      "not_exists_ms": 1.45,
+      "optional_ms": 1.61,
       "planted_rows": 0,
       "same_rows": true
     },
     {
       "check": "CHECK:50c75c46-7c42-5cea-b168-e428dcc8e5de:Active",
-      "not_exists_ms": 0.79,
-      "optional_ms": 0.88,
+      "not_exists_ms": 0.86,
+      "optional_ms": 0.92,
       "planted_rows": 0,
       "same_rows": true
     }

@@ -17,6 +17,8 @@ from pyoxigraph import Store, RdfFormat
 PREFIX = "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> "
 NE = re.compile(r"FILTER\s*\(?\s*NOT\s+EXISTS\s*\{([^{}]*)\}\s*\)?", re.I)
 VAR = re.compile(r"\?(\w+)")
+PROFILE = "urn:simple-substrate:v3:entity/1c8ebafa-c9df-47e4-a2df-d0353a69aac7"
+DEFINITION = "urn:luria:surface:v1:definition"
 # Planted violations: retire every body reference whose IRI ends in 7, and
 # every evidence assertion whose IRI ends in 0-7.
 PLANT = [PREFIX + "DELETE { ?r a ss:MaterialReference } INSERT { ?r a ss:RetiredMaterialReference } "
@@ -48,8 +50,15 @@ def timed(store, query, reps):
     return statistics.median(out)
 
 
-def checks(record, store):
-    profile = json.loads((record / "profile.json").read_text())
+def checks(store):
+    """Checks a transaction runs: the installed profile's checks, then CHECK entries.
+
+    The installed profile is the one in the graph. project-record/profile.json
+    is a genesis file and still lists checks that were nativized long ago.
+    """
+    rows = list(store.query("SELECT ?d WHERE { <" + PROFILE + "> <" + DEFINITION + "> ?d }"))
+    assert len(rows) == 1, "missing or ambiguous installed profile"
+    profile = json.loads(rows[0]["d"].value)
     found = [("profile:" + c["name"], c["query"]) for c in profile.get("checks", [])]
     q = ("SELECT ?id ?q ?st WHERE { ?id <urn:luria:surface:v1:field/query> ?q ; "
          "<urn:luria:surface:v1:field/status> ?st }")
@@ -66,7 +75,7 @@ def main():
     a = ap.parse_args()
     store = Store()
     store.bulk_load(path=str(a.record / "baseline/base.nq"), format=RdfFormat.N_QUADS)
-    found = checks(a.record, store)
+    found = checks(store)
     pairs = [(n, q, rewrite(q)) for n, q in found if NE.search(q)]
     out = {"record_quads": len(store), "checks": []}
     for n, q, r in pairs:
