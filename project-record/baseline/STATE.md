@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 289 (head 16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 291 (head 4efa5181-5c19-5e1a-aecc-7587d4033570). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,9 +8,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 289 |
-| Head | 16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9 |
-| Snapshot SHA-256 | 117fda95f32d734a868d325ef0f64c18ffa4d3baa331d58890d166e9d2e4f740 |
+| Generation | 291 |
+| Head | 4efa5181-5c19-5e1a-aecc-7587d4033570 |
+| Snapshot SHA-256 | f545951995146e87f927493c90f8bae51c6b5ecc4e3ad30ed735064d192fb6bf |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
 | Indexed entries | 154 |
 
@@ -19,8 +19,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHECK | Active | 10 |
 | CHECK | Superseded | 1 |
 | CONCEPT | Defined | 3 |
-| DECISION | Active | 11 |
-| DECISION | Proposed | 6 |
+| DECISION | Active | 12 |
+| DECISION | Proposed | 5 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 8 |
@@ -55,7 +55,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
-| DEC-012 | DECISION | Proposed | Import designed checks from legacy records, not the linter's in-force findings | ee19c8bf-a46f-5dd3-a3cd-032275dddbe0 |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | GL-003 | GUIDELINE | Proposed | Make handoffs actionable and preserve collaborator attention | a83c8a01-5390-5dc5-b66c-da886cce8e49 |
 | GL-009 | GUIDELINE | Proposed | Make something an entry when the record must refer to it, give it standing and revise it | f0fd7459-d4da-5b35-9f2f-27ec78c552b9 |
@@ -106,6 +105,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-004 | DECISION | Active | Benchmark affected-subject lookup | 49368207-30f5-41b8-9132-836aa1ca4fdc |
 | DEC-005 | DECISION | Active | Distribute a reproducible checked-update binding | 20c11162-4a13-4b86-91ee-bf6d054cb161 |
 | DEC-010 | DECISION | Active | Telemetry events enter a separate record under a purpose-limited append authority | 049e7eeb-6555-586a-851c-6f90df29d9bb |
+| DEC-012 | DECISION | Active | Import designed checks from legacy records, not the linter's in-force findings | ee19c8bf-a46f-5dd3-a3cd-032275dddbe0 |
 | DP-001 | PRINCIPLE | Active | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Active | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Active | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |

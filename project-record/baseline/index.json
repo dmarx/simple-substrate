@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 289,
-    "head": "16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9",
+    "generation": 291,
+    "head": "4efa5181-5c19-5e1a-aecc-7587d4033570",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "117fda95f32d734a868d325ef0f64c18ffa4d3baa331d58890d166e9d2e4f740"
+    "sha256": "f545951995146e87f927493c90f8bae51c6b5ecc4e3ad30ed735064d192fb6bf"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "087a5f4ddb55d9f09fe09fac9863f6c98489af0dde9e338888b9ac11474bf0b0",
-    "ROADMAP.md": "1ed8e534e98e5a761ddc21c0ccae5877a3b46367bb93320b2f6dcb50ee68d1ca",
-    "STATE.md": "ecfaa68c382a31ee850357a6e16f2b9ca2f5b39a39682565e992171ef99e8f30"
+    "README.md": "2e4f33b0f7625d4ab47ce6d3585c598959eaffd2c44dc95569a60aabc1b359b7",
+    "ROADMAP.md": "db7465d6c3d1776bac9d57f9a638db4a40ad6b0680d39cb55814732613993236",
+    "STATE.md": "c0912aadcd4ce0af9764028695539fda07f058751fc4f36ad969e0bdbc9e7b58"
   },
   "entries": [
     {
@@ -243,7 +243,7 @@
       "code": "\"DEC-012\"",
       "id": "<urn:simple-substrate:v3:entity/ee19c8bf-a46f-5dd3-a3cd-032275dddbe0>",
       "scheme": "\"DECISION\"",
-      "status": "\"Proposed\"",
+      "status": "\"Active\"",
       "title": "\"Import designed checks from legacy records, not the linter's in-force findings\""
     },
     {
