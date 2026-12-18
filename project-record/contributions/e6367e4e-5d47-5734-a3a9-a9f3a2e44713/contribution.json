@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Simple Substrate's record moves from Oxigraph to SQLite, through Python's standard-library sqlite3: one database file, no server, no extra wheel.\n\nWhy:\n- the record's requirements need directly traversable relations, checked transactions on stock software, and atomic batches;\n- Oxigraph met the second only through a forked binding, and the first only with a derived graph or reifiers;\n- in WS-022 (OBS-039, OBS-054, OBS-055), SQLite answered every path feature exactly, had the lowest checked-write cost with write-scoped checks, and rolled back at about the cost of a commit;\n- its weak point, deep recursive reads at 100× scale, does not bear on the record at its real size.\n\nADR-001 stays in force until the migration workstream completes. Its exit criteria include superseding ADR-001.",
+      "code": "ADR-004",
+      "condition": "The storage engine of the native record from the cutover of the storage migration.",
+      "evidence": [
+        "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+        "0f571e48-ca89-56a1-b11a-2bea54fda700",
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef"
+      ],
+      "title": "Use SQLite for Simple Substrate storage"
+    },
+    "name": "propose"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 490,
+    "head": "22cc2a67-c7a6-538d-9dc6-200df79367f1",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f3ea51fbbbf4acb705ea63053fa8248a2ab08d867796289dbe3b2c0e23eb37ad"
+  },
+  "format": 1,
+  "id": "e6367e4e-5d47-5734-a3a9-a9f3a2e44713",
+  "profile": null,
+  "reason": "Owner direction: use SQLite (dmarx/simple-substrate#206)."
+}

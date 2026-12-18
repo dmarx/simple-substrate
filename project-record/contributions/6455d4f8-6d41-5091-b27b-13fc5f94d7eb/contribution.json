@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "WS-022 features F1–F4 (supersession closure, reliance dependents, extends/corrects closure, argued-from) are each one recursive query over relations. Each matches the WS-022 oracle on the nucleation corpus, including planted removals (F5).",
+      "body": "An assertion is a row with its own identity (see the row-identity requirement). Like any other row, it can be the source or target of another assertion (G1). It must also be directly traversable as an edge from source to target. A variable-length path query is then a single recursive query over relations, with no per-hop join through an assertion entity and no separately maintained derived graph.\n\nRepresentation (owner, 2026-12-18): one generic relations table, `relation(id, source, predicate, target, position, profile_digest, created_at, updated_at)`, indexed for traversal by predicate and source. `source` and `target` hold any row's id. This is the shape WS-022's SQL arms measured (OBS-039, OBS-054, OBS-055). Typed per-relation tables were never tried, so the choice is \"sufficient, as measured\".\n\nMotivation: with assertions stored as entities, no engine's recursive operator can follow a relation directly. In WS-022 the stored form could not express a cycle check at all, and recursion needed a derived graph or reifiers. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-1).",
+      "condition": "A stored relation is queried, traversed or checked.",
+      "evidence": [
+        "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+        "0f571e48-ca89-56a1-b11a-2bea54fda700",
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Relations are first-class and directly traversable"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 478,
+    "head": "32b2ab09-dfb5-545e-8fb5-0e24d9df385e",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c7eec507c8168ec5fadb457cd63c591f39189aebaa35f59f0309a34897453d58"
+  },
+  "format": 1,
+  "id": "6455d4f8-6d41-5091-b27b-13fc5f94d7eb",
+  "profile": null,
+  "reason": "Storage requirement SR-1 (dmarx/simple-substrate#206)."
+}

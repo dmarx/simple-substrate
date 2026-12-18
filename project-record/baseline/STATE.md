@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 477 (head 7599359d-fad3-5527-be0d-a4355bae833c). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 496 (head fc8355f2-8b81-5b2c-b422-c92c5fd7c079). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,18 +8,18 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 477 |
-| Head | 7599359d-fad3-5527-be0d-a4355bae833c |
-| Snapshot SHA-256 | 721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d |
+| Generation | 496 |
+| Head | fc8355f2-8b81-5b2c-b422-c92c5fd7c079 |
+| Snapshot SHA-256 | 0bf3401adede9f115d21fbb21189685b66571dc09e3728ca585bc2622126001e |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 227 |
+| Indexed entries | 233 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 3 |
 | CONCEPT | Defined | 4 |
-| DECISION | Active | 12 |
+| DECISION | Active | 13 |
 | DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
@@ -27,7 +27,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 7 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 76 |
+| OBSERVATION | Observed | 77 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -38,9 +38,9 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
 | REMOTE | Active | 1 |
-| REQUIREMENT | Active | 31 |
+| REQUIREMENT | Active | 34 |
 | SECTION | Current | 9 |
-| WORKSTREAM | Active | 6 |
+| WORKSTREAM | Active | 7 |
 | WORKSTREAM | Completed | 2 |
 | WORKSTREAM | Proposed | 14 |
 
@@ -98,6 +98,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | ADR-001 | DECISION | Active | Use Oxigraph for Simple Substrate | 9671270e-61f1-41af-8de3-57064aa8d288 |
 | ADR-002 | DECISION | Active | Implement material natively | cab3b5b0-a685-4405-abe9-387443bd049e |
 | ADR-003 | DECISION | Active | Pilot the Luria SDK here | 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7 |
+| ADR-004 | DECISION | Active | Use SQLite for Simple Substrate storage | 59022a28-2ae7-5704-ad42-a12648208dc7 |
 | CHK-002 | CHECK | Active | Display labels are unique | 93e7944c-c51d-5a79-a856-e011d70342dd |
 | CHK-004 | CHECK | Active | Every labelled entry has exactly one body | 62d31232-86ab-5f2b-a4b9-a3baf5acdc01 |
 | CHK-005 | CHECK | Active | Observations record their source | 50c75c46-7c42-5cea-b168-e428dcc8e5de |
@@ -174,12 +175,16 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQ-029 | REQUIREMENT | Active | U1 — Project-evolvable representation and collaboration | 989165cf-2c37-53fe-9f7d-00de0ef22510 |
 | REQ-030 | REQUIREMENT | Active | A1 — Permanent identities independent of display codes | 9f108c74-ffa4-5527-a7db-6966aa2844e1 |
 | REQ-031 | REQUIREMENT | Active | I4 — Coherent advisory findings and transactional enforcement | c98704d6-0474-579f-8658-1c04c341b47f |
+| REQ-032 | REQUIREMENT | Active | Relations are first-class and directly traversable | b7ee3b30-7e78-57a3-8e18-506283de4d95 |
+| REQ-033 | REQUIREMENT | Active | Every row has its own identity and timestamps | 65b6ce74-a184-59de-8a67-d28cfde8093a |
+| REQ-034 | REQUIREMENT | Active | Batch updates are atomic and checked once | dc244ba3-19a1-53b6-9e1c-71cdd72b1398 |
 | WS-001 | WORKSTREAM | Active | Enforce authoritative publication on the repository host | 17a01285-3f78-5fe1-bb01-fb6163c5af32 |
 | WS-002 | WORKSTREAM | Active | Exercise two independent collaborators end to end | ce6f1ee9-2699-53b0-8e82-10f4582f61e3 |
 | WS-003 | WORKSTREAM | Active | Reproducible developer baseline and checked-update distribution | 6b033051-22ab-52f4-b667-cc36b61edd02 |
 | WS-007 | WORKSTREAM | Active | Nucleation migration: semantic, changed-state and workflow parity | f694ed1d-fcdc-5295-8a30-38dd5b5408e3 |
 | WS-013 | WORKSTREAM | Active | Bounded publication cost and inbox retirement | 4b0e5783-6952-533f-9bc3-61e3cc6d3e28 |
 | WS-020 | WORKSTREAM | Active | Remote records cited by identity, pinned and resolved offline | d466bb2e-d292-524e-9f10-c5f00bb91389 |
+| WS-023 | WORKSTREAM | Active | Migrate the record's storage to SQLite | 0695cea6-bbbb-5b09-86ab-0743f4868bc1 |
 
 ## Operative descriptions (procedures, protocols)
 

@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "0695cea6-bbbb-5b09-86ab-0743f4868bc1"
+    },
+    "name": "adopt-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 495,
+    "head": "45712b1c-a4c0-5814-b210-44946c34ab0d",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "540197e37898ba442382ff4b66b5153fd4a3a34e6fe847e8aa62aa597e60c3cb"
+  },
+  "format": 1,
+  "id": "fc8355f2-8b81-5b2c-b422-c92c5fd7c079",
+  "profile": null,
+  "reason": "Owner direction: adopt."
+}

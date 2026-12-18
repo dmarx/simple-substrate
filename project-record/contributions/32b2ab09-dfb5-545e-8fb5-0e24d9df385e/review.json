@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Counted on 2026-12-18 to test whether storage needs to support parallel and retired relations (G1).\n\n| | project record (G477) | nucleation corpus (85ec15fd, luria held/4) |\n|---|---|---|\n| relations | 389 live | 6,444 |\n| parallel: same source, predicate and target | 0 | 0 |\n| retired relations kept in current state | 0 (none ever, since retirement keeps them in current state) | no such concept |\n| relations used as the source or target of another relation | 0 | 0 |\n| fields carried by relations | `index` (378), `digest` (378) | none |\n\n- `index` is the position of a target within an ordered, multi-valued field.\n- `digest` is the profile version that wrote the relation.\n- G1's acceptance scenario (parallel relations with distinct evidence, and a claim about one relation) has been exercised only by synthetic tests. WS-022's retirements were planted.\n\nIn review the owner kept assertions about assertions, gave every row an identity and timestamps rather than a natural key, and made retirement removal plus history (SR-1, SR-2).",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Relations in the record and the nucleation corpus are never parallel, retired, or about other relations"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 477,
+    "head": "7599359d-fad3-5527-be0d-a4355bae833c",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d"
+  },
+  "candidate_generation": 478,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "6d487deca4800cd34adf34c3be6eea66a7b0192297e3b240a933537e778cafe0",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "af5cec14-3795-5001-828f-14f03a6f266f",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ecdda9953c973056293659dd2c52bd30dd027cc640cc621864a373682da9bf6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "92398eeb1e3a5e841d37f5bcbf1c6e2d28e7e5edd113e60900b095711a6d118c",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "e4d23b430422a67a11a37cdd4281a63ac4eb391842ecb36f8baf09f0abf04d83",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "43620fde42e1d69aecb72ef1e351445ae9917c949f3ff6761884e654a1009507"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "ac4f1f5e-6d25-535e-b48b-bf1563d4bb0c",
+  "reason": "Record relation usage in the record and nucleation corpus."
+}

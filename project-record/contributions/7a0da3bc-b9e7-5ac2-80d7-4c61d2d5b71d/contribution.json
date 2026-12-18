@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# P1 — Identified installable checked-update binding and SDK\n\n## Existing product requirement P1\n\nReproducibly identified, installable strict checked-update binding and supported SDK entry point.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L198; row P1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing P1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier P1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.\n\n## Revision (2026-12-18)\n\nThe binding clause is retired. Checked transactions use the engine's own transactions on stock software, with no forked or patched binding. The patched pyoxigraph wheel is needed only until the storage migration completes. The supported SDK entry point requirement stands.\n\nOwner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n",
+      "entry": "2ffebe25-6c97-586a-9f32-8dfc0d35ee67",
+      "reference": "1b6756b7-39f3-5551-adda-c19629784763"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 488,
+    "head": "42b5d1fe-34fb-5568-8e39-dd4426403f22",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "07fced917ddcec448564a0e2efccaee140ead1580207ecf641bd9819218d4f59"
+  },
+  "format": 1,
+  "id": "7a0da3bc-b9e7-5ac2-80d7-4c61d2d5b71d",
+  "profile": null,
+  "reason": "Revise P1 for the storage migration (dmarx/simple-substrate#206)."
+}

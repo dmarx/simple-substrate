@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 477,
-    "head": "7599359d-fad3-5527-be0d-a4355bae833c",
+    "generation": 496,
+    "head": "fc8355f2-8b81-5b2c-b422-c92c5fd7c079",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d"
+    "sha256": "0bf3401adede9f115d21fbb21189685b66571dc09e3728ca585bc2622126001e"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "19d9ba7ff4c6ba334b12c2a7545d6158a6b6d5cc7dde0a9538f9a5c3b6ddf91c",
-    "ROADMAP.md": "b83225b9645c298512f5d5573690adec46c1936537e993ca89a58a12da1e6d46",
-    "STATE.md": "6713d071109b645aaccacc6e4cb445967b7ff779af708c459bde5040fe477b5a"
+    "README.md": "82cfccdf464ec8e4ef14610b79b54cb3b1f62d0f94a10ae958765c9dccc0f946",
+    "ROADMAP.md": "b396fa1b211b13a370accf5bc12a85d22be75c0f2113ae05bd746805f4770d89",
+    "STATE.md": "6f6e1922e166b634de6d3ddae2cdae8af31a1b767471ea364997323d2207354a"
   },
   "entries": [
     {
@@ -42,6 +42,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Pilot the Luria SDK here\""
+    },
+    {
+      "code": "\"ADR-004\"",
+      "id": "<urn:simple-substrate:v3:entity/59022a28-2ae7-5704-ad42-a12648208dc7>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Use SQLite for Simple Substrate storage\""
     },
     {
       "code": "\"CHK-001\"",
@@ -940,6 +947,13 @@
       "title": "\"On Oxigraph, FILTER NOT EXISTS costs up to 28× more than OPTIONAL with !BOUND in the record's own checks, and is never meaningfully cheaper\""
     },
     {
+      "code": "\"OBS-057\"",
+      "id": "<urn:simple-substrate:v3:entity/ac4f1f5e-6d25-535e-b48b-bf1563d4bb0c>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Relations in the record and the nucleation corpus are never parallel, retired, or about other relations\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1395,6 +1409,27 @@
       "title": "\"I4 — Coherent advisory findings and transactional enforcement\""
     },
     {
+      "code": "\"REQ-032\"",
+      "id": "<urn:simple-substrate:v3:entity/b7ee3b30-7e78-57a3-8e18-506283de4d95>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Relations are first-class and directly traversable\""
+    },
+    {
+      "code": "\"REQ-033\"",
+      "id": "<urn:simple-substrate:v3:entity/65b6ce74-a184-59de-8a67-d28cfde8093a>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Every row has its own identity and timestamps\""
+    },
+    {
+      "code": "\"REQ-034\"",
+      "id": "<urn:simple-substrate:v3:entity/dc244ba3-19a1-53b6-9e1c-71cdd72b1398>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Batch updates are atomic and checked once\""
+    },
+    {
       "code": "\"SEC-001\"",
       "id": "<urn:simple-substrate:v3:entity/3b74196f-4a9f-51ca-9e5b-4e3575f6134c>",
       "scheme": "\"SECTION\"",
@@ -1610,6 +1645,13 @@
       "scheme": "\"WORKSTREAM\"",
       "status": "\"Proposed\"",
       "title": "\"Path queries over relations stored as assertions\""
+    },
+    {
+      "code": "\"WS-023\"",
+      "id": "<urn:simple-substrate:v3:entity/0695cea6-bbbb-5b09-86ab-0743f4868bc1>",
+      "scheme": "\"WORKSTREAM\"",
+      "status": "\"Active\"",
+      "title": "\"Migrate the record's storage to SQLite\""
     }
   ],
   "governing_capture": {
@@ -1621,6 +1663,7 @@
     "ADR-001": "9671270e-61f1-41af-8de3-57064aa8d288",
     "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
+    "ADR-004": "59022a28-2ae7-5704-ad42-a12648208dc7",
     "CHK-001": "c289e103-dd2f-5744-a450-35ba2e0ae1f6",
     "CHK-002": "93e7944c-c51d-5a79-a856-e011d70342dd",
     "CHK-003": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
@@ -1749,6 +1792,7 @@
     "OBS-054": "0f571e48-ca89-56a1-b11a-2bea54fda700",
     "OBS-055": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
     "OBS-056": "32de801c-4c36-5033-b935-f66ea70b9d98",
+    "OBS-057": "ac4f1f5e-6d25-535e-b48b-bf1563d4bb0c",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
@@ -1814,6 +1858,9 @@
     "REQ-029": "989165cf-2c37-53fe-9f7d-00de0ef22510",
     "REQ-030": "9f108c74-ffa4-5527-a7db-6966aa2844e1",
     "REQ-031": "c98704d6-0474-579f-8658-1c04c341b47f",
+    "REQ-032": "b7ee3b30-7e78-57a3-8e18-506283de4d95",
+    "REQ-033": "65b6ce74-a184-59de-8a67-d28cfde8093a",
+    "REQ-034": "dc244ba3-19a1-53b6-9e1c-71cdd72b1398",
     "SEC-001": "3b74196f-4a9f-51ca-9e5b-4e3575f6134c",
     "SEC-002": "c8b50a1a-64bd-5f9d-89fd-11afd8b2b3a5",
     "SEC-003": "8776d2aa-e86f-58f5-8112-36073c4f0068",
@@ -1844,6 +1891,7 @@
     "WS-019": "05230a07-3467-59d9-a0d7-44205a3f5854",
     "WS-020": "d466bb2e-d292-524e-9f10-c5f00bb91389",
     "WS-021": "ead6afb5-3b03-53ac-921f-774c5827856c",
-    "WS-022": "c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b"
+    "WS-022": "c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b",
+    "WS-023": "0695cea6-bbbb-5b09-86ab-0743f4868bc1"
   }
 }

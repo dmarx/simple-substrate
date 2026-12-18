@@ -1,0 +1,193 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "WS-022 features F1–F4 (supersession closure, reliance dependents, extends/corrects closure, argued-from) are each one recursive query over relations. Each matches the WS-022 oracle on the nucleation corpus, including planted removals (F5).",
+      "body": "An assertion is a row with its own identity (see the row-identity requirement). Like any other row, it can be the source or target of another assertion (G1). It must also be directly traversable as an edge from source to target. A variable-length path query is then a single recursive query over relations, with no per-hop join through an assertion entity and no separately maintained derived graph.\n\nRepresentation (owner, 2026-12-18): one generic relations table, `relation(id, source, predicate, target, position, profile_digest, created_at, updated_at)`, indexed for traversal by predicate and source. `source` and `target` hold any row's id. This is the shape WS-022's SQL arms measured (OBS-039, OBS-054, OBS-055). Typed per-relation tables were never tried, so the choice is \"sufficient, as measured\".\n\nMotivation: with assertions stored as entities, no engine's recursive operator can follow a relation directly. In WS-022 the stored form could not express a cycle check at all, and recursion needed a derived graph or reifiers. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-1).",
+      "condition": "A stored relation is queried, traversed or checked.",
+      "evidence": [
+        "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+        "0f571e48-ca89-56a1-b11a-2bea54fda700",
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Relations are first-class and directly traversable"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 478,
+    "head": "32b2ab09-dfb5-545e-8fb5-0e24d9df385e",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c7eec507c8168ec5fadb457cd63c591f39189aebaa35f59f0309a34897453d58"
+  },
+  "candidate_generation": 479,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "6d487deca4800cd34adf34c3be6eea66a7b0192297e3b240a933537e778cafe0",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "af5cec14-3795-5001-828f-14f03a6f266f",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ecdda9953c973056293659dd2c52bd30dd027cc640cc621864a373682da9bf6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "92398eeb1e3a5e841d37f5bcbf1c6e2d28e7e5edd113e60900b095711a6d118c",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "74589ee53c9753f37a400204fabbd3d5e6c3a4ca246e22462a832caa76f51cc0",
+  "delta": {
+    "added": 34,
+    "removed": 0,
+    "sha256": "97f75b34f3fea05f4acdece7f03e16c1a9111e5d918a85c43bdd85a202eab096"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "b7ee3b30-7e78-57a3-8e18-506283de4d95",
+  "reason": "Storage requirement SR-1 (dmarx/simple-substrate#206)."
+}

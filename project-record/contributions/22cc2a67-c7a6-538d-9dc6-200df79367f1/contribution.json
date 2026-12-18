@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# A4 — Recoverable verifiable publication and continuity\n\n## Existing product requirement A4\n\nRecoverable, verifiable publication; idempotent retries, intrinsic continuity plus authorized transition verification.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L189; row A4; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.\n\n## Revision (2026-12-18)\n\nPublication uses a deterministic, engine-independent serialisation the project controls, with a digest that replay verifies. The format may change at the storage migration: receipts issued before it verify only against the frozen archive. Continuity across the migration is shown by a publish → reingest → publish round-trip that gives byte-identical output.\n\nOwner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n",
+      "entry": "9d426ad4-66da-55e7-a7c3-13091ae66868",
+      "reference": "fdae3b8b-36b6-5176-82b1-a9716918fadb"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 489,
+    "head": "7a0da3bc-b9e7-5ac2-80d7-4c61d2d5b71d",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "562c443bc6c6e7a23438d76be0b23ee48b1ff7729fa727c977168554bd21afe3"
+  },
+  "format": 1,
+  "id": "22cc2a67-c7a6-538d-9dc6-200df79367f1",
+  "profile": null,
+  "reason": "Revise A4 for the storage migration (dmarx/simple-substrate#206)."
+}

@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "b7ee3b30-7e78-57a3-8e18-506283de4d95",
+      "value": "Owner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206): accepted as drafted."
+    },
+    "name": "record-requirement-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 479,
+    "head": "6455d4f8-6d41-5091-b27b-13fc5f94d7eb",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d5058666e002fc946c6e3e4cce3a277f624fd1752a079f0617ea8a38e1e0f154"
+  },
+  "format": 1,
+  "id": "ac383f28-84eb-56d5-8c8a-bddc4f46a37d",
+  "profile": null,
+  "reason": "Record the owner's adoption basis."
+}

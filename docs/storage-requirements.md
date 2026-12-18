@@ -2,7 +2,19 @@
 
 # Storage requirements and migration exit criteria
 
-Status: draft, with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1/A4 revised, one generic relations table, batch updates required. Nothing is filed yet. Once agreed, the requirements would be filed as REQUIREMENT entries (revising existing ones where noted), the exit criteria as a WORKSTREAM, and the engine choice as a DECISION that supersedes ADR-001.
+Status: filed in the record at G478–G496 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1/A4 revised, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
+
+| Here | In the record |
+|---|---|
+| SR-1 | REQ-032 (new) |
+| SR-2 | REQ-033 (new), with evidence OBS-057 (relation usage counts) |
+| SR-14 | REQ-034 (new) |
+| SR-6, SR-4, SR-10 | revisions appended to Q1 (REQ-008), P1 (REQ-027), A4 (REQ-012) |
+| other SR-n | the existing requirements they restate, unchanged |
+| Exit criteria | WS-023 (Active, P1) |
+| Engine choice | ADR-004 (Active) |
+
+ADR-001 stays Active. The DECISION scheme has no action to supersede an Active decision, so superseding it at cutover (exit criterion 8) needs an additive profile amendment first.
 
 ## Why revisit now
 

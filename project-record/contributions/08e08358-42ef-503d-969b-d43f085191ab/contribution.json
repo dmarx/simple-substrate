@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Commit and rollback at 1, 100 and 10,000 changes per transaction, with assertion counts checked. A batch with one violating change is refused whole. The full reingest in the storage migration runs as one batch.",
+      "body": "Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.\n\nWS-022 run 3 (OBS-055) showed that a check runs once per transaction and that rollback costs about the same as commit, but batching had never been a requirement. Today scripts/batch_publication.py chains contributions as separate checked transactions. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-14).",
+      "condition": "Several changes are applied together.",
+      "evidence": [
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Batch updates are atomic and checked once"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 484,
+    "head": "13eb12c4-dbb9-5cdb-be69-3e2259e29976",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ab95b5cb6d4c203aa764acd639d2b65e154a68662c6f95a9948935497bc88195"
+  },
+  "format": 1,
+  "id": "08e08358-42ef-503d-969b-d43f085191ab",
+  "profile": null,
+  "reason": "Storage requirement SR-14 (dmarx/simple-substrate#206)."
+}

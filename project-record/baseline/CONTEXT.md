@@ -1,6 +1,6 @@
 # Project context
 
-Generation 477. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 496. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -16,6 +16,17 @@ Reference: e95e30e1-9e6b-4bb3-b6e4-493f7b37cc8e
 Develop the initial opt-in Luria SDK pilot in Simple Substrate, informed by how the earlier native record was used. Do not change the shipping Markdown record or bring the old experimental engine back as a dependency.
 
 Reference: 44f82a12-747c-458a-b47f-8f424c622937
+
+Simple Substrate's record moves from Oxigraph to SQLite, through Python's standard-library sqlite3: one database file, no server, no extra wheel.
+
+Why:
+- the record's requirements need directly traversable relations, checked transactions on stock software, and atomic batches;
+- Oxigraph met the second only through a forked binding, and the first only with a derived graph or reifiers;
+- in WS-022 (OBS-039, OBS-054, OBS-055), SQLite answered every path feature exactly, had the lowest checked-write cost with write-scoped checks, and rolled back at about the cost of a commit;
+- its weak point, deep recursive reads at 100× scale, does not bear on the record at its real size.
+
+ADR-001 stays in force until the migration workstream completes. Its exit criteria include superseding ADR-001.
+Reference: b3ee2698-6b6c-5dcc-9508-216111b5bd4a
 
 # Generate orientation documents from the native record
 
@@ -571,7 +582,14 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing Q1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: 3bae057f-18ab-5c7c-b455-52872da9d13f
+
+## Revision (2026-12-18)
+
+SPARQL is no longer the adopted execution surface. Stored checks and views are written in one mature, standard, declarative language with recursion, negation, aggregation and joins (Q2). With SQLite (ADR-004) that is SQL, using recursive CTEs for paths. There is still no bespoke DSL, and no hand-written query translator.
+
+Owner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.
+
+Reference: 9c19d4d5-8126-51b6-b5a0-307c5ad46e05
 
 # S1 — Representative scale investigation targets
 
@@ -631,7 +649,14 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: fdae3b8b-36b6-5176-82b1-a9716918fadb
+
+## Revision (2026-12-18)
+
+Publication uses a deterministic, engine-independent serialisation the project controls, with a digest that replay verifies. The format may change at the storage migration: receipts issued before it verify only against the frozen archive. Continuity across the migration is shown by a publish → reingest → publish round-trip that gives byte-identical output.
+
+Owner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.
+
+Reference: 424aa3b2-e7aa-5604-aa24-4a2d16a6b0c0
 
 # K3 — Coherent checked transactions and fail-closed capabilities
 
@@ -856,7 +881,14 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing P1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier P1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: 1b6756b7-39f3-5551-adda-c19629784763
+
+## Revision (2026-12-18)
+
+The binding clause is retired. Checked transactions use the engine's own transactions on stock software, with no forked or patched binding. The patched pyoxigraph wheel is needed only until the storage migration completes. The supported SDK entry point requirement stands.
+
+Owner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.
+
+Reference: 9dbfe398-8123-5046-b446-3730fa8adea7
 
 # K2 — Attributed material, revisions and retained context
 
@@ -917,6 +949,27 @@ Exactly the existing I4 scope in the pinned working specification; Retained tech
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
 Reference: bd0ec890-e6b7-5dd4-981b-637ad89915af
+
+An assertion is a row with its own identity (see the row-identity requirement). Like any other row, it can be the source or target of another assertion (G1). It must also be directly traversable as an edge from source to target. A variable-length path query is then a single recursive query over relations, with no per-hop join through an assertion entity and no separately maintained derived graph.
+
+Representation (owner, 2026-12-18): one generic relations table, `relation(id, source, predicate, target, position, profile_digest, created_at, updated_at)`, indexed for traversal by predicate and source. `source` and `target` hold any row's id. This is the shape WS-022's SQL arms measured (OBS-039, OBS-054, OBS-055). Typed per-relation tables were never tried, so the choice is "sufficient, as measured".
+
+Motivation: with assertions stored as entities, no engine's recursive operator can follow a relation directly. In WS-022 the stored form could not express a cycle check at all, and recursion needed a derived graph or reifiers. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-1).
+Reference: 342acbfe-d009-5c4d-9039-1e44a607aafe
+
+Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique id, created_at and updated_at. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
+
+- Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.
+- Timestamps must replay. Each transaction records one timestamp with its commit, and every row it creates or updates takes that value. Replaying a contribution reuses the recorded value instead of reading the clock, so replay and publication stay deterministic. Generation remains the logical order; timestamps are metadata and never order anything.
+- Retirement is removal. A relation is retired by removing it, and exact history records that it existed. There is no retained "retired" state.
+
+Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).
+Reference: 75a8e05a-264b-5a0c-93e4-36c51ba974fb
+
+Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
+
+WS-022 run 3 (OBS-055) showed that a check runs once per transaction and that rollback costs about the same as commit, but batching had never been a requirement. Today scripts/batch_publication.py chains contributions as separate checked transactions. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-14).
+Reference: d42f944f-43cb-5599-b8e7-b7dbd8844e4a
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Observations (not instructions)
@@ -1964,6 +2017,23 @@ The first version of this observation counted the checks listed in project-recor
 
 The figures are for the patched binding, which checked writes use. The stock 0.5.14 wheel runs the same queries about 4–7× faster in both forms: missing-body takes about 22 ms as written and 0.9 ms rewritten. The rewrite is still 3–27× faster there. Why the patched binding is slower across the board is tracked separately (dmarx/simple-substrate#203).
 Reference: 8c9a5352-1f52-588d-be31-fd0f6aa41cfd
+
+Counted on 2026-12-18 to test whether storage needs to support parallel and retired relations (G1).
+
+| | project record (G477) | nucleation corpus (85ec15fd, luria held/4) |
+|---|---|---|
+| relations | 389 live | 6,444 |
+| parallel: same source, predicate and target | 0 | 0 |
+| retired relations kept in current state | 0 (none ever, since retirement keeps them in current state) | no such concept |
+| relations used as the source or target of another relation | 0 | 0 |
+| fields carried by relations | `index` (378), `digest` (378) | none |
+
+- `index` is the position of a target within an ordered, multi-valued field.
+- `digest` is the profile version that wrote the relation.
+- G1's acceptance scenario (parallel relations with distinct evidence, and a claim about one relation) has been exercised only by synthetic tests. WS-022's retirements were planted.
+
+In review the owner kept assertions about assertions, gave every row an identity and timestamps rather than a natural key, and made retirement removal plus history (SR-1, SR-2).
+Reference: aa4c3d09-e319-5b42-bd66-6f9ee99bfac8
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

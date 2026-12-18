@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 477 (head 7599359d-fad3-5527-be0d-a4355bae833c). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 496 (head fc8355f2-8b81-5b2c-b422-c92c5fd7c079). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -227,6 +227,34 @@ Luria scans prose for citation status and records acknowledgements; here citatio
 
 Reference: 66aa8dda-2b7c-5160-b6b8-91123bf14bcd
 
+Replace Oxigraph with SQLite as the record's storage. The goal is to meet the requirements Oxigraph fails, above all directly traversable relations, checked transactions without a forked binding, and atomic batches. This workstream is not driven by a performance bound.
+
+Decisions (owner, 2026-12-18):
+- SQLite through Python's standard library;
+- only current state crosses the migration;
+- no numeric envelope: performance is judged against the requirements and the Oxigraph baseline;
+- Q1, P1 and A4 revised;
+- one generic relations table;
+- every row has an id and timestamps;
+- retirement is removal plus history;
+- batch updates required.
+
+Full requirement text: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.
+
+Process note: the DECISION scheme has no action to supersede an Active decision, so superseding ADR-001 at cutover (exit 8) needs an additive profile amendment first.
+
+*P1 · WS-023 · Active.* **Exit criteria:** 1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
+2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.
+3. Path queries: WS-022 F1–F5 as single recursive queries, matching the oracle at 1× and 10×.
+4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.
+5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.
+6. History and batches: exact history from cutover; atomic, once-checked batches.
+7. Publication: CI verifies the new format, and the human-record site builds from it.
+8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.
+9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.
+
+Reference: 43716dc9-b187-52a8-ac10-469983bc18dc
+
 # Deferred expansions: only after evidence
 
 Consider automated authorized publication, checkpoint/incremental transport, broader SHACL
@@ -315,3 +343,6 @@ Reference: e7c9bab9-fde1-5661-a501-3f5907bdf90e
 | REQ-029 | REQUIREMENT | Active | U1 — Project-evolvable representation and collaboration | 989165cf-2c37-53fe-9f7d-00de0ef22510 |
 | REQ-030 | REQUIREMENT | Active | A1 — Permanent identities independent of display codes | 9f108c74-ffa4-5527-a7db-6966aa2844e1 |
 | REQ-031 | REQUIREMENT | Active | I4 — Coherent advisory findings and transactional enforcement | c98704d6-0474-579f-8658-1c04c341b47f |
+| REQ-032 | REQUIREMENT | Active | Relations are first-class and directly traversable | b7ee3b30-7e78-57a3-8e18-506283de4d95 |
+| REQ-033 | REQUIREMENT | Active | Every row has its own identity and timestamps | 65b6ce74-a184-59de-8a67-d28cfde8093a |
+| REQ-034 | REQUIREMENT | Active | Batch updates are atomic and checked once | dc244ba3-19a1-53b6-9e1c-71cdd72b1398 |

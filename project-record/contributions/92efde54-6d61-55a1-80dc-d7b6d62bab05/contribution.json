@@ -1,0 +1,52 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Replace Oxigraph with SQLite as the record's storage. The goal is to meet the requirements Oxigraph fails, above all directly traversable relations, checked transactions without a forked binding, and atomic batches. This workstream is not driven by a performance bound.\n\nDecisions (owner, 2026-12-18):\n- SQLite through Python's standard library;\n- only current state crosses the migration;\n- no numeric envelope: performance is judged against the requirements and the Oxigraph baseline;\n- Q1, P1 and A4 revised;\n- one generic relations table;\n- every row has an id and timestamps;\n- retirement is removal plus history;\n- batch updates required.\n\nFull requirement text: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n\nProcess note: the DECISION scheme has no action to supersede an Active decision, so superseding ADR-001 at cutover (exit 8) needs an additive profile amendment first.",
+      "evidence": [
+        "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
+        "0f571e48-ca89-56a1-b11a-2bea54fda700",
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
+        "32de801c-4c36-5033-b935-f66ea70b9d98",
+        "ac4f1f5e-6d25-535e-b48b-bf1563d4bb0c"
+      ],
+      "exit": "1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.\n2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.\n3. Path queries: WS-022 F1–F5 as single recursive queries, matching the oracle at 1× and 10×.\n4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.\n5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.\n6. History and batches: exact history from cutover; atomic, once-checked batches.\n7. Publication: CI verifies the new format, and the human-record site builds from it.\n8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.\n9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.",
+      "priority": "P1",
+      "requirements": [
+        "b7ee3b30-7e78-57a3-8e18-506283de4d95",
+        "65b6ce74-a184-59de-8a67-d28cfde8093a",
+        "dc244ba3-19a1-53b6-9e1c-71cdd72b1398",
+        "61a1b2d8-b0b0-539a-a010-38f85350bcf0",
+        "2ffebe25-6c97-586a-9f32-8dfc0d35ee67",
+        "9d426ad4-66da-55e7-a7c3-13091ae66868",
+        "839abb48-bdb7-589c-8fca-8eb459f76226",
+        "f1334080-7a1c-5379-8167-78c60c0b7bc9",
+        "d4682df3-c59e-58f9-bc47-b08390f87f3b",
+        "568ece81-f91a-5ff8-a11d-e09ace5ae9ba",
+        "2a00c981-6021-5967-956b-8c29f6b08d32",
+        "b00bf180-1467-5ce3-8d88-650da4a342d4",
+        "9f108c74-ffa4-5527-a7db-6966aa2844e1",
+        "e82cb268-e4f2-5b5a-a23b-ca9611a28a09",
+        "76b64a5d-5444-5c00-af22-a7a0d2e0adaa",
+        "e91d7dd0-19d5-56fb-a481-af2cca632555",
+        "1b5b4453-ed98-562a-b3e7-1d490891e528",
+        "b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Migrate the record's storage to SQLite"
+    },
+    "name": "propose-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 493,
+    "head": "d307456b-71f7-50f8-87d2-c12f69a158b8",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ec271c6d52bd112602efa63678ef9adb15aee3e224891624579b65d6b65b3b07"
+  },
+  "format": 1,
+  "id": "92efde54-6d61-55a1-80dc-d7b6d62bab05",
+  "profile": null,
+  "reason": "Storage migration workstream (dmarx/simple-substrate#206)."
+}

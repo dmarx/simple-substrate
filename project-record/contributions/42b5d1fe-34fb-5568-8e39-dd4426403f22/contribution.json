@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Q1 — Standard expressive inquiry and constraint authoring\n\n## Existing product requirement Q1\n\nSimple, standardized, expressive graph inquiry and constraint authoring. Prefer mature standards; original GQL/Cypher preference was an exploration, not a mandate. SPARQL is the current adopted execution surface; investigate SHACL for shape/constraint authoring. No bespoke query DSL.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L137; row Q1; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing Q1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.\n\n## Revision (2026-12-18)\n\nSPARQL is no longer the adopted execution surface. Stored checks and views are written in one mature, standard, declarative language with recursion, negation, aggregation and joins (Q2). With SQLite (ADR-004) that is SQL, using recursive CTEs for paths. There is still no bespoke DSL, and no hand-written query translator.\n\nOwner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n",
+      "entry": "61a1b2d8-b0b0-539a-a010-38f85350bcf0",
+      "reference": "3bae057f-18ab-5c7c-b455-52872da9d13f"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 487,
+    "head": "60041e7a-5075-5624-aaa9-3acde29a8215",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "663d1e9c30b4be568dd903569bfed24350be9d26db6f368032d27cc60a5ecb3c"
+  },
+  "format": 1,
+  "id": "42b5d1fe-34fb-5568-8e39-dd4426403f22",
+  "profile": null,
+  "reason": "Revise Q1 for the storage migration (dmarx/simple-substrate#206)."
+}
