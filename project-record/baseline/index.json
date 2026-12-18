@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 407,
-    "head": "52c3d114-78f0-595a-8afe-0380c1e8b5e6",
+    "generation": 441,
+    "head": "3ff559f8-e642-50fa-b73c-1702a04c5892",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "b7ff16cc569f8487a4b4fda833e4bbd4566d92ad7e30697dd78c31196664ba6f"
+    "sha256": "2671affe5b3405083402fc1986e2aab231ab0f4307ae9de6c1663e0f9c5e7ee5"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "c291939995a464f0f76abadb799351e9d7d25d5ce27832c3efe5a75542fe6f55",
-    "ROADMAP.md": "08fb2dff92a91c5b8eded62ba7751e1b1e88231dd4d945f89b67ccc666e104e9",
-    "STATE.md": "1c6c8fa0bd7fdb7f3e3dac2907e04fb65e66d580be87b2417f785fb942a1c059"
+    "README.md": "faf7d11424f9e99fda08a4830eabda82ac0eeb289c4d39a11fda1acad97b431a",
+    "ROADMAP.md": "236cc24deeebdc2afbf1f0f392bf0612a8308744cc79e9b1ec644cb1b771381e",
+    "STATE.md": "3a9674f27cae1efc7a166168d51844654ea147275d933149a817a13e8efba2c1"
   },
   "entries": [
     {
@@ -303,6 +303,48 @@
       "title": "\"Accept only checks that reject the counterfeit\""
     },
     {
+      "code": "\"DP-009\"",
+      "id": "<urn:simple-substrate:v3:entity/d10a24b0-e507-54d7-9a3a-892a68228679>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Derive projections; serialize publication\""
+    },
+    {
+      "code": "\"DP-010\"",
+      "id": "<urn:simple-substrate:v3:entity/000dbc8e-8ff8-5fe0-be2c-49e8484ecfae>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Absence is observable\""
+    },
+    {
+      "code": "\"DP-011\"",
+      "id": "<urn:simple-substrate:v3:entity/8ff85fbe-fb77-5729-b3eb-4519a5428355>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Locality is a correctness property before it is a speed claim\""
+    },
+    {
+      "code": "\"DP-012\"",
+      "id": "<urn:simple-substrate:v3:entity/124538c6-f222-5f59-8f43-c92535b4b62f>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Shared record, human-readable mind\""
+    },
+    {
+      "code": "\"DP-013\"",
+      "id": "<urn:simple-substrate:v3:entity/49c90870-36a9-5940-b238-418eaecd53a4>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Persistent material, independently evolving organization\""
+    },
+    {
+      "code": "\"DP-014\"",
+      "id": "<urn:simple-substrate:v3:entity/4c5340af-6e53-504c-b0e2-3e7c254a0a40>",
+      "scheme": "\"PRINCIPLE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Filing is not endorsement\""
+    },
+    {
       "code": "\"GL-001\"",
       "id": "<urn:simple-substrate:v3:entity/fd884767-da53-55fc-b37a-642042dba745>",
       "scheme": "\"GUIDELINE\"",
@@ -371,6 +413,62 @@
       "scheme": "\"GUIDELINE\"",
       "status": "\"Active\"",
       "title": "\"Derive what is authored twice; a double write is the friction to look for\""
+    },
+    {
+      "code": "\"GL-011\"",
+      "id": "<urn:simple-substrate:v3:entity/6613a1ba-aca1-55bb-bbc7-bba11aab0ddd>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Preserve semantic identity in human-facing knowledge projections\""
+    },
+    {
+      "code": "\"GL-012\"",
+      "id": "<urn:simple-substrate:v3:entity/4bac649c-543a-5695-8610-f03f21e53036>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Proposals state their promotion condition\""
+    },
+    {
+      "code": "\"GL-013\"",
+      "id": "<urn:simple-substrate:v3:entity/d12e33e7-14c6-55d7-8a35-64f82fe04a50>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Express ontology constraints as tests where native machinery is insufficient\""
+    },
+    {
+      "code": "\"GL-014\"",
+      "id": "<urn:simple-substrate:v3:entity/2bf150c8-78b1-5bcf-bc2a-a1aa7619e7e5>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Pilot before sweeping\""
+    },
+    {
+      "code": "\"GL-015\"",
+      "id": "<urn:simple-substrate:v3:entity/25e9bb62-2004-55f8-b2db-5da4fddb7934>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Supply an outside frame for epistemic collaboration\""
+    },
+    {
+      "code": "\"GL-016\"",
+      "id": "<urn:simple-substrate:v3:entity/12391db1-e6bf-5208-b92e-05ce4a994894>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Attribute corrections\""
+    },
+    {
+      "code": "\"GL-017\"",
+      "id": "<urn:simple-substrate:v3:entity/2d7c7ab1-39d7-5635-9226-0068995ff465>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Proposed\"",
+      "title": "\"Use identities for references; pin what you rely on\""
+    },
+    {
+      "code": "\"GL-018\"",
+      "id": "<urn:simple-substrate:v3:entity/e976a0b5-e30e-5042-a7ab-86b58f790d5d>",
+      "scheme": "\"GUIDELINE\"",
+      "status": "\"Active\"",
+      "title": "\"Avoid sycophancy and performative emotional reinforcement\""
     },
     {
       "code": "\"GOAL-001\"",
@@ -702,11 +800,53 @@
       "title": "\"Inventory and authority of the existing working requirements specification\""
     },
     {
+      "code": "\"OBS-042\"",
+      "id": "<urn:simple-substrate:v3:entity/0afcec1b-46d5-572b-b872-9fd95cfb4f1d>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"A readable filing preview concealed the entry's scheme\""
+    },
+    {
+      "code": "\"OBS-043\"",
+      "id": "<urn:simple-substrate:v3:entity/04ff4bb1-54de-502d-87fd-3f51a3170220>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Owner identifies potential reinforcement effects of emotive agent responses\""
+    },
+    {
+      "code": "\"OBS-044\"",
+      "id": "<urn:simple-substrate:v3:entity/e951333e-6c17-54fb-b2d0-d88a4253e4f5>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Research distinguishes sycophantic praise, agreement and effects on human judgment\""
+    },
+    {
+      "code": "\"OBS-045\"",
+      "id": "<urn:simple-substrate:v3:entity/9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Nucleation has adopted anti-sycophancy and outside-frame writing guidance\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Direct filing is computationally tractable at G69 but candidate handoff remains a coordination bottleneck\""
+    },
+    {
+      "code": "\"OBS-LURIA-023\"",
+      "id": "<urn:simple-substrate:v3:entity/5d5baeb0-2e01-584e-a706-87552046b79e>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Shared documentation passages propagate review requirements\""
+    },
+    {
+      "code": "\"OBS-LURIA-027\"",
+      "id": "<urn:simple-substrate:v3:entity/2c04ee66-fd80-5aef-a2b7-0a2e33daee48>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Annotation review makes stale anchors explicit without implicit semantic reanchoring\""
     },
     {
       "code": "\"OBS-LURIA-033\"",
@@ -730,11 +870,32 @@
       "title": "\"Commitments are an umbrella category, not a mandatory motivating parent\""
     },
     {
+      "code": "\"OBS-LURIA-051\"",
+      "id": "<urn:simple-substrate:v3:entity/3dba2afc-5dfc-53e8-8100-960f73e25e54>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Recursive evaluation can delegate traversal while retaining tracked reads\""
+    },
+    {
+      "code": "\"OBS-LURIA-052\"",
+      "id": "<urn:simple-substrate:v3:entity/89539300-3f98-59d6-bae2-eaa1dd0af41a>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Delegated joins can preserve invalidation when every consumer accounts for its reads\""
+    },
+    {
       "code": "\"OBS-LURIA-055\"",
       "id": "<urn:simple-substrate:v3:entity/0c2bcd5b-6329-5d56-ab81-833d89e1c6b2>",
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Dynamic commitment selection can follow asserted conceptual subtype edges\""
+    },
+    {
+      "code": "\"OBS-LURIA-057\"",
+      "id": "<urn:simple-substrate:v3:entity/c28788c1-3fb5-5556-95ec-92116538a559>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Equal grouped counts can hide incorrect derived field semantics\""
     },
     {
       "code": "\"OBS-LURIA-063\"",
@@ -758,6 +919,13 @@
       "title": "\"Onboarding exposes contextual applicability of commitments\""
     },
     {
+      "code": "\"OBS-LURIA-070\"",
+      "id": "<urn:simple-substrate:v3:entity/8929d196-a7da-530e-bf72-16dd2ffbc8af>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Timing replay prediction failed to establish CI improvement\""
+    },
+    {
       "code": "\"OBS-LURIA-072\"",
       "id": "<urn:simple-substrate:v3:entity/cfd9795a-e722-59e1-a04b-8f28b491f457>",
       "scheme": "\"OBSERVATION\"",
@@ -770,6 +938,34 @@
       "scheme": "\"OBSERVATION\"",
       "status": "\"Observed\"",
       "title": "\"Metatype classification is distinct but its governance is deferred\""
+    },
+    {
+      "code": "\"OBS-LURIA-ADR-009\"",
+      "id": "<urn:simple-substrate:v3:entity/b83c8ce1-63ec-5057-9b79-0e38f2b78ecf>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Historical decision: Separate lossless source evidence from translated native semantics\""
+    },
+    {
+      "code": "\"OBS-LURIA-ADR-014\"",
+      "id": "<urn:simple-substrate:v3:entity/202ea323-4b06-5e5a-968f-09dd8d9118f8>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Historical decision: Translate legacy fields without inventing values\""
+    },
+    {
+      "code": "\"OBS-SALSA-003-004\"",
+      "id": "<urn:simple-substrate:v3:entity/31f4b33c-fa3b-5b74-8699-2e1026d5052b>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Earlier Salsa SPARQL dependency tracking passed bounded semantic tests\""
+    },
+    {
+      "code": "\"OBS-SALSA-005\"",
+      "id": "<urn:simple-substrate:v3:entity/c9fc3af0-fa8c-5fc0-b082-bbaf9048ce0e>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Earlier reverse-index probe passed semantic checks; scale results remain missing\""
     },
     {
       "code": "\"PER-001\"",
@@ -1350,6 +1546,12 @@
     "DP-006": "0a2d01bd-8b09-53d4-b2ce-5f06b0add5ec",
     "DP-007": "3215b26f-4287-505a-8429-1e09abcae2b6",
     "DP-008": "431400b3-1671-5073-9360-fcd297139f9b",
+    "DP-009": "d10a24b0-e507-54d7-9a3a-892a68228679",
+    "DP-010": "000dbc8e-8ff8-5fe0-be2c-49e8484ecfae",
+    "DP-011": "8ff85fbe-fb77-5729-b3eb-4519a5428355",
+    "DP-012": "124538c6-f222-5f59-8f43-c92535b4b62f",
+    "DP-013": "49c90870-36a9-5940-b238-418eaecd53a4",
+    "DP-014": "4c5340af-6e53-504c-b0e2-3e7c254a0a40",
     "GL-001": "fd884767-da53-55fc-b37a-642042dba745",
     "GL-002": "349966a8-3a4c-50dc-b5e1-5bf3f4d97dfb",
     "GL-003": "a83c8a01-5390-5dc5-b66c-da886cce8e49",
@@ -1360,6 +1562,14 @@
     "GL-008": "5b4e692a-728e-50db-95c1-1059b5576a17",
     "GL-009": "f0fd7459-d4da-5b35-9f2f-27ec78c552b9",
     "GL-010": "cfbc1100-f1d2-579c-933d-d0c85b916636",
+    "GL-011": "6613a1ba-aca1-55bb-bbc7-bba11aab0ddd",
+    "GL-012": "4bac649c-543a-5695-8610-f03f21e53036",
+    "GL-013": "d12e33e7-14c6-55d7-8a35-64f82fe04a50",
+    "GL-014": "2bf150c8-78b1-5bcf-bc2a-a1aa7619e7e5",
+    "GL-015": "25e9bb62-2004-55f8-b2db-5da4fddb7934",
+    "GL-016": "12391db1-e6bf-5208-b92e-05ce4a994894",
+    "GL-017": "2d7c7ab1-39d7-5635-9226-0068995ff465",
+    "GL-018": "e976a0b5-e30e-5042-a7ab-86b58f790d5d",
     "GOAL-001": "f795e183-69c2-5c8a-842d-921f72e14166",
     "HYP-001": "3b0b53a5-2c02-590f-b35c-55caf0a052bb",
     "HYP-002": "3936dff6-9a73-5e9a-9bc6-75433ba795cd",
@@ -1407,16 +1617,30 @@
     "OBS-039": "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
     "OBS-040": "78c0ab61-dd2f-5fc2-b503-a68539b265d4",
     "OBS-041": "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+    "OBS-042": "0afcec1b-46d5-572b-b872-9fd95cfb4f1d",
+    "OBS-043": "04ff4bb1-54de-502d-87fd-3f51a3170220",
+    "OBS-044": "e951333e-6c17-54fb-b2d0-d88a4253e4f5",
+    "OBS-045": "9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
+    "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
+    "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
     "OBS-LURIA-050": "2fc19ac0-9fc4-5bff-bab1-5fdea7dbeaff",
+    "OBS-LURIA-051": "3dba2afc-5dfc-53e8-8100-960f73e25e54",
+    "OBS-LURIA-052": "89539300-3f98-59d6-bae2-eaa1dd0af41a",
     "OBS-LURIA-055": "0c2bcd5b-6329-5d56-ab81-833d89e1c6b2",
+    "OBS-LURIA-057": "c28788c1-3fb5-5556-95ec-92116538a559",
     "OBS-LURIA-063": "761deaed-2b11-5c34-912e-aaecbd17a4eb",
     "OBS-LURIA-064": "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
     "OBS-LURIA-065": "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+    "OBS-LURIA-070": "8929d196-a7da-530e-bf72-16dd2ffbc8af",
     "OBS-LURIA-072": "cfd9795a-e722-59e1-a04b-8f28b491f457",
     "OBS-LURIA-074": "c0ec0abd-bbc5-58fb-b6b9-b7606e27f513",
+    "OBS-LURIA-ADR-009": "b83c8ce1-63ec-5057-9b79-0e38f2b78ecf",
+    "OBS-LURIA-ADR-014": "202ea323-4b06-5e5a-968f-09dd8d9118f8",
+    "OBS-SALSA-003-004": "31f4b33c-fa3b-5b74-8699-2e1026d5052b",
+    "OBS-SALSA-005": "c9fc3af0-fa8c-5fc0-b082-bbaf9048ce0e",
     "PER-001": "753ad212-4c04-5fe9-bcfa-8b85b3fcb2f1",
     "PER-002": "90c7a219-efe8-5ff5-895a-324720a11322",
     "POL-001": "e6413584-aee4-5ba0-a8f2-b032163f1c37",

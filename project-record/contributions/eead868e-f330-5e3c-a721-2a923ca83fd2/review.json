@@ -1,0 +1,191 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Absence is observable\n\n## Local interpretation and scope\n\nKeep empty, absent, not evaluated, unavailable and refused distinct; track empty reads where computationally consequential. No universal materialization of absence. #73/#84/#99.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Absence is observable\n\nMissing keys, empty collections, negative queries, blocked inputs and failed preconditions are part of the computational model. Never conflate no work, no result, not evaluated, or unavailable. Record what was asked even when nothing matched. Surface refusal, invalidation and verification boundaries to the caller.\n\n\n## Provenance and limits\n\nLuria Substrate DP-009@1; UUID dca5e000-0000-4000-8000-00000000006f; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-00000000006f.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-00000000006d / dca5e000-0000-4000-8000-00000000006e [0, 343). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 3f318980-91c8-5b14-a0f8-29e6bd8049ca (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Authored values, negative queries and missing or blocked inputs.",
+      "evidence": [
+        "89539300-3f98-59d6-bae2-eaa1dd0af41a",
+        "c28788c1-3fb5-5556-95ec-92116538a559",
+        "202ea323-4b06-5e5a-968f-09dd8d9118f8"
+      ],
+      "title": "Absence is observable"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 418,
+    "head": "829a2d3b-a999-595a-9d6d-ed5754ce4a61",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "558f771d73945b292334db4871ca9e4e2400dd74cdedfc5bcee6ef71e465a9cf"
+  },
+  "candidate_generation": 419,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "7cef5a669137128e0f18ead5f01e0fe3e5c5628380cce6eb1b20e3fd20da87aa",
+  "delta": {
+    "added": 32,
+    "removed": 0,
+    "sha256": "e38b00ad60e1ac41440eb4c961c4f8c901d4970b35fccfde2054e7502541439d"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "000dbc8e-8ff8-5fe0-be2c-49e8484ecfae",
+  "reason": "Refile submitted intent 3f318980-91c8-5b14-a0f8-29e6bd8049ca (G68) under #120."
+}

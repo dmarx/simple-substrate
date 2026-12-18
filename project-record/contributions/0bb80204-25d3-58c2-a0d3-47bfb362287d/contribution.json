@@ -1,0 +1,24 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Timing replay prediction failed to establish CI improvement\n\n## Local interpretation and scope\n\nPreserve negative timing evidence and confounders; predictions did not establish actual savings. No present benchmark or causal claim. #87/#101.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Timing replay prediction failed to establish CI improvement\n\nA scheduling replay using 233 measured test costs predicted 26.6 percent less critical shard execution; the new run instead took 339 seconds versus 318 seconds on baseline. The slowest Python 3.11 execution step was 258 seconds in both; aggregate recorded test execution increased from 751.190 to 864.395 seconds. This is a negative empirical result, not proof rebalancing cannot help. Separate runner allocations and workload costs confound causal attribution.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-070@1; UUID 22668b38-7fb7-423e-84f3-057e2fbdee57; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-22668b38-7fb7-423e-84f3-057e2fbdee57.html.\n\nSource fragment / occurrence identifiers and bounds: 6bfc8d66-2579-4bd6-9f29-0fd44c468931 / 0d13e5b4-94fe-4b11-85d2-5af15b7e88e4 [0, 527). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 929ccb9c-48e4-5759-ae2f-06e5f858ed43 (authored against G68) under dmarx/simple-substrate#120.",
+      "code": "OBS-LURIA-070",
+      "source": "Luria Substrate OBS-070@1; UUID 22668b38-7fb7-423e-84f3-057e2fbdee57; transaction 122; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-22668b38-7fb7-423e-84f3-057e2fbdee57.html.",
+      "title": "Timing replay prediction failed to establish CI improvement"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 428,
+    "head": "0ad6b24b-a793-534e-9c0d-b4ffe7937e47",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "efa1b0221eb243726a4ecf3efc6e616755b7692d3b3181b1c7f74dbb0b2c4f27"
+  },
+  "format": 1,
+  "id": "0bb80204-25d3-58c2-a0d3-47bfb362287d",
+  "profile": null,
+  "reason": "Refile submitted intent 929ccb9c-48e4-5759-ae2f-06e5f858ed43 (G68) under #120."
+}

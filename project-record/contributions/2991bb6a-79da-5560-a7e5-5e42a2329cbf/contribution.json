@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Use identities for references; pin what you rely on\n\n## Local interpretation and scope\n\nUse stable identities for live links; pin exact material, revisions or captured realized membership for reviewed reliance. A definition revision does not pin its changing realization. No silent reanchoring or mandate to freeze navigation. #75/#80/#85/#86.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Use identities for references; pin what you rely on\n\nDistinguish live navigation or reference from historical evidence and reviewed reliance. Use stable identities rather than mutable labels for semantic relationships. Pin the relevant revision or captured realization when the exact state matters; a live view's definition revision does not by itself pin realized content. Preserve provenance on identical text, and retain occurrence identity where it matters. Do not silently repin a reviewed premise or reanchor a justification as if it were approved. This is not a mandate to freeze all live references.\n\nSpan-level justification (#51), captured realizations, common material reads (#63/#64) and revision-aware ontology publications (#66) illustrate the distinction. OBS-030 records how direct fragments, placed occurrences and live realizations have different source correspondence. This guideline operationalizes DP-007, DP-011, DP-013, ADR-005 and ADR-006.\n\n\n## Provenance and limits\n\nLuria Substrate GL-012@1; UUID fa99a161-def3-44b1-bc5e-fff0caa34b11; transaction 78; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT; revision actor: ChatGPT; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-fa99a161-def3-44b1-bc5e-fff0caa34b11.html.\n\nSource fragment / occurrence identifiers and bounds: c8b48892-c3d3-4fa8-992d-f7bbb3ec95f9 / 4fae90ba-a5ce-4043-97cf-4c35a6d93a23 [0, 968). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent ccd27853-5e28-587a-b155-3aa5b0879f3d (authored against G68) under dmarx/simple-substrate#120. DP-011, DP-013, ADR-005 and ADR-006 in the retained material are Luria Substrate codes; DP-007 resolves here to the imported principle of the same title.",
+      "condition": "Live references, historical evidence and reviewed reliance.",
+      "evidence": [
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "5d5baeb0-2e01-584e-a706-87552046b79e",
+        "2c04ee66-fd80-5aef-a2b7-0a2e33daee48"
+      ],
+      "title": "Use identities for references; pin what you rely on"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 436,
+    "head": "de7bf7bb-8001-54b9-8c2e-fed0bd3621c4",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b6bb12d92ab7f2eb6c0f044a202467c3942043fa48b7d5ab8095d937ed07a36f"
+  },
+  "format": 1,
+  "id": "2991bb6a-79da-5560-a7e5-5e42a2329cbf",
+  "profile": null,
+  "reason": "Refile submitted intent ccd27853-5e28-587a-b155-3aa5b0879f3d (G68) under #120."
+}

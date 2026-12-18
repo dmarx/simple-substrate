@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Derive projections; serialize publication\n\n## Local interpretation and scope\n\nOne semantic authority per independently governed record; indexes and contexts are derived. Multiple distinct physical commits may form one exact authorized publication (OBS-012). No global centralization or single required transport. Complements POL-001; #75/#81/#83.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Derive projections; serialize publication\n\nMaintain one authoritative semantic record. Indexes, context packets, generated documentation and search results are realizations, not independent sources. A writer publishes through a single explicit transaction boundary. Where independent Git contributions contend, detect the conflict and review/rebase semantic changes rather than letting a generated artifact or last writer erase one.\n\n\n## Provenance and limits\n\nLuria Substrate DP-002@1; UUID dca5e000-0000-4000-8000-000000000047; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000047.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000045 / dca5e000-0000-4000-8000-000000000046 [0, 437). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 2fdbf04f-135d-57bf-b445-e65c528f8124 (authored against G68) under dmarx/simple-substrate#120. POL-001, which this principle complemented, has since been withdrawn and mandatory authorization retired; publication is now direct. Where this entry says \"authorized publication\", read \"published transition\".",
+      "condition": "Publication, authoritative mutation and derived views.",
+      "evidence": [
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "2ccd53c7-c647-5640-b728-70e7b56954ce",
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1"
+      ],
+      "title": "Derive projections; serialize publication"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 414,
+    "head": "2bde59a4-0f77-58da-982d-3e602464614c",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e0aad4409bab67a814d257a6bbbc0a979d73bb5bd3098d7361ef5ceb32ace511"
+  },
+  "format": 1,
+  "id": "8c833bfa-f5b0-5b84-875c-0d6e19f5035c",
+  "profile": null,
+  "reason": "Refile submitted intent 2fdbf04f-135d-57bf-b445-e65c528f8124 (G68) under #120."
+}

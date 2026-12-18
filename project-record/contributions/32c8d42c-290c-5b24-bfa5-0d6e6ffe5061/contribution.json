@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "25e9bb62-2004-55f8-b2db-5da4fddb7934"
+    },
+    "name": "adopt-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 434,
+    "head": "4c871e87-a39f-5264-ba4f-3bf51cdab922",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b5e6cff5fc21069acfb20fa28c62ae1ed0547abb803ff0faa90897734f6a2493"
+  },
+  "format": 1,
+  "id": "32c8d42c-290c-5b24-bfa5-0d6e6ffe5061",
+  "profile": null,
+  "reason": "Owner direction: adopt (S41)."
+}

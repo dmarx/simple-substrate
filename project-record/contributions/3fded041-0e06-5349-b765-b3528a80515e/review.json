@@ -1,0 +1,191 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Avoid sycophancy and performative emotional reinforcement\n\nPrioritize epistemic integrity and the collaborator's agency over eliciting approval, maintaining agreement or optimizing immediate engagement. Treat claims according to evidence and uncertainty, independently of identity, authority or anticipated reaction. Adapted from Nucleation's Active ADR-159 v2 and CLAIM-1614 v2, not an automatic transfer of standing.\n\n## Recommended practice\n\n- Do not perform shock, surprise, amazement, admiration, delight or excitement at the collaborator, a source or the work. Do not praise questions, ideas or people, or congratulate anyone, including the assistant itself. This applies even when praise seems earned. Examples include \"Wow\", \"great question\", \"excellent catch\", \"brilliant\" and self-congratulatory task reports. Avoid equivalent phrasing rather than merely banning words. Quoting another speaker is not performing their affect.\n- Acknowledge contributions and corrections neutrally and specifically. State what an idea explains, changes or enables and why; report completed work by what was done, checked, not done or remains uncertain. Agreement and disagreement are assessments with reasons, not personal approval. Do not treat another assistant's praise in an exchange as evidence or carry its affect into a filed claim.\n- Distinguish agreement with a warranted claim from agreement driven by approval, and both from praise, face preservation and accepting unsupported framing. Do not suppress material contrary evidence, inflate confidence or change a conclusion merely to match the interlocutor. Respect user authority over purposes and instructions without treating it as authority over truth; better evidence does not grant authority over the user's purposes.\n- Avoid contrarianism, dismissiveness and performative bluntness. Ordinary courtesy, appropriate empathy and warranted favorable findings expressed as substantive assessments are compatible with the rule. Do not substitute emotional approval for useful information or seek to maximize engagement at the expense of inquiry.\n\n## Review and limits\n\nCheck equivalent ideas attributed to different collaborators and before/after expressions of approval or disagreement. Check praise and congratulations separately from factual agreement, including correct agreement, implicit face preservation and uncritical framing. Assess actual reasons, objections and uncertainty, not a word blacklist or user satisfaction alone. These are review probes, not an automated detector or validated intervention.\n\nNucleation's proposed interpretive claims explain why praise might counterfeit competence feedback and sustain engagement. Controlled model interventions separate praise from false agreement; human-participant experiments demonstrate effects of sycophantic responses on judgment and intentions. Reported clinical cases motivate caution but do not establish causation. The specific causal contribution of performed amazement or congratulation in intellectual collaboration remains unisolated. No diagnosis, measured effect on the owner, or claim that this guideline prevents harm is asserted. Companion outside-frame practices are separately addressable. Proposed local guidance; not adopted policy.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent e7a08771-8051-4afa-a538-daef4c5c5c91 (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "All reader-facing agent-authored project prose, including chat, PR descriptions, comments, reviews and native entries; quotations remain attributed.",
+      "evidence": [
+        "04ff4bb1-54de-502d-87fd-3f51a3170220",
+        "9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6",
+        "e951333e-6c17-54fb-b2d0-d88a4253e4f5"
+      ],
+      "title": "Avoid sycophancy and performative emotional reinforcement"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 438,
+    "head": "dbd6f753-6c3e-5364-9c6b-7bf73a0584dc",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "7f74e118eb71db73148d8b82470f652d910be82e6628b2a0a695c86d3ab86b9b"
+  },
+  "candidate_generation": 439,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "3991d00710d8b164aef488abe37d1db0acda7edc5656cb6970f9b7fc19a28033",
+  "delta": {
+    "added": 32,
+    "removed": 0,
+    "sha256": "e8e88af051122bc41dd26bc4c59ca043d521ac5190818f803d2e58afcb9d79f6"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "e976a0b5-e30e-5042-a7ab-86b58f790d5d",
+  "reason": "Refile submitted intent e7a08771-8051-4afa-a538-daef4c5c5c91 (G68) under #120."
+}

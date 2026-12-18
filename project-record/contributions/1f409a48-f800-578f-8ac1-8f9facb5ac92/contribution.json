@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Locality is a correctness property before it is a speed claim\n\n## Local interpretation and scope\n\nRequire maintained=fresh under same facts and versioned semantics; distinguish computational reads from evidence. REQ-003 supplies existing I2 acceptance criteria; this does not replace them. #73/#87/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Locality is a correctness property before it is a speed claim\n\nA maintained result must equal full evaluation of the same committed state under the same versioned definitions. Over-invalidation is safe but costly; under-invalidation is incorrect. Separate semantic dependencies, computational reads and source attribution. Measure actual affected work and wall time before optimizing representation.\n\n\n## Provenance and limits\n\nLuria Substrate DP-010@1; UUID dca5e000-0000-4000-8000-000000000075; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-000000000075.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-000000000073 / dca5e000-0000-4000-8000-000000000074 [0, 404). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 5db5f875-554a-5dc3-9f92-73e65dce9c23 (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Incremental maintenance and computational locality.",
+      "evidence": [
+        "3dba2afc-5dfc-53e8-8100-960f73e25e54",
+        "89539300-3f98-59d6-bae2-eaa1dd0af41a",
+        "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2"
+      ],
+      "title": "Locality is a correctness property before it is a speed claim"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 420,
+    "head": "0116b400-ce92-5cc2-8dd1-599098ea6549",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f984846d507171dde6d297b7ffb041c228f5c494a4e42df6421dc870e46bbda7"
+  },
+  "format": 1,
+  "id": "1f409a48-f800-578f-8ac1-8f9facb5ac92",
+  "profile": null,
+  "reason": "Refile submitted intent 5db5f875-554a-5dc3-9f92-73e65dce9c23 (G68) under #120."
+}

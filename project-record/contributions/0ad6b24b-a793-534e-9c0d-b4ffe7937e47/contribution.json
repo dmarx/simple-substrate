@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Persistent material, independently evolving organization\n\n## Local interpretation and scope\n\nPreserve attributed revisions and stable identities independently of names, schemes, views and occurrences; identical rendered bytes can differ in provenance. No old storage format requirement. #80/#84/#85.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Persistent material, independently evolving organization\n\nPreserve stable identities, historical revisions, exact attributed source text and independent relation assertions. A mutable name, a classification, a realization and a selection occurrence are not the thing itself. Reuse material without silently changing another composition. Different provenance can matter even when rendered bytes are identical.\n\n\n## Provenance and limits\n\nLuria Substrate DP-011@1; UUID dca5e000-0000-4000-8000-00000000007d; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-00000000007d.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-00000000007b / dca5e000-0000-4000-8000-00000000007c [0, 413). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 82a7d3c5-1fc2-5c04-ba32-9b3c0502164f (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Material reuse, correction, organization and migration.",
+      "evidence": [
+        "5d5baeb0-2e01-584e-a706-87552046b79e",
+        "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
+        "b83c8ce1-63ec-5057-9b79-0e38f2b78ecf",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d"
+      ],
+      "title": "Persistent material, independently evolving organization"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 427,
+    "head": "44b94d1c-4b14-5800-9828-addf676da5d2",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8857a52f4af4e4652c716b7a861571a12bf488d229c98dcdee0dff00173d3a3c"
+  },
+  "format": 1,
+  "id": "0ad6b24b-a793-534e-9c0d-b4ffe7937e47",
+  "profile": null,
+  "reason": "Refile submitted intent 82a7d3c5-1fc2-5c04-ba32-9b3c0502164f (G68) under #120."
+}

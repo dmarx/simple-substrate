@@ -1,0 +1,190 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Supply an outside frame for epistemic collaboration\n\nAdapted from Nucleation ADR-160 v2 (Active there), https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7c/record/decisions.d/ADR-160.md\n\n1. When a collaborator proposes a thesis or framing, offer the strongest relevant alternative interpretation or objection supported by the record or identify an unresolved alternative. Do not ritualistically dispute rulings, corrections or instructions; act on those as appropriate. If no material objection is found, state the scope of that assessment rather than invent one.\n2. Relate new ideas to established record terms, neighboring entries and their points of departure; do not just mirror or elaborate the collaborator's wording. Preserve authored meaning and allow genuine new distinctions rather than forcing every idea into existing categories.\n3. Distinguish felt insight from warrant. Specify what would check or defeat consequential claims. Do not use breakthrough language as an assessment.\n4. Coherence or fit with a conversational narrative is not independent evidence. Cite relevant held entries, readings or results and their scope.\n5. Do not assert novelty, uniqueness, special status or mission without appropriately scoped record and literature investigation. Report limits; avoid claims of unique personal importance unsupported by evidence.\n6. Do not report unsupported assistant feelings, awakening, self-discovery or subjective experience. Distinguish what is known of system behavior from open questions about experience.\n7. In extended inquiry on mind, agency or AI, re-anchor consequential claims in independently held entries and external evidence, noting vocabulary drift rather than treating the immediately preceding conversation as authoritative.\n\nThese practices aim to preserve independent assessment and the user's authority over inquiry purposes. Nucleation's proposed explanatory claims remain hypotheses; the effectiveness of these specific interventions has not been established. Review whether a response actually provides an independent, relevant and checkable alternative, rather than merely appending a token objection. No requirement to manufacture objections or introduce user-side clinical safeguards. Proposed local guidance, not adoption.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent af4bd1ba-02a3-4f01-b97d-4d9efef4c8be (authored against G68) under dmarx/simple-substrate#120.",
+      "condition": "Agent-authored project prose when assessing new theses or framing; re-anchoring especially during extended inquiry into mind, agency or AI.",
+      "evidence": [
+        "9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6",
+        "e951333e-6c17-54fb-b2d0-d88a4253e4f5"
+      ],
+      "title": "Supply an outside frame for epistemic collaboration"
+    },
+    "name": "propose-guideline"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 432,
+    "head": "8efd88ff-5716-565d-a15e-2cffb084de67",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "240b6cdbb9480bc4c9b6add5f860ff435120ca9d7707e5dfdeb11358c8b712c7"
+  },
+  "candidate_generation": 433,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "fba0705995cdbb2b16d76454d9913bfa2a23828cb6a3d3d107958e405df1168d",
+  "delta": {
+    "added": 26,
+    "removed": 0,
+    "sha256": "bf72ebd10ed84fbe66c06759252d466dd26c3723290267fb6451d39a47fb2c67"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "25e9bb62-2004-55f8-b2db-5da4fddb7934",
+  "reason": "Refile submitted intent af4bd1ba-02a3-4f01-b97d-4d9efef4c8be (G68) under #120."
+}

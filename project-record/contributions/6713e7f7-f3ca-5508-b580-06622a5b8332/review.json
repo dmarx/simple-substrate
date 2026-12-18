@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Historical experiment 005: direct reverse-index scheduling\n\nHistorical experiment on closed, unmerged PR #3 (GitHub attribution: dmarx; original prose retained from the pinned experiment branch; local interpretation by ChatGPT). These observations concern the experimental implementation, not the current maintained native kernel. No standing or current requirement satisfaction is imported.\n\n## Original material (experiment 005, retained verbatim)\n\n# Experiment 005 — reverse dependency index\n\nExtend experiment 004 with a derived reverse index over the same conservative\nSalsa generation keys. Actual dataset accesses record a set of keys per\ncompleted direct query. A successful evaluation replaces the old read set;\ncached results keep the registered set. Empty reads and graph catalog reads\nare included. Mutation returns the exact bucket IDs bumped, including the\ncatalog sentinel. Index lookup schedules only registered roots reading those\nkeys. Hash collisions conservatively add work.\n\nThe example maintains a dynamic target SELECT and a parameterized ASK per\nsubject, plus the current finding set. A dirty target query is refreshed,\nnew subjects are registered and departed subjects removed from the reverse\nindex and findings. Unchanged target membership avoids visiting all subjects.\nA genuinely dirty domain query may itself scan/return its entire domain;\nno incremental membership deltas are claimed. The driver only schedules\ndirect query instances; Salsa remains responsible for tracked computations\nand memoization. It does not infer a sound scheduler for arbitrary downstream\nSalsa functions. Query inputs are immutable in this harness. Retired query\ninputs/memos may remain inside Salsa; production lifecycle/eviction is open.\n\nSmall counterexamples exercise negative reads, dependency replacement,\ngraph catalog, insertion/removal/re-entry of a subject and forced collisions\n(one bucket). The 100K logical element (190K quad) test uses 131072 buckets,\nsame data and edit sequence as experiment 004. Reports actual query executions,\nsubject visits, domain query visits and rows, index memberships, initialization,\nmutation, incremental and fresh-query wall times. Full fresh native SPARQL is\nthe correctness oracle on every state. No memory byte measurement or\nend-to-end speed claim; full-domain versus indexed timings are diagnostic\nseparate runs. Single writer, immutable query definitions, no candidate\ntransactions, concurrent reads, crash recovery, arbitrary query admission,\nor production cache scheduling. The observed read registry is an experiment\nside effect, not an authoritative event log.\n\n## Local evidence assessment\n\nRun 49394393387 reverse job 152026931586 completed its release-mode reverse_ tests successfully, but the scale step was cancelled and no result artifact was returned. The full tracked job likewise passed tests and was cancelled during scale. This does not establish speedup or unsuitability. Direct query-root scheduling and red/green computation reuse are distinct obligations. The existing maintained native assertion representation, atomic checked candidate transitions and current inbox are new application contexts; neither historical tests nor synthetic scale establish correctness there. Resume the interrupted comparisons, then test a bounded inbox dependency projection against fresh and simpler graph-scheduler controls. This is evidence for investigating #73 and #87, not adoption of Salsa.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent 79a1a1ec-4a4a-4976-88f8-6cff662f9e18 (authored against G68) under dmarx/simple-substrate#120.",
+      "code": "OBS-SALSA-005",
+      "source": "https://github.com/dmarx/simple-substrate/blob/1ca7c1e2df7b772828ab3ff5e994c8e5918bc361/experiments/reverse-index.md ; https://github.com/dmarx/simple-substrate/blob/1ca7c1e2df7b772828ab3ff5e994c8e5918bc361/rust/quad-tracking/src/reverse.rs ; https://github.com/dmarx/simple-substrate/actions/runs/49394393387",
+      "title": "Earlier reverse-index probe passed semantic checks; scale results remain missing"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 422,
+    "head": "e81b680b-c991-55e4-959e-84fc9dd00f1b",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ac470b3aae914f09054c2309b706441090d761bb3833c79d18b67baecfebe4b6"
+  },
+  "candidate_generation": 423,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "daa50f32125d48cac6b22dcfa65c6a1faa13a5e0f5462fe6f93a97500f996185",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "8e47c8da20afff9f3c61321bbf6e52c0b83730cad7bb76c040352cc7f98263c4"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "c9fc3af0-fa8c-5fc0-b082-bbaf9048ce0e",
+  "reason": "Refile submitted intent 79a1a1ec-4a4a-4976-88f8-6cff662f9e18 (G68) under #120."
+}

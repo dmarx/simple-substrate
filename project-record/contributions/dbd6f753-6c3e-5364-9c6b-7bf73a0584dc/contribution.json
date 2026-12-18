@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Filing is not endorsement\n\n## Local interpretation and scope\n\nFiling, publication, adoption, validation and fulfillment differ. Preserve grounds and contrasting alternatives; do not conflate correction with retirement. #88/#94.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Filing is not endorsement\n\nRecord a credible question, rejected alternative, unresolved assignment or observation without declaring it correct. Standing and storage integrity are different. Keep the reason a choice stopped being useful; revise errors in a rationale with history, and supersede a choice when the action it warrants changes. Do not erase the contrast.\n\n\n## Provenance and limits\n\nLuria Substrate DP-006@1; UUID dca5e000-0000-4000-8000-00000000005c; transaction 1; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (local adaptation and synthesis); revision actor: ChatGPT (bootstrap, at dmarx's request); historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e000-0000-4000-8000-00000000005c.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e000-0000-4000-8000-00000000005a / dca5e000-0000-4000-8000-00000000005b [0, 371). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\nLocal standing Proposed. Review applicability, evidence, and relationship to current commitments before separately adopting. No satisfaction assessment asserted.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent ce63f557-2309-53db-8d5c-e5fb8a829cd4 (authored against G68) under dmarx/simple-substrate#120. Related: GL-006 (file knowledge in its intended standing). They agree: filing does not confer standing, and GL-006 concerns when an adoption is filed, not whether filing endorses.",
+      "condition": "Filing, evaluating, revising and retiring knowledge.",
+      "evidence": [
+        "1715b5e0-c295-5062-b7bc-35b8e2e549a4",
+        "a2ed21e4-aaeb-554f-83be-46361cb2c102",
+        "b83c8ce1-63ec-5057-9b79-0e38f2b78ecf"
+      ],
+      "title": "Filing is not endorsement"
+    },
+    "name": "propose-principle"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 437,
+    "head": "2991bb6a-79da-5560-a7e5-5e42a2329cbf",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "7779142f71309efe863512e61ce70d31327f545a00a2d4f5c046cbbe97f1aed5"
+  },
+  "format": 1,
+  "id": "dbd6f753-6c3e-5364-9c6b-7bf73a0584dc",
+  "profile": null,
+  "reason": "Refile submitted intent ce63f557-2309-53db-8d5c-e5fb8a829cd4 (G68) under #120."
+}

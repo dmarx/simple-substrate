@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Separate lossless source evidence from translated native semantics\n\n## Local interpretation and scope\n\nHistorical decision evidence: separate original source bytes and attributed translated semantics; account for omitted and unresolved references, do not invent native history. This records the old decision, not a governing local ADR. #76/#80/#85/#99.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Separate lossless source evidence from translated native semantics\n\nUse immutable original source fragments for exact recovery and separate native compositions, metadata, and typed reference assertions for interpretation. Preserve source standing and version notes without inventing historical native transactions or conflating epistemic retirement with structural withdrawal. Scope predicates and observed standing terms by scheme, preserve omitted/unresolved/inadmissible normalized references as records, and compute converse projections separately from authored assertions. The pilot uses deterministic namespace/code identities for repeated observations of the same sample, not a cross-renumbering identity policy. The proposed next extension is field/vocabulary/contract translation and explicit source snapshot reconciliation; packed metadata and on-demand converse evaluation are bounded pilot choices, not the target full native representation. Rejected for the pilot: copying generated held rows as authored assertions, fabricating absent targets, and treating source metadata as proof of full native governance equivalence.\n\n\n## Provenance and limits\n\nLuria Substrate ADR-009@2; UUID dca5e002-0000-4000-8000-000000000013; transaction 10; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (native import pilot); revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e002-0000-4000-8000-000000000013.html.\n\nSource fragment / occurrence identifiers and bounds: dca5e002-0000-4000-8000-000000000011 / dca5e002-0000-4000-8000-000000000012 [0, 1139). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent f2e72b6a-d2e1-56d6-a4a4-143a01d736a4 (authored against G68) under dmarx/simple-substrate#120.",
+      "code": "OBS-LURIA-ADR-009",
+      "source": "Luria Substrate ADR-009@2; UUID dca5e002-0000-4000-8000-000000000013; transaction 10; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): ChatGPT (native import pilot); revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-dca5e002-0000-4000-8000-000000000013.html.",
+      "title": "Historical decision: Separate lossless source evidence from translated native semantics"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 426,
+    "head": "0aecacd5-70e5-5236-8be2-765125656373",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "21f4a6ce621ff50718ed86114d9520802b472a9347fc065753b2b865bc30f06a"
+  },
+  "candidate_generation": 427,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "1901dd54a9def8c9e145bf016780539f9bb9f244833f11102fd830ef73c90f9b",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "5a4126f015c961261fbf784f2a46ca55a7ba01292859ba19eee3e77f93e3fd36"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "b83c8ce1-63ec-5057-9b79-0e38f2b78ecf",
+  "reason": "Refile submitted intent f2e72b6a-d2e1-56d6-a4a4-143a01d736a4 (G68) under #120."
+}

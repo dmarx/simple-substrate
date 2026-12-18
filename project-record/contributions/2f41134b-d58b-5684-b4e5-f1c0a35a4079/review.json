@@ -1,0 +1,187 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Delegated joins can preserve invalidation when every consumer accounts for its reads\n\n## Local interpretation and scope\n\nEvery consumer of a shared intermediate result needs accounted-for reads or equivalent dependency semantics. Historical counterexample, not a current production defect. #73/#97.\n\n## Retained predecessor material (verbatim composition)\n\n\n## Delegated joins can preserve invalidation when every consumer accounts for its reads\n\nExtending OBS-051, fixed SQLite and Clingo queries followed live premises and selected those lacking a live direct evidence target. At head 108 all three callback adapters agreed with an independent payload scan on 23 decision-premise pairs over 13 roots. This experimental diagnostic disregards origin, standing and indirect evidence. It makes no judgment on justification quality.\n\nOver 2,048 synthetic states, no ordered pair with unchanged read responses changed the returned identity and revision set. Dropping empty reads missed over 485,000 answer changes per adapter. In a deliberately faulty native extension two roots shared a cached empty list above Reader within one transaction. Only the cache owner registered the key. Clearing the cache before the next transaction did not prevent the borrower from retaining a stale result. An independent partition-local read woke correctly. This demonstrates a risk for new integrations, not a defect in production caches.\n\nOn a 16-step native trace in JSON, compact and interned stores, separate maintained reachability and evidence partitions let the first evidence insertion after reopen skip traversal and reevaluate a single premise. These are work counts only. No general soundness proof, performance ranking, runtime dependency, or support for untrusted programs or persistent external state follows.\n\n\n## Provenance and limits\n\nLuria Substrate OBS-052@1; UUID 9748a108-7f48-4855-a087-82119098df0b; transaction 109; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): Codex; revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-9748a108-7f48-4855-a087-82119098df0b.html.\n\nSource fragment / occurrence identifiers and bounds: 4b3e9bc2-6b7f-4fe4-b05b-213109788a22 / 233b41d9-3db9-4b3e-82ec-cfed9cdfb99f [0, 1449). Original body is stored locally, not remote-only. Original identifiers and selection coordinates are provenance text, not a lossless migration of native identities or all historical relations. Source authorship and standing do not transfer local authority.\n\n## Refiling\n\nFiled at native generation 407 from submitted intent e3eece7c-5f2e-5a1d-bad7-2dd1e81377cf (authored against G68) under dmarx/simple-substrate#120.",
+      "code": "OBS-LURIA-052",
+      "source": "Luria Substrate OBS-052@1; UUID 9748a108-7f48-4855-a087-82119098df0b; transaction 109; journal head 127; Git 9ec678caaf147fa4e20f800e3269ad236cb091f9; material author(s): Codex; revision actor: Codex; historical standing Active. Verified publication artifact 16718935034, https://github.com/dmarx/luria-substrate/actions/runs/49214851100; entry https://dmarx.github.io/luria-substrate/entry-9748a108-7f48-4855-a087-82119098df0b.html.",
+      "title": "Delegated joins can preserve invalidation when every consumer accounts for its reads"
+    },
+    "name": "observe"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 415,
+    "head": "8c833bfa-f5b0-5b84-875c-0d6e19f5035c",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "678deba7ec9bcfbec94d13c4a3d04e63b3d0acbaf79df1b17a5b5d47d42577c9"
+  },
+  "candidate_generation": 416,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "0dc7c1b162fec9f9a4252d60d45ca6f2ec0b01b4e427f5a890188d5322521738",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "b68aebfe6ec8000a3fb763257d2dfc45a681fe570b13b46a201e041ec5b96297"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "89539300-3f98-59d6-bae2-eaa1dd0af41a",
+  "reason": "Refile submitted intent e3eece7c-5f2e-5a1d-bad7-2dd1e81377cf (G68) under #120."
+}
