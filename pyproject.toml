@@ -19,4 +19,4 @@ sdk = ["Jinja2>=3.1,<4"]
 luria-record = "luria_sdk.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["simple_substrate*", "substrate_sqlite*", "luria_sdk*"]
+include = ["simple_substrate*", "substrate_sqlite*", "luria_sqlite*", "luria_sdk*"]

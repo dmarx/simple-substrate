@@ -4,6 +4,7 @@ on:
     paths:
       - simple_substrate/**
       - substrate_sqlite/**
+      - luria_sqlite/**
       - tests/**
       - pyproject.toml
       - README.md
