@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "target": "753d474e-a003-5f3b-95c6-f6223f7c4146"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 524,
+    "head": "ff1d4934-6350-5720-ac55-286f8154b253",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fe28bcd61d313a0d387b07e8cd19adef690d3897c237edd024e9aaa259f0c61c"
+  },
+  "format": 1,
+  "id": "38e23067-7e9c-56a8-b7c1-3ecccb6748a9",
+  "profile": null,
+  "reason": "Evidence for SR-9."
+}

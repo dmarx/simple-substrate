@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Counted on 2026-12-18 over the 237 live texts (bodies and other material) at G517, by pattern: UUIDs in canonical form and display codes of the form `ABC-123`.\n\n| Mentions | Count | Resolves to |\n|---|---|---|\n| UUIDs | 197 | 15 rows of this record, 10 contribution ids, 172 not in this record (mostly Luria Substrate source and occurrence identifiers) |\n| Display codes | 603 | 510 match a code in this record; 93 do not |\n\n- The 93 codes that do not match are other records' codes (`ADR-160`, `CLAIM-518` from nucleation), withdrawn foreign codes (`PROP-001`) and false matches (`SHA-256`, 7 times).\n- A match is not proof of identity. Text quoting another record's codes can coincide with a local code: a refiling note says \"there is no REQ-032\", and this record now has one (dmarx/simple-substrate#207).\n- No live material reference uses an interval selection (0 of 238): 237 cite a whole fragment and 1 a composition.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Most UUIDs in the record's text name rows of other records; people write display codes"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 517,
+    "head": "85b59b42-d18b-5341-909f-576f1265c8c9",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1bd8f5c89124ce6ca94cc0663b56bc6221c045caaf8286acd54b6073be144d80"
+  },
+  "candidate_generation": 518,
+  "candidate_profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+  "check_set": "6d487deca4800cd34adf34c3be6eea66a7b0192297e3b240a933537e778cafe0",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "af5cec14-3795-5001-828f-14f03a6f266f",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ecdda9953c973056293659dd2c52bd30dd027cc640cc621864a373682da9bf6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "92398eeb1e3a5e841d37f5bcbf1c6e2d28e7e5edd113e60900b095711a6d118c",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "7d501f596ded85509b7ed229c4d218285b9ffd0c609a84bbc117f00efad0a3da",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "04cccfb5c259da903da0bef34b5085729cd9a88fb3104826009ae0f7ecd9f37c"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "753d474e-a003-5f3b-95c6-f6223f7c4146",
+  "reason": "Record identifier mentions in the record's text."
+}

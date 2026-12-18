@@ -2,7 +2,7 @@
 
 # Storage requirements and migration exit criteria
 
-Status: filed in the record at G478–G496 and amended at G497–G517 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1 revised, A4 retired, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
+Status: filed in the record at G478–G496 and amended at G497–G525 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1 revised, A4 retired, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
 
 | Here | In the record |
 |---|---|
@@ -16,6 +16,8 @@ Status: filed in the record at G478–G496 and amended at G497–G517 (dmarx/sim
 | SR-15 | revision appended to A2 (REQ-011), with evidence OBS-058 |
 | Integration at merge; `.db` as the record | ADR-005 (Active) |
 | Luria allocates identity | ADR-006 (Active) |
+| SR-2 (retire, citable, remove) | REQ-033 body and acceptance corrected |
+| SR-9 | revision appended to M1 (REQ-026) and acceptance replaced, with evidence OBS-059 |
 | Exit criteria | WS-023 (Active, P1) |
 | Engine choice | ADR-004 (Active) |
 
@@ -42,8 +44,11 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 **SR-2 — Every row has its own identity and timestamps** (owner, 2026-12-18). Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique `id`, `created_at` and `updated_at`. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 - **Parallel relations** follow from this: two assertions of the same (source, predicate, target) are two rows. Neither the record nor the nucleation corpus has one today, so the design allows them rather than any use case demanding them.
 - **Timestamps are metadata.** `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them (SR-10).
-- **Retirement becomes removal** (owner, 2026-12-18). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
-*Test:* a schema check that every table has `id`, `created_at` and `updated_at`. Timestamps survive the round-trip unchanged. Parallel relations are stored and traversed as distinct rows.
+- **Retirement, citability and removal are three separate decisions** (owner, 2026-12-18; this replaces "retirement is removal").
+  - *Retired* is a semantic status the profile defines, stored as an ordinary value on the row. Relations have ids, so a relation carries a status like any entity. A retired row stays present and citable. Prior bodies, for example, are retired body relations and stay visible.
+  - *Citable* is a property the store keeps for every row. Making a row non-citable is an explicit decision: new references to it, whether relations or text reference segments, are refused, and existing references remain until they are corrected.
+  - *Removal* is garbage collection, decided separately again. It requires that the row is non-citable and that nothing references it any more (foreign keys). History records that it existed (SR-8).
+*Test:* a schema check that every table has `id`, `created_at` and `updated_at`. Timestamps survive the round-trip unchanged. Parallel relations are stored and traversed as distinct rows. A retired row can still be cited. A new reference to a non-citable row is refused. Removing a citable row, or one still referenced, is refused. A removed row is absent from current state and present in history.
 
 **SR-3 — Luria allocates identity; the store never does** (A1 revised; owner, 2026-12-18). Every row a contribution creates (entity, relation, material reference, fragment, value) gets its id from Luria before the database sees it: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The seed is generated when a worktree is first used and kept outside Git. The store requires an id on every insert and only enforces uniqueness (primary key) and existence (foreign key). So an author can cite anything it has drafted before it merges, the CI preview and the merge produce the same ids, a retried apply is idempotent, and insert-only contributions from different worktrees never collide. Identities survive the migration unchanged, and display codes such as OBS-056 remain separate, editable data assigned at merge.
 *Test:* every identity and code in the old record appears unchanged after reingest. The store refuses an insert without an id. Two worktrees drafting in parallel produce disjoint ids; a copied worktree's colliding insert is refused by the primary key, not applied.
@@ -69,8 +74,15 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 **SR-8 — Exact history from cutover onward** (K1 restated). Every transaction after cutover is recorded with its actor, message, additions and removals, and any later generation's state is reconstructible. Only current state crosses the migration (owner, 2026-12-18). Earlier history stays readable in the frozen Oxigraph archive and in Git, and is not replayed into the new store.
 *Test:* reconstructing generation N from history equals the state at N, for every generation after cutover. The first generation equals the reingested state.
 
-**SR-9 — Material and composition provenance** (K2, M1, unchanged): attributed fragments, compositions, pinned selections and revisions.
-*Test:* every material reference and fragment in the export resolves after reingest, with identical text.
+**SR-9 — Text with embedded references, and spans** (M1 revised, K2 kept; owner, 2026-12-18). Scope is text stored in the database. Text adjacent to it, such as code and tests, and text in other records are out of scope for now.
+- **A text is immutable: an ordered list of segments.** Each segment is a literal string or a reference to a row. Editing writes a new text and retires the old body relation (SR-2). A reference segment's target is a foreign key, so a mention is a traversable edge ("where is X mentioned" is one query), and it keeps its identity when the text around it changes. Diffing two versions aligns on reference segments.
+- **A span is a text, a start and an end, with its own id.** Offsets count Unicode code points within literal segments, and each reference segment counts as one unit, as spaCy counts tokens. So a span does not move when a cited row's display changes.
+- **Bodies and selections are relations.** `relation(entry, 'body', text)` and `relation(entry, role, span)` replace material references and their interval encoding.
+- **Luria resolves mentions on ingestion.** Display codes such as `OBS-056` are display only. Luria resolves each code or UUID it finds to the row it identifies: one that exists, or one created in the same contribution. Anything that resolves to neither stays literal text. An entry created in the same contribution has no code yet; the author cites it by a handle Luria resolves to its allocated id (SR-3). Rendering shows a reference's current code.
+- **Compositions are deferred.** Templating covers most of the need. The one existing composition is flattened into a text at reingest.
+
+Evidence (OBS-059): the 237 live texts at G517 mention 197 UUIDs, of which 15 are rows in this record, 10 contribution ids and 172 rows of other records, and 603 display codes, of which 510 match a local code. Some of those matches are other records' codes that happen to coincide (dmarx/simple-substrate#207), so resolution at reingest needs review (exit criterion 11). References into other records wait until remotes are designed.
+*Test:* a text round-trips through segments to identical rendered text. Every reference segment's target exists. A span's rendered substring is unchanged after a cited entry's code changes. Editing a text produces a new text whose reference segments align with the old one's.
 
 ### Publication
 
@@ -120,6 +132,7 @@ The migration is complete when all of the following hold, each shown in CI or in
 8. **No fork.** No workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded by a DECISION citing this evidence, and P1 is revised.
 9. **One authority.** The Oxigraph record is frozen read-only at a named generation and archived. From cutover there are no dual writable stores (as in nucleation-migration M4).
 10. **Identity and concurrency.** Luria allocates every id and the store refuses inserts without one (SR-3). SR-15's tests pass, and contribution format 3, `concurrent.py` and `reconciliation.py` are removed.
+11. **Text.** Every live text is stored as segments, with UUID and code mentions resolved by Luria at reingest (SR-9). A resolution report listing every mention left literal or resolved by code is reviewed by the owner before cutover. SR-2's retire, citable and remove tests pass.
 
 ## Decisions (owner, 2026-12-18)
 
@@ -130,9 +143,12 @@ The migration is complete when all of the following hold, each shown in CI or in
 5. **Representation:** one generic relations table (SR-1), as measured in WS-022.
 6. **Added:** batch updates (SR-14).
 7. **Row identity:** every row in every table has a unique id plus `created_at` and `updated_at`. There are no natural keys, and assertions can be the subject of assertions (SR-1, SR-2).
-8. **Retirement:** a relation is retired by removing it, and exact history records that it existed (SR-2, SR-8). There is no retained "retired" state.
+8. **Retirement:** a semantic status, separate from citability and from removal. Making a row non-citable is a necessary condition for removing it, and removal is garbage collection decided separately (SR-2). This replaces the earlier "retirement is removal".
 9. **A4 retired:** this is an embedded solution that lives alongside a Git repository, not a distributed database. Verifiable publication independent of Git is not needed (SR-10). Storage stays separable so a distributed database could replace the engine (SR-13).
 10. **Source of truth:** the committed `.db` file. Projections and exports are for reading and comparison (SR-10).
 11. **Integration:** at merge, a workflow applies a pull request's contributions to the default branch's database as one checked batch. Pull requests carry no `.db` changes (SR-10, ADR-005).
 12. **A2 restated:** the needs stay; the machinery is replaced by row-version guards and foreign keys (SR-15).
 13. **Identity:** Luria allocates every id deterministically from per-worktree randomness; the store never allocates (SR-3, ADR-006).
+14. **Text:** spans first; compositions are secondary, mostly covered by templating. Text is stored as segments of strings and references, and Luria resolves mentions on ingestion (SR-9).
+15. **Codes** such as `OBS-056` are display only; Luria resolves them to UUIDs on ingestion (SR-9).
+16. **Scope:** text stored in the database only. References into other records wait for remotes; text adjacent to the database, such as code and tests, is out of scope for now (SR-9).

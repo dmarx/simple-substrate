@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Replace Oxigraph with SQLite as the record's storage. The goal is to meet the requirements Oxigraph fails, above all directly traversable relations, checked transactions without a forked binding, and atomic batches. This workstream is not driven by a performance bound.\n\nDecisions (owner, 2026-12-18):\n- SQLite through Python's standard library;\n- only current state crosses the migration;\n- no numeric envelope: performance is judged against the requirements and the Oxigraph baseline;\n- Q1 and P1 revised; A4 retired, since this is an embedded store alongside a Git repository, not a distributed database;\n- one generic relations table;\n- every row has an id and timestamps;\n- retirement is removal plus history;\n- batch updates required.\n\nFull requirement text: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n\nProcess note: the DECISION scheme has no action to supersede an Active decision, so superseding ADR-001 at cutover (exit 8) needs an additive profile amendment first.\n\nFurther owner decisions, 2026-12-18:\n- the committed `.db` is the source of truth; projections and exports are for reading and comparison (ADR-005);\n- at merge, a workflow applies a pull request's contributions as one checked batch; pull requests carry no `.db` changes (ADR-005);\n- A2 restated: row-version guards and foreign keys replace the concurrent-authorship machinery (REQ-011, OBS-058);\n- Luria allocates every id from per-worktree randomness; the store never allocates (REQ-030, ADR-006).\n- retirement is a semantic status, separate from citability and from removal; non-citable is a precondition of removal, which is garbage collection (REQ-033);\n- text: spans first, compositions deferred; text is segments of strings and references; display codes are display only and Luria resolves mentions on ingestion; scope is text stored in the database (REQ-026, OBS-059).",
+      "entry": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "reference": "a9c79202-0125-52aa-aacf-0f3edcb8cc58"
+    },
+    "name": "correct-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 522,
+    "head": "17380187-af85-5a9e-94a8-54aadf998af4",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "55e4d81afad41b86f31019c17bb55eb5ef95081594c49a9a3a2c0a89c1ec56b6"
+  },
+  "format": 1,
+  "id": "564887d9-888e-50d5-be47-9ab19d8a521d",
+  "profile": null,
+  "reason": "Record the text and retirement decisions."
+}

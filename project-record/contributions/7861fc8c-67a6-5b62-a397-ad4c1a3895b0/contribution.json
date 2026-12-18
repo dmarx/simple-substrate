@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Counted on 2026-12-18 over the 237 live texts (bodies and other material) at G517, by pattern: UUIDs in canonical form and display codes of the form `ABC-123`.\n\n| Mentions | Count | Resolves to |\n|---|---|---|\n| UUIDs | 197 | 15 rows of this record, 10 contribution ids, 172 not in this record (mostly Luria Substrate source and occurrence identifiers) |\n| Display codes | 603 | 510 match a code in this record; 93 do not |\n\n- The 93 codes that do not match are other records' codes (`ADR-160`, `CLAIM-518` from nucleation), withdrawn foreign codes (`PROP-001`) and false matches (`SHA-256`, 7 times).\n- A match is not proof of identity. Text quoting another record's codes can coincide with a local code: a refiling note says \"there is no REQ-032\", and this record now has one (dmarx/simple-substrate#207).\n- No live material reference uses an interval selection (0 of 238): 237 cite a whole fragment and 1 a composition.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "Most UUIDs in the record's text name rows of other records; people write display codes"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 517,
+    "head": "85b59b42-d18b-5341-909f-576f1265c8c9",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "1bd8f5c89124ce6ca94cc0663b56bc6221c045caaf8286acd54b6073be144d80"
+  },
+  "format": 1,
+  "id": "7861fc8c-67a6-5b62-a397-ad4c1a3895b0",
+  "profile": null,
+  "reason": "Record identifier mentions in the record's text."
+}

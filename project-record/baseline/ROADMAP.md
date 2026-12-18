@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 517 (head 85b59b42-d18b-5341-909f-576f1265c8c9). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 525 (head 38e23067-7e9c-56a8-b7c1-3ecccb6748a9). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -248,6 +248,8 @@ Further owner decisions, 2026-12-18:
 - at merge, a workflow applies a pull request's contributions as one checked batch; pull requests carry no `.db` changes (ADR-005);
 - A2 restated: row-version guards and foreign keys replace the concurrent-authorship machinery (REQ-011, OBS-058);
 - Luria allocates every id from per-worktree randomness; the store never allocates (REQ-030, ADR-006).
+- retirement is a semantic status, separate from citability and from removal; non-citable is a precondition of removal, which is garbage collection (REQ-033);
+- text: spans first, compositions deferred; text is segments of strings and references; display codes are display only and Luria resolves mentions on ingestion; scope is text stored in the database (REQ-026, OBS-059).
 
 *P1 · WS-023 · Active.* **Exit criteria:** 1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
 2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.
@@ -259,8 +261,9 @@ Further owner decisions, 2026-12-18:
 8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.
 9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.
 10. Identity and concurrency: Luria allocates every id and the store refuses inserts without one (REQ-030); A2's acceptance passes with row-version guards (REQ-011); contribution format 3, concurrent.py and reconciliation.py are removed.
+11. Text: every live text is stored as segments, with UUID and code mentions resolved by Luria at reingest (REQ-026). A resolution report listing every mention left literal or resolved by code is reviewed by the owner before cutover. REQ-033's retire, citable and remove tests pass.
 
-Reference: a9c79202-0125-52aa-aacf-0f3edcb8cc58
+Reference: 052dd601-1284-588e-8eb9-329a8dbbd34c
 
 # Deferred expansions: only after evidence
 

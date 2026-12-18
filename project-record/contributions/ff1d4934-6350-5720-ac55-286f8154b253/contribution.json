@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "value": "1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.\n2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.\n3. Path queries: WS-022 F1–F5 as single recursive queries, matching the oracle at 1× and 10×.\n4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.\n5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.\n6. History and batches: exact history from cutover; atomic, once-checked batches.\n7. Publication: the `.db` is committed and changed only by the merge workflow (ADR-005); pull requests carry contributions and get a CI preview. The human-record site and projections build from the committed database. Replay verification of publications is retired.\n8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.\n9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.\n10. Identity and concurrency: Luria allocates every id and the store refuses inserts without one (REQ-030); A2's acceptance passes with row-version guards (REQ-011); contribution format 3, concurrent.py and reconciliation.py are removed.\n11. Text: every live text is stored as segments, with UUID and code mentions resolved by Luria at reingest (REQ-026). A resolution report listing every mention left literal or resolved by code is reviewed by the owner before cutover. REQ-033's retire, citable and remove tests pass."
+    },
+    "name": "set-workstream-exit"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 523,
+    "head": "564887d9-888e-50d5-be47-9ab19d8a521d",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "77b4252485101d4c0d81653dbf3ddc26596987d435f6d1c372e7bbdf1eb60851"
+  },
+  "format": 1,
+  "id": "ff1d4934-6350-5720-ac55-286f8154b253",
+  "profile": null,
+  "reason": "Add exit 11 for text."
+}

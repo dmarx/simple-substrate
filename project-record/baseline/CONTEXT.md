@@ -1,6 +1,6 @@
 # Project context
 
-Generation 517. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 525. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -867,7 +867,20 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing M1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier M1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: ee828403-127b-5e9a-a97a-c49e3af9e8ac
+
+## Revision (2026-12-18)
+
+Owner direction, 2026-12-18 (dmarx/simple-substrate#206): spans first; compositions are secondary and mostly covered by templating. Scope is text stored in the database.
+
+- A text is immutable: an ordered list of segments, each a literal string or a reference to a row (a foreign key, so mentions are traversable edges). Editing writes a new text; the old body relation is retired and stays citable.
+- A span is a text, a start and an end, with its own id. Offsets count Unicode code points within literal segments, and each reference segment counts as one unit.
+- Bodies and selections are relations to texts and spans, replacing material references and interval encodings.
+- Display codes are display only. Luria resolves code and UUID mentions on ingestion to rows that exist or are created in the same contribution; the rest stays literal.
+- Compositions are deferred; the one existing composition is flattened into a text at reingest. References into other records wait for remotes.
+
+Evidence: OBS-059. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-9).
+
+Reference: 47614c53-9c98-502c-8d7d-dd67ee988c6a
 
 # P1 — Identified installable checked-update binding and SDK
 
@@ -967,10 +980,13 @@ Every row in every table, whether entity, relation, field value, material, fragm
 
 - Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.
 - Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.
-- Retirement is removal. A relation is retired by removing it, and exact history records that it existed. There is no retained "retired" state.
+- Retirement, citability and removal are three separate decisions (owner, 2026-12-18; this replaces "retirement is removal"):
+  - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present and citable.
+  - Citable is a property the store keeps for every row. Making a row non-citable refuses new references to it, whether relations or text reference segments; existing references remain until corrected.
+  - Removal is garbage collection, decided separately. It requires that the row is non-citable and that nothing references it. History records that it existed.
 
 Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).
-Reference: 4c922269-2263-56fc-8795-54c1a86fbd7f
+Reference: d21a4766-5374-56da-bfad-738ad75223bf
 
 Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
 
@@ -2063,6 +2079,18 @@ How it works today:
 
 In nucleation the same needs appear: many parallel agent pull requests merge onto a moved head, and entries cite one another before codes are concretized. There, temporary codes and "cut from staging once the cited unit has merged" serialize by hand.
 Reference: 0eabaf9d-84d8-5cda-80cd-ead088e03491
+
+Counted on 2026-12-18 over the 237 live texts (bodies and other material) at G517, by pattern: UUIDs in canonical form and display codes of the form `ABC-123`.
+
+| Mentions | Count | Resolves to |
+|---|---|---|
+| UUIDs | 197 | 15 rows of this record, 10 contribution ids, 172 not in this record (mostly Luria Substrate source and occurrence identifiers) |
+| Display codes | 603 | 510 match a code in this record; 93 do not |
+
+- The 93 codes that do not match are other records' codes (`ADR-160`, `CLAIM-518` from nucleation), withdrawn foreign codes (`PROP-001`) and false matches (`SHA-256`, 7 times).
+- A match is not proof of identity. Text quoting another record's codes can coincide with a local code: a refiling note says "there is no REQ-032", and this record now has one (dmarx/simple-substrate#207).
+- No live material reference uses an interval selection (0 of 238): 237 cite a whole fragment and 1 a composition.
+Reference: 104e2de2-0686-590c-90fb-c23a6355c1b1
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

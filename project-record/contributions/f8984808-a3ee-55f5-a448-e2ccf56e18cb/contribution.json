@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# M1 — Attributed material and exact composition provenance\n\n## Existing product requirement M1\n\nIndependently addressable attributed material and exact provenance through composition without a second authoritative store.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L161; row M1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing M1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier M1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.\n\n## Revision (2026-12-18)\n\nOwner direction, 2026-12-18 (dmarx/simple-substrate#206): spans first; compositions are secondary and mostly covered by templating. Scope is text stored in the database.\n\n- A text is immutable: an ordered list of segments, each a literal string or a reference to a row (a foreign key, so mentions are traversable edges). Editing writes a new text; the old body relation is retired and stays citable.\n- A span is a text, a start and an end, with its own id. Offsets count Unicode code points within literal segments, and each reference segment counts as one unit.\n- Bodies and selections are relations to texts and spans, replacing material references and interval encodings.\n- Display codes are display only. Luria resolves code and UUID mentions on ingestion to rows that exist or are created in the same contribution; the rest stays literal.\n- Compositions are deferred; the one existing composition is flattened into a text at reingest. References into other records wait for remotes.\n\nEvidence: OBS-059. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-9).\n",
+      "entry": "b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7",
+      "reference": "ee828403-127b-5e9a-a97a-c49e3af9e8ac"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 520,
+    "head": "14774972-4027-5565-8f03-2920108fd861",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "6d90bc361a0f81354534818e97914b883b9bba4e15bf232df01aedded27aef7c"
+  },
+  "format": 1,
+  "id": "f8984808-a3ee-55f5-a448-e2ccf56e18cb",
+  "profile": null,
+  "reason": "Revise M1: segmented text and spans; compositions deferred."
+}

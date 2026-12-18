@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique id, created_at and updated_at. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).\n\n- Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.\n- Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.\n- Retirement, citability and removal are three separate decisions (owner, 2026-12-18; this replaces \"retirement is removal\"):\n  - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present and citable.\n  - Citable is a property the store keeps for every row. Making a row non-citable refuses new references to it, whether relations or text reference segments; existing references remain until corrected.\n  - Removal is garbage collection, decided separately. It requires that the row is non-citable and that nothing references it. History records that it existed.\n\nSource: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).",
+      "entry": "65b6ce74-a184-59de-8a67-d28cfde8093a",
+      "reference": "4c922269-2263-56fc-8795-54c1a86fbd7f"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 518,
+    "head": "7861fc8c-67a6-5b62-a397-ad4c1a3895b0",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fb3c3bcd68c9fee23a18e65e7d798ae964b3f0b457614cec45f4274d89e63973"
+  },
+  "format": 1,
+  "id": "ed5fcea3-6f57-57e2-8dde-377235160677",
+  "profile": null,
+  "reason": "Separate retirement, citability and removal."
+}
