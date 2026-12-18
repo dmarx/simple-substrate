@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 457,
-    "head": "7cee5468-f6fa-50e9-85c9-8d8e0551ca49",
+    "generation": 460,
+    "head": "c7292cb6-e906-56af-aa40-039c1e21ab1c",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "539718d13d5d1d0f5082be4cb6d68e8c0b5050f2f550eb4aeea857ae109e58ff"
+    "sha256": "30ab5c5f1f76984b30e0322f4a22d59025e3a53b67c894f1a7cbb8aab67cf233"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "9522614044f3543ec6dca9003e366b2c036acdaa5d9be50b97795048675a61fd",
-    "ROADMAP.md": "b83842624646271774fdbeb4aa533cd032c1ab3255b8c9ba1f166a72a3d8c88b",
-    "STATE.md": "e2aa112bd5729d0cd2567ee8a3bc317ece3133c296e649ea8c5f3cc544684796"
+    "README.md": "2037f5c6e4d5afe48b8ce1c9365e29914846bc9b08fdb36298297ca0fcd9e347",
+    "ROADMAP.md": "4e32347fa78ca8d92f940b9d3fab03e64073cf3738a5ba5fad61dc3d0ee32826",
+    "STATE.md": "e2915523b0ce82d83482f16ab246eeed2cf9509e074e583b6ade929e0fb5c79c"
   },
   "entries": [
     {
@@ -877,6 +877,13 @@
       "title": "\"pyoxigraph 0.5.14 supports the RDF 1.2 reifiers that a reifier-based assertion representation needs\""
     },
     {
+      "code": "\"OBS-051\"",
+      "id": "<urn:simple-substrate:v3:entity/00fac806-a8c9-553e-ba83-2a414f3a8fa3>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Path queries over relations, run 1: every arm is exact, DuckDB recursive CTEs are fastest, and Oxigraph property paths are no faster than today's code\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1677,6 +1684,7 @@
     "OBS-048": "3b08a572-e464-5ee1-8875-2b93b4c4bb2a",
     "OBS-049": "3ac80837-9340-5173-b009-bdeb8d1edac9",
     "OBS-050": "81c6a06f-e9fd-5d65-a068-6655bfd9d2ce",
+    "OBS-051": "00fac806-a8c9-553e-ba83-2a414f3a8fa3",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",

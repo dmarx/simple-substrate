@@ -1,7 +1,8 @@
 # Path queries over relations: experiment design (WS-022)
 
-Status: **design, not yet run.** Only the RDF 1.2 feasibility probe below has
-been executed.
+Status: **measures 1–3 run (2026-12-18); measures 4–6 not yet run**, so the
+decision rule cannot be applied yet. Results and deviations from this design
+are under "Run 1" at the end.
 
 ## Question
 
@@ -39,6 +40,8 @@ listed in OBS-039:
 Known facts F1 must reproduce: 148 successions; 27 point at a retired
 successor, affecting 22 entries; the longest chain is 11 (CLAIM-055 to
 CLAIM-220); 5 chains end only in retired entries; there are no cycles.
+(Run 1 found the chain is 11 successions through 12 claims; OBS-039 said
+"11 claims".)
 
 ## Arms
 
@@ -103,3 +106,69 @@ the preference:
 
 Out of scope: queries across records (WS-012), converting nucleation's own
 relations (WS-007), and a general query language.
+
+## Run 1 (2026-12-18): measures 1–3
+
+How to run:
+- `extract.py` reads the corpus from a nucleation checkout with luria.
+- `bench.py` runs every arm against the oracle.
+- `test_path_queries.py` covers a hand-built fixture whose answers were worked out by hand.
+- CI (`.github/workflows/path-queries.yml`) repeats all three at 1× and 10×.
+
+Results:
+- `results/path-queries.json`: the full sweep.
+- `results/path-queries-A3.json`: A3 re-run after its loader moved from row-by-row inserts to `COPY`. Only build time changed: 552 s became 2.4 s at 100×. Query times stayed within noise.
+
+All runs: pyoxigraph 0.5.14 (stock wheel), DuckDB 2.0.1, 4 cores, 20 timed runs per query after one warm-up.
+
+### Deviations from the design
+
+- **Corpus source.** The corpus is luria's own `held/4` reading of nucleation at 85ec15fd, not the in-force converter's output, because the converter carries only `superseded-by` and `cites`. It has 14,380 entries and 6,444 forward relations in the eight fields F1–F4 use. A relation stated only on its converse side counts once.
+- **F3 scope.** F3 is the `extends | corrects` closure, which covers `lineage` and `theory`. It omits `lineage`'s `sibling` step (`compared_against`), and `term-revisions`, which is F1 restricted to TERM.
+- **F2 output.** F2 is the dependents count per premise. luria's `load-bearing` is that count compared with a threshold.
+- **Scaling.** 10× and 100× are disjoint copies, so size grows but chain depth does not.
+- **F5 plant.** Every 25th assertion is retired, and every other retired one has a parallel live assertion. That is 258 retired at 1×. A cycle is planted only in the fixture, since nucleation has none.
+- **Stores.** The A0–A2 stores are plain pyoxigraph stores in the SDK's vocabulary, with no history graphs. Absolute times therefore exclude the history quads a native record carries.
+
+### Correctness
+
+- Every arm equals the oracle exactly, on every feature, at every scale, on the planted corpus.
+- The oracle reproduces OBS-039's supersession figures (148; 27 pairs and 22 entries; 5; no cycles). The exception is the longest chain: it is 11 successions through **12** claims, where OBS-039 says 11 claims.
+- The oracle's F2 equals luria's clingo `dependents` for all 2,303 premises. That is WS-022's exit criterion, met by an oracle that shares no code with luria.
+
+### Expressibility
+
+| Arm | F1–F3 | F4 (`argued_from` tests the ARG between steps) |
+| --- | --- | --- |
+| A0 | no single query: one SPARQL edge fetch plus a closure in Python | same, with the composed join in SPARQL |
+| A1, A2 | one property path | only after materialising `argued_from` with an in-store rule (`INSERT … WHERE`), which must be re-run when an ARG's status or edges change |
+| A3 | one recursive CTE | one recursive CTE, with the composed join in its base case |
+
+### Latency at 100× (1.44 M entries, 657 k assertions; median ms)
+
+| Arm | build s | F1 | F2 | F3 | F4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A0 assertion entities + Python | 40.4 | 115 | 6,966 | 423 | 2,405 |
+| A1 derived graph, anchored | 46.0 | 114 | 11,710 | 2,143 | 4,122 |
+| A1 derived graph, unanchored | 48.3 | 1,631 | 10,553 | 2,518 | 3,043 |
+| A2 RDF 1.2, anchored | 45.0 | 132 | 10,811 | 2,156 | 3,813 |
+| A2 RDF 1.2, unanchored | 43.5 | 1,583 | 6,601 | 2,176 | 2,769 |
+| A3 DuckDB recursive CTE | 2.4 | 21 | 736 | 71 | 580 |
+
+- Growth is roughly linear in the number of copies for every arm. At 1× every arm answers every feature in a median under 80 ms.
+- **A3 is fastest on every feature at every scale.** At 100× it is 5–30× faster than the best Oxigraph property-path shape, and 4–10× faster than A0.
+- **Property paths do not beat A0's fetch-and-close in Python.** At best they roughly tie on F1 and F2 (A2 unanchored: 6.6 s against 7.0 s), and they are 5× slower on F3 and 1.2× slower on F4.
+- **Oxigraph is sensitive to query shape, and no single shape wins** (OBS-037 again):
+  - An unbound `?x p+ ?y` over a sparse relation is about 14× slower than starting from the distinct nodes that have an edge (`{ SELECT DISTINCT ?x { ?x p ?a } } ?x p+ ?y`).
+  - That anchor is slower for the dense reliance walk: 10.8 s against 6.6 s on A2.
+  - A plain one-hop anchor (`?x p ?a . ?x p+ ?y`) was about 3× slower than either for reliance at 10×. It was measured in a side test only, not in the sweep.
+
+### Against the decision rule
+
+- A1 and A2 express F1–F3 and F5 with exact agreement, which meets the first condition.
+- The second condition, cost "within the WS-006 envelope", **cannot be applied as written**: WS-006 (REQ S2) states no numeric envelope.
+- Measures 4–6 (write path, snapshot and digest, migration) have not run.
+- So run 1 decides nothing. It does change the question:
+  - On this workload, the representations that keep one Oxigraph store answer slower than both today's code and the recursion-native engine.
+  - Checked transactions are native in A3 (`BEGIN`, write, check queries, `COMMIT` or `ROLLBACK`). On Oxigraph they need the forked binding's `checked_update` (dmarx/simple-substrate#82).
+- Measure 4 should compare exactly that.

@@ -1,0 +1,40 @@
+name: Path queries
+on:
+  pull_request:
+    paths:
+      - experiments/path-queries/**
+      - .github/workflows/path-queries.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c
+          path: _nucleation
+          persist-credentials: false
+      - name: Install the SDK, DuckDB and the luria version nucleation's CI pins
+        run: python -m pip install '.[sdk]' 'luria==2.0.0' 'duckdb==2.0.1'
+      - name: Capability probe and every arm on the hand-built fixture
+        run: |
+          python -I experiments/path-queries/test_rdf12_probe.py
+          python -I experiments/path-queries/test_path_queries.py
+      - name: Read the corpus with luria
+        working-directory: _nucleation
+        run: python -I ../experiments/path-queries/extract.py --output ../corpus.json
+      - name: Every arm against the oracle on the planted corpus at 1x and 10x
+        run: python -I experiments/path-queries/bench.py --corpus corpus.json --output results --scales 1,10 --runs 5 --enforce
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: path-queries-report
+          path: results/path-queries.json

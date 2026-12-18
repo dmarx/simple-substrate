@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "supersession_profile": {
+      "successions": 148,
+      "retired_successor_pairs": 27,
+      "entries_with_retired_successor": 22,
+      "longest_chain_entries": 12,
+      "chains_ending_only_retired": 5,
+      "cycles": 0
+    },
+    "oracle_dependents_equal_luria": true,
+    "luria_premises": 2303
+  },
+  "plant_every": 25,
+  "runs": 20,
+  "scales": {
+    "1": {
+      "docs": 14380,
+      "assertions": 6573,
+      "retired_assertions": 258,
+      "answer_sizes": {
+        "F1-supersession": 220,
+        "F2-reliance": 2272,
+        "F3-lines": 642,
+        "F4-argument": 5860
+      },
+      "arms": {
+        "A3-duckdb-recursive-cte": {
+          "build_s": 0.0664,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 2.28,
+              "p95_ms": 2.66
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 9.99,
+              "p95_ms": 11.0
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 2.52,
+              "p95_ms": 2.67
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 8.8,
+              "p95_ms": 9.27
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "docs": 143800,
+      "assertions": 65729,
+      "retired_assertions": 2578,
+      "answer_sizes": {
+        "F1-supersession": 2118,
+        "F2-reliance": 22799,
+        "F3-lines": 6372,
+        "F4-argument": 58996
+      },
+      "arms": {
+        "A3-duckdb-recursive-cte": {
+          "build_s": 0.2857,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 3.85,
+              "p95_ms": 4.09
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 67.58,
+              "p95_ms": 86.45
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 9.29,
+              "p95_ms": 9.69
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 52.51,
+              "p95_ms": 75.13
+            }
+          }
+        }
+      }
+    },
+    "100": {
+      "docs": 1438000,
+      "assertions": 657288,
+      "retired_assertions": 25776,
+      "answer_sizes": {
+        "F1-supersession": 21356,
+        "F2-reliance": 227888,
+        "F3-lines": 63872,
+        "F4-argument": 587836
+      },
+      "arms": {
+        "A3-duckdb-recursive-cte": {
+          "build_s": 2.3581,
+          "features": {
+            "F1-supersession": {
+              "correct": true,
+              "median_ms": 20.78,
+              "p95_ms": 22.58
+            },
+            "F2-reliance": {
+              "correct": true,
+              "median_ms": 736.38,
+              "p95_ms": 759.43
+            },
+            "F3-lines": {
+              "correct": true,
+              "median_ms": 70.84,
+              "p95_ms": 74.88
+            },
+            "F4-argument": {
+              "correct": true,
+              "median_ms": 580.22,
+              "p95_ms": 615.82
+            }
+          }
+        }
+      }
+    }
+  }
+}

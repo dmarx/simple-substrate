@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "c6db2b07-05f6-58f1-8ef4-c5f2ad4e433b",
+      "target": "00fac806-a8c9-553e-ba83-2a414f3a8fa3"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 458,
+    "head": "b9c31cc0-e940-52a8-855b-174a093f8ab0",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8173ff2f92fc1e16a4a5fae6ec5bef2de811b30b6d21be2f10a8b794343f4836"
+  },
+  "format": 1,
+  "id": "27733823-df63-5877-a599-0bd0aa3fb92b",
+  "profile": null,
+  "reason": "Link WS-022 to its run-1 observation."
+}
