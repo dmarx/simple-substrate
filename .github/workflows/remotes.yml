@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/remotes/**'
+      - 'project-record/**'
+      - 'telemetry-record/**'
       - '.github/workflows/remotes.yml'
   workflow_dispatch:
 permissions:
@@ -13,6 +15,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the pinned commits of this repository's own remotes
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -22,5 +26,9 @@ jobs:
         run: |
           python -I experiments/remotes/test_native.py
           python -I experiments/remotes/test_remotes.py
-      - name: Check this record's registered remotes and citations
-        run: python -I experiments/remotes/remotes.py check --record project-record --lock "$RUNNER_TEMP/remotes.lock.json"
+      - name: Check this record's citations against the committed lock
+        run: python -I experiments/remotes/remotes.py check --record project-record --lock project-record/remotes.lock.json --enforce
+      - name: The committed lock is what the pins resolve to
+        run: |
+          python -I experiments/remotes/remotes.py lock --record project-record --lock "$RUNNER_TEMP/remotes.lock.json" --mirror TEL=.
+          diff -u project-record/remotes.lock.json "$RUNNER_TEMP/remotes.lock.json"
