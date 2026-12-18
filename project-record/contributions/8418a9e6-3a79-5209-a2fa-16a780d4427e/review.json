@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Journal — implemented change\n\n#127 merged at 23:40:48 UTC on 2026-12-16, merge commit 3784bb14591167f4db2f0791825ae8f8dd99ed42, implementation head 22057cf113c0890e3aad02488c398624e1927aec. The motivating pre-change observation is #128, candidate OBS-013, UUID aca05702-d0d6-58a4-876d-dd8722c69151 (not yet published at this note's authorship); it pins the earlier unconditional prepare/replay call and measures #121's workflow-edit overhead.\n\nThe merged direct_publication.py (blob e0d34aeadad8d9281e569c5a8455716f77283674, lines 72–115) changes the function signature to prepare(record,sources,out,*,replay=False) and the final replay call to:\n\n```python\n        if replay:\n            validate_pr(record,head,root/\"replay\")\n```\n\nCLI --replay remains a diagnostic. Each generate retains its native checked application, review and separate successor restore. Final actual-target replay is not changed.\n\nThe merged publish_record.py (blob 343de8d7428206e084ecae87df91216d8e5b057e, lines 245–277) identifies a newly authored composition whose single terminal covers all newly added intents by declared dependency closure. It prepares the closure once and exports the complete successor baseline and all exact native archives under the terminal UUID. It retains optional advisory review, and falls back to legacy individual diagnostics for cases outside that bounded shape. No privileged CI writer or temporary workflow change is required for this supported case.\n\n# Evidence and limits\n\nAll three workflows for the final implementation revision passed. Publication job 153892679783, run 49930539136, logged DIRECT_PUBLICATION_TIMING at 23:22:32.795 UTC: G71, 1,463,283 snapshot bytes, direct preparation 4.010 s, final replay 4.997 s, total 9.007 s, legacy 10.530 s, identical_native_result true. The two paths are measured once on one runner, not a controlled old-vs-new speedup. The same job passed the direct mechanisms suite (including a mock that rejects redundant prepare replay, byte equality against --replay diagnostics and adverse actual-target witnesses), DEPENDENT_AMENDMENT_BATCH_OK and UNBOUNDED_BATCH_REVIEW_OK, including explicit advisory review. These are exercised checks, not a proof of every possible workload.\n\nThe change addresses the observed duplicate preparation generation and missing composition artifact, not all snapshot transport or redundant verification. The first actual ordinary composition filing after this merge is still to be observed; #129 itself can supply that evidence. Record its actual behavior separately, even if it refutes the expected improvement. Historical Nucleation ADR-054@2 (pinned 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c) motivates avoiding duplicated work, not weakening independent correctness checks. DP-008, POL-002 and HYP-002 motivate retaining falsifying cases and recovering the reasons for verification. No claim of adoption of the hypothesis or satisfaction of the scale requirements.\n\nTelemetry, by identity through REM-001 (added 2026-12-17; the source URLs above are unchanged): [[TEL:09f17ff5-f2bf-5856-8b01-0bb97bd448ad]] (run 49930539136, job 153892679783). These are the provider's records of the cited jobs as imported into the telemetry record; they carry no standing here.",
+      "entry": "cf47cfa9-932f-5801-bc8f-18bf6427d523",
+      "reference": "4640d78c-fcd1-5ab3-912f-5606b69be071"
+    },
+    "name": "correct-observation"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 283,
+    "head": "ef371026-16d0-512d-b271-b216706ac16d",
+    "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c503fad7abe4348bd2da1bce4b1e0fa054a811b027d3eb8c1a6fec1d11cf8147"
+  },
+  "candidate_generation": 284,
+  "candidate_profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "f70ccaf03f789f4f20dece33c9b8cb3abb30ee78a920154e500497c687cd7927",
+  "delta": {
+    "added": 13,
+    "removed": 1,
+    "sha256": "91859d512fed8d840cac5bb74e96f194038fb77e3f7ffe4bfb604bd65ff80894"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "77d7e5ae-16ff-5a25-b40e-70ad553f4e59",
+  "reason": "Cite OBS-015's workflow jobs by identity in the telemetry record."
+}

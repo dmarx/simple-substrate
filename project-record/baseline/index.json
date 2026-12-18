@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 281,
-    "head": "a801e5c7-492d-5d10-8a6a-80924d1e982b",
+    "generation": 285,
+    "head": "aef8b2b9-846c-528c-8d47-08b1b78ac33d",
     "profile": "6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "e0a24e05d752093dd46cdae6ae64cbae63ba83785f5d499e073144a37293bacc"
+    "sha256": "2f777396ab5c2edb29cc797da3f01f495c85a19ddb5f5acb55d586b27e7a204c"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "30382499395395f8d47cdd866c43c10dba56753a1e3c95ba9b1e5da1ae373c87",
-    "ROADMAP.md": "a18942e4145fbb6689c6a775e4efb5d69dd4d2fa4179e173d6c6c07b4572c339",
-    "STATE.md": "9faadc91490ddd3a2475e7907267a0857ed89a5ac447602f2fc74f2c861550f3"
+    "README.md": "fbbbc2c0fa22168a36f010c620f9474c10f255cbe9f7074a26b1e102b7d8084a",
+    "ROADMAP.md": "8cf36040652e199a908ca2c0bac3bfa701b5fbbded90b1491e48bd47fd10095a",
+    "STATE.md": "fcb23e4252b4978fc586c2857b1fc8079bc4da8ac8fd496c06d2ceb23359ab76"
   },
   "entries": [
     {
@@ -849,6 +849,13 @@
       "title": "\"Navigable draft PRs and direct native knowledge filing\""
     },
     {
+      "code": "\"REM-001\"",
+      "id": "<urn:simple-substrate:v3:entity/f4059734-b6a5-5534-9334-de14f6c450dd>",
+      "scheme": "\"REMOTE\"",
+      "status": "\"Active\"",
+      "title": "\"Workflow telemetry record (TEL)\""
+    },
+    {
       "code": "\"REQ-001\"",
       "id": "<urn:simple-substrate:v3:entity/067f82b1-0d5a-5bb7-9875-11f53c3d2288>",
       "scheme": "\"REQUIREMENT\"",
@@ -1211,6 +1218,7 @@
     "PROP-005": "b8b6e5b3-cf5f-5431-9492-a905d03ea198",
     "PROT-001": "9a931a5f-8960-5e0e-be4e-ef9bdfba75f5",
     "PROT-002": "8f85162d-b8d5-5776-9658-977e1ec3f206",
+    "REM-001": "f4059734-b6a5-5534-9334-de14f6c450dd",
     "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
     "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
     "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f",

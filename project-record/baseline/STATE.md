@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 281 (head a801e5c7-492d-5d10-8a6a-80924d1e982b). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 285 (head aef8b2b9-846c-528c-8d47-08b1b78ac33d). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 281 |
-| Head | a801e5c7-492d-5d10-8a6a-80924d1e982b |
-| Snapshot SHA-256 | e0a24e05d752093dd46cdae6ae64cbae63ba83785f5d499e073144a37293bacc |
+| Generation | 285 |
+| Head | aef8b2b9-846c-528c-8d47-08b1b78ac33d |
+| Snapshot SHA-256 | 2f777396ab5c2edb29cc797da3f01f495c85a19ddb5f5acb55d586b27e7a204c |
 | Profile SHA-256 | 6ce507e714a8a437322e462e97652b378a305eec5608e6cdf87ef0ab3c7cb018 |
-| Indexed entries | 152 |
+| Indexed entries | 153 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PRINCIPLE | Proposed | 1 |
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
+| REMOTE | Active | 1 |
 | REQUIREMENT | Active | 3 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 7 |
@@ -124,6 +125,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |
 | PROP-004 | DECISION | Active | Extend reconciliation to explicitly opted-in create intents across additive profiles | 95acacc8-1fae-5293-9346-7dd7a151b0b7 |
+| REM-001 | REMOTE | Active | Workflow telemetry record (TEL) | f4059734-b6a5-5534-9334-de14f6c450dd |
 | REQ-001 | REQUIREMENT | Active | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
 | REQ-002 | REQUIREMENT | Active | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
 | REQ-003 | REQUIREMENT | Active | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |
