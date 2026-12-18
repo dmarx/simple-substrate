@@ -1,0 +1,28 @@
+{
+  "action": {
+    "inputs": {
+      "body": "On 2026-12-18 a migration of this record from Oxigraph to SQLite was specified and prototyped in stacked pull requests dmarx/simple-substrate#206, #208, #209 and #210: storage requirements SR-1 to SR-15, an SQLite store, identity allocation and mention resolution in Luria, and contribution drafting with batch apply. The owner stopped it the same day, and all four pull requests were closed unmerged.\n\nWhy: a large part of what makes Luria work is markdown as an interaction surface. Making a database the source of truth would have replaced that surface, not improved it. Much of the machinery the migration was meant to simplify (action profiles, contribution formats, publication verification, generation digests) exists to compensate for keeping the record outside files that Git can merge. The owner also judged the action configuration system a hindrance rather than a productive constraint.\n\nConsequences:\n- ADR-001 stays Active and the record stays on Oxigraph. There is no further storage-migration work in this repository.\n- The record filings made on the #206 branch (G478 to G532: storage requirements, revisions, decisions and a workstream) never reached main and are not part of this record. The branches are kept for reference.\n- The ideas worth keeping were filed upstream as dmarx/luria#440 (project-authored checks), #441 (constrain states, not edits), #442 (cite a passage and notice when it changes) and #443 (relations that carry their own status and basis).\n\nEvidence weighed: the path-query runs that started the migration (OBS-054, OBS-055). They measured engines; the decision turned on the interaction surface, which they did not measure.",
+      "code": "DEC-014",
+      "condition": "Where this project's record is stored and edited.",
+      "evidence": [
+        "0f571e48-ca89-56a1-b11a-2bea54fda700",
+        "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef"
+      ],
+      "title": "Abandon the storage migration; the record stays where it is"
+    },
+    "name": "propose"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 477,
+    "head": "7599359d-fad3-5527-be0d-a4355bae833c",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d"
+  },
+  "format": 1,
+  "id": "de52b34d-dbae-50a2-a226-f2d9bf68771e",
+  "profile": null,
+  "reason": "Owner direction: abandon the storage migration."
+}
