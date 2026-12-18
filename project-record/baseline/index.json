@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 525,
-    "head": "38e23067-7e9c-56a8-b7c1-3ecccb6748a9",
+    "generation": 531,
+    "head": "785497c5-eaed-5448-a906-9c842b881ea6",
     "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "d48d08463a5e8c72c8a0c3d9352f732f1913f530360803a69ddebed933475da3"
+    "sha256": "ac80279846c8c0e568d0e5972ae55c57f5cd01338854f641a885b92d1795bb30"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "5964c6db5a5cebaf97b598d9d3d4a327af3fd1f056492338a4c2512baf3cec5d",
-    "ROADMAP.md": "11f4c66969445fda5da029e50cfd175f1987f81b0aebb83dda605b562dd82db6",
-    "STATE.md": "739131eaff4ec0062db9c9ebd5062fd86ab4583a36ec4d52dc6e295213404fca"
+    "README.md": "3ba0e940cec0d3a840895a158aa921cb0c2f1aefec2f2670ef46a9a55f156082",
+    "ROADMAP.md": "f589df560786d98344f5600d6187d13eee4e30140bd4c3bcc7516494ea20ec90",
+    "STATE.md": "def274eb80ff242fa938a2ff08971b4a6141b3922759921a4841420774c3cebb"
   },
   "entries": [
     {

@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique id, created_at and updated_at. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).\n\n- Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.\n- Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.\n- Retirement and removal are separate decisions (owner, 2026-12-18; this replaces \"retirement is removal\"):\n  - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present.\n  - Every row with an id can be referenced, retired or not.\n  - Removal is garbage collection, decided separately. It is refused while anything still references the row (foreign keys). History records that it existed.\n\nCorrection (owner, 2026-12-18): \"citable\" names the free-text type that can contain identifiers, not a property of rows. Every row with an id can be referenced; there is no non-citable state.\n\nSource: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).",
+      "entry": "65b6ce74-a184-59de-8a67-d28cfde8093a",
+      "reference": "d21a4766-5374-56da-bfad-738ad75223bf"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 525,
+    "head": "38e23067-7e9c-56a8-b7c1-3ecccb6748a9",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "d48d08463a5e8c72c8a0c3d9352f732f1913f530360803a69ddebed933475da3"
+  },
+  "format": 1,
+  "id": "8eda2cd7-c3d3-50f9-99bd-55aa6cab66d8",
+  "profile": null,
+  "reason": "Correct SR-2: citable is not a row property."
+}

@@ -1,6 +1,6 @@
 # Project context
 
-Generation 525. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 531. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -872,7 +872,7 @@ The native acceptance field retains the source row's acceptance evidence verbati
 
 Owner direction, 2026-12-18 (dmarx/simple-substrate#206): spans first; compositions are secondary and mostly covered by templating. Scope is text stored in the database.
 
-- A text is immutable: an ordered list of segments, each a literal string or a reference to a row (a foreign key, so mentions are traversable edges). Editing writes a new text; the old body relation is retired and stays citable.
+- Citable text is a value type: free text that may contain identifiers. The store keeps it decomposed into an immutable, ordered list of segments, each a literal string or a reference to a row (a foreign key, so mentions are traversable edges), and recomposes it into the logical text on read. Editing writes a new text; the old body relation is retired and stays available.
 - A span is a text, a start and an end, with its own id. Offsets count Unicode code points within literal segments, and each reference segment counts as one unit.
 - Bodies and selections are relations to texts and spans, replacing material references and interval encodings.
 - Display codes are display only. Luria resolves code and UUID mentions on ingestion to rows that exist or are created in the same contribution; the rest stays literal.
@@ -880,7 +880,9 @@ Owner direction, 2026-12-18 (dmarx/simple-substrate#206): spans first; compositi
 
 Evidence: OBS-059. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-9).
 
-Reference: 47614c53-9c98-502c-8d7d-dd67ee988c6a
+Correction (owner, 2026-12-18): "citable" names the free-text type that can contain identifiers, not a property of rows. Every row with an id can be referenced; there is no non-citable state.
+
+Reference: abf69dad-27ec-53a4-a5c6-aab804b0aaad
 
 # P1 — Identified installable checked-update binding and SDK
 
@@ -980,13 +982,15 @@ Every row in every table, whether entity, relation, field value, material, fragm
 
 - Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.
 - Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.
-- Retirement, citability and removal are three separate decisions (owner, 2026-12-18; this replaces "retirement is removal"):
-  - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present and citable.
-  - Citable is a property the store keeps for every row. Making a row non-citable refuses new references to it, whether relations or text reference segments; existing references remain until corrected.
-  - Removal is garbage collection, decided separately. It requires that the row is non-citable and that nothing references it. History records that it existed.
+- Retirement and removal are separate decisions (owner, 2026-12-18; this replaces "retirement is removal"):
+  - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present.
+  - Every row with an id can be referenced, retired or not.
+  - Removal is garbage collection, decided separately. It is refused while anything still references the row (foreign keys). History records that it existed.
+
+Correction (owner, 2026-12-18): "citable" names the free-text type that can contain identifiers, not a property of rows. Every row with an id can be referenced; there is no non-citable state.
 
 Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).
-Reference: d21a4766-5374-56da-bfad-738ad75223bf
+Reference: a8d3b2e8-bfef-59b0-b663-5bdda5e0d865
 
 Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
 

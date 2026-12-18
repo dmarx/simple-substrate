@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7",
+      "value": "A text round-trips through segments to identical rendered text. Every reference segment's target exists. A span's rendered substring is unchanged after a cited entry's code changes. Editing a text produces a new text whose reference segments align with the old one's, and the earlier text stays available through the retired body relation. Compositions, split and copied occurrences are deferred."
+    },
+    "name": "set-requirement-acceptance"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 528,
+    "head": "683fe2e4-233a-5876-a5c9-f317e640c403",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "02227a5d2ed0a49a5d9a0eb43cc62f7335b60b28fac292226c07eadcc01c8fc8"
+  },
+  "format": 1,
+  "id": "e48998fc-3093-5436-bbab-7406445a6651",
+  "profile": null,
+  "reason": "Correct M1 acceptance wording."
+}
