@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Replace Oxigraph with SQLite as the record's storage. The goal is to meet the requirements Oxigraph fails, above all directly traversable relations, checked transactions without a forked binding, and atomic batches. This workstream is not driven by a performance bound.\n\nDecisions (owner, 2026-12-18):\n- SQLite through Python's standard library;\n- only current state crosses the migration;\n- no numeric envelope: performance is judged against the requirements and the Oxigraph baseline;\n- Q1 and P1 revised; A4 retired, since this is an embedded store alongside a Git repository, not a distributed database;\n- one generic relations table;\n- every row has an id and timestamps;\n- retirement is removal plus history;\n- batch updates required.\n\nFull requirement text: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.\n\nProcess note: the DECISION scheme has no action to supersede an Active decision, so superseding ADR-001 at cutover (exit 8) needs an additive profile amendment first.",
+      "entry": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "reference": "43716dc9-b187-52a8-ac10-469983bc18dc"
+    },
+    "name": "correct-workstream"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 501,
+    "head": "d00be314-5aa1-5bb0-bbd1-f326fb407432",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "08e9c92c8f7c252b8a256f94b7110b87206dc8de6278b6659c7dc3ff805da7a3"
+  },
+  "format": 1,
+  "id": "bce403f2-e3d0-5880-99bd-6f53078a3052",
+  "profile": null,
+  "reason": "Record the A4 retirement in the workstream."
+}

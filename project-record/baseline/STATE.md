@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 496 (head fc8355f2-8b81-5b2c-b422-c92c5fd7c079). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 504 (head b75fdb04-7321-5982-88b2-56d1977498da). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,10 +8,10 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 496 |
-| Head | fc8355f2-8b81-5b2c-b422-c92c5fd7c079 |
-| Snapshot SHA-256 | 0bf3401adede9f115d21fbb21189685b66571dc09e3728ca585bc2622126001e |
-| Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
+| Generation | 504 |
+| Head | b75fdb04-7321-5982-88b2-56d1977498da |
+| Snapshot SHA-256 | ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01 |
+| Profile SHA-256 | 33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df |
 | Indexed entries | 233 |
 
 | Scheme | Standing | Entries |
@@ -38,7 +38,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | PROCEDURE | Described | 3 |
 | PROTOCOL | Described | 2 |
 | REMOTE | Active | 1 |
-| REQUIREMENT | Active | 34 |
+| REQUIREMENT | Active | 33 |
+| REQUIREMENT | Superseded | 1 |
 | SECTION | Current | 9 |
 | WORKSTREAM | Active | 7 |
 | WORKSTREAM | Completed | 2 |
@@ -155,7 +156,6 @@ Orientation for collaborators and agents: the exact published state and what awa
 | REQ-009 | REQUIREMENT | Active | S1 — Representative scale investigation targets | 76b64a5d-5444-5c00-af22-a7a0d2e0adaa |
 | REQ-010 | REQUIREMENT | Active | K1 — Stable identity, coherent native inquiry and history | f1334080-7a1c-5379-8167-78c60c0b7bc9 |
 | REQ-011 | REQUIREMENT | Active | A2 — Immutable intents, dependencies and semantic preconditions | a26e60ff-6b01-52db-92cb-6fcd3b30b7c1 |
-| REQ-012 | REQUIREMENT | Active | A4 — Recoverable verifiable publication and continuity | 9d426ad4-66da-55e7-a7c3-13091ae66868 |
 | REQ-013 | REQUIREMENT | Active | K3 — Coherent checked transactions and fail-closed capabilities | d4682df3-c59e-58f9-bc47-b08390f87f3b |
 | REQ-014 | REQUIREMENT | Active | I1 — Localized validation and realization | 568ece81-f91a-5ff8-a11d-e09ace5ae9ba |
 | REQ-015 | REQUIREMENT | Active | Q2 — Representative graph inquiry patterns and witnesses | 2a00c981-6021-5967-956b-8c29f6b08d32 |
@@ -207,3 +207,4 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CHK-008 | CHECK | Superseded | Active decisions cite an observation | 2ae5cbb5-3241-53ea-acee-f9d710c3f54c |
 | DEC-011 | DECISION | Withdrawn | Convert legacy in-force semantics into locally configured native checks | 59201fb8-3ea5-513a-a86c-829761792588 |
 | POL-001 | POLICY | Withdrawn | Applicability and authority of native record publication | e6413584-aee4-5ba0-a8f2-b032163f1c37 |
+| REQ-012 | REQUIREMENT | Superseded | A4 — Recoverable verifiable publication and continuity | 9d426ad4-66da-55e7-a7c3-13091ae66868 |

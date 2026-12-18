@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 496,
-    "head": "fc8355f2-8b81-5b2c-b422-c92c5fd7c079",
-    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "generation": 504,
+    "head": "b75fdb04-7321-5982-88b2-56d1977498da",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "0bf3401adede9f115d21fbb21189685b66571dc09e3728ca585bc2622126001e"
+    "sha256": "ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "82cfccdf464ec8e4ef14610b79b54cb3b1f62d0f94a10ae958765c9dccc0f946",
-    "ROADMAP.md": "b396fa1b211b13a370accf5bc12a85d22be75c0f2113ae05bd746805f4770d89",
-    "STATE.md": "6f6e1922e166b634de6d3ddae2cdae8af31a1b767471ea364997323d2207354a"
+    "README.md": "3c6a73a1d49e4615568279d7fe53444ecbd54ac56a0a3871dac25beb2ef60625",
+    "ROADMAP.md": "ac1858a1774ac8b9acbb814e6462df4674c088dd2d7003252a54ee68eaf93954",
+    "STATE.md": "4c46bd1e77615d6b491b1bc42f328c1b71b1d3a00efed5213b6caaa3c45c8e74"
   },
   "entries": [
     {
@@ -1272,7 +1272,7 @@
       "code": "\"REQ-012\"",
       "id": "<urn:simple-substrate:v3:entity/9d426ad4-66da-55e7-a7c3-13091ae66868>",
       "scheme": "\"REQUIREMENT\"",
-      "status": "\"Active\"",
+      "status": "\"Superseded\"",
       "title": "\"A4 — Recoverable verifiable publication and continuity\""
     },
     {

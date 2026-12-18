@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "assertion": "959fd539-f97d-50c3-b99a-0826e3d1be6d"
+    },
+    "name": "retire-workstream-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 502,
+    "head": "bce403f2-e3d0-5880-99bd-6f53078a3052",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e74a272d7b87cbf277252502ddc9493c64b1b3279fd2eb3ef5222d0b19421728"
+  },
+  "format": 1,
+  "id": "a88f2867-8948-50ba-92db-a06e2bb2471a",
+  "profile": null,
+  "reason": "A4 is superseded."
+}

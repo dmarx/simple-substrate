@@ -2,17 +2,20 @@
 
 # Storage requirements and migration exit criteria
 
-Status: filed in the record at G478–G496 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1/A4 revised, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
+Status: filed in the record at G478–G496 and amended at G497–G504 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1 revised, A4 retired, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
 
 | Here | In the record |
 |---|---|
 | SR-1 | REQ-032 (new) |
 | SR-2 | REQ-033 (new), with evidence OBS-057 (relation usage counts) |
 | SR-14 | REQ-034 (new) |
-| SR-6, SR-4, SR-10 | revisions appended to Q1 (REQ-008), P1 (REQ-027), A4 (REQ-012) |
+| SR-6, SR-4 | revisions appended to Q1 (REQ-008), P1 (REQ-027) |
+| SR-10 | restates C4 (REQ-016); A4 (REQ-012) is superseded |
 | other SR-n | the existing requirements they restate, unchanged |
 | Exit criteria | WS-023 (Active, P1) |
 | Engine choice | ADR-004 (Active) |
+
+At G500 an additive profile amendment added `set-requirement-acceptance`, used to correct REQ-033's acceptance.
 
 ADR-001 stays Active. The DECISION scheme has no action to supersede an Active decision, so superseding it at cutover (exit criterion 8) needs an additive profile amendment first.
 
@@ -34,9 +37,9 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 **SR-2 — Every row has its own identity and timestamps** (owner, 2026-12-18). Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique `id`, `created_at` and `updated_at`. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 - **Parallel relations** follow from this: two assertions of the same (source, predicate, target) are two rows. Neither the record nor the nucleation corpus has one today, so the design allows them rather than any use case demanding them.
-- **Timestamps must replay** (the constraint behind the earlier avoidance of wall-clock time, `docs/schema-revision.md`). Each transaction records one timestamp with its commit, and every row it creates or updates takes that value. Replaying a contribution reuses the recorded value instead of reading the clock, so replay and publication stay deterministic (SR-10). Generation remains the logical order; timestamps are metadata, never used to order anything.
+- **Timestamps are metadata.** `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them (SR-10).
 - **Retirement becomes removal** (owner, 2026-12-18). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
-*Test:* a schema check that every table has `id`, `created_at` and `updated_at`. A replayed contribution yields byte-identical publication, timestamps included. Parallel relations are stored and traversed as distinct rows.
+*Test:* a schema check that every table has `id`, `created_at` and `updated_at`. Timestamps survive the round-trip unchanged. Parallel relations are stored and traversed as distinct rows.
 
 **SR-3 — Stable identity independent of display codes** (A1, K1, unchanged). Entity and assertion identities survive the migration unchanged. Display codes such as OBS-056 remain separate, editable data.
 *Test:* every identity and code in the exported record appears unchanged after reingest.
@@ -67,8 +70,8 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 ### Publication
 
-**SR-10 — Verifiable publication in a format the project controls** (A4 revised). Each publication has a deterministic, engine-independent serialisation and a digest, and replay verifies it. The format may change at the migration, and old receipts verify only against the old archive.
-*Test:* publish, then reingest, then publish again gives byte-identical output (round-trip).
+**SR-10 — The record lives in the repository** (C4 restated; A4 retired, owner 2026-12-18). Simple Substrate is an embedded store that lives alongside a Git repository, not a distributed database. The record is exported to files in the repository and can be rebuilt from them. Git provides history, transport and content integrity; publication is not verified independently of Git. The export format may change at the migration.
+*Test:* export, then reingest, then export again gives identical files (round-trip).
 
 ### Performance and engine
 
@@ -82,7 +85,7 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 ### Architecture
 
-**SR-13 — Storage stays separable** (B1). The engine sits behind one module, and the SDK, scripts and record never import engine types. Swapping engines later changes that module and the stored queries, nothing else.
+**SR-13 — Storage stays separable** (B1). The engine sits behind one module, and the SDK, scripts and record never import engine types. Swapping engines later changes that module and the stored queries, nothing else. This division of labour should let a distributed database replace the engine if one is ever needed; we don't build one here (owner, 2026-12-18).
 *Test:* an import check, so that no module outside the storage module imports the engine.
 
 ### Batch updates
@@ -102,7 +105,7 @@ The migration is complete when all of the following hold, each shown in CI or in
 4. **Transactions.** The `test_writes.py` cases and the native-check lifecycle tests (`test_native_checks.py`) pass on the stock engine (SR-4). Rollback is correct, and its cost is reported.
 5. **Performance report.** The SR-11 comparison against the Oxigraph baseline is committed, and the owner has reviewed any regressions.
 6. **History and batches.** SR-8 holds from cutover. SR-14 holds, including the whole reingest as one batch.
-7. **Publication.** Publication CI verifies the new format (SR-10), and the human-record site builds from it.
+7. **Publication.** The record is exported to the repository in the new format, CI checks the round-trip (SR-10), and the human-record site builds from the export. Replay verification of publications is retired.
 8. **No fork.** No workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded by a DECISION citing this evidence, and P1 is revised.
 9. **One authority.** The Oxigraph record is frozen read-only at a named generation and archived. From cutover there are no dual writable stores (as in nucleation-migration M4).
 
@@ -111,10 +114,9 @@ The migration is complete when all of the following hold, each shown in CI or in
 1. **Engine:** SQLite (SR-12).
 2. **History:** only current state crosses the migration (SR-8).
 3. **Performance:** no numeric envelope. It is judged relative to the requirements and the old baseline (SR-11).
-4. **Requirement revisions:** accepted. Q1 retires SPARQL as the adopted surface (SR-6), P1 drops the binding clause (SR-4), and A4 allows a format change at migration (SR-10).
+4. **Requirement revisions:** accepted. Q1 retires SPARQL as the adopted surface (SR-6), and P1 drops the binding clause (SR-4).
 5. **Representation:** one generic relations table (SR-1), as measured in WS-022.
 6. **Added:** batch updates (SR-14).
 7. **Row identity:** every row in every table has a unique id plus `created_at` and `updated_at`. There are no natural keys, and assertions can be the subject of assertions (SR-1, SR-2).
 8. **Retirement:** a relation is retired by removing it, and exact history records that it existed (SR-2, SR-8). There is no retained "retired" state.
-
-Next: file these as REQUIREMENT revisions and additions, the exit criteria as a WORKSTREAM, and the engine choice as a DECISION superseding ADR-001.
+9. **A4 retired:** this is an embedded solution that lives alongside a Git repository, not a distributed database. Verifiable publication independent of Git is not needed (SR-10). Storage stays separable so a distributed database could replace the engine (SR-13).

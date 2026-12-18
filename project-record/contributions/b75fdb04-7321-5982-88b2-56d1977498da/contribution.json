@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "target": "feea7f5e-e51d-58b6-98b7-7338313fc2ec"
+    },
+    "name": "link-workstream-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 503,
+    "head": "a88f2867-8948-50ba-92db-a06e2bb2471a",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "8374b9d124b1ed1fedff82fa96760b2f89dd43012c1c4afcc668ce33752651e0"
+  },
+  "format": 1,
+  "id": "b75fdb04-7321-5982-88b2-56d1977498da",
+  "profile": null,
+  "reason": "SR-10 restates C4."
+}

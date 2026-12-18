@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 496 (head fc8355f2-8b81-5b2c-b422-c92c5fd7c079). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 504 (head b75fdb04-7321-5982-88b2-56d1977498da). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -233,7 +233,7 @@ Decisions (owner, 2026-12-18):
 - SQLite through Python's standard library;
 - only current state crosses the migration;
 - no numeric envelope: performance is judged against the requirements and the Oxigraph baseline;
-- Q1, P1 and A4 revised;
+- Q1 and P1 revised; A4 retired, since this is an embedded store alongside a Git repository, not a distributed database;
 - one generic relations table;
 - every row has an id and timestamps;
 - retirement is removal plus history;
@@ -249,11 +249,11 @@ Process note: the DECISION scheme has no action to supersede an Active decision,
 4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.
 5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.
 6. History and batches: exact history from cutover; atomic, once-checked batches.
-7. Publication: CI verifies the new format, and the human-record site builds from it.
+7. Publication: the record is exported to the repository in the new format, CI checks the round-trip, and the human-record site builds from the export. Replay verification of publications is retired.
 8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.
 9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.
 
-Reference: 43716dc9-b187-52a8-ac10-469983bc18dc
+Reference: b56b0818-ef09-5d29-bfe2-d1c4d058e177
 
 # Deferred expansions: only after evidence
 
@@ -323,7 +323,7 @@ Reference: e7c9bab9-fde1-5661-a501-3f5907bdf90e
 | REQ-009 | REQUIREMENT | Active | S1 — Representative scale investigation targets | 76b64a5d-5444-5c00-af22-a7a0d2e0adaa |
 | REQ-010 | REQUIREMENT | Active | K1 — Stable identity, coherent native inquiry and history | f1334080-7a1c-5379-8167-78c60c0b7bc9 |
 | REQ-011 | REQUIREMENT | Active | A2 — Immutable intents, dependencies and semantic preconditions | a26e60ff-6b01-52db-92cb-6fcd3b30b7c1 |
-| REQ-012 | REQUIREMENT | Active | A4 — Recoverable verifiable publication and continuity | 9d426ad4-66da-55e7-a7c3-13091ae66868 |
+| REQ-012 | REQUIREMENT | Superseded | A4 — Recoverable verifiable publication and continuity | 9d426ad4-66da-55e7-a7c3-13091ae66868 |
 | REQ-013 | REQUIREMENT | Active | K3 — Coherent checked transactions and fail-closed capabilities | d4682df3-c59e-58f9-bc47-b08390f87f3b |
 | REQ-014 | REQUIREMENT | Active | I1 — Localized validation and realization | 568ece81-f91a-5ff8-a11d-e09ace5ae9ba |
 | REQ-015 | REQUIREMENT | Active | Q2 — Representative graph inquiry patterns and witnesses | 2a00c981-6021-5967-956b-8c29f6b08d32 |

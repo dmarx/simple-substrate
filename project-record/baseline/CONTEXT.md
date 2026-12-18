@@ -1,6 +1,6 @@
 # Project context
 
-Generation 496. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 504. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -636,28 +636,6 @@ Exactly the existing A2 scope in the pinned working specification; Distributed-a
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
 Reference: a1c2d790-d044-5aec-8235-191b999361d6
 
-# A4 — Recoverable verifiable publication and continuity
-
-## Existing product requirement A4
-
-Recoverable, verifiable publication; idempotent retries, intrinsic continuity plus authorized transition verification.
-
-## Source and applicability
-
-https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L189; row A4; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
-
-Exactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
-
-The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-
-## Revision (2026-12-18)
-
-Publication uses a deterministic, engine-independent serialisation the project controls, with a digest that replay verifies. The format may change at the storage migration: receipts issued before it verify only against the frozen archive. Continuity across the migration is shown by a publish → reingest → publish round-trip that gives byte-identical output.
-
-Owner direction on 2026-12-18 in the storage-requirements review (dmarx/simple-substrate#206). Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md.
-
-Reference: 424aa3b2-e7aa-5604-aa24-4a2d16a6b0c0
-
 # K3 — Coherent checked transactions and fail-closed capabilities
 
 ## Existing product requirement K3
@@ -960,11 +938,11 @@ Reference: 342acbfe-d009-5c4d-9039-1e44a607aafe
 Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique id, created_at and updated_at. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 
 - Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.
-- Timestamps must replay. Each transaction records one timestamp with its commit, and every row it creates or updates takes that value. Replaying a contribution reuses the recorded value instead of reading the clock, so replay and publication stay deterministic. Generation remains the logical order; timestamps are metadata and never order anything.
+- Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.
 - Retirement is removal. A relation is retired by removing it, and exact history records that it existed. There is no retained "retired" state.
 
 Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).
-Reference: 75a8e05a-264b-5a0c-93e4-36c51ba974fb
+Reference: 4c922269-2263-56fc-8795-54c1a86fbd7f
 
 Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
 
