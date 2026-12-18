@@ -1,6 +1,6 @@
 # Simple Substrate
 
-Generated from native generation 441 (head 3ff559f8-e642-50fa-b73c-1702a04c5892). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 443 (head 058b3ac7-9352-546d-9bcc-f30c791e9f12). Derived projection: do not edit; the native record is authoritative.
 
 Simple Substrate is the embedded graph and attributed-material foundation
 for a configurable Luria knowledge environment for people and agents.
@@ -22,7 +22,7 @@ working substrate and SDK, not the complete end state.
 - [Acceptance and implementation gaps](docs/acceptance.md) records evidence against each
   requirement. It is hand-maintained; check the generation it states before relying on it.
 
-<sub>SEC-002 · grounded in DEC-001 (Active), OBS-018 (Observed), PROP-003 (Active), WS-004 (Active)</sub>
+<sub>SEC-002 · grounded in DEC-001 (Active), OBS-018 (Observed), PROP-003 (Active), WS-004 (Completed)</sub>
 
 ## Records and dependent projects
 

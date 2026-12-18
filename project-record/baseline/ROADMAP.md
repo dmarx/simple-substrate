@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 441 (head 3ff559f8-e642-50fa-b73c-1702a04c5892). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 443 (head 058b3ac7-9352-546d-9bcc-f30c791e9f12). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -65,24 +65,6 @@ _Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12
 *P0 · WS-003 · Active.* **Exit criteria:** A new developer restores, inspects, drafts, reviews and stages from a clean checkout without hidden dependencies and reproduces the kernel and publication regressions; the checked-update binding is identifiable by more than its version string and available beyond CI artifact expiry.
 
 Reference: fd84fe07-9d4c-50a8-b49c-7ef0fc0fa56d
-
-# Publish the requirement specification as native knowledge
-
-The product requirements (docs/requirements.md) are mostly Markdown. Only REQ-001 (C3),
-REQ-002 and REQ-003 (I2) are native entries. Twenty-eight further requirement transcriptions,
-plus supporting observation, principle and guideline intents, were authored against G68 and
-remain unpublished under project-record/submitted/; presence there is neither eligibility nor
-publication.
-
-Next: re-review those intents against the current baseline; publish, revise or withdraw each;
-link workstreams to the resulting REQUIREMENT entries; then make the Markdown specification
-defer to native entries, as the roadmap and handoff now do.
-
-_Transcribed from the hand-maintained roadmap; reconciled at native G84 (2026-12-17). Filed Proposed._
-
-*P1 · WS-004 · Active.* **Exit criteria:** Every requirement ID in docs/requirements.md has a published native REQUIREMENT entry or a recorded reason for omission; no stale requirement intent remains in submitted/; workstreams link the requirements they address.
-
-Reference: 3f6ed055-d0fe-5ac5-96c0-1c33ec4fd0c3
 
 # Incremental validation with differential correctness
 
