@@ -34,7 +34,7 @@ class Mention:
     target: str | None
 
 
-def _rows_with_code(reader, code):
+def rows_with_code(reader, code):
     return sorted({r["row"] for r in reader.query("SELECT row FROM value WHERE field=? AND value=?", (CODE, code))})
 
 
@@ -49,7 +49,7 @@ def _target(match, reader, created, handles):
         id = str(UUID(token))
         return kind, ("resolved", id) if id in created or _exists(reader, id) else ("unknown", None)
     if kind == "code":
-        rows = _rows_with_code(reader, token)
+        rows = rows_with_code(reader, token)
         return kind, ("resolved", rows[0]) if len(rows) == 1 else ("ambiguous" if rows else "unknown", None)
     return kind, ("resolved", handles[token]) if token in handles else ("unknown", None)
 

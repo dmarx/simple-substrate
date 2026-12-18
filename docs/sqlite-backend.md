@@ -14,9 +14,9 @@ Status: experimental, on the storage-redesign branch stacked on dmarx/simple-sub
 | SR-2 ids and timestamps | every table | Every row has `id`, `created_at` and `updated_at`. A transaction stamps one `at` value on every row it writes. |
 | SR-2 removal | `Transaction.remove` | Refused while anything references the row. Removing a text also removes its segments. Each removal is logged in `change`. |
 | SR-3 / ADR-006 identity | `uid()` | Every insert needs a UUID from the caller, including the commit's. The store never allocates one. Change-log ids are derived from the commit id. |
-| SR-4 / SR-14 transactions | `Store.transaction` | One `BEGIN IMMEDIATE`. Deferred foreign keys and every check are verified once, before `COMMIT`. Any failure rolls back the whole batch and reports every finding. |
+| SR-4 transactions | `Store.transaction` | One `BEGIN IMMEDIATE`. Deferred foreign keys and every check are verified once, before `COMMIT`. Any failure rolls back the whole batch and reports every finding. |
 | SR-5 scoped checks | temporary `changed(id)` | A check is a SELECT that must return no rows. It can join `changed` to look only at rows this transaction wrote. |
-| SR-8 history | `commits`, `change` | One commit row per transaction, with no generation counter. Every insert and delete is logged with its row as JSON. |
+| SR-8 history | `commits`, `change` | One commit row per commit, with no generation counter. Every insert and delete is logged with its row as JSON. |
 | SR-9 citable text | `text`, `segment`, `span` | Text is immutable, ordered segments, each a literal or a reference (a foreign key). Spans count code points, with each reference as one unit. |
 | SR-15 guards | `Transaction.require` | Refuses a transaction if a row's `updated_at` differs from the one the author read. |
 | Values | `value` table | Text or integer only. A value can hang on any row, so a relation can carry a status such as Retired. |
@@ -53,13 +53,44 @@ Each is easy to reverse.
 - **Handles are written `@name`** (letters, digits, `_`, inner hyphens). `@` after a letter, digit, `@` or `.` is not a handle, so email addresses stay literal. An `@name` the contribution does not define stays literal and is reported as unknown.
 - **What counts as a code:** an uppercase letter, then uppercase letters or digits, a hyphen, and digits (`OBS-056`, `ADR-6`), not inside a longer word. Tokens like `SR-9` match, find no row, and stay literal.
 - **Segment ids derive from the text id**, `uuid5(text, "segment/<position>")`, so a text needs one allocation, not one per segment.
-- **Operation and index are integers.** Their meaning (an operation's position in the contribution) is fixed when contribution drafting lands.
+- **Operation and index are integers.** The operation is its position in the contribution (third slice); the index is 0 for every operation so far.
 - **The counter lock uses `fcntl`**, so this slice is POSIX only.
 
-## Not in either slice
+## Third slice: contributions and batches
 
-- Luria: contribution drafting (the document that operations and handles come from) and the reingest run that produces exit criterion 11's report.
-- The merge workflow and CI preview.
+| Requirement | Where | Behaviour |
+|---|---|---|
+| SR-14 batches | `Store.batch`, `Batch.commit` | Many commits in one SQLite transaction. Foreign keys and checks are verified once, over every row the batch wrote, and any failure rolls back every commit. `Store.transaction` is a batch of one commit. |
+| SR-3 drafting | `draft` | Turns the operations an author writes into a document with every id explicit: operation *i* creates `allocate(i)`, and the contribution's id is the commit id. Drafting the same operations under the same contribution gives the same document. |
+| SR-9 ingestion | `draft` | Rows are named by UUID, display code or `@handle`. A text operation's body is resolved by `resolve()`, and the mentions are returned with the document. |
+| SR-15 guards | `draft`, `apply_all` | The document records the `updated_at` of every existing row its operations name, plus any listed in `read`. Apply refuses it if one has changed (`Conflict`) or gone (`Missing`). A UUID with no row yet is allowed: apply fails its foreign key until that row merges (`Rejected`). |
+| SR-14, SR-3 apply | `apply_all`, `apply` | Applies documents in order as one batch at one `at`, skipping any whose commit already exists, so a retried apply changes nothing. |
+
+The document is plain JSON:
+
+```json
+{"id": "<contribution>", "actor": "...", "message": "...",
+ "reads": {"<row>": "<updated_at>"},
+ "operations": [
+   {"op": "entity", "id": "..."},
+   {"op": "relate", "id": "...", "source": "...", "predicate": "cites", "target": "..."},
+   {"op": "value", "id": "...", "row": "...", "field": "status", "value": "Active"},
+   {"op": "text", "id": "...", "parts": ["Follows ", {"ref": "..."}, "."]},
+   {"op": "remove", "row": "..."}]}
+```
+
+### Choices made in this slice
+
+- **Operations are the store's own:** entity, relate, value, text and remove. Profile actions (what a "record an observation" means in rows) are not modelled yet, so a document does not record an action definition, which SR-15 asks for.
+- **What counts as read:** rows the operations name structurally (source, target, row) and rows listed in `read`. Rows only mentioned in text are not guarded: a mention cites identity, not content.
+- **Codes and handles must resolve in structural fields**, where an unresolved name is a draft error. In text they stay literal (SR-9).
+- **Display codes are not assigned yet.** SR-3 assigns them at merge; that belongs to the merge workflow.
+- **No retry for waiting contributions.** A contribution that cites an unmerged row is refused with the rest of its batch; deciding when to try again is the merge workflow's job.
+
+## Not built yet
+
+- Luria: the reingest run that produces exit criterion 11's report.
+- The merge workflow, code assignment at merge, and CI preview.
 - Profile storage, and the translation of checks and views.
 - Historical reads as of a past commit.
 - Export, reingest and the round-trip comparison.

@@ -279,5 +279,63 @@ class TextTests(Base):
                 t.text(str(uuid4()), [(str(uuid4()), 42)])
 
 
+class BatchTests(Base):
+    """SR-14: many commits in one transaction, checked once."""
+    def test_commits_in_a_batch_land_together(self):
+        a, b, x, y = ids(4)
+        with self.db.batch() as batch:
+            with batch.commit(id=a, actor="t", message="a", at=AT) as t:
+                t.entity(x)
+            with batch.commit(id=b, actor="t", message="b", at=AT) as t:
+                t.relate(str(uuid4()), y, "cites", x)
+                t.entity(y)
+        self.assertEqual(len(self.rows("SELECT id FROM commits")), 2)
+        self.assertEqual({r["commit_id"] for r in self.rows("SELECT commit_id FROM change")}, {a, b})
+
+    def test_one_failure_refuses_the_whole_batch(self):
+        a, x = ids(2)
+        with self.assertRaises(Rejected):
+            with self.db.batch() as batch:
+                with batch.commit(id=a, actor="t", message="a", at=AT) as t:
+                    t.entity(x)
+                with batch.commit(id=str(uuid4()), actor="t", message="b", at=AT) as t:
+                    t.relate(str(uuid4()), x, "cites", str(uuid4()))
+        self.assertEqual(self.rows("SELECT id FROM node"), [])
+
+    def test_checks_run_once_over_every_commit(self):
+        no_orphans = Check("no orphans", "SELECT n.id FROM changed c JOIN node n ON n.id = c.id "
+                                         "WHERE n.kind = 'entity' AND NOT EXISTS (SELECT 1 FROM relation WHERE target = n.id)")
+        x, y = ids(2)
+        with self.db.batch(checks=[no_orphans]) as batch:
+            with batch.commit(id=str(uuid4()), actor="t", message="a", at=AT) as t:
+                t.entity(x)
+            with batch.commit(id=str(uuid4()), actor="t", message="b", at=AT) as t:
+                t.entity(y)
+                t.relate(str(uuid4()), y, "cites", x)
+                t.relate(str(uuid4()), x, "cites", y)
+        with self.assertRaises(Rejected) as caught:
+            with self.db.batch(checks=[no_orphans]) as batch:
+                with batch.commit(id=str(uuid4()), actor="t", message="c", at=AT) as t:
+                    t.entity(str(uuid4()))
+        self.assertIn("no orphans", caught.exception.findings)
+
+    def test_applied_reports_existing_commits(self):
+        a = str(uuid4())
+        with self.tx(id=a):
+            pass
+        with self.db.batch() as batch:
+            self.assertTrue(batch.applied(a))
+            self.assertFalse(batch.applied(str(uuid4())))
+
+    def test_a_commit_is_used_once_within_a_batch(self):
+        a = str(uuid4())
+        with self.assertRaises(Conflict):
+            with self.db.batch() as batch:
+                with batch.commit(id=a, actor="t", message="a", at=AT):
+                    pass
+                with batch.commit(id=a, actor="t", message="a", at=AT):
+                    pass
+
+
 if __name__ == "__main__":
     unittest.main()

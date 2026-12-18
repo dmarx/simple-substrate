@@ -6,5 +6,7 @@ a row reaches it.
 """
 from .identity import Seed, Contribution, seed_path
 from .mentions import Mention, resolve, segments, code_label, CODE
+from .contribution import DraftError, draft, apply, apply_all
 
-__all__ = ["Seed", "Contribution", "seed_path", "Mention", "resolve", "segments", "code_label", "CODE"]
+__all__ = ["Seed", "Contribution", "seed_path", "Mention", "resolve", "segments", "code_label", "CODE",
+           "DraftError", "draft", "apply", "apply_all"]

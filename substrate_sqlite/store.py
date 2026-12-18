@@ -90,7 +90,7 @@ class Reader:
 
 
 class Transaction(Reader):
-    """Writes for one commit. Use only through Store.transaction()."""
+    """Writes for one commit. Use only through Store.transaction() or Batch.commit()."""
     def __init__(self, db, commit, at):
         super().__init__(db)
         self._commit, self._at, self._seq = commit, at, 0
@@ -228,22 +228,15 @@ class Store:
             db.close()
 
     @contextmanager
-    def transaction(self, *, id, actor, message, at, checks=()):
-        """One commit. id comes from the author (Luria); `at` is the one timestamp every written row takes."""
-        id = uid(id)
-        if not (actor and message and at):
-            raise SubstrateError("actor, message and at are required")
+    def batch(self, checks=()):
+        """Many commits in one SQLite transaction (SR-14). Foreign keys and checks are verified once, at the end;
+        any failure rolls back every commit in the batch."""
         db = self._db
         db.execute("BEGIN IMMEDIATE")
         try:
             db.execute("CREATE TEMP TABLE IF NOT EXISTS changed(id TEXT PRIMARY KEY)")
             db.execute("DELETE FROM changed")
-            if db.execute("SELECT 1 FROM node WHERE id=?", (id,)).fetchone():
-                raise Conflict(f"commit identity already used: {id}")
-            db.execute("INSERT INTO node VALUES (?,?,?,?)", (id, "commit", at, at))
-            db.execute("INSERT INTO commits VALUES (?,?,?,?,?,?)", (id, actor, message, at, at, at))
-            tx = Transaction(db, id, at)
-            yield tx
+            yield Batch(db)
             missing = db.execute("PRAGMA foreign_key_check").fetchall()
             if missing:
                 raise Rejected("foreign key violation", {"foreign key": [tuple(r) for r in missing]})
@@ -258,3 +251,32 @@ class Store:
         except BaseException:
             db.execute("ROLLBACK")
             raise
+
+    @contextmanager
+    def transaction(self, *, id, actor, message, at, checks=()):
+        """A batch of one commit."""
+        with self.batch(checks) as batch:
+            with batch.commit(id=id, actor=actor, message=message, at=at) as tx:
+                yield tx
+
+
+class Batch:
+    """An open batch. Use only through Store.batch()."""
+    def __init__(self, db):
+        self._db = db
+
+    def applied(self, id):
+        """Whether a commit with this id is already in the store (or earlier in this batch)."""
+        return self._db.execute("SELECT 1 FROM commits WHERE id=?", (uid(id),)).fetchone() is not None
+
+    @contextmanager
+    def commit(self, *, id, actor, message, at):
+        """One commit. id comes from the author (Luria); `at` is the one timestamp every row it writes takes."""
+        id = uid(id)
+        if not (actor and message and at):
+            raise SubstrateError("actor, message and at are required")
+        if self._db.execute("SELECT 1 FROM node WHERE id=?", (id,)).fetchone():
+            raise Conflict(f"commit identity already used: {id}")
+        self._db.execute("INSERT INTO node VALUES (?,?,?,?)", (id, "commit", at, at))
+        self._db.execute("INSERT INTO commits VALUES (?,?,?,?,?,?)", (id, actor, message, at, at, at))
+        yield Transaction(self._db, id, at)
