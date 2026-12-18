@@ -1,10 +1,6 @@
 # substrate_sqlite/schema.py
 """Table definitions. Every row has id, created_at and updated_at (SR-2).
 
-Commits are ordered by `at`, which strictly increases; there is no
-generation counter. Timestamps are stored as UTC with microseconds
-(2026-12-18T01:02:03.000000Z), so text order is time order.
-
 Every referenceable row is registered in `node`, so a relation, a value or a
 text reference can point at any row through one foreign key. Foreign keys are
 deferred to commit, so rows in one batch may reference each other in any order.
@@ -66,7 +62,7 @@ CREATE TABLE IF NOT EXISTS commits(
   id TEXT PRIMARY KEY {FK},
   actor TEXT NOT NULL,
   message TEXT NOT NULL,
-  at TEXT NOT NULL UNIQUE,
+  at TEXT NOT NULL,
   {STAMPS});
 
 CREATE TABLE IF NOT EXISTS change(
