@@ -1,6 +1,6 @@
 # Project context
 
-Generation 531. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 532. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -981,7 +981,7 @@ Reference: 342acbfe-d009-5c4d-9039-1e44a607aafe
 Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique id, created_at and updated_at. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 
 - Parallel relations follow from this: two assertions of the same source, predicate and target are two rows. No data needs them today (OBS-057); the design allows them.
-- Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them.
+- Timestamps are metadata. `created_at` and `updated_at` record when a transaction wrote the row. Export and reingest preserve them.
 - Retirement and removal are separate decisions (owner, 2026-12-18; this replaces "retirement is removal"):
   - Retired is a semantic status the profile defines, stored as an ordinary value on the row; relations carry it like entities. A retired row stays present.
   - Every row with an id can be referenced, retired or not.
@@ -989,8 +989,10 @@ Every row in every table, whether entity, relation, field value, material, fragm
 
 Correction (owner, 2026-12-18): "citable" names the free-text type that can contain identifiers, not a property of rows. Every row with an id can be referenced; there is no non-citable state.
 
+Correction (owner, 2026-12-18): the store keeps no generation counter and imposes no order on commits. Each transaction records one timestamp as metadata.
+
 Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-2).
-Reference: a8d3b2e8-bfef-59b0-b663-5bdda5e0d865
+Reference: f2afa774-df62-50a9-b3e0-7f5bb11dc820
 
 Many changes can be applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (I1), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
 

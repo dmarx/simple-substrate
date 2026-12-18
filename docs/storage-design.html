@@ -163,7 +163,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <text x="804" y="406">start · end (code points;</text>
 <text x="804" y="426">a reference counts as 1)</text>
 <text x="34" y="364" font-weight="700" font-size="15">commit</text>
-<text x="34" y="386">generation · actor · message</text>
+<text x="34" y="386">actor · message · at</text>
 <text x="34" y="406">contribution · profile</text>
 <text x="294" y="364" font-weight="700" font-size="15">change</text>
 <text x="294" y="386">commit · table · row · op</text>
@@ -316,13 +316,13 @@ code{font-size:.92em;overflow-wrap:anywhere}
 </g>
 <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
 <text x="20" y="145" font-weight="700">main record.db</text>
-<text x="190" y="170" text-anchor="middle">G n</text>
-<text x="520" y="170" text-anchor="middle">G n+1</text>
-<text x="820" y="170" text-anchor="middle">G n+2</text>
+<text x="190" y="170" text-anchor="middle">head</text>
+<text x="520" y="170" text-anchor="middle">after A</text>
+<text x="820" y="170" text-anchor="middle">after B</text>
 <text x="340" y="50">worktree A · seed a7…  · ids from A</text>
 <text x="340" y="250">worktree B · seed 3c…  · ids from B: disjoint from A's</text>
 <text x="540" y="100">PR A merges</text>
-<text x="840" y="100" font-weight="700">PR B applies at G n+1:</text>
+<text x="840" y="100" font-weight="700">PR B applies after A:</text>
 <text x="840" y="120">rows it read unchanged → commits</text>
 <text x="840" y="190" fill="var(--coral)">a row it read changed → refused, redraft</text>
 <text x="840" y="210" fill="var(--coral)">cites an unmerged row → waits</text>
@@ -373,7 +373,7 @@ const Q=[
 ["Retirement and removal","done","Separate; removal refused while referenced (SR-2)"],
 ["Codes in text","done","Display only; Luria resolves on ingestion, with an owner-reviewed report at reingest"],
 ["Profile identity","open","Lean: a version number instead of a digest, and drop relation.profile_digest (the commit records the profile). SR-1 still lists the column."],
-["Historical reads (inspect --at, capture freshness)","open","Lean: rebuild a past generation by reversing the change log into a temporary database; pre-cutover captures marked as such"],
+["Historical reads (inspect --at, capture freshness)","open","Lean: rebuild the state as of a past commit by reversing the change log into a temporary database; pre-cutover captures marked as such"],
 ["Checks and views at cutover","open","Lean: SQL forms swapped in inside the reingest batch, with the profile rewrite recorded in the cutover commit"],
 ["Field and predicate names","open","Lean: plain profile-scoped names (code, evidence), not IRIs"],
 ["Value types","open","Lean: text and integer only (the record holds 2,650 strings and 421 integers)"],
