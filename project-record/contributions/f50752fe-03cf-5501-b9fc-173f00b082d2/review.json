@@ -1,0 +1,193 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Add ordinary project-defined queries/rules without custom invalidation; demonstrate sound automatic dependency handling or explicit fallback. Include cases that defeat subject-only invalidation.",
+      "body": "# I3 — Automatic dependency handling and conservative fallback\n\n## Existing product requirement I3\n\nConstraint/view authors do not supply or manually guarantee invalidation algorithms. Unknown dependency coverage uses conservative fallback.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L152; row I3; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing I3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing I3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L152; row I3; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "I3 — Automatic dependency handling and conservative fallback"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 297,
+    "head": "79b5ca5f-f814-579f-9dff-40499aa85587",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "45cf5dec481ed934527e9ced3b5c2601ee744d57c69fa42b19156cae5567b8b4"
+  },
+  "candidate_generation": 298,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "61c6be9e4ec86cec38e6ad72422380548733b2d18d4636ba0954abd1b9d9ce82",
+  "delta": {
+    "added": 34,
+    "removed": 0,
+    "sha256": "59c044b9edc40ddad61e0b018bb55fe1ec63a27050c0a3c726759de33c6b522e"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "6ed9ed58-bc3e-53ee-8b4c-53b9b178828b",
+  "reason": "Refile submitted intent 08764b73-90ba-498c-a176-3ac5ca51d24c (G68), row I3, under #120; transcription unchanged."
+}

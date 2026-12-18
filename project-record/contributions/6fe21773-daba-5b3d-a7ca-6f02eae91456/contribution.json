@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "A new collaborator can perform an unfamiliar project's ordinary task through documented SDK/CLI or adapter; recover exact selected sources and distinguish governing/proposed/generated text.",
+      "body": "# C2 — Discoverable contributor interface and context\n\n## Existing product requirement C2\n\nA contributor discovers local contracts, orients via task/role context, investigates sources and contributes without raw RDF writes.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L172; row C2; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing C2 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier C2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing C2 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L172; row C2; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "C2 — Discoverable contributor interface and context"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 294,
+    "head": "a0a6f740-35fc-5748-8320-dd9c0143b505",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a4f6530189e501c9275f7cd20d9273fb04f84bb232458a7a1a9a4b218fb67b8f"
+  },
+  "format": 1,
+  "id": "6fe21773-daba-5b3d-a7ca-6f02eae91456",
+  "profile": null,
+  "reason": "Refile submitted intent 012bb1b5-b679-4123-9f73-5a205532bc9a (G68), row C2, under #120; transcription unchanged."
+}

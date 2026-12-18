@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Inventory and authority of the existing working requirements specification\n\nThe pinned docs/requirements.md contains 30 uniquely identified requirement rows, each with separate requirement and acceptance-evidence columns. Source Git head f60ec85e558947b17d97fb45b9e92939b83b5f5d; file blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; source introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx; not a claim of sole intellectual authorship). The authoring history and row addresses are retained as provenance, distinct from the contributor transcribing them.\n\nInventory by source section:\n- Graph inquiry and constraint authoring: Q1, Q2, Q3\n- Incremental computation and freshness: I1, I2, I3, I4, I5\n- Identity, material, history and lifecycle: G1, M1, K1, K2, K3, K4\n- Configurable knowledge work and collaboration: C1, C2, C3, C4, U1, U2, U3\n- Distributed authorship and authoritative publication: A1, A2, A3, A4\n- Scale, deployment and engineering boundaries: S1, S2, B1, P1, P2\n\nTwo exact existing native transcriptions were compared against the pinned current rows: C3 = REQ-001 (067f82b1-0d5a-5bb7-9875-11f53c3d2288) and I2 = REQ-003 (4968a93c-d8e9-58f4-8e37-9972439d7c0f). Both statement and acceptance evidence agree exactly, so they are reused. REQ-002 is the distinct imported justifiability requirement, outside this source inventory. 28 new row representations complete the 30-ID inventory. This observation records source inspection and migration motivation, not successful implementation tests or assessments.\n\nAuthority at G68: PROP-003 is Active (explicit adoption of scoped MVP acceptance and retained technical requirements at G45). The working specification still describes PROP-003 as Proposed at time of writing; this is historical wording, not current standing. Q/I/S/B are retained technical requirements and K/C/P immediate gates; G1/M1 are independently identified direction requirements included by K1/K2; A requirements are later distributed-authorship refinements and U requirements proposed workflow refinements. Transcription does not expand the active umbrella decision or erase proposed standing of refinements. The source's pilot/target distinction, non-row product vision, milestone, architecture discussion and acceptance ledger remain separate. The source document must stay available until all 30 native rows and their authority/coverage can be independently reconciled and a derived projection verified. No fulfillment verdict or new constraint is asserted.\n\nSource: https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md; acceptance ledger at https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md (historical assessment, not a current assessment).\n\n## Refiling\n\nFiled at native generation 293 from submitted intent 49934c2f-dbdb-4056-ab6c-75e8115c4532 (authored against G68), without its display code OBS-013, which another entry now holds. Rechecked then: docs/requirements.md is unchanged since the pinned source, all 28 row transcriptions match it verbatim, and REQ-001 (C3) and REQ-003 (I2) are Active (dmarx/simple-substrate#120).",
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md; blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; source introduction cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282; inspected G68",
+      "title": "Inventory and authority of the existing working requirements specification"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 293,
+    "head": "275855b2-556c-50cc-9799-3d59bf66ee47",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c2fe9a32f74b4843b8b2790a7dd2455fd6fda6c537e7680ff56d64039a2e9180"
+  },
+  "format": 1,
+  "id": "a0a6f740-35fc-5748-8320-dd9c0143b505",
+  "profile": null,
+  "reason": "Refile submitted intent 49934c2f-dbdb-4056-ab6c-75e8115c4532 (G68) under #120; display code dropped (OBS-013 is taken)."
+}

@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Explain component responsibilities; show that representative inquiry runs through the standard engine and new machinery addresses a measured missing capability.",
+      "body": "# Q3 — Reuse mature execution infrastructure\n\n## Existing product requirement Q3\n\nReuse mature storage/query execution and standards infrastructure. Avoid reinventing a graph engine, transaction manager or general query language.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L139; row Q3; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing Q3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing Q3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "840f695a-b6db-46e0-a737-ff9a68a8e58d",
+        "826824bf-c846-4156-8e22-439be10d7703"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L139; row Q3; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "Q3 — Reuse mature execution infrastructure"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 300,
+    "head": "1de3d589-3481-52c2-8da8-19b3f00fc782",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "cece4d46a569255ff57ff24c28ad24919710e0eb81ce042efa40414f728a9dbd"
+  },
+  "format": 1,
+  "id": "30b65a53-e25a-521d-9c4b-149419b246c0",
+  "profile": null,
+  "reason": "Refile submitted intent 1f154929-6316-4449-8def-9fb01cdccbc2 (G68), row Q3, under #120; transcription unchanged."
+}

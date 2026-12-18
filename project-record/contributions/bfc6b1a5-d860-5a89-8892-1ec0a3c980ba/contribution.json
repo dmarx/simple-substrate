@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Two code-free drafts from same base, another draft cites predicted permanent identity before publication, distinct labels assigned in serialized transactions, no changes to original citations or historical identity.",
+      "body": "# A1 — Permanent identities independent of display codes\n\n## Existing product requirement A1\n\nPermanent locally allocated identities, optional display codes assigned independently of identity; parallel authors do not concretize/rewrite references.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L186; row A1; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing A1 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing A1 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L186; row A1; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "A1 — Permanent identities independent of display codes"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 372,
+    "head": "0d2558bb-20b1-5463-9d42-ec6b5c68a926",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "3ec11b0693945edee949560cb38a383dc95cc8fa9a182bcd3ba9be8bcee617e9"
+  },
+  "format": 1,
+  "id": "bfc6b1a5-d860-5a89-8892-1ec0a3c980ba",
+  "profile": null,
+  "reason": "Refile submitted intent e89cbe83-18eb-4800-a8ee-95db549ede69 (G68), row A1, under #120; transcription unchanged."
+}

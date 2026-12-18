@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Interrupt before/after publication; recover candidate or exact committed receipt with no duplicate effect. Detect altered archive, omitted accepted contribution, gaps/forks and unrelated valid snapshots. Validate intrinsic record from trusted checkpoint and separately validate successor against authoritative head.",
+      "body": "# A4 — Recoverable verifiable publication and continuity\n\n## Existing product requirement A4\n\nRecoverable, verifiable publication; idempotent retries, intrinsic continuity plus authorized transition verification.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L189; row A4; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "d041d5e1-a507-58d2-98c2-175b33f7c8d1",
+        "0e597808-3332-5fef-912b-1ee30dabf73b"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L189; row A4; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "A4 — Recoverable verifiable publication and continuity"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 318,
+    "head": "901789ea-27bd-510e-9ffb-aa444496a18b",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "4995d94cd0f70a890147ae3337d9e370e180babb48a14c42106c206b6d0a0bdb"
+  },
+  "format": 1,
+  "id": "eae1284c-b639-5868-af63-36f51b8477b7",
+  "profile": null,
+  "reason": "Refile submitted intent 5131a1d5-2bfa-4965-8acb-23db54cfa0a3 (G68), row A4, under #120; transcription unchanged."
+}

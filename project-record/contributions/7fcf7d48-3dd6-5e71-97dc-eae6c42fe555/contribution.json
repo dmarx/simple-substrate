@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Clean installed-wheel test from known source/artifact hashes; capability check and fail-closed stock path; publish supported platform/upgrade/recovery instructions and verify them.",
+      "body": "# P1 — Identified installable checked-update binding and SDK\n\n## Existing product requirement P1\n\nReproducibly identified, installable strict checked-update binding and supported SDK entry point.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L198; row P1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing P1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier P1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing P1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "56e7a5e2-c6c2-4bde-9439-7df2186f3c13"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L198; row P1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "P1 — Identified installable checked-update binding and SDK"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 363,
+    "head": "c5007f3d-610a-574a-8336-4e796a6a184f",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "208b37eeb0f07f5dde78f23dfdc9498c4a5f7e799238c37b4c1b5f270a72ef41"
+  },
+  "format": 1,
+  "id": "7fcf7d48-3dd6-5e71-97dc-eae6c42fe555",
+  "profile": null,
+  "reason": "Refile submitted intent dae6508f-07d7-4674-9cf5-88a2b943689f (G68), row P1, under #120; transcription unchanged."
+}

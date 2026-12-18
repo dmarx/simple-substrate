@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 293,
-    "head": "275855b2-556c-50cc-9799-3d59bf66ee47",
+    "generation": 407,
+    "head": "52c3d114-78f0-595a-8afe-0380c1e8b5e6",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "c2fe9a32f74b4843b8b2790a7dd2455fd6fda6c537e7680ff56d64039a2e9180"
+    "sha256": "b7ff16cc569f8487a4b4fda833e4bbd4566d92ad7e30697dd78c31196664ba6f"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "0e0e30fd80742e0aff19c4de03af3fdc4e83c08961cf8313c3194b6e75e5b2f3",
-    "ROADMAP.md": "6e90d1ea836b5610a122dc17476bd60c6f6aa37c9482c9ee3512f38e9967906f",
-    "STATE.md": "fb57afb706918524a3b46661fc4ba93287b84935767f433408a3da018bbcf590"
+    "README.md": "c291939995a464f0f76abadb799351e9d7d25d5ce27832c3efe5a75542fe6f55",
+    "ROADMAP.md": "08fb2dff92a91c5b8eded62ba7751e1b1e88231dd4d945f89b67ccc666e104e9",
+    "STATE.md": "1c6c8fa0bd7fdb7f3e3dac2907e04fb65e66d580be87b2417f785fb942a1c059"
   },
   "entries": [
     {
@@ -695,6 +695,13 @@
       "title": "\"DEC-012's condition, measured: the designed gate holds by design, not finding for finding, and every in-force class is accounted for\""
     },
     {
+      "code": "\"OBS-041\"",
+      "id": "<urn:simple-substrate:v3:entity/71341e89-85c4-5306-b530-0c39d3f7c0cb>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Inventory and authority of the existing working requirements specification\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -882,6 +889,202 @@
       "scheme": "\"REQUIREMENT\"",
       "status": "\"Active\"",
       "title": "\"I2 — Equivalence of incremental and fresh evaluation\""
+    },
+    {
+      "code": "\"REQ-004\"",
+      "id": "<urn:simple-substrate:v3:entity/235772d4-e8bd-58d3-91f6-5f3ac805cc75>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"C2 — Discoverable contributor interface and context\""
+    },
+    {
+      "code": "\"REQ-005\"",
+      "id": "<urn:simple-substrate:v3:entity/6ed9ed58-bc3e-53ee-8b4c-53b9b178828b>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"I3 — Automatic dependency handling and conservative fallback\""
+    },
+    {
+      "code": "\"REQ-006\"",
+      "id": "<urn:simple-substrate:v3:entity/b00bf180-1467-5ce3-8d88-650da4a342d4>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Q3 — Reuse mature execution infrastructure\""
+    },
+    {
+      "code": "\"REQ-007\"",
+      "id": "<urn:simple-substrate:v3:entity/8444cfc2-5645-5ac3-b55f-af7a7c928eb8>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"U2 — Inspectable reproducible scoped context\""
+    },
+    {
+      "code": "\"REQ-008\"",
+      "id": "<urn:simple-substrate:v3:entity/61a1b2d8-b0b0-539a-a010-38f85350bcf0>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Q1 — Standard expressive inquiry and constraint authoring\""
+    },
+    {
+      "code": "\"REQ-009\"",
+      "id": "<urn:simple-substrate:v3:entity/76b64a5d-5444-5c00-af22-a7a0d2e0adaa>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"S1 — Representative scale investigation targets\""
+    },
+    {
+      "code": "\"REQ-010\"",
+      "id": "<urn:simple-substrate:v3:entity/f1334080-7a1c-5379-8167-78c60c0b7bc9>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"K1 — Stable identity, coherent native inquiry and history\""
+    },
+    {
+      "code": "\"REQ-011\"",
+      "id": "<urn:simple-substrate:v3:entity/a26e60ff-6b01-52db-92cb-6fcd3b30b7c1>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"A2 — Immutable intents, dependencies and semantic preconditions\""
+    },
+    {
+      "code": "\"REQ-012\"",
+      "id": "<urn:simple-substrate:v3:entity/9d426ad4-66da-55e7-a7c3-13091ae66868>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"A4 — Recoverable verifiable publication and continuity\""
+    },
+    {
+      "code": "\"REQ-013\"",
+      "id": "<urn:simple-substrate:v3:entity/d4682df3-c59e-58f9-bc47-b08390f87f3b>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"K3 — Coherent checked transactions and fail-closed capabilities\""
+    },
+    {
+      "code": "\"REQ-014\"",
+      "id": "<urn:simple-substrate:v3:entity/568ece81-f91a-5ff8-a11d-e09ace5ae9ba>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"I1 — Localized validation and realization\""
+    },
+    {
+      "code": "\"REQ-015\"",
+      "id": "<urn:simple-substrate:v3:entity/2a00c981-6021-5967-956b-8c29f6b08d32>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"Q2 — Representative graph inquiry patterns and witnesses\""
+    },
+    {
+      "code": "\"REQ-016\"",
+      "id": "<urn:simple-substrate:v3:entity/feea7f5e-e51d-58b6-98b7-7338313fc2ec>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"C4 — Independent checkout collaboration and recovery\""
+    },
+    {
+      "code": "\"REQ-017\"",
+      "id": "<urn:simple-substrate:v3:entity/ae29fb3a-4e85-5a99-af34-6fec2d237106>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"P2 — Maintained API and explicit migration scope\""
+    },
+    {
+      "code": "\"REQ-018\"",
+      "id": "<urn:simple-substrate:v3:entity/fd420dea-968b-5e3e-ad94-7d4a0fc3c148>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"C1 — Project-configurable knowledge grammar\""
+    },
+    {
+      "code": "\"REQ-019\"",
+      "id": "<urn:simple-substrate:v3:entity/839abb48-bdb7-589c-8fca-8eb459f76226>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"G1 — Independent identity of assertions\""
+    },
+    {
+      "code": "\"REQ-020\"",
+      "id": "<urn:simple-substrate:v3:entity/3aba757a-2852-5a2c-9a19-5373909e80ff>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"I5 — Reconstructible derived computation and explicit freshness\""
+    },
+    {
+      "code": "\"REQ-021\"",
+      "id": "<urn:simple-substrate:v3:entity/e82cb268-e4f2-5b5a-a23b-ca9611a28a09>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"B1 — Separable reusable architecture\""
+    },
+    {
+      "code": "\"REQ-022\"",
+      "id": "<urn:simple-substrate:v3:entity/d7138255-040a-5e31-abcc-bf55544ced16>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"U3 — Deliberate evaluation and migration of existing workflows\""
+    },
+    {
+      "code": "\"REQ-023\"",
+      "id": "<urn:simple-substrate:v3:entity/01a52eb7-eef4-5cb6-9a1b-9b2b33a183b6>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"K4 — Correction, withdrawal and standing evolution\""
+    },
+    {
+      "code": "\"REQ-024\"",
+      "id": "<urn:simple-substrate:v3:entity/740bccc2-562b-5e03-b4d6-da6807b56b91>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"A3 — Explicit authority and current-state publication review\""
+    },
+    {
+      "code": "\"REQ-025\"",
+      "id": "<urn:simple-substrate:v3:entity/e91d7dd0-19d5-56fb-a481-af2cca632555>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"S2 — Contention, topology and resource envelope\""
+    },
+    {
+      "code": "\"REQ-026\"",
+      "id": "<urn:simple-substrate:v3:entity/b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"M1 — Attributed material and exact composition provenance\""
+    },
+    {
+      "code": "\"REQ-027\"",
+      "id": "<urn:simple-substrate:v3:entity/2ffebe25-6c97-586a-9f32-8dfc0d35ee67>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"P1 — Identified installable checked-update binding and SDK\""
+    },
+    {
+      "code": "\"REQ-028\"",
+      "id": "<urn:simple-substrate:v3:entity/1b5b4453-ed98-562a-b3e7-1d490891e528>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"K2 — Attributed material, revisions and retained context\""
+    },
+    {
+      "code": "\"REQ-029\"",
+      "id": "<urn:simple-substrate:v3:entity/989165cf-2c37-53fe-9f7d-00de0ef22510>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"U1 — Project-evolvable representation and collaboration\""
+    },
+    {
+      "code": "\"REQ-030\"",
+      "id": "<urn:simple-substrate:v3:entity/9f108c74-ffa4-5527-a7db-6966aa2844e1>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"A1 — Permanent identities independent of display codes\""
+    },
+    {
+      "code": "\"REQ-031\"",
+      "id": "<urn:simple-substrate:v3:entity/c98704d6-0474-579f-8658-1c04c341b47f>",
+      "scheme": "\"REQUIREMENT\"",
+      "status": "\"Active\"",
+      "title": "\"I4 — Coherent advisory findings and transactional enforcement\""
     },
     {
       "code": "\"SEC-001\"",
@@ -1203,6 +1406,7 @@
     "OBS-038": "a850691b-9e69-5cce-bf6c-d43467ffcb6b",
     "OBS-039": "59901a3c-a39a-5c35-875d-cffdb7b0cb45",
     "OBS-040": "78c0ab61-dd2f-5fc2-b503-a68539b265d4",
+    "OBS-041": "71341e89-85c4-5306-b530-0c39d3f7c0cb",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-033": "0e485ce1-d756-5503-b225-59acfc3249e6",
     "OBS-LURIA-034": "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
@@ -1230,6 +1434,34 @@
     "REQ-001": "067f82b1-0d5a-5bb7-9875-11f53c3d2288",
     "REQ-002": "c8507dcf-8160-50c0-ab14-5f1b2f1d1d40",
     "REQ-003": "4968a93c-d8e9-58f4-8e37-9972439d7c0f",
+    "REQ-004": "235772d4-e8bd-58d3-91f6-5f3ac805cc75",
+    "REQ-005": "6ed9ed58-bc3e-53ee-8b4c-53b9b178828b",
+    "REQ-006": "b00bf180-1467-5ce3-8d88-650da4a342d4",
+    "REQ-007": "8444cfc2-5645-5ac3-b55f-af7a7c928eb8",
+    "REQ-008": "61a1b2d8-b0b0-539a-a010-38f85350bcf0",
+    "REQ-009": "76b64a5d-5444-5c00-af22-a7a0d2e0adaa",
+    "REQ-010": "f1334080-7a1c-5379-8167-78c60c0b7bc9",
+    "REQ-011": "a26e60ff-6b01-52db-92cb-6fcd3b30b7c1",
+    "REQ-012": "9d426ad4-66da-55e7-a7c3-13091ae66868",
+    "REQ-013": "d4682df3-c59e-58f9-bc47-b08390f87f3b",
+    "REQ-014": "568ece81-f91a-5ff8-a11d-e09ace5ae9ba",
+    "REQ-015": "2a00c981-6021-5967-956b-8c29f6b08d32",
+    "REQ-016": "feea7f5e-e51d-58b6-98b7-7338313fc2ec",
+    "REQ-017": "ae29fb3a-4e85-5a99-af34-6fec2d237106",
+    "REQ-018": "fd420dea-968b-5e3e-ad94-7d4a0fc3c148",
+    "REQ-019": "839abb48-bdb7-589c-8fca-8eb459f76226",
+    "REQ-020": "3aba757a-2852-5a2c-9a19-5373909e80ff",
+    "REQ-021": "e82cb268-e4f2-5b5a-a23b-ca9611a28a09",
+    "REQ-022": "d7138255-040a-5e31-abcc-bf55544ced16",
+    "REQ-023": "01a52eb7-eef4-5cb6-9a1b-9b2b33a183b6",
+    "REQ-024": "740bccc2-562b-5e03-b4d6-da6807b56b91",
+    "REQ-025": "e91d7dd0-19d5-56fb-a481-af2cca632555",
+    "REQ-026": "b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7",
+    "REQ-027": "2ffebe25-6c97-586a-9f32-8dfc0d35ee67",
+    "REQ-028": "1b5b4453-ed98-562a-b3e7-1d490891e528",
+    "REQ-029": "989165cf-2c37-53fe-9f7d-00de0ef22510",
+    "REQ-030": "9f108c74-ffa4-5527-a7db-6966aa2844e1",
+    "REQ-031": "c98704d6-0474-579f-8658-1c04c341b47f",
     "SEC-001": "3b74196f-4a9f-51ca-9e5b-4e3575f6134c",
     "SEC-002": "c8b50a1a-64bd-5f9d-89fd-11afd8b2b3a5",
     "SEC-003": "8776d2aa-e86f-58f5-8112-36073c4f0068",

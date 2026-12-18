@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Quote discontinuous Unicode ranges, compose and revise with split/copied occurrences; resolve pinned material, attribution and exact earlier origins after edits and restore.",
+      "body": "# M1 — Attributed material and exact composition provenance\n\n## Existing product requirement M1\n\nIndependently addressable attributed material and exact provenance through composition without a second authoritative store.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L161; row M1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing M1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier M1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing M1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "4f95c715-389c-5843-b0a9-3bdcacf07d3d",
+        "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L161; row M1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "M1 — Attributed material and exact composition provenance"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 360,
+    "head": "8e8c6c2d-8268-5bf8-87c4-11d0016d3b45",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ea9413dae71466e2f03cbb378fde4b251b5268532f1613f3ea4c9c4ef4a5b308"
+  },
+  "format": 1,
+  "id": "0c134bc5-345a-50ab-99cc-33842f0ef6c9",
+  "profile": null,
+  "reason": "Refile submitted intent b6ad7292-31e8-4f38-998c-d412bb5746a0 (G68), row M1, under #120; transcription unchanged."
+}
