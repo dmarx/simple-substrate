@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "value": "Superseded by an equivalent check with the same rule written as OPTIONAL with !BOUND instead of FILTER NOT EXISTS (GL-019, OBS-056; dmarx/simple-substrate#202)."
+    },
+    "name": "record-check-grounds"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 475,
+    "head": "691ecb6c-ff0d-5aed-9b26-bda282c658be",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "766c457c9d3983b451a2975409e44a9dee86086b043439fafed372e26b13bb5c"
+  },
+  "format": 1,
+  "id": "cc7afa38-7751-557e-a831-2e089519cff1",
+  "profile": null,
+  "reason": "Record why CHK-008 stands down."
+}

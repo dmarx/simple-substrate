@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 470,
-    "head": "41cf7b9d-77da-53e3-9266-a1cca51863bb",
+    "generation": 477,
+    "head": "7599359d-fad3-5527-be0d-a4355bae833c",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "4fca84947baefbb4c33c2d11e872e621b9dcfe7d4f77e860666c0fd21c598fb9"
+    "sha256": "721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "996f981236b7762f863544d4708b02ee9dceca3692fb953f0505d2c509d21ae4",
-    "ROADMAP.md": "f5a6889aa6f2c58b4034ad15e33c094a437b0b926b372f6c5bd2efc67e8b0262",
-    "STATE.md": "0b0dc582a70ef6322028c53fe9d63fdc009c2f57f21a8cc96c44212a0748df29"
+    "README.md": "19d9ba7ff4c6ba334b12c2a7545d6158a6b6d5cc7dde0a9538f9a5c3b6ddf91c",
+    "ROADMAP.md": "b83225b9645c298512f5d5573690adec46c1936537e993ca89a58a12da1e6d46",
+    "STATE.md": "6713d071109b645aaccacc6e4cb445967b7ff779af708c459bde5040fe477b5a"
   },
   "entries": [
     {
@@ -61,7 +61,7 @@
       "code": "\"CHK-003\"",
       "id": "<urn:simple-substrate:v3:entity/870f966d-da5b-56b2-b4a2-d7f83f010a49>",
       "scheme": "\"CHECK\"",
-      "status": "\"Active\"",
+      "status": "\"Superseded\"",
       "title": "\"Every labelled entry has a body\""
     },
     {
@@ -96,7 +96,7 @@
       "code": "\"CHK-008\"",
       "id": "<urn:simple-substrate:v3:entity/2ae5cbb5-3241-53ea-acee-f9d710c3f54c>",
       "scheme": "\"CHECK\"",
-      "status": "\"Active\"",
+      "status": "\"Superseded\"",
       "title": "\"Active decisions cite an observation\""
     },
     {
@@ -119,6 +119,20 @@
       "scheme": "\"CHECK\"",
       "status": "\"Active\"",
       "title": "\"Observations tagged for upstream are relayed\""
+    },
+    {
+      "code": "\"CHK-012\"",
+      "id": "<urn:simple-substrate:v3:entity/af5cec14-3795-5001-828f-14f03a6f266f>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Every labelled entry has a body\""
+    },
+    {
+      "code": "\"CHK-013\"",
+      "id": "<urn:simple-substrate:v3:entity/bde7ccaf-309a-59d3-adb6-090898dd7ee5>",
+      "scheme": "\"CHECK\"",
+      "status": "\"Active\"",
+      "title": "\"Active decisions cite an observation\""
     },
     {
       "code": "\"CON-001\"",
@@ -1618,6 +1632,8 @@
     "CHK-009": "069d7619-7207-5277-be80-f3b99f9ad290",
     "CHK-010": "77ce9142-895c-529c-97e8-750956f84353",
     "CHK-011": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+    "CHK-012": "af5cec14-3795-5001-828f-14f03a6f266f",
+    "CHK-013": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
