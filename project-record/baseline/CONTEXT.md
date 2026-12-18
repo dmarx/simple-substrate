@@ -1,6 +1,6 @@
 # Project context
 
-Generation 460. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 461. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1755,6 +1755,43 @@ WS-022 run 1, 2026-12-18, covering measures 1–3 of experiments/path-queries/RE
 - Datalog engines;
 - SQL engines other than DuckDB.
 Reference: 9a11a131-b905-517c-9d9a-ac418b4d0ce5
+
+# Scripted authoring of a 322-entry record: cost, refusals and requiredness
+
+The manuscript-record experiment (dmarx/simple-substrate#189, merged at 79c056f) builds a fresh
+record of 322 entries in process with the SDK's runtime: 930 actions in 78 checked transactions,
+281 of the entries mirrored from a nucleation manuscript, five native checks. Four findings about the substrate, read against the code
+at 79c056fbbf8b2fb11f23d6af08e7eaef76cbfa5d.
+
+1. **One entry per checked transaction makes a scripted build quadratic.** Filing each entry in its
+   own `checked_update` ran for more than five minutes on the first phase without finishing; each
+   transaction's check evaluation grew with the store. Planning 40 filings against one base and
+   staging them in one checked transaction (one check run per batch) completed the same phase in
+   36-40 s over 51 transactions, at about 89 MB peak RSS. This is OBS-032's mechanism (cost scales
+   with chain length times record size) met at authoring time rather than in CI, and the measure
+   WS-005 targets. The batching is a caller workaround: actions in a batch must not depend on one
+   another's effects, and a refusal discards the whole batch.
+2. **A refusal does not say which check refused.** `Rejected(results)` (simple_substrate/store.py)
+   carries the candidate's results, positionally, without the name or identity of the check that
+   produced each. With several native checks Active, the caller has to infer the check from the
+   shape of the offending rows. The experiment's tests assert on offending rows for that reason.
+3. **A scheme field's `required: true` is not enforced at create.** `plan_action`
+   (luria_sdk/runtime.py) refuses a create that lacks an action's `required` inputs, and
+   `check_conditions` enforces `required_when` and `forbidden_when`, but nothing refuses a create
+   that omits a field the scheme marks `required` unless the action lists it too. The one compiled
+   requiredness check is for mediated references (`mediate.reference_checks`). The experiment's
+   profile generator derives each create action's `required` list from its scheme to close the gap.
+   Whether scheme-level `required` should be enforced, compiled into a check, or documented as
+   descriptive is a design question, not settled here.
+4. **What went right: a blocking check caught the author's own ordering.** A blocking native check
+   (no local claim may rely on an entry an active DISTINCTION splits) refused the experiment's
+   filing that split CLAIM-1144 while a thesis still rested on it. The repair (repoint, then split)
+   was the right order; the guard enforced a principle (DP-006) that the script had broken by
+   accident. Turning the guards advisory makes the experiment's sabotage test fail, so the refusal
+   is the check's and not incidental.
+
+No change to the kernel, SDK or any standing is proposed here.
+Reference: ab3b3eed-ad70-5d29-a165-7330f5668922
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
