@@ -57,6 +57,12 @@ class Arm:
     """
     name = ""
     check = None
+    # Scoped variants keep the check text fixed but scope it to the write: each update
+    # first clears `ss:pending`, a supersession write records its new edge there, and
+    # `scoped_check` walks only from those edges (the SDK's provisional delta graph
+    # can play this role in a native record).
+    scoped = False
+    scoped_check = None
 
     def __init__(self, corpus):
         self.corpus = corpus
@@ -80,16 +86,23 @@ class Arm:
     def held_triples(self):
         return {(s, f, t) for _, s, f, t, live in self.corpus.assertions if live}
 
-    def write(self, update):
+    def write(self, update, pending=""):
         if self.check is None:
             self.store.update(PREFIX + update)
             return True
-        accepted, _ = self.store.checked_update(PREFIX + update, [(PREFIX + self.check, "false")])
+        check = self.check
+        if self.scoped:
+            update = "CLEAR SILENT GRAPH ss:pending ; " + update
+            if pending:
+                update += f" ; INSERT DATA {{ GRAPH ss:pending {{ {pending} }} }}"
+            check = self.scoped_check
+        accepted, _ = self.store.checked_update(PREFIX + update, [(PREFIX + check, "false")])
         return accepted
 
     def connect(self, ident, s, f, t):
         self.edge[ident] = (s, f, t)
-        return self.write(self.connect_update(ident, s, f, t) + self.rederive(s, f))
+        pending = f"{entity(s)} {rel(f)} {entity(t)}" if f in SUPERSESSION else ""
+        return self.write(self.connect_update(ident, s, f, t) + self.rederive(s, f), pending)
 
     def retire(self, ident):
         s, f, t = self.edge[ident]
@@ -248,6 +261,7 @@ class A1(Direct, A0):
     check = ("ASK { GRAPH ss:derived { { SELECT DISTINCT ?x { ?x rel:superseded_by ?a } } "
              "?x rel:superseded_by+ ?x } }")
     affected = "?k ss:source {g} ; ss:predicate rel:concludes ; ss:target ?c ."
+    scoped_check = "ASK { GRAPH ss:pending { ?s rel:superseded_by ?t } GRAPH ss:derived { ?t rel:superseded_by* ?s } }"
 
     def connect_update(self, ident, s, f, t):
         return (A0.connect_update(self, ident, s, f, t) +
@@ -271,6 +285,7 @@ class A2(Direct):
     # Not `?k rdf:reifies <<( {g} rel:concludes ?c )>>`: a variable inside a triple term
     # is unindexed here (191 ms against 0.26 ms for the asserted triple, at 10x).
     affected = "{{ {g} rel:concludes ?c }} UNION {{ VALUES ?c {{ {retired} }} }}"
+    scoped_check = "ASK { GRAPH ss:pending { ?s rel:superseded_by ?t } ?t rel:superseded_by* ?s }"
 
     def connect_update(self, ident, s, f, t):
         a, s, f, t = entity("assertion/" + ident), entity(s), rel(f), entity(t)
@@ -302,4 +317,15 @@ class A2Unanchored(A2):
     anchored = False
 
 
+class A1Scoped(A1):
+    name = "A1-derived-direct-graph-scoped-check"
+    scoped = True
+
+
+class A2Scoped(A2):
+    name = "A2-rdf12-reifiers-scoped-check"
+    scoped = True
+
+
 ARMS = (A0, A1, A1Unanchored, A2, A2Unanchored)
+SCOPED = (A1Scoped, A2Scoped)  # writes only: reads are A1's and A2's

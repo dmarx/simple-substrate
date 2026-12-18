@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpus  # noqa: E402
 import oracle  # noqa: E402
 import writes  # noqa: E402
-from oxigraph_arms import A0, A1, A2, Store  # noqa: E402
-from sql_arms import SQL_ARMS  # noqa: E402
+from oxigraph_arms import A0, A1, A2, SCOPED, Store  # noqa: E402
+from sql_arms import SQL_ARMS, SQL_SCOPED  # noqa: E402
 from test_path_queries import FIXTURE  # noqa: E402
 
 CHECKED = callable(getattr(Store, "checked_update", None))
@@ -56,11 +56,11 @@ class WritesTest(unittest.TestCase):
 
     @unittest.skipUnless(CHECKED, "needs the forked binding's checked_update")
     def test_oxigraph_checked(self):
-        for arm in (A1, A2):
+        for arm in (A1, A2) + SCOPED:
             self.run_ops(arm, OPS)
 
     def test_sql_checked(self):
-        for arm in SQL_ARMS:
+        for arm in SQL_ARMS + SQL_SCOPED:
             self.run_ops(arm, OPS)
 
 

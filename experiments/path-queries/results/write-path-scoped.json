@@ -1,0 +1,456 @@
+{
+  "writes_per_workload": 20,
+  "plant_every": 25,
+  "scales": {
+    "1": {
+      "A1-derived-direct-graph-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.206,
+            "bytes": 10656333
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 0.95,
+            "p95_ms": 1.1,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 1.25,
+            "p95_ms": 1.43,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 1.66,
+            "p95_ms": 2.13,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 1.69,
+            "p95_ms": 2.61,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 0.92,
+            "p95_ms": 1.24,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A2-rdf12-reifiers-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.225,
+            "bytes": 9225618
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 0.64,
+            "p95_ms": 0.74,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 0.89,
+            "p95_ms": 1.11,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 1.27,
+            "p95_ms": 1.64,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 1.75,
+            "p95_ms": 1.98,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 0.89,
+            "p95_ms": 0.91,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-duckdb-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.029,
+            "bytes": 566180
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 3.83,
+            "p95_ms": 4.99,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 2.78,
+            "p95_ms": 3.29,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 2.8,
+            "p95_ms": 2.98,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 2.73,
+            "p95_ms": 2.92,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 3.39,
+            "p95_ms": 4.0,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-sqlite-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.027,
+            "bytes": 566180
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 0.05,
+            "p95_ms": 0.14,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 0.02,
+            "p95_ms": 0.06,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 0.02,
+            "p95_ms": 0.03,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 0.03,
+            "p95_ms": 0.08,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 0.08,
+            "p95_ms": 0.12,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      }
+    },
+    "10": {
+      "A1-derived-direct-graph-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 2.369,
+            "bytes": 106821919
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 1.08,
+            "p95_ms": 1.51,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 1.46,
+            "p95_ms": 1.7,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 1.69,
+            "p95_ms": 1.81,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 1.69,
+            "p95_ms": 2.93,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 1.06,
+            "p95_ms": 1.16,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A2-rdf12-reifiers-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 2.342,
+            "bytes": 92514920
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 1.17,
+            "p95_ms": 1.61,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 1.84,
+            "p95_ms": 2.08,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 1.67,
+            "p95_ms": 2.56,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 1.28,
+            "p95_ms": 1.9,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 0.96,
+            "p95_ms": 1.25,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-duckdb-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.297,
+            "bytes": 6275562
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 5.25,
+            "p95_ms": 6.7,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 5.05,
+            "p95_ms": 5.89,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 4.48,
+            "p95_ms": 5.34,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 4.58,
+            "p95_ms": 5.48,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 5.12,
+            "p95_ms": 6.14,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-sqlite-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 0.325,
+            "bytes": 6275562
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 0.7,
+            "p95_ms": 0.79,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 0.06,
+            "p95_ms": 0.1,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 0.08,
+            "p95_ms": 0.12,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 0.06,
+            "p95_ms": 0.11,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 1.0,
+            "p95_ms": 1.89,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      }
+    },
+    "100": {
+      "A1-derived-direct-graph-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 28.39,
+            "bytes": 1069765856
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 1.72,
+            "p95_ms": 1.82,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 2.13,
+            "p95_ms": 2.58,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 2.88,
+            "p95_ms": 3.42,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 2.52,
+            "p95_ms": 2.91,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 1.68,
+            "p95_ms": 1.99,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A2-rdf12-reifiers-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 21.587,
+            "bytes": 926696168
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 1.39,
+            "p95_ms": 1.76,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 1.71,
+            "p95_ms": 2.01,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 2.28,
+            "p95_ms": 2.66,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 2.06,
+            "p95_ms": 2.6,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 1.3,
+            "p95_ms": 1.43,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-duckdb-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 2.513,
+            "bytes": 66438599
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 11.92,
+            "p95_ms": 13.33,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 13.18,
+            "p95_ms": 15.57,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 12.26,
+            "p95_ms": 13.67,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 12.15,
+            "p95_ms": 13.93,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 11.44,
+            "p95_ms": 15.14,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      },
+      "A3-sqlite-recursive-cte-scoped-check": {
+        "canonical": {
+          "all": {
+            "seconds": 3.384,
+            "bytes": 66438599
+          }
+        },
+        "workloads": {
+          "W1-connect-supersession": {
+            "median_ms": 7.6,
+            "p95_ms": 8.64,
+            "n": 20
+          },
+          "W2-retire-supersession": {
+            "median_ms": 0.11,
+            "p95_ms": 0.16,
+            "n": 20
+          },
+          "W3-connect-arg-premise": {
+            "median_ms": 0.13,
+            "p95_ms": 0.17,
+            "n": 20
+          },
+          "W4-reject-arg": {
+            "median_ms": 0.11,
+            "p95_ms": 0.16,
+            "n": 20
+          },
+          "W5-close-cycle-refused": {
+            "median_ms": 14.92,
+            "p95_ms": 29.71,
+            "n": 20
+          }
+        },
+        "acceptance_matches_oracle": true,
+        "features_match_oracle_after": true
+      }
+    }
+  }
+}

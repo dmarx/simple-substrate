@@ -29,10 +29,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpus  # noqa: E402
 import oracle  # noqa: E402
 import writes  # noqa: E402
-from oxigraph_arms import A0, A1, A2  # noqa: E402
-from sql_arms import SQL_ARMS  # noqa: E402
+from oxigraph_arms import A0, A1, A2, SCOPED  # noqa: E402
+from sql_arms import SQL_ARMS, SQL_SCOPED  # noqa: E402
 
-ARMS = (A0, A1, A2) + SQL_ARMS
+ARMS = (A0, A1, A2) + SCOPED + SQL_ARMS + SQL_SCOPED
 
 
 def workloads(data, n):
@@ -103,6 +103,8 @@ def main(argv=None):
     p.add_argument("--scales", default="1,10,100")
     p.add_argument("--writes", type=int, default=20)
     p.add_argument("--plant-every", type=int, default=25)
+    p.add_argument("--arms", help="comma-separated arm names to run (default: all)")
+    p.add_argument("--label", help="results file suffix: write-path-<label>.json")
     p.add_argument("--enforce", action="store_true")
     a = p.parse_args(argv)
     base, _ = corpus.load(a.corpus)
@@ -111,9 +113,11 @@ def main(argv=None):
         print(f"scale {k}x", flush=True)
         data = corpus.plant(corpus.scale(base, k), a.plant_every)
         loads = workloads(data, a.writes)
-        report["scales"][str(k)] = {arm.name: bench_arm(arm, data, loads) for arm in ARMS}
+        arms = [arm for arm in ARMS if not a.arms or arm.name in a.arms.split(",")]
+        report["scales"][str(k)] = {arm.name: bench_arm(arm, data, loads) for arm in arms}
     a.output.mkdir(parents=True, exist_ok=True)
-    (a.output / "write-path.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    name = f"write-path-{a.label}.json" if a.label else "write-path.json"
+    (a.output / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     ok = all(r["acceptance_matches_oracle"] and r["features_match_oracle_after"]
              for s in report["scales"].values() for r in s.values())
     print("ALL CORRECT" if ok else "MISMATCH")

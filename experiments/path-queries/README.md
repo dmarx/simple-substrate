@@ -277,3 +277,57 @@ The SQL arms identify entries by code and the RDF arms by 70-character UUID IRIs
   - At 100×, F2 takes 6.6–11 s, and every checked write about 170 ms.
   - DuckDB is 5–30× faster on reads and 10× faster on checked writes, and needs neither a fork nor derived data. Choosing it is ADR-001's decision, not this rule's.
 - **What run 2 needs from the owner:** a numeric envelope, or a restated rule. The SQL candidates now include SQLite, which is slower than DuckDB but supports concurrent readers and is a row store.
+
+## Run 3 (2026-12-18): rollback, and checks scoped to the write
+
+Prompted by the owner after run 2: is rollback costly, and can a check look only at what the transaction changed?
+
+How to run:
+- `rollback.py` → `results/rollback.json`.
+- `write_bench.py --arms <scoped arms> --label scoped` → `results/write-path-scoped.json`.
+- `test_writes.py` covers the scoped variants; a scoped check that never fires fails 44 subtests.
+- CI's `writes` job runs `rollback.py` at 1×.
+
+### W6: rollback against commit
+
+The same transaction of N new `uses` assertions runs twice, ending once in commit and once in rollback, with identical check work on both paths:
+- `trivial` mode checks `ASK {}` (`SELECT 1`), so only the apply-then-publish-or-discard cost remains.
+- `global` mode runs the full supersession-cycle check.
+
+Every run checks that a commit added exactly N live assertions and a rollback none. The SQL inserts use multi-row `VALUES` in chunks of 1,000: DuckDB's `executemany` inserts row by row and took 1.75 s for 10,000 rows at 1×.
+
+Median ms at 100× (commit / rollback):
+
+| Arm | trivial, 1 | trivial, 10,000 | global, 1 | global, 100 | global, 10,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A0 | 0.7 / 0.7 | 673 / 666 | not expressible | | |
+| A1 | 0.7 / 0.8 | 993 / 941 | 176 / 179 | 188 / 203 | 1,174 / 1,214 |
+| A2 | 0.7 / 0.7 | 755 / 713 | 177 / 184 | 197 / 211 | 891 / 970 |
+| A3 DuckDB | 1.8 / 1.7 | 462 / 400 | 17 / 16 | 20 / 21 | 429 / 372 |
+| A3 SQLite | 0.06 / 0.09 | 48 / 56 | 34 / 36 | 39 / 41 | 106 / 114 |
+
+- **Rollback costs about what commit costs,** within about ±10% on every engine at every size. Neither path is a hidden cost, and Oxigraph's discard on a failed expectation is no dearer than its publish.
+- **The check runs once per transaction,** so batching spreads it out: on Oxigraph, 100 writes plus the check cost about 190–200 ms against 176 ms for one.
+- **Per write inside a large transaction:** Oxigraph about 70–100 µs, DuckDB about 40 µs, SQLite about 5 µs. On Oxigraph that includes parsing the update text.
+
+### Checks scoped to the write
+
+The check text stays fixed, as native CHECK entries require (DEC-003). Each transaction records the supersession edges it adds in a `pending` set (a named graph on Oxigraph, a table in SQL), and the check walks only from those edges: can the new edge's target reach its source? A native record has the same information in the provisional delta graphs that checks already see. Retires and status changes add no supersession edge, so their scoped check is empty.
+
+Median ms per checked write at 100×, global check against scoped check:
+
+| Arm | global (run 2) | scoped |
+| --- | ---: | ---: |
+| A1 | 172–175 | 1.7–2.9 |
+| A2 | 172–179 | 1.3–2.3 |
+| A3 DuckDB | 14–18 | 11–13 |
+| A3 SQLite | 30–32 | 0.1 (no new supersession) to 7.6–15 (walking one) |
+
+- Every scoped write's acceptance matched the oracle at every scale, all cycles were refused, and every feature matched afterwards.
+- **On Oxigraph, scoping removes about 99% of the checked-write cost:** 172 ms becomes 1.3–2.9 ms at 100× (0.6–1.8 ms at 1×). For writes that add a supersession, A1 and A2 are now faster than both SQL engines; for writes that add none, SQLite's empty scoped check (0.1 ms) is faster still.
+- **DuckDB barely improves.** The likely reason is that it has no index for the recursive join and scans the assertion table at each step. That is an inference, not measured.
+- **The finding is about check design, not engine:** a check written against the whole final state costs what the whole graph costs. The pending-set form needs:
+  - the transaction's changes to be queryable, which the SDK's delta graphs already are;
+  - checks written against them.
+
+  A check that must hold globally, but can only be broken by what a write adds, can be written this way. Not every check has that property.

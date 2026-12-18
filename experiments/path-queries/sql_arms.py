@@ -40,11 +40,16 @@ def walk_sql(base, select="SELECT x, y FROM r"):
 
 
 CYCLE = walk_sql(edges(SUPERSESSION), "SELECT count(*) FROM r WHERE x = y")
+# The same check scoped to the write: from each new supersession's target, can its source be reached?
+SCOPED_CYCLE = """WITH RECURSIVE r(goal, x) AS (SELECT s, t FROM pending
+    UNION SELECT r.goal, a.t FROM r JOIN a ON a.s = r.x AND a.f = 'superseded_by' AND a.live)
+    SELECT count(*) FROM r WHERE x = goal"""
 
 
 class SqlArm:
     name = ""
     db = None
+    scoped = False  # scoped variants record a write's new supersessions in `pending` and check only those
 
     def rows(self, text, params=()):
         return self.db.execute(text, params).fetchall()
@@ -65,9 +70,11 @@ class SqlArm:
         """Run (sql, params) pairs in one transaction; commit only if no supersession cycle results."""
         self.db.execute("BEGIN")
         try:
+            if self.scoped:
+                self.db.execute("DELETE FROM pending")
             for sql, params in statements:
                 self.db.execute(sql, params)
-            ok = self.rows(CYCLE)[0][0] == 0
+            ok = self.rows(SCOPED_CYCLE if self.scoped else CYCLE)[0][0] == 0
         except BaseException:
             self.db.execute("ROLLBACK")
             raise
@@ -75,7 +82,10 @@ class SqlArm:
         return ok
 
     def connect(self, ident, s, f, t):
-        return self.checked([("INSERT INTO a VALUES (?, ?, ?, ?, ?)", (ident, s, f, t, True))])
+        statements = [("INSERT INTO a VALUES (?, ?, ?, ?, ?)", (ident, s, f, t, True))]
+        if self.scoped and f in SUPERSESSION:
+            statements.append(("INSERT INTO pending VALUES (?, ?)", (s, t)))
+        return self.checked(statements)
 
     def retire(self, ident):
         return self.checked([("UPDATE a SET live = false WHERE id = ?", (ident,))])
@@ -100,6 +110,7 @@ class A3(SqlArm):
         with TemporaryDirectory() as tmp:  # bulk COPY; row-by-row executemany took 552 s at 100x
             self.copy(Path(tmp) / "docs.csv", "docs", ((c, s, st) for c, (s, st) in corpus.docs.items()))
             self.copy(Path(tmp) / "a.csv", "a", corpus.assertions)
+        self.db.execute("CREATE TABLE pending(s VARCHAR, t VARCHAR)")
 
     def copy(self, path, table, rows):
         with path.open("w", newline="", encoding="utf-8") as f:
@@ -118,6 +129,18 @@ class A3SQLite(SqlArm):
         self.db.executemany("INSERT INTO a VALUES (?, ?, ?, ?, ?)", corpus.assertions)
         self.db.execute("CREATE INDEX a_f_s ON a(f, s)")
         self.db.execute("CREATE INDEX a_s ON a(s)")
+        self.db.execute("CREATE TABLE pending(s TEXT, t TEXT)")
+
+
+class A3Scoped(A3):
+    name = "A3-duckdb-recursive-cte-scoped-check"
+    scoped = True
+
+
+class A3SQLiteScoped(A3SQLite):
+    name = "A3-sqlite-recursive-cte-scoped-check"
+    scoped = True
 
 
 SQL_ARMS = (A3, A3SQLite)
+SQL_SCOPED = (A3Scoped, A3SQLiteScoped)  # writes only: reads are A3's

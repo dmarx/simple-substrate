@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 464,
-    "head": "34be1b06-4e9e-57d4-b4b9-99918b4fecff",
+    "generation": 466,
+    "head": "670a76ee-9a0e-5f46-a9f7-c7deee1f55ac",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "4e89ebbf0aa7b0351dcec4e4e77d0c12c6b7d0f795baa69d62f84f6e225bae9b"
+    "sha256": "c2be6a0c0b5d1ef3c184c50a21cad5ca6c0acc9474a31d6446a2d3b75939cb95"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "c65baf1728d7f57520c2eb2aa509dd6f5ef2a5727013d426e03ec0d374447aed",
-    "ROADMAP.md": "b819c6757f6f37e5da6fc9bd960f9e4429356687850d8fe91fa25979985e4d34",
-    "STATE.md": "149437f723716a4754ac2c84ff27a8d0fc4ee6af972641bdca7ff5581f97b12c"
+    "README.md": "48fa91a5754595c27f7753d6f85d676be6be898a94640391c79e42dc8f37543b",
+    "ROADMAP.md": "7303e8b4d399229af63e1a33e9b4cd26801df5be154be58b84984cb9ef8d7d56",
+    "STATE.md": "6470b1403973a19df2af9d26e81c533783b8862427b0458c81e2c55f7e38d915"
   },
   "entries": [
     {
@@ -905,6 +905,13 @@
       "title": "\"Path queries over relations, run 2: checked writes cost about 170 ms on Oxigraph and 15-30 ms in SQL at 100x, and the decision waits on a numeric envelope\""
     },
     {
+      "code": "\"OBS-055\"",
+      "id": "<urn:simple-substrate:v3:entity/edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Path queries over relations, run 3: rollback costs what commit costs, and checks scoped to the write cut Oxigraph's checked-write cost by about 99%\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1709,6 +1716,7 @@
     "OBS-052": "d5692da8-bd18-5d59-ab53-6d84ef513fd0",
     "OBS-053": "54ae95b7-c3ed-5ee2-a237-db1d0e8ede44",
     "OBS-054": "0f571e48-ca89-56a1-b11a-2bea54fda700",
+    "OBS-055": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
