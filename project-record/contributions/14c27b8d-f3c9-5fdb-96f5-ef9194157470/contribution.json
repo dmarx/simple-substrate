@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "The committed SQLite `.db` file is the record's source of truth. Burn previews, projections, the human-record site and exports are derived from it for reading and comparison; none is reingested.\n\nPull requests carry contributions, not changes to the `.db`, because Git cannot merge two edits of a binary file. At merge, a workflow applies the pull request's contributions to the default branch's database as one checked batch (REQ-034) and commits the result. CI previews a pull request's effects for review. A contribution refused at merge (a guard failed, a prerequisite is missing, a check failed) is redrafted.\n\nThis replaces the current model, in which each pull request commits a republished baseline and CI replays its contributions to verify it (OBS-058). Nucleation's Promote workflow follows the same pattern for its codes and views. It takes effect at the storage migration's cutover (WS-023).",
+      "code": "ADR-005",
+      "condition": "How contributions reach the default branch's record from the storage migration's cutover.",
+      "evidence": [
+        "b2b276fd-3e27-5421-aaa3-a566bdbdf93e"
+      ],
+      "title": "Commit the SQLite database and apply contributions at merge"
+    },
+    "name": "propose"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 507,
+    "head": "b2462a8b-9326-5b22-b959-060b8c503333",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fcdf99360fb69e0fbdb6ed3ad09992f2ffd6fcae603b9062b86ee09e1c2b97db"
+  },
+  "format": 1,
+  "id": "14c27b8d-f3c9-5fdb-96f5-ef9194157470",
+  "profile": null,
+  "reason": "Owner direction: commit the sqlite database and apply contributions at merge (dmarx/simple-substrate#206)."
+}

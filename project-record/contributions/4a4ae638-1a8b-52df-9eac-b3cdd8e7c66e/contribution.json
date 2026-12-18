@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "f4ccc9a9-e4fb-5505-8ede-af7551dfbb8f",
+      "value": "Owner direction, 2026-12-18 (dmarx/simple-substrate#206): \"let's make luria responsible for these identities instead of the substrate. then we can give each worktree its own local source of randomness.\""
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 511,
+    "head": "9a2c3a38-985b-50bd-b5be-b65c894377e2",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c903d1e75c338503a6498663f58ca33488f1da168ad8c9bf021496faa9518ee2"
+  },
+  "format": 1,
+  "id": "4a4ae638-1a8b-52df-9eac-b3cdd8e7c66e",
+  "profile": null,
+  "reason": "Record the owner's approval basis."
+}

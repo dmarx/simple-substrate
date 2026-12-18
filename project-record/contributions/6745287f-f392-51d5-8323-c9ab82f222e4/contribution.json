@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Counted on 2026-12-18 from the 490 contributions in project-record/contributions (G504).\n\n| Contribution feature | Uses | Applied at |\n|---|---|---|\n| format 3 (concurrent intent, rebase) | 117 | G20–G173 |\n| applied at a newer head than drafted against | 104 of the 117 | lag 1–45 generations |\n| `depends_on` (cites a contribution not yet applied) | 105 | |\n| `requires` (declared field preconditions) | 63 | |\n| profile-extension reconciliation | 49 | |\n| profile amendment carried by the contribution | 47 | |\n\nNone of these has been used in the roughly 330 generations since publication became direct.\n\nHow it works today:\n- A contribution's base is a sha256 of the whole canonical snapshot. Rebase checks that the base is an ancestor of the current head by rebuilding historical snapshots from per-generation deltas and hashing them (luria_sdk/concurrent.py).\n- Conflicts are found from semantic deltas and declared field guards, because RDF values have no row identity on which to keep a version.\n- An intent is bound to a profile digest, so any amendment invalidates it unless a separate reconciliation path applies (luria_sdk/reconciliation.py).\n- The store allocates UUIDv4 identities unless the caller supplies one. Portable contributions derive UUIDv5 identities from the contribution UUID, and `luria-record identity` predicts them, so that a draft can cite an entry before it is published.\n- Each pull request commits its contributions together with a republished baseline. CI replays the contributions against the default branch to verify that baseline.\n\nIn nucleation the same needs appear: many parallel agent pull requests merge onto a moved head, and entries cite one another before codes are concretized. There, temporary codes and \"cut from staging once the cited unit has merged\" serialize by hand.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "The concurrent-authorship machinery was used only in the submitted-inbox era"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 504,
+    "head": "b75fdb04-7321-5982-88b2-56d1977498da",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01"
+  },
+  "format": 1,
+  "id": "6745287f-f392-51d5-8323-c9ab82f222e4",
+  "profile": null,
+  "reason": "Record how the concurrent-authorship machinery was used."
+}

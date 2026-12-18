@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# A2 — Immutable intents, dependencies and semantic preconditions\n\n## Existing product requirement A2\n\nIndependent immutable intents, explicit dependencies and semantic preconditions; separate inspected context from current integration base.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L187; row A2; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing A2 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.\n\n## Revision (2026-12-18)\n\nOwner direction, 2026-12-18 (dmarx/simple-substrate#206): the needs stay and the mechanism changes. Contributions are applied at whatever head the default branch has at merge. Each records the `updated_at` of every row it read or edits, and apply refuses it if any changed. A citation of a row that does not exist yet fails its foreign key and waits. A changed definition of the action used refuses it. Explicit `depends_on`, `requires`, whole-snapshot bases, ancestor-snapshot reconstruction and profile-extension reconciliation are replaced; they existed because a base was a whole-snapshot hash and values had no row identity (OBS-058). The acceptance above still holds. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-15).\n",
+      "entry": "a26e60ff-6b01-52db-92cb-6fcd3b30b7c1",
+      "reference": "a1c2d790-d044-5aec-8235-191b999361d6"
+    },
+    "name": "correct-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 506,
+    "head": "a86c2d84-bb36-51e9-acef-fdc2cd912830",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "19996910a6a46a5c32b0596c56a70bf91247863439248fdf63dc6313f5f0fe56"
+  },
+  "format": 1,
+  "id": "b2462a8b-9326-5b22-b959-060b8c503333",
+  "profile": null,
+  "reason": "Restate A2: row-version guards replace the machinery."
+}

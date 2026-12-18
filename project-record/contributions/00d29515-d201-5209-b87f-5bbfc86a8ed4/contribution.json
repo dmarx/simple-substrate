@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "22896b08-3f37-564c-a2e6-8cbd41a48828",
+      "value": "Owner direction, 2026-12-18 (dmarx/simple-substrate#206): \"the .db object is the source of truth\"; on applying a pull request's contributions at merge as one checked batch: \"sure that works\"."
+    },
+    "name": "record-approval-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 508,
+    "head": "14c27b8d-f3c9-5fdb-96f5-ef9194157470",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "2ba40b825bea61cc771c1558b3107839716a274efcd6ab98ecacb1f107acf81f"
+  },
+  "format": 1,
+  "id": "00d29515-d201-5209-b87f-5bbfc86a8ed4",
+  "profile": null,
+  "reason": "Record the owner's approval basis."
+}

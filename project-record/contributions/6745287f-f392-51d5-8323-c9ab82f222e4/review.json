@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Counted on 2026-12-18 from the 490 contributions in project-record/contributions (G504).\n\n| Contribution feature | Uses | Applied at |\n|---|---|---|\n| format 3 (concurrent intent, rebase) | 117 | G20–G173 |\n| applied at a newer head than drafted against | 104 of the 117 | lag 1–45 generations |\n| `depends_on` (cites a contribution not yet applied) | 105 | |\n| `requires` (declared field preconditions) | 63 | |\n| profile-extension reconciliation | 49 | |\n| profile amendment carried by the contribution | 47 | |\n\nNone of these has been used in the roughly 330 generations since publication became direct.\n\nHow it works today:\n- A contribution's base is a sha256 of the whole canonical snapshot. Rebase checks that the base is an ancestor of the current head by rebuilding historical snapshots from per-generation deltas and hashing them (luria_sdk/concurrent.py).\n- Conflicts are found from semantic deltas and declared field guards, because RDF values have no row identity on which to keep a version.\n- An intent is bound to a profile digest, so any amendment invalidates it unless a separate reconciliation path applies (luria_sdk/reconciliation.py).\n- The store allocates UUIDv4 identities unless the caller supplies one. Portable contributions derive UUIDv5 identities from the contribution UUID, and `luria-record identity` predicts them, so that a draft can cite an entry before it is published.\n- Each pull request commits its contributions together with a republished baseline. CI replays the contributions against the default branch to verify that baseline.\n\nIn nucleation the same needs appear: many parallel agent pull requests merge onto a moved head, and entries cite one another before codes are concretized. There, temporary codes and \"cut from staging once the cited unit has merged\" serialize by hand.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md",
+      "title": "The concurrent-authorship machinery was used only in the submitted-inbox era"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 504,
+    "head": "b75fdb04-7321-5982-88b2-56d1977498da",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01"
+  },
+  "candidate_generation": 505,
+  "candidate_profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+  "check_set": "6d487deca4800cd34adf34c3be6eea66a7b0192297e3b240a933537e778cafe0",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "af5cec14-3795-5001-828f-14f03a6f266f",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ecdda9953c973056293659dd2c52bd30dd027cc640cc621864a373682da9bf6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "92398eeb1e3a5e841d37f5bcbf1c6e2d28e7e5edd113e60900b095711a6d118c",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "ad0fd039380cde5b2e4649203df9f32852a9b217a0020cedcfb2dc4a7ad2d2bb",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "e568f8aee5ef30465e1f1b0b94ea90e1cc7421758cef1ed888e2214959509473"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "b2b276fd-3e27-5421-aaa3-a566bdbdf93e",
+  "reason": "Record how the concurrent-authorship machinery was used."
+}

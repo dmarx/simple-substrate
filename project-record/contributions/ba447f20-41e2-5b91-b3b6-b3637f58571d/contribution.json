@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "value": "1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.\n2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.\n3. Path queries: WS-022 F1–F5 as single recursive queries, matching the oracle at 1× and 10×.\n4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.\n5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.\n6. History and batches: exact history from cutover; atomic, once-checked batches.\n7. Publication: the `.db` is committed and changed only by the merge workflow (ADR-005); pull requests carry contributions and get a CI preview. The human-record site and projections build from the committed database. Replay verification of publications is retired.\n8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.\n9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.\n10. Identity and concurrency: Luria allocates every id and the store refuses inserts without one (REQ-030); A2's acceptance passes with row-version guards (REQ-011); contribution format 3, concurrent.py and reconciliation.py are removed."
+    },
+    "name": "set-workstream-exit"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 513,
+    "head": "c356dcd2-deda-5679-ac3a-cdc920eb332b",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "b18fdeb226741d1b0b7a6010363a4199a1531fb9df3adb8d74814a1da4bcd30e"
+  },
+  "format": 1,
+  "id": "ba447f20-41e2-5b91-b3b6-b3637f58571d",
+  "profile": null,
+  "reason": "Exit 7 per ADR-005; add exit 10 for identity and concurrency."
+}

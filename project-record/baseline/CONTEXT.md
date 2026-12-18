@@ -1,6 +1,6 @@
 # Project context
 
-Generation 504. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 517. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -27,6 +27,24 @@ Why:
 
 ADR-001 stays in force until the migration workstream completes. Its exit criteria include superseding ADR-001.
 Reference: b3ee2698-6b6c-5dcc-9508-216111b5bd4a
+
+The committed SQLite `.db` file is the record's source of truth. Burn previews, projections, the human-record site and exports are derived from it for reading and comparison; none is reingested.
+
+Pull requests carry contributions, not changes to the `.db`, because Git cannot merge two edits of a binary file. At merge, a workflow applies the pull request's contributions to the default branch's database as one checked batch (REQ-034) and commits the result. CI previews a pull request's effects for review. A contribution refused at merge (a guard failed, a prerequisite is missing, a check failed) is redrafted.
+
+This replaces the current model, in which each pull request commits a republished baseline and CI replays its contributions to verify it (OBS-058). Nucleation's Promote workflow follows the same pattern for its codes and views. It takes effect at the storage migration's cutover (WS-023).
+Reference: 2974924a-cc40-5ca9-8615-b84d4a515918
+
+Luria, the authoring layer, allocates the id of every row a contribution creates: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The seed is generated when a worktree is first used and kept outside Git. The store requires an id on every insert and only enforces uniqueness and existence.
+
+Consequences:
+- authors cite drafted rows before they merge, with no prediction step;
+- preview and merge produce the same ids, and a retried apply is idempotent;
+- insert-only contributions from different worktrees never collide;
+- copying a worktree copies its seed; a resulting collision is refused by the primary key, not applied.
+
+Today the store allocates UUIDv4 identities unless given one, and portable contributions derive UUIDv5 identities that `luria-record identity` predicts (OBS-058). This applies the conditioned-randomness convention in docs/architecture.md to allocation. It takes effect at the storage migration's cutover (WS-023).
+Reference: 2a968da1-e095-5c6a-a186-60359f9c5bbf
 
 # Generate orientation documents from the native record
 
@@ -634,7 +652,12 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing A2 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: a1c2d790-d044-5aec-8235-191b999361d6
+
+## Revision (2026-12-18)
+
+Owner direction, 2026-12-18 (dmarx/simple-substrate#206): the needs stay and the mechanism changes. Contributions are applied at whatever head the default branch has at merge. Each records the `updated_at` of every row it read or edits, and apply refuses it if any changed. A citation of a row that does not exist yet fails its foreign key and waits. A changed definition of the action used refuses it. Explicit `depends_on`, `requires`, whole-snapshot bases, ancestor-snapshot reconstruction and profile-extension reconciliation are replaced; they existed because a base was a whole-snapshot hash and values had no row identity (OBS-058). The acceptance above still holds. Source: https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-15).
+
+Reference: c19ea875-f6b2-5bfc-bd70-39e11a1a40c3
 
 # K3 — Coherent checked transactions and fail-closed capabilities
 
@@ -911,7 +934,12 @@ https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b
 Exactly the existing A1 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
 
 The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
-Reference: 0d0bcb93-b469-5a09-8a0b-8da0340eb38d
+
+## Revision (2026-12-18)
+
+Owner direction, 2026-12-18 (dmarx/simple-substrate#206): Luria, not the store, allocates identity. Every row a contribution creates gets its id from Luria before the database sees it: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The store requires an id on every insert and never allocates. An author can cite anything it has drafted before it merges, the CI preview and the merge produce the same ids, a retried apply is idempotent, and insert-only contributions from different worktrees never collide. Display codes remain separate data assigned at merge. The acceptance above still holds; "predicted permanent identity" now means the Luria-allocated id. See ADR-006 and https://github.com/dmarx/simple-substrate/blob/main/docs/storage-requirements.md (SR-3).
+
+Reference: 3e905c85-d095-5c94-8de8-d886f54b07ca
 
 # I4 — Coherent advisory findings and transactional enforcement
 
@@ -2012,6 +2040,29 @@ Counted on 2026-12-18 to test whether storage needs to support parallel and reti
 
 In review the owner kept assertions about assertions, gave every row an identity and timestamps rather than a natural key, and made retirement removal plus history (SR-1, SR-2).
 Reference: aa4c3d09-e319-5b42-bd66-6f9ee99bfac8
+
+Counted on 2026-12-18 from the 490 contributions in project-record/contributions (G504).
+
+| Contribution feature | Uses | Applied at |
+|---|---|---|
+| format 3 (concurrent intent, rebase) | 117 | G20–G173 |
+| applied at a newer head than drafted against | 104 of the 117 | lag 1–45 generations |
+| `depends_on` (cites a contribution not yet applied) | 105 | |
+| `requires` (declared field preconditions) | 63 | |
+| profile-extension reconciliation | 49 | |
+| profile amendment carried by the contribution | 47 | |
+
+None of these has been used in the roughly 330 generations since publication became direct.
+
+How it works today:
+- A contribution's base is a sha256 of the whole canonical snapshot. Rebase checks that the base is an ancestor of the current head by rebuilding historical snapshots from per-generation deltas and hashing them (luria_sdk/concurrent.py).
+- Conflicts are found from semantic deltas and declared field guards, because RDF values have no row identity on which to keep a version.
+- An intent is bound to a profile digest, so any amendment invalidates it unless a separate reconciliation path applies (luria_sdk/reconciliation.py).
+- The store allocates UUIDv4 identities unless the caller supplies one. Portable contributions derive UUIDv5 identities from the contribution UUID, and `luria-record identity` predicts them, so that a draft can cite an entry before it is published.
+- Each pull request commits its contributions together with a republished baseline. CI replays the contributions against the default branch to verify that baseline.
+
+In nucleation the same needs appear: many parallel agent pull requests merge onto a moved head, and entries cite one another before codes are concretized. There, temporary codes and "cut from staging once the cited unit has merged" serialize by hand.
+Reference: 0eabaf9d-84d8-5cda-80cd-ead088e03491
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

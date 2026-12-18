@@ -1,0 +1,190 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Luria, the authoring layer, allocates the id of every row a contribution creates: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The seed is generated when a worktree is first used and kept outside Git. The store requires an id on every insert and only enforces uniqueness and existence.\n\nConsequences:\n- authors cite drafted rows before they merge, with no prediction step;\n- preview and merge produce the same ids, and a retried apply is idempotent;\n- insert-only contributions from different worktrees never collide;\n- copying a worktree copies its seed; a resulting collision is refused by the primary key, not applied.\n\nToday the store allocates UUIDv4 identities unless given one, and portable contributions derive UUIDv5 identities that `luria-record identity` predicts (OBS-058). This applies the conditioned-randomness convention in docs/architecture.md to allocation. It takes effect at the storage migration's cutover (WS-023).",
+      "code": "ADR-006",
+      "condition": "Allocating the identity of any row a contribution creates, from the storage migration's cutover.",
+      "evidence": [
+        "b2b276fd-3e27-5421-aaa3-a566bdbdf93e"
+      ],
+      "title": "Luria allocates identities from per-worktree randomness"
+    },
+    "name": "propose"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 510,
+    "head": "e84ba402-c0c7-5e66-a8c8-d6cbfef39a6b",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f2ed0dff81654d316dbfa146c8673d0cc4f21652c921e819ab2cf08adfef5407"
+  },
+  "candidate_generation": 511,
+  "candidate_profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+  "check_set": "6d487deca4800cd34adf34c3be6eea66a7b0192297e3b240a933537e778cafe0",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "af5cec14-3795-5001-828f-14f03a6f266f",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "4ecdda9953c973056293659dd2c52bd30dd027cc640cc621864a373682da9bf6",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "bde7ccaf-309a-59d3-adb6-090898dd7ee5",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "92398eeb1e3a5e841d37f5bcbf1c6e2d28e7e5edd113e60900b095711a6d118c",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "84eada2cf83707bb6e9d24b30ae202a1411401e91e5e47867a9adf7d438bddca",
+  "delta": {
+    "added": 20,
+    "removed": 0,
+    "sha256": "55c30dc5279c4fb7fa4188ed1c5eb298c09e1ba56d53cbdb8ae3c219f5743b0a"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "f4ccc9a9-e4fb-5505-8ede-af7551dfbb8f",
+  "reason": "Owner direction: luria allocates identities from per-worktree randomness (dmarx/simple-substrate#206)."
+}

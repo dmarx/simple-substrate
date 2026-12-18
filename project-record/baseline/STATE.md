@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 504 (head b75fdb04-7321-5982-88b2-56d1977498da). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 517 (head 85b59b42-d18b-5341-909f-576f1265c8c9). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,18 +8,18 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 504 |
-| Head | b75fdb04-7321-5982-88b2-56d1977498da |
-| Snapshot SHA-256 | ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01 |
+| Generation | 517 |
+| Head | 85b59b42-d18b-5341-909f-576f1265c8c9 |
+| Snapshot SHA-256 | 1bd8f5c89124ce6ca94cc0663b56bc6221c045caaf8286acd54b6073be144d80 |
 | Profile SHA-256 | 33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df |
-| Indexed entries | 233 |
+| Indexed entries | 236 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 3 |
 | CONCEPT | Defined | 4 |
-| DECISION | Active | 13 |
+| DECISION | Active | 15 |
 | DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
@@ -27,7 +27,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GUIDELINE | Proposed | 7 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 77 |
+| OBSERVATION | Observed | 78 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -100,6 +100,8 @@ Orientation for collaborators and agents: the exact published state and what awa
 | ADR-002 | DECISION | Active | Implement material natively | cab3b5b0-a685-4405-abe9-387443bd049e |
 | ADR-003 | DECISION | Active | Pilot the Luria SDK here | 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7 |
 | ADR-004 | DECISION | Active | Use SQLite for Simple Substrate storage | 59022a28-2ae7-5704-ad42-a12648208dc7 |
+| ADR-005 | DECISION | Active | Commit the SQLite database and apply contributions at merge | 22896b08-3f37-564c-a2e6-8cbd41a48828 |
+| ADR-006 | DECISION | Active | Luria allocates identities from per-worktree randomness | f4ccc9a9-e4fb-5505-8ede-af7551dfbb8f |
 | CHK-002 | CHECK | Active | Display labels are unique | 93e7944c-c51d-5a79-a856-e011d70342dd |
 | CHK-004 | CHECK | Active | Every labelled entry has exactly one body | 62d31232-86ab-5f2b-a4b9-a3baf5acdc01 |
 | CHK-005 | CHECK | Active | Observations record their source | 50c75c46-7c42-5cea-b168-e428dcc8e5de |

@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 504,
-    "head": "b75fdb04-7321-5982-88b2-56d1977498da",
+    "generation": 517,
+    "head": "85b59b42-d18b-5341-909f-576f1265c8c9",
     "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "ca6ab7ac3d774b7b4f7067dd83817dc16c6d7c3af38884a263586d9ad5abbc01"
+    "sha256": "1bd8f5c89124ce6ca94cc0663b56bc6221c045caaf8286acd54b6073be144d80"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "3c6a73a1d49e4615568279d7fe53444ecbd54ac56a0a3871dac25beb2ef60625",
-    "ROADMAP.md": "ac1858a1774ac8b9acbb814e6462df4674c088dd2d7003252a54ee68eaf93954",
-    "STATE.md": "4c46bd1e77615d6b491b1bc42f328c1b71b1d3a00efed5213b6caaa3c45c8e74"
+    "README.md": "9df899b74b371959e0a73e54b1c794dff163cc685d481e0e1637c8e2b7c50af3",
+    "ROADMAP.md": "9b2cc42c3a288ab2e65567063923f3baa77903c32726d6e35a4a2deaf9f9c8e7",
+    "STATE.md": "cfae0434a67ccbee1031abee7039e943a2899bb3ff33ddf1f6d4184a73d70fb1"
   },
   "entries": [
     {
@@ -49,6 +49,20 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Use SQLite for Simple Substrate storage\""
+    },
+    {
+      "code": "\"ADR-005\"",
+      "id": "<urn:simple-substrate:v3:entity/22896b08-3f37-564c-a2e6-8cbd41a48828>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Commit the SQLite database and apply contributions at merge\""
+    },
+    {
+      "code": "\"ADR-006\"",
+      "id": "<urn:simple-substrate:v3:entity/f4ccc9a9-e4fb-5505-8ede-af7551dfbb8f>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Luria allocates identities from per-worktree randomness\""
     },
     {
       "code": "\"CHK-001\"",
@@ -954,6 +968,13 @@
       "title": "\"Relations in the record and the nucleation corpus are never parallel, retired, or about other relations\""
     },
     {
+      "code": "\"OBS-058\"",
+      "id": "<urn:simple-substrate:v3:entity/b2b276fd-3e27-5421-aaa3-a566bdbdf93e>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"The concurrent-authorship machinery was used only in the submitted-inbox era\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1664,6 +1685,8 @@
     "ADR-002": "cab3b5b0-a685-4405-abe9-387443bd049e",
     "ADR-003": "7ed613b1-57d7-4a2b-ac37-e37b14e29ab7",
     "ADR-004": "59022a28-2ae7-5704-ad42-a12648208dc7",
+    "ADR-005": "22896b08-3f37-564c-a2e6-8cbd41a48828",
+    "ADR-006": "f4ccc9a9-e4fb-5505-8ede-af7551dfbb8f",
     "CHK-001": "c289e103-dd2f-5744-a450-35ba2e0ae1f6",
     "CHK-002": "93e7944c-c51d-5a79-a856-e011d70342dd",
     "CHK-003": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
@@ -1793,6 +1816,7 @@
     "OBS-055": "edc2ac29-6abe-5719-b1e1-2ba19ae1e4ef",
     "OBS-056": "32de801c-4c36-5033-b935-f66ea70b9d98",
     "OBS-057": "ac4f1f5e-6d25-535e-b48b-bf1563d4bb0c",
+    "OBS-058": "b2b276fd-3e27-5421-aaa3-a566bdbdf93e",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",

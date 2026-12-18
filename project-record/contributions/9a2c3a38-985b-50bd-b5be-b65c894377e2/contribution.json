@@ -1,0 +1,27 @@
+{
+  "action": {
+    "inputs": {
+      "body": "Luria, the authoring layer, allocates the id of every row a contribution creates: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The seed is generated when a worktree is first used and kept outside Git. The store requires an id on every insert and only enforces uniqueness and existence.\n\nConsequences:\n- authors cite drafted rows before they merge, with no prediction step;\n- preview and merge produce the same ids, and a retried apply is idempotent;\n- insert-only contributions from different worktrees never collide;\n- copying a worktree copies its seed; a resulting collision is refused by the primary key, not applied.\n\nToday the store allocates UUIDv4 identities unless given one, and portable contributions derive UUIDv5 identities that `luria-record identity` predicts (OBS-058). This applies the conditioned-randomness convention in docs/architecture.md to allocation. It takes effect at the storage migration's cutover (WS-023).",
+      "code": "ADR-006",
+      "condition": "Allocating the identity of any row a contribution creates, from the storage migration's cutover.",
+      "evidence": [
+        "b2b276fd-3e27-5421-aaa3-a566bdbdf93e"
+      ],
+      "title": "Luria allocates identities from per-worktree randomness"
+    },
+    "name": "propose"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 510,
+    "head": "e84ba402-c0c7-5e66-a8c8-d6cbfef39a6b",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "f2ed0dff81654d316dbfa146c8673d0cc4f21652c921e819ab2cf08adfef5407"
+  },
+  "format": 1,
+  "id": "9a2c3a38-985b-50bd-b5be-b65c894377e2",
+  "profile": null,
+  "reason": "Owner direction: luria allocates identities from per-worktree randomness (dmarx/simple-substrate#206)."
+}

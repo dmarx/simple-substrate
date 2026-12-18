@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 504 (head b75fdb04-7321-5982-88b2-56d1977498da). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 517 (head 85b59b42-d18b-5341-909f-576f1265c8c9). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -243,17 +243,24 @@ Full requirement text: https://github.com/dmarx/simple-substrate/blob/main/docs/
 
 Process note: the DECISION scheme has no action to supersede an Active decision, so superseding ADR-001 at cutover (exit 8) needs an additive profile amendment first.
 
+Further owner decisions, 2026-12-18:
+- the committed `.db` is the source of truth; projections and exports are for reading and comparison (ADR-005);
+- at merge, a workflow applies a pull request's contributions as one checked batch; pull requests carry no `.db` changes (ADR-005);
+- A2 restated: row-version guards and foreign keys replace the concurrent-authorship machinery (REQ-011, OBS-058);
+- Luria allocates every id from per-worktree randomness; the store never allocates (REQ-030, ADR-006).
+
 *P1 · WS-023 · Active.* **Exit criteria:** 1. Round-trip: the current record is exported to markdown, reingested into the new store as one batch, and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
 2. Checks and views: every Active CHECK and profile view has an equivalent in the new language with the same results on the reingested record, including planted violations. The Oxigraph forms are retired.
 3. Path queries: WS-022 F1–F5 as single recursive queries, matching the oracle at 1× and 10×.
 4. Transactions: the WS-022 checked-write cases and the native-check lifecycle tests pass on stock SQLite, with rollback correct and its cost reported.
 5. Performance report: WS-022 measures and the record's own operations are compared against the Oxigraph baseline, and the owner has reviewed any regressions.
 6. History and batches: exact history from cutover; atomic, once-checked batches.
-7. Publication: the record is exported to the repository in the new format, CI checks the round-trip, and the human-record site builds from the export. Replay verification of publications is retired.
+7. Publication: the `.db` is committed and changed only by the merge workflow (ADR-005); pull requests carry contributions and get a CI preview. The human-record site and projections build from the committed database. Replay verification of publications is retired.
 8. No fork: no workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded (after the DECISION supersede action exists), and P1 is revised.
 9. One authority: the Oxigraph record is frozen read-only at a named generation and archived, with no dual writable stores.
+10. Identity and concurrency: Luria allocates every id and the store refuses inserts without one (REQ-030); A2's acceptance passes with row-version guards (REQ-011); contribution format 3, concurrent.py and reconciliation.py are removed.
 
-Reference: b56b0818-ef09-5d29-bfe2-d1c4d058e177
+Reference: a9c79202-0125-52aa-aacf-0f3edcb8cc58
 
 # Deferred expansions: only after evidence
 

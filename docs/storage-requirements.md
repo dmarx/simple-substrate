@@ -2,7 +2,7 @@
 
 # Storage requirements and migration exit criteria
 
-Status: filed in the record at G478–G496 and amended at G497–G504 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1 revised, A4 retired, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
+Status: filed in the record at G478–G496 and amended at G497–G517 (dmarx/simple-substrate#206), with the owner's decisions of 2026-12-18 applied: SQLite, current state only, no numeric envelope, Q1/P1 revised, A4 retired, one generic relations table, every row with an id and timestamps, retirement as removal plus history, and batch updates required.
 
 | Here | In the record |
 |---|---|
@@ -12,6 +12,10 @@ Status: filed in the record at G478–G496 and amended at G497–G504 (dmarx/sim
 | SR-6, SR-4 | revisions appended to Q1 (REQ-008), P1 (REQ-027) |
 | SR-10 | restates C4 (REQ-016); A4 (REQ-012) is superseded |
 | other SR-n | the existing requirements they restate, unchanged |
+| SR-3 | revision appended to A1 (REQ-030) |
+| SR-15 | revision appended to A2 (REQ-011), with evidence OBS-058 |
+| Integration at merge; `.db` as the record | ADR-005 (Active) |
+| Luria allocates identity | ADR-006 (Active) |
 | Exit criteria | WS-023 (Active, P1) |
 | Engine choice | ADR-004 (Active) |
 
@@ -41,8 +45,8 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 - **Retirement becomes removal** (owner, 2026-12-18). The record has never retired an assertion (0 at G477). With exact history (SR-8), removing a relation is recorded and remains inspectable, so there is no separate "retired but present" state to carry through every query.
 *Test:* a schema check that every table has `id`, `created_at` and `updated_at`. Timestamps survive the round-trip unchanged. Parallel relations are stored and traversed as distinct rows.
 
-**SR-3 — Stable identity independent of display codes** (A1, K1, unchanged). Entity and assertion identities survive the migration unchanged. Display codes such as OBS-056 remain separate, editable data.
-*Test:* every identity and code in the exported record appears unchanged after reingest.
+**SR-3 — Luria allocates identity; the store never does** (A1 revised; owner, 2026-12-18). Every row a contribution creates (entity, relation, material reference, fragment, value) gets its id from Luria before the database sees it: `uuid5(contribution, operation, index)`, where the contribution id comes from a per-worktree random seed and a local counter. The seed is generated when a worktree is first used and kept outside Git. The store requires an id on every insert and only enforces uniqueness (primary key) and existence (foreign key). So an author can cite anything it has drafted before it merges, the CI preview and the merge produce the same ids, a retried apply is idempotent, and insert-only contributions from different worktrees never collide. Identities survive the migration unchanged, and display codes such as OBS-056 remain separate, editable data assigned at merge.
+*Test:* every identity and code in the old record appears unchanged after reingest. The store refuses an insert without an id. Two worktrees drafting in parallel produce disjoint ids; a copied worktree's colliding insert is refused by the primary key, not applied.
 
 ### Transactions and checks
 
@@ -70,8 +74,9 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 ### Publication
 
-**SR-10 — The record lives in the repository** (C4 restated; A4 retired, owner 2026-12-18). Simple Substrate is an embedded store that lives alongside a Git repository, not a distributed database. The record is exported to files in the repository and can be rebuilt from them. Git provides history, transport and content integrity; publication is not verified independently of Git. The export format may change at the migration.
-*Test:* export, then reingest, then export again gives identical files (round-trip).
+**SR-10 — The database file is the record** (C4 restated; A4 retired; owner, 2026-12-18). Simple Substrate is an embedded store that lives alongside a Git repository, not a distributed database. The SQLite `.db` file is committed to the repository and is the source of truth. Burn previews, projections, the human-record site and any exports are derived from it for people to read; none is reingested. Git provides history, transport and content integrity; publication is not verified independently of Git.
+Pull requests carry contributions, not changes to the `.db` (Git cannot merge two edits of a binary file). At merge, a workflow applies the pull request's contributions to the default branch's database as one checked batch (SR-14, SR-15) and commits the result. CI previews a pull request's effects for review.
+*Test:* a pull request that edits the `.db` directly is refused. Two pull requests drafted from the same head both merge, each applied by the workflow, and the committed database passes every Active check. The site builds from the committed database.
 
 ### Performance and engine
 
@@ -93,21 +98,28 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 **SR-14 — Batch updates are atomic and checked once** (new; owner, 2026-12-18). Many changes are applied in one transaction: a batch of contributions, a bulk import, or a whole reingest. The batch commits or rolls back as a whole. Checks run once, against the batch's final candidate state, scoped to the batch's changes where the rule allows (SR-5), not once per change. A refused batch leaves the store unchanged and reports every failing check. The cost of a batch grows with the batch's size, not with the size of the store times the number of changes.
 *Test:* `rollback.py`-style runs at 1, 100 and 10,000 changes per transaction, committed and rolled back, with assertion counts checked. A batch with one violating change is refused whole. The full reingest (exit criterion 1) runs as one batch.
 
+### Concurrent authorship
+
+**SR-15 — Contributions apply at the current head and guard what they read** (A2 restated; owner, 2026-12-18). Contributions are drafted against whatever head the author saw and applied to whatever head the default branch has at merge. A contribution records the `updated_at` of every row it read or edits. Apply refuses it if any of those rows has changed since; each field value is its own row, so the guard is per field and needs no declaration. A contribution citing a row that does not exist yet (one from an unmerged pull request) fails its foreign key and waits; within one pull request, contributions apply in order. A contribution also records the definition of the action it uses, and is refused if that definition changed. A refused contribution is redrafted, never rewritten.
+This replaces the A2 machinery: whole-snapshot base digests, ancestor-snapshot reconstruction from historical deltas, declared `depends_on` and `requires`, and profile-extension reconciliation (`luria_sdk/concurrent.py`, `luria_sdk/reconciliation.py`, contribution format 3). That machinery existed because a base was a whole-snapshot hash and RDF values had no row identity. It was used by 117 of 490 contributions, all applied between G20 and G173, and none since (OBS-058). A row-version guard detects change, not changed meaning; the old guards made the same disclaimer. Two parallel inserts of the same finding are both valid; checks catch semantic duplicates.
+*Test:* A2's acceptance: a contribution whose prerequisite has not merged waits, then applies; an unrelated intervening change does not force a redraft; an intervening edit to a row the contribution read refuses it; a changed action definition refuses it.
+
 Context: WS-022 run 3 showed a check runs once per transaction and that rollback costs about the same as commit on every engine, but batching was never stated as a requirement. Today `scripts/batch_publication.py` chains contributions as separate checked transactions.
 
 ## Exit criteria for the migration
 
 The migration is complete when all of the following hold, each shown in CI or in a committed result:
 
-1. **Round-trip.** The current record is exported to markdown, then reingested into the new store and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
+1. **Round-trip.** The current record is exported (markdown, JSONL or whatever suits the comparison; this is how the criterion is evaluated, not an architectural requirement), then reingested into the new store and published. Every entity, assertion (including assertions about assertions), identity, code, field value, material reference and fragment text is present and equal. The comparison script is committed.
 2. **Checks and views.** Every Active CHECK and profile view has a new-language equivalent with the same results on the reingested record, including planted violations. The superseded Oxigraph forms are retired in the record.
 3. **Path queries.** F1–F5 meet SR-1 against the WS-022 oracle at 1× and 10×.
 4. **Transactions.** The `test_writes.py` cases and the native-check lifecycle tests (`test_native_checks.py`) pass on the stock engine (SR-4). Rollback is correct, and its cost is reported.
 5. **Performance report.** The SR-11 comparison against the Oxigraph baseline is committed, and the owner has reviewed any regressions.
 6. **History and batches.** SR-8 holds from cutover. SR-14 holds, including the whole reingest as one batch.
-7. **Publication.** The record is exported to the repository in the new format, CI checks the round-trip (SR-10), and the human-record site builds from the export. Replay verification of publications is retired.
+7. **Publication.** The `.db` is committed and changed only by the merge workflow; pull requests carry contributions and get a CI preview (SR-10). The human-record site and projections build from the committed database. Replay verification of publications is retired.
 8. **No fork.** No workflow builds or downloads the patched pyoxigraph wheel. ADR-001 is superseded by a DECISION citing this evidence, and P1 is revised.
 9. **One authority.** The Oxigraph record is frozen read-only at a named generation and archived. From cutover there are no dual writable stores (as in nucleation-migration M4).
+10. **Identity and concurrency.** Luria allocates every id and the store refuses inserts without one (SR-3). SR-15's tests pass, and contribution format 3, `concurrent.py` and `reconciliation.py` are removed.
 
 ## Decisions (owner, 2026-12-18)
 
@@ -120,3 +132,7 @@ The migration is complete when all of the following hold, each shown in CI or in
 7. **Row identity:** every row in every table has a unique id plus `created_at` and `updated_at`. There are no natural keys, and assertions can be the subject of assertions (SR-1, SR-2).
 8. **Retirement:** a relation is retired by removing it, and exact history records that it existed (SR-2, SR-8). There is no retained "retired" state.
 9. **A4 retired:** this is an embedded solution that lives alongside a Git repository, not a distributed database. Verifiable publication independent of Git is not needed (SR-10). Storage stays separable so a distributed database could replace the engine (SR-13).
+10. **Source of truth:** the committed `.db` file. Projections and exports are for reading and comparison (SR-10).
+11. **Integration:** at merge, a workflow applies a pull request's contributions to the default branch's database as one checked batch. Pull requests carry no `.db` changes (SR-10, ADR-005).
+12. **A2 restated:** the needs stay; the machinery is replaced by row-version guards and foreign keys (SR-15).
+13. **Identity:** Luria allocates every id deterministically from per-worktree randomness; the store never allocates (SR-3, ADR-006).

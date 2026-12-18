@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "0695cea6-bbbb-5b09-86ab-0743f4868bc1",
+      "target": "a26e60ff-6b01-52db-92cb-6fcd3b30b7c1"
+    },
+    "name": "link-workstream-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 515,
+    "head": "6bae1dde-772a-5b05-b1d1-9e504d2b4617",
+    "profile": "33e94e4156f9200963150a71deb9eb834c4b1a72e48356b8b8fdedfe668fb3df",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "ce7f4726635425c535c2030990efc8ab5d05976918880d02f33830b02d15cb34"
+  },
+  "format": 1,
+  "id": "7ea08ab2-98d7-5b2b-9cb0-26518682e789",
+  "profile": null,
+  "reason": "SR-15 restates A2."
+}
