@@ -1,6 +1,6 @@
 # Project context
 
-Generation 443. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 451. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1661,6 +1661,34 @@ https://github.com/dmarx/nucleation/blob/85ec15fd678b23957ecc08ab5fdcf3549ea52a7
 
 Filed at native generation 407 from submitted intent c44bbf0c-8cca-4ec4-b920-997d0a1a925c (authored against G68) under dmarx/simple-substrate#120.
 Reference: 622ebe0c-a835-5324-a4ec-86a2e09fcaa4
+
+# Adoption triples filing chains, and each step re-exports the whole snapshot
+
+Publishing the 28 requirement rows natively (dmarx/simple-substrate#174, G293 to G407) took 114 actions: 28 rows times three (propose, record basis, adopt), plus the inventory observation and 25 workstream links. GL-006 asks for adoption in the same chain, and the profile has no single action that creates an entry in an adopted standing, so every adopted entry costs three actions and three generations that nobody reviews separately.
+
+Measured locally on that chain: about 8 minutes to author (the drafting helper exports the full snapshot before each step, so authoring cost grows roughly with the square of chain length), about 6 minutes for direct publication, and about 6 minutes for a local publish_record.py replay, which CI then repeats. The chain also left 114 contribution directories in the repository.
+
+Bears on atomic multi-operation intents (#83) and publication cost (#87). Measured on one machine, once; the timings are indicative, not a benchmark.
+Reference: 51ce0d4e-bae5-5c69-8ca8-d646ed0d12f3
+
+# Agents cannot reliably go from a display code to the identifier an action needs
+
+Completing WS-004 (dmarx/simple-substrate#179), the assistant used the identifier ROADMAP.md prints as "Reference:", which is the body material reference, not the entry. Review refused it with "source scheme mismatch", which does not say that the identifier named a material reference. baseline/index.json, the obvious lookup table, stores codes and titles as JSON strings inside JSON and identities as URNs. Answering "which workstreams link which requirements" needed a hand-built store query, because links are Assertion entities (OBS-039).
+
+No wrong action was published: review caught it. The cost is agent time and the risk of a quieter mismatch. Issue #181 proposes a show command and clearer projection labels.
+Reference: 4a41412a-8aac-5869-a96d-f952d27baccc
+
+# Two publication rules forced inbox removal into a separate PR before each refiling
+
+Refiling the 58 G68-era submitted intents under new identities (#120) met two independently written rules. The publication verifier lets a native advance remove only the submissions it integrates, by identity. The record-site test forbids the site from showing any identity still in submitted/. The refilings cite their original intent identities for provenance, so the filing PR could neither remove the intents nor pass while they remained. Each batch therefore needed a removal-only PR first (#175, #176), and the filing PRs (#174, #177) showed a failing check until main was merged in.
+
+The interaction was found by CI on #174 rather than beforehand: the assistant had not run publish_record.py and test_record_site.py locally (see #180). submitted/ is now empty; #178 tracks whether the inbox machinery and these rules remain.
+Reference: 1b664ffc-f9e4-5c74-af17-65cb797d1dbe
+
+# Sequential code allocation reused codes that imported material cites from the predecessor
+
+Refiling the remainder of the Luria Substrate import (dmarx/simple-substrate#177) allocated DP-009 to DP-014 and GL-012 to GL-017 sequentially. Several of those codes are also predecessor codes cited by the imported bodies: Luria Substrate DP-009 to DP-013, GL-012 and GL-013 are different entries from the local ones. The predecessor's REQ-021, cited in OBS-LURIA-057, is unrelated to local REQ-021 (B1). Provenance lines qualify the codes as "Luria Substrate", and refiling notes cover the citations in prose. Nothing prevents a reader, or a future citation checker, from resolving a bare code in imported text to the wrong local entry. Issue #182 lists options.
+Reference: ae76d870-dce5-51fa-b5a2-222b1d0a7467
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

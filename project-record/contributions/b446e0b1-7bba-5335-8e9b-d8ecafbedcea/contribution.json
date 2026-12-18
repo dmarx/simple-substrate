@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "ade003ea-95e3-586b-8004-b66256ab2a0e",
+      "target": "d8f3bd18-942e-5099-81f2-ce5795ee0f75"
+    },
+    "name": "link-workstream-evidence"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 444,
+    "head": "0b10b72e-6bd0-5a22-9525-a7f065153180",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "5845576d152dc8d0bc584fb4bc07e0ff32082158e663f2f08e16834463d53bdc"
+  },
+  "format": 1,
+  "id": "b446e0b1-7bba-5335-8e9b-d8ecafbedcea",
+  "profile": null,
+  "reason": "Link WS-009 to the observation as motivating evidence."
+}

@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 443,
-    "head": "058b3ac7-9352-546d-9bcc-f30c791e9f12",
+    "generation": 451,
+    "head": "a728c129-f661-5e8f-b64e-d8640692a766",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "723b3dd8ec76d30e6152cd07c3c9ca008a9d03986e7a60a09f00e7c6ee904f8f"
+    "sha256": "f14375cb2d8ebec8a0bb3849ede4d2eac4ac58bb366cf8e19a117c772d43cd38"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "2fcaf358163fd85285df30a15574e273b442ae063fb936d3aeaaac1a45800b7b",
-    "ROADMAP.md": "375fd88d018f69fa00ac264c9f31ba50bca72a465f4de975be55c5ba11695723",
-    "STATE.md": "506dd42931739c196041371a51e5c7f4c5898a6f3234ebd1decfa2dd15d77933"
+    "README.md": "b72b73334af100a665473cd7b13020fca53d2c88b0096ceb14dc06867f791efa",
+    "ROADMAP.md": "15ddc4fa9c09dcb94d48471c445af396b41a0b81a11b2f60fc47477651edd9fe",
+    "STATE.md": "7e079f73af28b172b7b0afc8ea875cd6db2f7710029a198d4c6d8c2480833df2"
   },
   "entries": [
     {
@@ -828,6 +828,34 @@
       "title": "\"Nucleation has adopted anti-sycophancy and outside-frame writing guidance\""
     },
     {
+      "code": "\"OBS-046\"",
+      "id": "<urn:simple-substrate:v3:entity/d8f3bd18-942e-5099-81f2-ce5795ee0f75>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Adoption triples filing chains, and each step re-exports the whole snapshot\""
+    },
+    {
+      "code": "\"OBS-047\"",
+      "id": "<urn:simple-substrate:v3:entity/e0ae2995-7b70-51d1-815f-63c719fde06c>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Agents cannot reliably go from a display code to the identifier an action needs\""
+    },
+    {
+      "code": "\"OBS-048\"",
+      "id": "<urn:simple-substrate:v3:entity/3b08a572-e464-5ee1-8875-2b93b4c4bb2a>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Two publication rules forced inbox removal into a separate PR before each refiling\""
+    },
+    {
+      "code": "\"OBS-049\"",
+      "id": "<urn:simple-substrate:v3:entity/3ac80837-9340-5173-b009-bdeb8d1edac9>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Sequential code allocation reused codes that imported material cites from the predecessor\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1621,6 +1649,10 @@
     "OBS-043": "04ff4bb1-54de-502d-87fd-3f51a3170220",
     "OBS-044": "e951333e-6c17-54fb-b2d0-d88a4253e4f5",
     "OBS-045": "9fd6bd8b-ba4b-5ea7-ac44-0362535d73f6",
+    "OBS-046": "d8f3bd18-942e-5099-81f2-ce5795ee0f75",
+    "OBS-047": "e0ae2995-7b70-51d1-815f-63c719fde06c",
+    "OBS-048": "3b08a572-e464-5ee1-8875-2b93b4c4bb2a",
+    "OBS-049": "3ac80837-9340-5173-b009-bdeb8d1edac9",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
