@@ -324,7 +324,7 @@ Median ms per checked write at 100×, global check against scoped check:
 | A3 SQLite | 30–32 | 0.1 (no new supersession) to 7.6–15 (walking one) |
 
 - Every scoped write's acceptance matched the oracle at every scale, all cycles were refused, and every feature matched afterwards.
-- **On Oxigraph, scoping removes about 99% of the checked-write cost:** 172 ms becomes about 2 ms at 100×, flat across scales (1–1.7 ms at 1×). A1 and A2 become the fastest checked writers measured.
+- **On Oxigraph, scoping removes about 99% of the checked-write cost:** 172 ms becomes 1.3–2.9 ms at 100× (0.6–1.8 ms at 1×). For writes that add a supersession, A1 and A2 are now faster than both SQL engines; for writes that add none, SQLite's empty scoped check (0.1 ms) is faster still.
 - **DuckDB barely improves.** The likely reason is that it has no index for the recursive join and scans the assertion table at each step. That is an inference, not measured.
 - **The finding is about check design, not engine:** a check written against the whole final state costs what the whole graph costs. The pending-set form needs:
   - the transaction's changes to be queryable, which the SDK's delta graphs already are;
