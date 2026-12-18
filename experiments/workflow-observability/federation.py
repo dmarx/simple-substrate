@@ -37,6 +37,21 @@ def refused(fn):
         return
     raise AssertionError("expected refusal")
 
+P = "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> "
+CODE = "<urn:luria:surface:v1:field/code>"
+GENERIC_CHECKS = [
+    {"name": "missing-code", "expect": "empty",
+     "query": P + "SELECT ?id WHERE { ?id sf:scheme ?scheme . OPTIONAL { ?id " + CODE + " ?code } FILTER(!BOUND(?code)) }"},
+    {"name": "duplicate-code", "expect": "empty",
+     "query": P + "SELECT ?code WHERE { ?a sf:scheme ?sa ; " + CODE + " ?code . ?b sf:scheme ?sb ; " + CODE + " ?code . FILTER(?a != ?b) }"},
+    {"name": "missing-body", "expect": "empty",
+     "query": P + "SELECT ?id WHERE { ?id sf:scheme ?scheme ; " + CODE + " ?code . "
+                  "OPTIONAL { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } FILTER(!BOUND(?r)) }"},
+    {"name": "ambiguous-body", "expect": "empty",
+     "query": P + "SELECT ?id WHERE { ?id sf:scheme ?scheme ; " + CODE + " ?code . ?r a ss:MaterialReference ; ss:owner ?id ; "
+                  "ss:role sf:body . ?s a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . FILTER(?r != ?s) }"},
+]
+
 def restore_from(path, source):
     base = read(source/"base.json")
     restore(path, base, (source/"base.nq").read_bytes(), trusted_sha256=base["sha256"])
@@ -49,11 +64,10 @@ def telemetry_profile(source):
          "views": {VIEW: deepcopy(source["views"][VIEW])},
          "templates": {VIEW: source["templates"][VIEW]},
          "checks": []}
-    # Reuse only the generic shape checks with no knowledge-scheme dependency.
-    names = {"missing-code", "duplicate-code", "missing-body", "ambiguous-body"}
-    p["checks"] = [deepcopy(c) for c in source["checks"] if c["name"] in names]
-    if {c["name"] for c in p["checks"]} != names:
-        raise Conflict("expected generic checks unavailable")
+    # Only the generic shape checks, with no knowledge-scheme dependency. The
+    # source's installed profile no longer carries them (they became native
+    # CHECK entries), so the destination states them itself, in GL-019 form.
+    p["checks"] = deepcopy(GENERIC_CHECKS)
     return p
 
 def store_snapshot(db, output):

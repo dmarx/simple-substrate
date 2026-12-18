@@ -31,7 +31,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: installed-sdk-patched
-          run-id: 49430898424
+          run-id: 50341582029
           github-token: ${{ github.token }}
           path: verified-build
       - uses: actions/checkout@v4
@@ -48,10 +48,9 @@ jobs:
         if: steps.wheel.outcome != 'success'
         env:
           CARGO_BUILD_JOBS: '4'
-          CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           pip install 'maturin>=1,<2'
-          maturin build --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
+          maturin build --release --manifest-path _oxigraph/python/Cargo.toml --interpreter python --out verified-build/native-wheels --locked --features abi3
       - name: Install SDK and checked binding
         run: |
           python -m venv "${{ runner.temp }}/sdk-env"

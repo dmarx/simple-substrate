@@ -103,12 +103,14 @@ pinned commit `19d3e5d2908b543a12af334c7ef4b2972479588c`), which has the
 
 **Prefer the prebuilt wheel** over a local Rust build (slow). Publication
 CI pins the `installed-sdk-patched` artifact of
-[run 49430898424](https://github.com/dmarx/simple-substrate/actions/runs/49430898424)
-(Linux x86_64, manylinux_2_38, so glibc ≥ 2.38; expires 2027-03-15). Any
+[run 50341582029](https://github.com/dmarx/simple-substrate/actions/runs/50341582029)
+(Linux x86_64, manylinux_2_39, so glibc ≥ 2.39; expires 2027-03-18). It is
+a `--release` build: earlier artifacts, including run 49430898424, were
+unoptimized dev builds and run queries several times slower (#203). Any
 later successful `Installed SDK wheel` run uploads an equivalent artifact.
 
 ```sh
-gh run download 49430898424 -R dmarx/simple-substrate -n installed-sdk-patched -D verified-build
+gh run download 50341582029 -R dmarx/simple-substrate -n installed-sdk-patched -D verified-build
 (cd verified-build && sha256sum -c dist/SHA256SUMS)
 python3 -m venv .venv-patched
 . .venv-patched/bin/activate
@@ -127,7 +129,7 @@ from the pinned commit with recursive submodules and locked dependencies:
 git checkout 19d3e5d2908b543a12af334c7ef4b2972479588c
 git submodule update --init --recursive
 python -m pip install 'maturin>=1,<2'
-maturin build --manifest-path python/Cargo.toml --interpreter python \
+maturin build --release --manifest-path python/Cargo.toml --interpreter python \
   --out wheels --locked --features abi3
 python -m pip install --force-reinstall wheels/*.whl
 ```
