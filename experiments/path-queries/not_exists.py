@@ -87,7 +87,9 @@ def main():
         print(f"{e['not_exists_ms']:8.2f} ms -> {e.get('optional_ms', float('nan')):7.2f} ms  "
               f"rows={e.get('planted_rows', '-')} same={e.get('same_rows', '-')}  {e['check']}")
     print("ALL SAME" if same else "MISMATCH")
-    if a.output:a.output.write_text(json.dumps(out, indent=2) + "\n")
+    if a.output:
+        a.output.parent.mkdir(parents=True, exist_ok=True)
+        a.output.write_text(json.dumps(out, indent=2) + "\n")
     raise SystemExit(0 if same else 1)
 
 
