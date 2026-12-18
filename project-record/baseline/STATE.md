@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 453 (head 3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 454 (head 72ad32e7-d5ac-5502-b77e-6d3e10585700). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,17 +8,17 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 453 |
-| Head | 3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea |
-| Snapshot SHA-256 | b2c81a13e40ec37f622c538c04ec42cb5beeb7c16ca5d4e1d12720642fc059f5 |
+| Generation | 454 |
+| Head | 72ad32e7-d5ac-5502-b77e-6d3e10585700 |
+| Snapshot SHA-256 | 43ab7730d71043efd5aee0f062887871e3c9f3b42ca385128951610c19745ba3 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 216 |
+| Indexed entries | 217 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 1 |
-| CONCEPT | Defined | 3 |
+| CONCEPT | Defined | 4 |
 | DECISION | Active | 12 |
 | DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
@@ -111,6 +111,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
+| CON-004 | CONCEPT | Defined | Digest | 1921a610-47c8-52e9-ba63-7e07edc87424 |
 | DEC-001 | DECISION | Active | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
 | DEC-002 | DECISION | Active | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | DEC-003 | DECISION | Active | Treat grammar elements as native knowledge, starting with checks | c3797e0d-d9c8-5f3b-89bb-534e399a4fac |

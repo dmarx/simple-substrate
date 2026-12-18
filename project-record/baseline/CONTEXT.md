@@ -1,6 +1,6 @@
 # Project context
 
-Generation 453. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 454. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -2271,7 +2271,7 @@ The exact-base check is sound: a contribution names the state it was reviewed ag
 
 ## Decision (proposed)
 
-1. Each commit records a chain digest: D(n) = sha256(D(n-1) ‖ canonical delta of commit n), where the delta is that commit's sorted added and removed quads, excluding derived graphs (as snapshot digests already do), and D(0) is the snapshot digest of the restored or genesis state. Computing it costs the size of the delta, not the size of the dataset.
+1. Each commit records a chain digest: D(n) = sha256(D(n-1) ‖ canonical delta of commit n), where the delta is that commit's sorted added and removed quads, over the same graphs the snapshot digest covers, and D(0) is the snapshot digest of the restored or genesis state. Computing it costs the size of the delta, not the size of the dataset.
 2. A contribution's base binds (generation, head commit, chain digest, profile digest). `prepare` compares it with the recorded digest at the head, in constant time, without rescanning the dataset.
 3. The whole-dataset snapshot digest stays where trust enters: restore of a published baseline (base.json), and once per publication, at the end of a chain. It is not recomputed per step.
 
