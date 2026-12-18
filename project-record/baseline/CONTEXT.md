@@ -1,6 +1,6 @@
 # Project context
 
-Generation 466. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 470. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1936,6 +1936,28 @@ WS-022 run 3, 2026-12-18, prompted by the owner after run 2: is rollback costly,
 - Scoping is not free in design terms. Checks must be written against the transaction's changes, which works only for a check that just the added data can break. A rule whose violation can come from elsewhere, such as a status change upstream, still needs a wider check or a scope rule of its own.
 - The decision rule's numeric envelope is still unset.
 Reference: f1395a4f-4b4e-55cb-8435-87937bea017f
+
+Measured on 2026-12-18 at G466 (15,183 quads) with experiments/path-queries/not_exists.py, Oxigraph 0.5.14, median of 10. Every profile check and CHECK entry whose query uses FILTER NOT EXISTS was timed as written and rewritten to OPTIONAL { … } FILTER(!BOUND(?v)), where ?v is a variable only the inner pattern binds.
+
+**Where it is slow.**
+- missing-body (profile check, and the duplicate CHECK entry 870f966d): about 94–96 ms as written, 3.4–3.7 ms rewritten.
+- active-evidence (profile check, and the duplicate CHECK entry 2ae5cbb5): 16–21 ms as written, about 4 ms rewritten.
+- Together these four checks cost about 225 ms of the roughly 237 ms of checks every publication transaction runs.
+- Reordering the inner pattern (owner-first instead of type-first) did not help: about 95 ms either way. NOT EXISTS itself is the cost.
+- WS-022 run 2 found the same with a conditional delete: about 57 ms with FILTER NOT EXISTS against under 1 ms with OPTIONAL and !BOUND, every term constant.
+
+**Where it is not.**
+- The other 10 rewritten checks took 0.5–1.3 ms either way. The rewrite was up to about 0.1 ms slower on those.
+- The cheap cases are those where few rows reach the NOT EXISTS, such as the handful of Active DECISION entries. The cost appears to grow with the number of outer rows, which suggests per-row evaluation. That is inferred from these timings, not read from Oxigraph's planner.
+
+**Equivalence.**
+- After planting violations (retiring every body reference whose IRI ends in 7, and evidence assertions whose IRI ends in 0–7), both forms returned identical rows for every rewritten check: 14 rows for missing-body and 8 for active-evidence.
+- Most other checks returned no rows under that plant, so for them this shows agreement only on the empty result.
+- Two queries, active-reliance and CHECK 069d7619, nest a FILTER inside the NOT EXISTS and were not rewritten mechanically.
+- MINUS is not a substitute. It was as fast here (3.1 ms), but it removes nothing when the two sides share no variable, which WS-022 run 2 hit.
+
+**Where NOT EXISTS is used.** Besides the record's checks, it appears in the SDK's generated checks (luria_sdk/mediate.py), the telemetry collector's profile checks, the sdk-record and telemetry-record genesis profiles, and the graph-equality ASK in luria_sdk/transport.py, which is verification-path code.
+Reference: 3c2e3bee-cb2e-55e6-9480-cb2309386dc6
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

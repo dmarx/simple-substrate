@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 466 (head 670a76ee-9a0e-5f46-a9f7-c7deee1f55ac). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 470 (head 41cf7b9d-77da-53e3-9266-a1cca51863bb). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,11 +8,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 466 |
-| Head | 670a76ee-9a0e-5f46-a9f7-c7deee1f55ac |
-| Snapshot SHA-256 | c2be6a0c0b5d1ef3c184c50a21cad5ca6c0acc9474a31d6446a2d3b75939cb95 |
+| Generation | 470 |
+| Head | 41cf7b9d-77da-53e3-9266-a1cca51863bb |
+| Snapshot SHA-256 | 4fca84947baefbb4c33c2d11e872e621b9dcfe7d4f77e860666c0fd21c598fb9 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 223 |
+| Indexed entries | 225 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
@@ -23,11 +23,11 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
-| GUIDELINE | Active | 11 |
+| GUIDELINE | Active | 12 |
 | GUIDELINE | Proposed | 7 |
 | HYPOTHESIS | Proposed | 4 |
 | INQUIRY | Specified | 1 |
-| OBSERVATION | Observed | 75 |
+| OBSERVATION | Observed | 76 |
 | PERSPECTIVAL_COUPLING | Proposed | 3 |
 | PERSPECTIVE | Described | 2 |
 | POLICY | Active | 1 |
@@ -137,6 +137,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | GL-011 | GUIDELINE | Active | Preserve semantic identity in human-facing knowledge projections | 6613a1ba-aca1-55bb-bbc7-bba11aab0ddd |
 | GL-015 | GUIDELINE | Active | Supply an outside frame for epistemic collaboration | 25e9bb62-2004-55f8-b2db-5da4fddb7934 |
 | GL-018 | GUIDELINE | Active | Avoid sycophancy and performative emotional reinforcement | e976a0b5-e30e-5042-a7ab-86b58f790d5d |
+| GL-019 | GUIDELINE | Active | Write absence as OPTIONAL with !BOUND, not FILTER NOT EXISTS, in queries Oxigraph evaluates | 5a36ef4f-3e72-5385-93c5-93641386cb24 |
 | GOAL-001 | GOAL | Active | Make consequential knowledge progressively more justifiable | f795e183-69c2-5c8a-842d-921f72e14166 |
 | POL-002 | POLICY | Active | Steward verification capability independently of utilization | 5713c05e-8af6-50a3-b337-92b330595778 |
 | PROP-003 | DECISION | Active | MVP acceptance and requirements | bbe766ab-85d4-548f-be0f-361e0e1e4bc3 |

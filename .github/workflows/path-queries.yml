@@ -31,6 +31,8 @@ jobs:
       - name: Read the corpus with luria
         working-directory: _nucleation
         run: python -I ../experiments/path-queries/extract.py --output ../corpus.json
+      - name: FILTER NOT EXISTS against OPTIONAL/!BOUND on this repository's record (GL-019)
+        run: python -I experiments/path-queries/not_exists.py --record project-record --output results/not-exists.json
       - name: Every arm against the oracle on the planted corpus at 1x and 10x
         run: python -I experiments/path-queries/bench.py --corpus corpus.json --output results --scales 1,10 --runs 5 --enforce
       - uses: actions/upload-artifact@v4
