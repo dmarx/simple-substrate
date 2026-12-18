@@ -31,6 +31,10 @@ OPS = [
     ("retire", "a11"),                                       # ARG-2 concludes CLAIM-5, retired
     ("status", "ARG-2", "Active"),
     ("connect", "w4", "ARG-2", "concludes", "CLAIM-6"),      # argued_from (CLAIM-6, CLAIM-1)
+    ("connect", "w5", "CLAIM-6", "rests_on", "CLAIM-5"),
+    ("retire", "w4"),                                        # an active ARG's conclusion: argued_from goes
+    ("connect", "w6", "CLAIM-1", "superseded_by", "CLAIM-2"),  # a parallel live assertion
+    ("retire", "a0"),                                        # the relation stays: w6 still holds it
 ]
 
 

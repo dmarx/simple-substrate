@@ -93,15 +93,26 @@ class Arm:
 
     def retire(self, ident):
         s, f, t = self.edge[ident]
-        return self.write(self.retire_update(ident, s, f, t) + self.rederive(s, f))
+        return self.write(self.retire_update(ident, s, f, t) + self.rederive(s, f, (t,) if f == "concludes" else ()))
 
     def set_status(self, code, status):
         e = entity(code)
         return self.write(f"DELETE {{ {e} ss:status ?o }} INSERT {{ {e} ss:status {Literal(status)} }} "
                           f"WHERE {{ {e} ss:status ?o }}" + self.rederive(code, "concludes"))
 
-    def rederive(self, source, field):
+    def rederive(self, source, field, retired=()):
         return ""
+
+    def unless_held(self, graph, s, f, t, holder):
+        """Delete the direct triple unless a live assertion (`holder`, binding ?b) still holds it.
+
+        Shape matters (10x, per retire): `FILTER NOT EXISTS` took about 57 ms even
+        with every term constant; `OPTIONAL` plus `!BOUND` takes under 1 ms. `MINUS`
+        is as fast but wrong here: with no variable shared, it removes nothing."""
+        s, f, t = entity(s), rel(f), entity(t)
+        triple = f"GRAPH {graph} {{ {s} {f} {t} }}" if graph else f"{s} {f} {t} ."
+        return (f" ; DELETE {{ {triple} }} WHERE {{ {triple} "
+                f"OPTIONAL {{ {holder.format(s=s, f=f, t=t)} }} FILTER(!BOUND(?b)) }}")
 
     def retype(self, ident):
         a = entity("assertion/" + ident)
@@ -183,13 +194,15 @@ class Direct(Arm):
     """
     union = False
     anchored = True
-    affected = ""  # pattern binding ?c to every CLAIM the ARG `{g}` concludes, live or retired
+    # A pattern binding ?c to every CLAIM the ARG `{g}` concludes, or concluded through
+    # an assertion this write retires (`{retired}`).
+    affected = ""
 
-    def rederive(self, source, field):
+    def rederive(self, source, field, retired=()):
         """Re-run `argued_from` for the claims an ARG concludes, when its edges or status change."""
         if self.corpus.scheme(source) != "ARG" or field not in ("concludes", "rests_on"):
             return ""
-        aff = self.affected.format(g=entity(source))
+        aff = self.affected.format(g=entity(source), retired=" ".join(str(entity(c)) for c in retired))
         return f""" ;
             DELETE {{ GRAPH ss:derived {{ ?c rel:argued_from ?p }} }} WHERE {{ {aff} GRAPH ss:derived {{ ?c rel:argued_from ?p }} }} ;
             INSERT {{ GRAPH ss:derived {{ ?c rel:argued_from ?p }} }} WHERE {{ {aff}
@@ -241,9 +254,8 @@ class A1(Direct, A0):
                 f" ; INSERT DATA {{ GRAPH ss:derived {{ {entity(s)} {rel(f)} {entity(t)} }} }}")
 
     def retire_update(self, ident, s, f, t):
-        s, f, t = entity(s), rel(f), entity(t)
-        return (self.retype(ident) + f" ; DELETE {{ GRAPH ss:derived {{ {s} {f} {t} }} }} WHERE {{ FILTER NOT EXISTS "
-                f"{{ ?b a ss:Assertion ; ss:source {s} ; ss:predicate {f} ; ss:target {t} }} }}")
+        return self.retype(ident) + self.unless_held(
+            "ss:derived", s, f, t, "?b ss:source {s} ; ss:predicate {f} ; ss:target {t} ; a ss:Assertion")
 
     def relations(self):
         direct = [Quad(entity(s), rel(f), entity(t), DERIVED) for s, f, t in self.held_triples()]
@@ -256,16 +268,17 @@ class A1(Direct, A0):
 class A2(Direct):
     name = "A2-rdf12-reifiers"
     check = "ASK { { SELECT DISTINCT ?x { ?x rel:superseded_by ?a } } ?x rel:superseded_by+ ?x }"
-    affected = "?k rdf:reifies <<( {g} rel:concludes ?c )>> ."
+    # Not `?k rdf:reifies <<( {g} rel:concludes ?c )>>`: a variable inside a triple term
+    # is unindexed here (191 ms against 0.26 ms for the asserted triple, at 10x).
+    affected = "{{ {g} rel:concludes ?c }} UNION {{ VALUES ?c {{ {retired} }} }}"
 
     def connect_update(self, ident, s, f, t):
         a, s, f, t = entity("assertion/" + ident), entity(s), rel(f), entity(t)
         return f"INSERT DATA {{ {s} {f} {t} . {a} rdf:reifies <<( {s} {f} {t} )>> ; a ss:Assertion }}"
 
     def retire_update(self, ident, s, f, t):
-        s, f, t = entity(s), rel(f), entity(t)
-        return (self.retype(ident) + f" ; DELETE {{ {s} {f} {t} }} WHERE {{ FILTER NOT EXISTS "
-                f"{{ ?b rdf:reifies <<( {s} {f} {t} )>> ; a ss:Assertion }} }}")
+        return self.retype(ident) + self.unless_held(
+            "", s, f, t, "?b rdf:reifies <<( {s} {f} {t} )>> ; a ss:Assertion")
 
     def relations(self):
         out = [Quad(entity(s), rel(f), entity(t)) for s, f, t in self.held_triples()]
