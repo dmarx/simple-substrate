@@ -1,6 +1,6 @@
 # Project context
 
-Generation 457. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 460. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1540,7 +1540,7 @@ Extending the designed working-documents gate (dmarx/simple-substrate#162) so th
 
 Every transitive feature is out of reach as a path query today; with direct triples all but `argument` would be expressible.
 
-**Supersession data** in the converted record: 148 successions; 27 point at a successor that is itself retired, affecting 22 entries; the longest chain is 11 claims (CLAIM-055 to CLAIM-220, which is Proposed); 5 chains end only in retired entries; no cycles. With the direct-successor rule, a working document citing CLAIM-055 beside CLAIM-220 is a false finding; no stale pointer ever passes, because the last retired entry cited still needs its successor.
+**Supersession data** in the converted record: 148 successions; 27 point at a successor that is itself retired, affecting 22 entries; the longest chain is 11 successions through 12 claims (CLAIM-055 to CLAIM-220, which is Proposed; corrected 2026-12-18, it read "11 claims", found by the path-query experiment's oracle); 5 chains end only in retired entries; no cycles. With the direct-successor rule, a working document citing CLAIM-055 beside CLAIM-220 is a false finding; no stale pointer ever passes, because the last retired entry cited still needs its successor.
 
 **Candidate remedies, none evaluated:**
 1. A derived direct triple per live assertion: `connect` writes it, `retire` removes it unless a parallel live assertion holds it; kept in a separate graph, rebuilt on restore and excluded from snapshot digests, since it is derivable.
@@ -1549,7 +1549,7 @@ Every transitive feature is out of reach as a path query today; with direct trip
 4. Recursive evaluation outside SPARQL, as luria does with its logic programs.
 
 **Not measured:** the cost of Oxigraph's `+` paths at nucleation's scale (14,380 entries); OBS-037 shows how sensitive the engine is to shape, so this is the first thing to measure.
-Reference: 0fc076cb-e91b-57f3-8ee1-e1fd3a48e6fa
+Reference: c65678c8-fa14-50c0-ad58-ce9947558cae
 
 DEC-012's adoption condition has two parts. This records what the in-force conversion experiment (experiments/in-force-conversion; dmarx/simple-substrate#162 and #165) measured against each, on nucleation staging 85ec15fd with luria 2.0.0. It does not adopt DEC-012; adoption is the owner's call.
 
@@ -1710,6 +1710,51 @@ Gap in this project's code: luria_sdk.transport.snapshot rejects any term other 
 
 Not measured: property-path cost at nucleation's scale, or triple-term indexing under load. A toy graph shows capability, not performance. Those are the experiment's measures.
 Reference: eaf930d4-f8e3-54a7-bc29-0ea2b6946535
+
+# Path queries over relations, run 1: every arm is exact, DuckDB recursive CTEs are fastest, and Oxigraph property paths are no faster than today's code
+
+WS-022 run 1, 2026-12-18, covering measures 1–3 of experiments/path-queries/README.md: expressibility, correctness and query cost. Measures 4–6 (write path inside checked transactions, snapshot and digest impact, migration) have not run, so this decides nothing.
+
+**Workload.** luria 2.0.0's own `held/4` reading of nucleation staging 85ec15fd: 14,380 entries and 6,444 forward relations in the eight fields the features use. F1 is supersession closure. F2 is reliance dependents counts. F3 is `extends | corrects` lines. F4 is argument chains through `argued_from`, which tests the ARG between steps. F5 is live-only semantics. Every 25th assertion is retired, and half of those keep a parallel live assertion. 10× and 100× are disjoint copies (1.44 M entries and 657 k assertions at 100×), so they grow size but not depth.
+
+**Correctness.** Every arm equals a breadth-first-search oracle on every feature at every scale. The oracle reproduces OBS-039's supersession figures, apart from the longest chain, which is 11 successions through 12 claims; OBS-039 is corrected. The oracle's F2 equals luria's clingo `dependents` for all 2,303 premises, which is WS-022's exit criterion, from code that shares nothing with luria.
+
+**Expressibility.**
+- A0, today's assertion entities: no walk is one query. It takes a SPARQL edge fetch plus a closure in Python.
+- A1, a derived direct-triple graph, and A2, RDF 1.2 reifiers: F1–F3 are one property path each. F4 works only after materialising `argued_from` with an in-store rule, which must be re-run when an ARG's status or edges change.
+- A3, DuckDB recursive CTEs: all four features are one query each, F4 included.
+
+**Median latency at 100×** (ms; build in s; Oxigraph arms in their better shape):
+
+| Arm | build | F1 | F2 | F3 | F4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A0 | 40 | 115 | 6,966 | 423 | 2,405 |
+| A1 | 46 | 114 | 10,553 | 2,143 | 3,043 |
+| A2 | 45 | 132 | 6,601 | 2,156 | 2,769 |
+| A3 | 2.4 | 21 | 736 | 71 | 580 |
+
+- A3 is fastest on every feature at every scale: 5–30× faster than the best property-path shape, and 4–10× faster than A0.
+- Property paths at best tie A0 on F1 and F2, and are slower on F3 and F4.
+- At 1× every arm answers in a median under 80 ms.
+
+**Query shape decides Oxigraph's cost, and no shape wins everywhere** (OBS-037 again):
+- An unbound `?x p+ ?y` over sparse supersession is about 14× slower than starting from the distinct nodes that have an edge.
+- That anchor costs about 1.6× on the dense reliance walk (10.8 s against 6.6 s on A2).
+- A query author would have to pick the shape per relation density.
+
+**The decision rule cannot be applied yet.**
+- A1 and A2 meet its first condition: exact F1–F3 and F5.
+- Its cost condition points to a "WS-006 envelope" that states no number.
+- Write-path, digest and migration costs are unmeasured.
+
+**For measure 4.** Checked transactions are native in A3: `BEGIN`, write, run the check queries, then `COMMIT` or `ROLLBACK`. On Oxigraph they are the forked binding's `checked_update`: the same operation, which the stock Python binding does not expose (dmarx/simple-substrate#82). The owner raised this as a point against Oxigraph rather than for it. Measure 4 should compare the two directly.
+
+**Not measured:**
+- history quads: the stores here hold none, though a native record carries them;
+- lines' `sibling` step;
+- Datalog engines;
+- SQL engines other than DuckDB.
+Reference: 9a11a131-b905-517c-9d9a-ac418b4d0ce5
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

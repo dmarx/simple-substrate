@@ -1,0 +1,186 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Path queries over relations, run 1: every arm is exact, DuckDB recursive CTEs are fastest, and Oxigraph property paths are no faster than today's code\n\nWS-022 run 1, 2026-12-18, covering measures 1–3 of experiments/path-queries/README.md: expressibility, correctness and query cost. Measures 4–6 (write path inside checked transactions, snapshot and digest impact, migration) have not run, so this decides nothing.\n\n**Workload.** luria 2.0.0's own `held/4` reading of nucleation staging 85ec15fd: 14,380 entries and 6,444 forward relations in the eight fields the features use. F1 is supersession closure. F2 is reliance dependents counts. F3 is `extends | corrects` lines. F4 is argument chains through `argued_from`, which tests the ARG between steps. F5 is live-only semantics. Every 25th assertion is retired, and half of those keep a parallel live assertion. 10× and 100× are disjoint copies (1.44 M entries and 657 k assertions at 100×), so they grow size but not depth.\n\n**Correctness.** Every arm equals a breadth-first-search oracle on every feature at every scale. The oracle reproduces OBS-039's supersession figures, apart from the longest chain, which is 11 successions through 12 claims; OBS-039 is corrected. The oracle's F2 equals luria's clingo `dependents` for all 2,303 premises, which is WS-022's exit criterion, from code that shares nothing with luria.\n\n**Expressibility.**\n- A0, today's assertion entities: no walk is one query. It takes a SPARQL edge fetch plus a closure in Python.\n- A1, a derived direct-triple graph, and A2, RDF 1.2 reifiers: F1–F3 are one property path each. F4 works only after materialising `argued_from` with an in-store rule, which must be re-run when an ARG's status or edges change.\n- A3, DuckDB recursive CTEs: all four features are one query each, F4 included.\n\n**Median latency at 100×** (ms; build in s; Oxigraph arms in their better shape):\n\n| Arm | build | F1 | F2 | F3 | F4 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| A0 | 40 | 115 | 6,966 | 423 | 2,405 |\n| A1 | 46 | 114 | 10,553 | 2,143 | 3,043 |\n| A2 | 45 | 132 | 6,601 | 2,156 | 2,769 |\n| A3 | 2.4 | 21 | 736 | 71 | 580 |\n\n- A3 is fastest on every feature at every scale: 5–30× faster than the best property-path shape, and 4–10× faster than A0.\n- Property paths at best tie A0 on F1 and F2, and are slower on F3 and F4.\n- At 1× every arm answers in a median under 80 ms.\n\n**Query shape decides Oxigraph's cost, and no shape wins everywhere** (OBS-037 again):\n- An unbound `?x p+ ?y` over sparse supersession is about 14× slower than starting from the distinct nodes that have an edge.\n- That anchor costs about 1.6× on the dense reliance walk (10.8 s against 6.6 s on A2).\n- A query author would have to pick the shape per relation density.\n\n**The decision rule cannot be applied yet.**\n- A1 and A2 meet its first condition: exact F1–F3 and F5.\n- Its cost condition points to a \"WS-006 envelope\" that states no number.\n- Write-path, digest and migration costs are unmeasured.\n\n**For measure 4.** Checked transactions are native in A3: `BEGIN`, write, run the check queries, then `COMMIT` or `ROLLBACK`. On Oxigraph they are the forked binding's `checked_update`: the same operation, which the stock Python binding does not expose (dmarx/simple-substrate#82). The owner raised this as a point against Oxigraph rather than for it. Measure 4 should compare the two directly.\n\n**Not measured:**\n- history quads: the stores here hold none, though a native record carries them;\n- lines' `sibling` step;\n- Datalog engines;\n- SQL engines other than DuckDB.",
+      "source": "https://github.com/dmarx/simple-substrate/blob/main/experiments/path-queries/README.md",
+      "title": "Path queries over relations, run 1: every arm is exact, DuckDB recursive CTEs are fastest, and Oxigraph property paths are no faster than today's code"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 457,
+    "head": "7cee5468-f6fa-50e9-85c9-8d8e0551ca49",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "539718d13d5d1d0f5082be4cb6d68e8c0b5050f2f550eb4aeea857ae109e58ff"
+  },
+  "candidate_generation": 458,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "307ef9b04c6e0ea0380cb775e334a9603c656751a0fb8382660d8e7cf8c3b0b5",
+  "delta": {
+    "added": 14,
+    "removed": 0,
+    "sha256": "ce7453d511ff80fc562cd444ca3ebcc8789d9e5485c61645e783e53771e2f468"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "00fac806-a8c9-553e-ba83-2a414f3a8fa3",
+  "reason": "Record WS-022 path-query run 1."
+}
