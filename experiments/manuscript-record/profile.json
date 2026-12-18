@@ -1,0 +1,1757 @@
+{
+ "actions": {
+  "adopt-principle": {
+   "field": "status",
+   "from": [
+    "Proposed"
+   ],
+   "label": "Adopt a principle here",
+   "operation": "set-field",
+   "scheme": "PRINCIPLE",
+   "to": "Active"
+  },
+  "file-check": {
+   "inputs": [
+    "code",
+    "source",
+    "query",
+    "expect",
+    "severity",
+    "status",
+    "basis",
+    "implements"
+   ],
+   "label": "File a native check",
+   "operation": "create",
+   "required": [
+    "basis",
+    "code",
+    "expect",
+    "implements",
+    "query",
+    "severity",
+    "source",
+    "status"
+   ],
+   "scheme": "CHECK"
+  },
+  "file-note": {
+   "fixed": {
+    "status": "Open"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "voice",
+    "kind",
+    "about",
+    "prompted_by"
+   ],
+   "label": "File a note",
+   "operation": "create",
+   "required": [
+    "about",
+    "code",
+    "kind",
+    "source",
+    "voice"
+   ],
+   "scheme": "NOTE"
+  },
+  "file-section": {
+   "inputs": [
+    "code",
+    "source",
+    "order"
+   ],
+   "label": "File a manuscript section",
+   "operation": "create",
+   "required": [
+    "code",
+    "order",
+    "source"
+   ],
+   "scheme": "SECTION"
+  },
+  "import-case": {
+   "fixed": {
+    "origin": "imported"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "status",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "stated",
+    "standing",
+    "kind",
+    "illustrates",
+    "counterexample_to"
+   ],
+   "label": "Mirror a nucleation case",
+   "operation": "create",
+   "required": [
+    "code",
+    "kind",
+    "source",
+    "standing",
+    "stated",
+    "status"
+   ],
+   "scheme": "CASE"
+  },
+  "import-claim": {
+   "fixed": {
+    "origin": "imported"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "status",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "stated",
+    "role",
+    "warrant",
+    "defeated_if",
+    "rests_on",
+    "grounds",
+    "uses",
+    "answers",
+    "bears_on",
+    "complements",
+    "objects_to"
+   ],
+   "label": "Mirror a nucleation claim",
+   "operation": "create",
+   "required": [
+    "code",
+    "role",
+    "source",
+    "stated",
+    "status",
+    "warrant"
+   ],
+   "scheme": "CLAIM"
+  },
+  "import-question": {
+   "fixed": {
+    "origin": "imported"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "status",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "stated",
+    "refines"
+   ],
+   "label": "Mirror a nucleation question",
+   "operation": "create",
+   "required": [
+    "code",
+    "source",
+    "stated",
+    "status"
+   ],
+   "scheme": "QUESTION"
+  },
+  "import-reading": {
+   "fixed": {
+    "origin": "imported"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "status",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "stated",
+    "warrant",
+    "defeated_if"
+   ],
+   "label": "Mirror a nucleation reading",
+   "operation": "create",
+   "required": [
+    "code",
+    "source",
+    "stated",
+    "status"
+   ],
+   "scheme": "READING"
+  },
+  "import-term": {
+   "fixed": {
+    "origin": "imported"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "status",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "stated",
+    "refines"
+   ],
+   "label": "Mirror a nucleation term",
+   "operation": "create",
+   "required": [
+    "code",
+    "source",
+    "stated",
+    "status"
+   ],
+   "scheme": "TERM"
+  },
+  "link-case-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "CASE"
+  },
+  "link-case-counterexample_to": {
+   "field": "counterexample_to",
+   "label": "Add counterexample_to",
+   "operation": "link",
+   "scheme": "CASE"
+  },
+  "link-case-illustrates": {
+   "field": "illustrates",
+   "label": "Add illustrates",
+   "operation": "link",
+   "scheme": "CASE"
+  },
+  "link-claim-answers": {
+   "field": "answers",
+   "label": "Add answers",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-bears_on": {
+   "field": "bears_on",
+   "label": "Add bears_on",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-complements": {
+   "field": "complements",
+   "label": "Add complements",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-grounds": {
+   "field": "grounds",
+   "label": "Add grounds",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-objects_to": {
+   "field": "objects_to",
+   "label": "Add objects_to",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-rests_on": {
+   "field": "rests_on",
+   "label": "Add rests_on",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-claim-uses": {
+   "field": "uses",
+   "label": "Add uses",
+   "operation": "link",
+   "scheme": "CLAIM"
+  },
+  "link-distinction-between": {
+   "field": "between",
+   "label": "Add between",
+   "operation": "link",
+   "scheme": "DISTINCTION"
+  },
+  "link-distinction-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "DISTINCTION"
+  },
+  "link-distinction-splits": {
+   "field": "splits",
+   "label": "Add splits",
+   "operation": "link",
+   "scheme": "DISTINCTION"
+  },
+  "link-question-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "QUESTION"
+  },
+  "link-question-refines": {
+   "field": "refines",
+   "label": "Add refines",
+   "operation": "link",
+   "scheme": "QUESTION"
+  },
+  "link-reading-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "READING"
+  },
+  "link-term-cited_in": {
+   "field": "cited_in",
+   "label": "Add cited_in",
+   "operation": "link",
+   "scheme": "TERM"
+  },
+  "link-term-refines": {
+   "field": "refines",
+   "label": "Add refines",
+   "operation": "link",
+   "scheme": "TERM"
+  },
+  "promote-claim": {
+   "field": "status",
+   "from": [
+    "Proposed"
+   ],
+   "label": "Adopt a claim",
+   "operation": "set-field",
+   "scheme": "CLAIM",
+   "to": "Active"
+  },
+  "promote-distinction": {
+   "field": "status",
+   "from": [
+    "Proposed"
+   ],
+   "label": "Adopt a distinction",
+   "operation": "set-field",
+   "scheme": "DISTINCTION",
+   "to": "Active"
+  },
+  "promote-term": {
+   "field": "status",
+   "from": [
+    "Proposed"
+   ],
+   "label": "Adopt a term",
+   "operation": "set-field",
+   "scheme": "TERM",
+   "to": "Active"
+  },
+  "propose-claim": {
+   "fixed": {
+    "origin": "local",
+    "stated": "Unstated",
+    "status": "Proposed"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "role",
+    "warrant",
+    "defeated_if",
+    "rests_on",
+    "grounds",
+    "uses",
+    "answers",
+    "bears_on",
+    "complements",
+    "objects_to"
+   ],
+   "label": "Propose a claim of this record's own",
+   "operation": "create",
+   "required": [
+    "code",
+    "promote_when",
+    "role",
+    "source",
+    "voice",
+    "warrant"
+   ],
+   "scheme": "CLAIM"
+  },
+  "propose-distinction": {
+   "fixed": {
+    "origin": "local",
+    "status": "Proposed"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "criterion",
+    "tells_apart",
+    "between",
+    "splits"
+   ],
+   "label": "Propose a distinction of this record's own",
+   "operation": "create",
+   "required": [
+    "between",
+    "code",
+    "criterion",
+    "promote_when",
+    "source",
+    "tells_apart",
+    "voice"
+   ],
+   "scheme": "DISTINCTION"
+  },
+  "propose-term": {
+   "fixed": {
+    "origin": "local",
+    "stated": "Unstated",
+    "status": "Proposed"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "voice",
+    "promote_when",
+    "cited_in",
+    "refines"
+   ],
+   "label": "Propose a term of this record's own",
+   "operation": "create",
+   "required": [
+    "code",
+    "promote_when",
+    "source",
+    "voice"
+   ],
+   "scheme": "TERM"
+  },
+  "record-principle": {
+   "fixed": {
+    "status": "Proposed"
+   },
+   "inputs": [
+    "code",
+    "source",
+    "origin_standing",
+    "promote_when"
+   ],
+   "label": "Take in a principle from another record",
+   "operation": "create",
+   "required": [
+    "code",
+    "origin_standing",
+    "promote_when",
+    "source"
+   ],
+   "scheme": "PRINCIPLE"
+  },
+  "record-standing-case": {
+   "field": "status",
+   "label": "Record a case's current standing",
+   "operation": "set-field",
+   "scheme": "CASE"
+  },
+  "record-standing-claim": {
+   "field": "status",
+   "label": "Record a claim's current standing",
+   "operation": "set-field",
+   "scheme": "CLAIM"
+  },
+  "record-standing-distinction": {
+   "field": "status",
+   "label": "Record a distinction's current standing",
+   "operation": "set-field",
+   "scheme": "DISTINCTION"
+  },
+  "record-standing-question": {
+   "field": "status",
+   "label": "Record a question's current standing",
+   "operation": "set-field",
+   "scheme": "QUESTION"
+  },
+  "record-standing-reading": {
+   "field": "status",
+   "label": "Record a reading's current standing",
+   "operation": "set-field",
+   "scheme": "READING"
+  },
+  "record-standing-term": {
+   "field": "status",
+   "label": "Record a term's current standing",
+   "operation": "set-field",
+   "scheme": "TERM"
+  },
+  "repoint-case-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "CASE"
+  },
+  "repoint-case-counterexample_to": {
+   "field": "counterexample_to",
+   "label": "Repoint counterexample_to",
+   "operation": "replace-link",
+   "scheme": "CASE"
+  },
+  "repoint-case-illustrates": {
+   "field": "illustrates",
+   "label": "Repoint illustrates",
+   "operation": "replace-link",
+   "scheme": "CASE"
+  },
+  "repoint-claim-answers": {
+   "field": "answers",
+   "label": "Repoint answers",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-bears_on": {
+   "field": "bears_on",
+   "label": "Repoint bears_on",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-complements": {
+   "field": "complements",
+   "label": "Repoint complements",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-grounds": {
+   "field": "grounds",
+   "label": "Repoint grounds",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-objects_to": {
+   "field": "objects_to",
+   "label": "Repoint objects_to",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-rests_on": {
+   "field": "rests_on",
+   "label": "Repoint rests_on",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-claim-uses": {
+   "field": "uses",
+   "label": "Repoint uses",
+   "operation": "replace-link",
+   "scheme": "CLAIM"
+  },
+  "repoint-distinction-between": {
+   "field": "between",
+   "label": "Repoint between",
+   "operation": "replace-link",
+   "scheme": "DISTINCTION"
+  },
+  "repoint-distinction-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "DISTINCTION"
+  },
+  "repoint-distinction-splits": {
+   "field": "splits",
+   "label": "Repoint splits",
+   "operation": "replace-link",
+   "scheme": "DISTINCTION"
+  },
+  "repoint-question-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "QUESTION"
+  },
+  "repoint-question-refines": {
+   "field": "refines",
+   "label": "Repoint refines",
+   "operation": "replace-link",
+   "scheme": "QUESTION"
+  },
+  "repoint-reading-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "READING"
+  },
+  "repoint-term-cited_in": {
+   "field": "cited_in",
+   "label": "Repoint cited_in",
+   "operation": "replace-link",
+   "scheme": "TERM"
+  },
+  "repoint-term-refines": {
+   "field": "refines",
+   "label": "Repoint refines",
+   "operation": "replace-link",
+   "scheme": "TERM"
+  },
+  "resolve-note": {
+   "field": "status",
+   "from": [
+    "Open"
+   ],
+   "label": "Resolve a note",
+   "operation": "set-field",
+   "scheme": "NOTE",
+   "to": "Resolved"
+  },
+  "restate-case": {
+   "field": "stated",
+   "label": "Restate the manuscript's standing for a case",
+   "operation": "set-field",
+   "scheme": "CASE"
+  },
+  "restate-claim": {
+   "field": "stated",
+   "label": "Restate the manuscript's standing for a claim",
+   "operation": "set-field",
+   "scheme": "CLAIM"
+  },
+  "restate-question": {
+   "field": "stated",
+   "label": "Restate the manuscript's standing for a question",
+   "operation": "set-field",
+   "scheme": "QUESTION"
+  },
+  "restate-reading": {
+   "field": "stated",
+   "label": "Restate the manuscript's standing for a reading",
+   "operation": "set-field",
+   "scheme": "READING"
+  },
+  "restate-term": {
+   "field": "stated",
+   "label": "Restate the manuscript's standing for a term",
+   "operation": "set-field",
+   "scheme": "TERM"
+  },
+  "revise-case": {
+   "label": "Revise a case's body",
+   "operation": "revise-body",
+   "scheme": "CASE"
+  },
+  "revise-claim": {
+   "label": "Revise a claim's body",
+   "operation": "revise-body",
+   "scheme": "CLAIM"
+  },
+  "revise-distinction": {
+   "label": "Revise a distinction's body",
+   "operation": "revise-body",
+   "scheme": "DISTINCTION"
+  },
+  "revise-question": {
+   "label": "Revise a question's body",
+   "operation": "revise-body",
+   "scheme": "QUESTION"
+  },
+  "revise-reading": {
+   "label": "Revise a reading's body",
+   "operation": "revise-body",
+   "scheme": "READING"
+  },
+  "revise-term": {
+   "label": "Revise a term's body",
+   "operation": "revise-body",
+   "scheme": "TERM"
+  },
+  "supersede-check": {
+   "field": "status",
+   "from": [
+    "Active"
+   ],
+   "label": "Retire a check",
+   "operation": "set-field",
+   "scheme": "CHECK",
+   "to": "Superseded"
+  },
+  "withdraw-case-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "CASE"
+  },
+  "withdraw-case-counterexample_to": {
+   "field": "counterexample_to",
+   "label": "Withdraw counterexample_to",
+   "operation": "retire-link",
+   "scheme": "CASE"
+  },
+  "withdraw-case-illustrates": {
+   "field": "illustrates",
+   "label": "Withdraw illustrates",
+   "operation": "retire-link",
+   "scheme": "CASE"
+  },
+  "withdraw-claim-answers": {
+   "field": "answers",
+   "label": "Withdraw answers",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-bears_on": {
+   "field": "bears_on",
+   "label": "Withdraw bears_on",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-complements": {
+   "field": "complements",
+   "label": "Withdraw complements",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-grounds": {
+   "field": "grounds",
+   "label": "Withdraw grounds",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-objects_to": {
+   "field": "objects_to",
+   "label": "Withdraw objects_to",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-rests_on": {
+   "field": "rests_on",
+   "label": "Withdraw rests_on",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-claim-uses": {
+   "field": "uses",
+   "label": "Withdraw uses",
+   "operation": "retire-link",
+   "scheme": "CLAIM"
+  },
+  "withdraw-distinction-between": {
+   "field": "between",
+   "label": "Withdraw between",
+   "operation": "retire-link",
+   "scheme": "DISTINCTION"
+  },
+  "withdraw-distinction-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "DISTINCTION"
+  },
+  "withdraw-distinction-splits": {
+   "field": "splits",
+   "label": "Withdraw splits",
+   "operation": "retire-link",
+   "scheme": "DISTINCTION"
+  },
+  "withdraw-question-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "QUESTION"
+  },
+  "withdraw-question-refines": {
+   "field": "refines",
+   "label": "Withdraw refines",
+   "operation": "retire-link",
+   "scheme": "QUESTION"
+  },
+  "withdraw-reading-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "READING"
+  },
+  "withdraw-term-cited_in": {
+   "field": "cited_in",
+   "label": "Withdraw cited_in",
+   "operation": "retire-link",
+   "scheme": "TERM"
+  },
+  "withdraw-term-refines": {
+   "field": "refines",
+   "label": "Withdraw refines",
+   "operation": "retire-link",
+   "scheme": "TERM"
+  }
+ },
+ "catalog": {
+  "schemes": {
+   "CASE": {
+    "fields": {
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "counterexample_to": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CLAIM"
+      ]
+     },
+     "illustrates": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CLAIM"
+      ]
+     },
+     "kind": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "construction": {},
+       "executed-study": {},
+       "proposed-study": {},
+       "reported-study": {},
+       "specimen": {},
+       "thought-experiment": {}
+      }
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "standing": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "documented": {},
+       "fictional": {},
+       "stipulated": {}
+      }
+     },
+     "stated": {
+      "blurb": "the standing the manuscript states for the entry; Unstated if it states none",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {},
+       "Unstated": {}
+      }
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {}
+      }
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     }
+    },
+    "title": "Case"
+   },
+   "CHECK": {
+    "fields": {
+     "basis": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "expect": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "empty": {},
+       "false": {},
+       "nonempty": {},
+       "true": {}
+      }
+     },
+     "implements": {
+      "kind": "reference",
+      "many": true,
+      "required": true,
+      "targets": [
+       "PRINCIPLE"
+      ]
+     },
+     "query": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "severity": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "advisory": {},
+       "blocking": {}
+      }
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Superseded": {}
+      }
+     }
+    },
+    "native_checks": true,
+    "title": "Check"
+   },
+   "CLAIM": {
+    "fields": {
+     "answers": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "QUESTION"
+      ]
+     },
+     "bears_on": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "QUESTION"
+      ]
+     },
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "complements": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CLAIM"
+      ]
+     },
+     "defeated_if": {
+      "kind": "text",
+      "many": false,
+      "required": false,
+      "required_when": {
+       "on": "role",
+       "values": [
+        "thesis"
+       ]
+      }
+     },
+     "grounds": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CASE",
+       "READING"
+      ]
+     },
+     "objects_to": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CLAIM"
+      ]
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "rests_on": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "CLAIM"
+      ]
+     },
+     "role": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "counter": {},
+       "disclaimed": {},
+       "granted": {},
+       "supposed": {},
+       "thesis": {}
+      }
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "stated": {
+      "blurb": "the standing the manuscript states for the entry; Unstated if it states none",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {},
+       "Unstated": {}
+      }
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {}
+      }
+     },
+     "uses": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "TERM",
+       "DISTINCTION"
+      ]
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     },
+     "warrant": {
+      "blurb": "how the entry as stated is supported, apart from whether it is held",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "demonstrated": {},
+       "empirical": {},
+       "interpretive": {}
+      }
+     }
+    },
+    "title": "Claim"
+   },
+   "DISTINCTION": {
+    "fields": {
+     "between": {
+      "kind": "reference",
+      "many": true,
+      "required": true,
+      "targets": [
+       "TERM",
+       "CLAIM"
+      ]
+     },
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "criterion": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "splits": {
+      "kind": "reference",
+      "many": false,
+      "required": false,
+      "targets": [
+       "TERM",
+       "CLAIM"
+      ]
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {}
+      }
+     },
+     "tells_apart": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     }
+    },
+    "title": "Distinction"
+   },
+   "NOTE": {
+    "fields": {
+     "about": {
+      "kind": "reference",
+      "many": true,
+      "required": true,
+      "targets": [
+       "CLAIM",
+       "TERM",
+       "QUESTION",
+       "CASE",
+       "READING",
+       "DISTINCTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "kind": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "finding": {},
+       "repair": {},
+       "ruling-needed": {}
+      }
+     },
+     "prompted_by": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "PRINCIPLE"
+      ]
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Open": {},
+       "Resolved": {}
+      }
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     }
+    },
+    "title": "Note"
+   },
+   "PRINCIPLE": {
+    "fields": {
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "origin_standing": {
+      "blurb": "standing in the record it was taken from; not local authority",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Proposed": {}
+      }
+     },
+     "promote_when": {
+      "kind": "text",
+      "many": false,
+      "required": false,
+      "required_when": {
+       "on": "status",
+       "values": [
+        "Proposed"
+       ]
+      }
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Proposed": {},
+       "Withdrawn": {}
+      }
+     }
+    },
+    "title": "Principle"
+   },
+   "QUESTION": {
+    "fields": {
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "refines": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "QUESTION"
+      ]
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "stated": {
+      "blurb": "the standing the manuscript states for the entry; Unstated if it states none",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Answered": {},
+       "Deferred": {},
+       "Dissolved": {},
+       "Open": {},
+       "Superseded": {},
+       "Unstated": {}
+      }
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Answered": {},
+       "Deferred": {},
+       "Dissolved": {},
+       "Open": {},
+       "Superseded": {}
+      }
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     }
+    },
+    "title": "Question"
+   },
+   "READING": {
+    "fields": {
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "defeated_if": {
+      "kind": "text",
+      "many": false,
+      "required": false,
+      "required_when": {
+       "on": "warrant",
+       "values": [
+        "demonstrated",
+        "empirical",
+        "interpretive"
+       ]
+      }
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "stated": {
+      "blurb": "the standing the manuscript states for the entry; Unstated if it states none",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {},
+       "Unstated": {}
+      }
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {}
+      }
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     },
+     "warrant": {
+      "blurb": "how the entry as stated is supported, apart from whether it is held",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "demonstrated": {},
+       "empirical": {},
+       "interpretive": {}
+      }
+     }
+    },
+    "title": "Reading (a nucleation THEORY)"
+   },
+   "SECTION": {
+    "fields": {
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "order": {
+      "kind": "integer",
+      "many": false,
+      "max": 99,
+      "min": 0,
+      "required": true
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     }
+    },
+    "title": "Manuscript section"
+   },
+   "TERM": {
+    "fields": {
+     "cited_in": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "SECTION"
+      ]
+     },
+     "code": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "origin": {
+      "blurb": "imported: mirrors a nucleation entry at a pinned commit; local: this record's own",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "imported": {},
+       "local": {}
+      }
+     },
+     "promote_when": {
+      "blurb": "what would change a Proposed entry's standing (GL-012)",
+      "kind": "text",
+      "many": false,
+      "required": false
+     },
+     "refines": {
+      "kind": "reference",
+      "many": true,
+      "required": false,
+      "targets": [
+       "TERM"
+      ]
+     },
+     "source": {
+      "kind": "text",
+      "many": false,
+      "required": true
+     },
+     "stated": {
+      "blurb": "the standing the manuscript states for the entry; Unstated if it states none",
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {},
+       "Unstated": {}
+      }
+     },
+     "status": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": true,
+      "terms": {
+       "Active": {},
+       "Deferred": {},
+       "Proposed": {},
+       "Rejected": {},
+       "Superseded": {}
+      }
+     },
+     "voice": {
+      "closed": true,
+      "kind": "vocabulary",
+      "many": false,
+      "required": false,
+      "terms": {
+       "chatgpt": {},
+       "claude": {},
+       "manuscript": {},
+       "outside-author": {},
+       "owner": {}
+      }
+     }
+    },
+    "title": "Term"
+   }
+  },
+  "views": {}
+ },
+ "checks": [
+  {
+   "expect": "empty",
+   "name": "unique-code",
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?code WHERE { ?a sf:scheme ?x ; <urn:luria:surface:v1:field/code> ?code . ?b sf:scheme ?y ; <urn:luria:surface:v1:field/code> ?code . FILTER(?a != ?b) }"
+  },
+  {
+   "expect": "empty",
+   "name": "one-body",
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme ?s . FILTER NOT EXISTS { ?r a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body } }"
+  }
+ ],
+ "format": 1,
+ "templates": {
+  "argument": "# The argument\n\nEach of this record's own claims, with what it rests on and uses, and each premise's standing here. A premise that is not Active is what keeps its thesis from being held.\n\n{% for thesis, rows in entries|groupby('fields.thesis') %}## {{ thesis }} ({{ rows[0].fields.tstatus }})\n\n| relation | premise | standing | warrant | origin | title |\n|---|---|---|---|---|---|\n{% for e in rows %}| {{ e.fields.relation }} | {{ e.fields.code }} | {{ e.fields.status }} | {{ e.fields.warrant|default('') }} | {{ e.fields.origin }} | {{ e.fields.title }} |\n{% endfor %}\n{% endfor %}",
+  "citations": "# Citation table\n\nThe standing the manuscript cites each entry with, beside its standing at the pinned commit. Unstated: the manuscript gives none.\n\n| entry | cited as | standing |\n|---|---|---|\n{% for e in entries %}| {{ e.fields.code }} | {{ e.fields.stated }} | {{ e.fields.status }}{% if e.fields.stated != 'Unstated' and e.fields.stated != e.fields.status %} \u26a0{% endif %} |\n{% endfor %}",
+  "open-items": "# Open items\n\n{% for e in entries %}## {{ e.fields.code }}\n\n{{ e.text }}\n\n{% endfor %}",
+  "principles": "# Principles this record takes in\n\nEach is cited from the record it came from; its standing there is not its standing here.\n\n{% for e in entries %}## {{ e.fields.code }} ({{ e.fields.status }} here)\n\n{{ e.text }}\n\n{% endfor %}"
+ },
+ "views": {
+  "argument": {
+   "parameters": {
+    "role": [
+     "reader",
+     "contributor"
+    ]
+   },
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?thesis ?tstatus ?relation ?code ?status ?warrant ?origin ?title WHERE { #PARAMETERS ?t sf:scheme \"CLAIM\" ; <urn:luria:surface:v1:field/origin> \"local\" ; <urn:luria:surface:v1:field/code> ?thesis ; <urn:luria:surface:v1:field/status> ?tstatus . ?a a ss:Assertion ; ss:source ?t ; ss:predicate ?pred ; ss:target ?p . VALUES (?pred ?relation) { (<urn:luria:surface:v1:relation/rests_on> \"rests on\") (<urn:luria:surface:v1:relation/uses> \"uses\") (<urn:luria:surface:v1:relation/grounds> \"grounds\") } ?p <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/status> ?status ; <urn:luria:surface:v1:field/origin> ?origin ; sf:title ?title . OPTIONAL { ?p <urn:luria:surface:v1:field/warrant> ?warrant } ?ref a ss:MaterialReference ; ss:owner ?p ; ss:role sf:body . } ORDER BY ?thesis ?relation ?code",
+   "template": "argument"
+  },
+  "citations": {
+   "parameters": {
+    "role": [
+     "reader",
+     "contributor"
+    ]
+   },
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?code ?stated ?status WHERE { #PARAMETERS ?id <urn:luria:surface:v1:field/origin> \"imported\" ; <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/stated> ?stated ; <urn:luria:surface:v1:field/status> ?status . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code",
+   "template": "citations"
+  },
+  "open-items": {
+   "parameters": {
+    "role": [
+     "reader",
+     "contributor"
+    ]
+   },
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?code ?status WHERE { #PARAMETERS ?id sf:scheme \"NOTE\" ; <urn:luria:surface:v1:field/status> \"Open\" . ?id <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/status> ?status . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code",
+   "template": "open-items"
+  },
+  "principles": {
+   "parameters": {
+    "role": [
+     "reader",
+     "contributor"
+    ]
+   },
+   "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?ref ?code ?status WHERE { #PARAMETERS ?id sf:scheme \"PRINCIPLE\" . ?id <urn:luria:surface:v1:field/code> ?code ; <urn:luria:surface:v1:field/status> ?status . ?ref a ss:MaterialReference ; ss:owner ?id ; ss:role sf:body . } ORDER BY ?code",
+   "template": "principles"
+  }
+ }
+}
