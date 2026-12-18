@@ -1,0 +1,30 @@
+{
+  "generation": 460,
+  "quads": {
+    "total": 15005,
+    "current": 5763,
+    "history": 9242
+  },
+  "assertions": {
+    "live": 383,
+    "retired": 0,
+    "distinct_live_relations": 383
+  },
+  "A1": {
+    "derived_triples_added": 383
+  },
+  "A2": {
+    "current_quads_removed": 1149,
+    "current_quads_added": 766,
+    "history_shape_quads_to_rewrite_or_convert": 1149
+  },
+  "checks": {
+    "profile": 9,
+    "native_check_entries": 11,
+    "native_check_entries_active": 10,
+    "profile_using_property_paths": 0,
+    "profile_naming_assertion_shape": 2,
+    "rewritten_for_sql": 20
+  },
+  "published_contributions": 446
+}

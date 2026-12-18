@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import corpus  # noqa: E402
 import oracle  # noqa: E402
-from duckdb_arm import A3  # noqa: E402
+from sql_arms import SQL_ARMS  # noqa: E402
 from oxigraph_arms import ARMS  # noqa: E402
 
 DOCS = {
@@ -76,7 +76,7 @@ class CorpusTest(unittest.TestCase):
 class ArmsTest(unittest.TestCase):
     def check(self, data):
         want = oracle.features(data)
-        for arm in ARMS + (A3,):
+        for arm in ARMS + SQL_ARMS:
             built = arm(data)
             for feature, answer in want.items():
                 with self.subTest(arm=arm.name, feature=feature):
