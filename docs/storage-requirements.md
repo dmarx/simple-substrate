@@ -17,6 +17,7 @@ Status: filed in the record at G478–G496 and amended at G497–G531 (dmarx/sim
 | Integration at merge; `.db` as the record | ADR-005 (Active) |
 | Luria allocates identity | ADR-006 (Active) |
 | SR-2 (retire, remove) | REQ-033 body and acceptance corrected (G519–G520, corrected again G526–G527) |
+| SR-2, SR-8 (no generation counter) | REQ-033 body corrected (G532) |
 | SR-9 | revision appended to M1 (REQ-026) and acceptance replaced, with evidence OBS-059 |
 | Exit criteria | WS-023 (Active, P1) |
 | Engine choice | ADR-004 (Active) |
@@ -45,7 +46,7 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 **SR-2 — Every row has its own identity and timestamps** (owner, 2026-12-18). Every row in every table, whether entity, relation, field value, material, fragment or commit, has a unique `id`, `created_at` and `updated_at`. Nothing is keyed by its content: no natural keys, and no uniqueness constraint on (source, predicate, target).
 - **Parallel relations** follow from this: two assertions of the same (source, predicate, target) are two rows. Neither the record nor the nucleation corpus has one today, so the design allows them rather than any use case demanding them.
-- **Timestamps are metadata.** `created_at` and `updated_at` record when a transaction wrote the row. Generation remains the logical order; timestamps never order anything. Export and reingest preserve them (SR-10).
+- **Timestamps are metadata.** `created_at` and `updated_at` record when a transaction wrote the row. Export and reingest preserve them (SR-10).
 - **Retirement and removal are separate decisions** (owner, 2026-12-18; this replaces "retirement is removal").
   - *Retired* is a semantic status the profile defines, stored as an ordinary value on the row. Relations have ids, so a relation carries a status like any entity. A retired row stays present. Prior bodies, for example, are retired body relations and stay visible.
   - Every row with an id can be referenced, retired or not. ("Citable" names the free-text type of SR-9, not a property of rows; an earlier draft misread it.)
@@ -73,8 +74,8 @@ Each one is numbered SR-n, linked to the existing requirement it restates or rev
 
 ### History and material
 
-**SR-8 — Exact history from cutover onward** (K1 restated). Every transaction after cutover is recorded with its actor, message, additions and removals, and any later generation's state is reconstructible. Only current state crosses the migration (owner, 2026-12-18). Earlier history stays readable in the frozen Oxigraph archive and in Git, and is not replayed into the new store.
-*Test:* reconstructing generation N from history equals the state at N, for every generation after cutover. The first generation equals the reingested state.
+**SR-8 — Exact history from cutover onward** (K1 restated). Every transaction after cutover is recorded with its actor, message, additions and removals, and the state after any later commit is reconstructible. There is no generation counter, and the store imposes no order on commits (owner, 2026-12-18). Only current state crosses the migration (owner, 2026-12-18). Earlier history stays readable in the frozen Oxigraph archive and in Git, and is not replayed into the new store.
+*Test:* reconstructing the state after commit C from history equals the state recorded at C, for every commit after cutover. The state at cutover equals the reingested state.
 
 **SR-9 — Text with embedded references, and spans** (M1 revised, K2 kept; owner, 2026-12-18). Scope is text stored in the database. Text adjacent to it, such as code and tests, and text in other records are out of scope for now.
 - **Citable text is a value type:** free text that may contain identifiers. The store keeps it decomposed into an immutable, ordered list of segments, each a literal string or a reference to a row, and recomposes it into the logical text on read. Editing writes a new text and retires the old body relation (SR-2). A reference segment's target is a foreign key, so a mention is a traversable edge ("where is X mentioned" is one query), and it keeps its identity when the text around it changes. Diffing two versions aligns on reference segments.
