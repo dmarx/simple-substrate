@@ -25,6 +25,8 @@ At G500 an additive profile amendment added `set-requirement-acceptance`, used t
 
 ADR-001 stays Active. The DECISION scheme has no action to supersede an Active decision, so superseding it at cutover (exit criterion 8) needs an additive profile amendment first.
 
+Diagrams of the prospective implementation, with the questions still open: [storage-design.html](storage-design.html) (open the file in a browser; GitHub shows its source).
+
 ## Why revisit now
 
 - **Path queries are the motivating need.** Assertions are stored as entities (`?a ss:source ?s ; ss:predicate ?p ; ss:target ?t`), so they can carry identity, standing and relations about themselves (G1). Every hop of a traversal therefore goes through an assertion node. No engine's recursive operator can follow that directly. In WS-022 the stored form (arm A0) could not express a cycle check at all; recursion needed either a derived edge graph (A1) or reifiers (A2).

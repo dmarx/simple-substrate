@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<!-- docs/storage-design.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage migration design</title>
+<meta name="claude:search" content="System design sketch for moving a knowledge record from an RDF store to one SQLite file. Diagrams show the path a contribution takes from an authoring worktree to the merged database, the table layout, how free text with embedded identifiers is split into segments and spans, retirement versus removal, and how parallel authors avoid collisions. Ends with the decisions still open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201d,#e6efe9);--mute:light-dark(#4d5f5a,#9fb3ac);--hero:#00463c;--heroink:#ffffff;--lime:#e6f5c8;--coral:#ff6f59;--line:light-dark(#d5ddd9,#26352f);--panel:light-dark(#f3f7f4,#12201c);--acc:light-dark(#00463c,#bfe39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(24px,3vw,34px);margin-top:8px}
+p{max-width:70ch;margin:0 0 12px}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero p{color:var(--lime)}
+.hero figure{margin:24px 0 0;color:var(--heroink)}
+.hero figcaption{color:var(--lime)}
+figure{margin:20px 0 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--acc);text-decoration:none;white-space:nowrap;font-weight:600}
+nav a:hover{text-decoration:underline}
+section{border-bottom:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:12px 16px;background:var(--panel);border-radius:6px}
+.steps b{font-family:"Inter Tight",Inter,sans-serif}
+.steps .bad{border-left:4px solid var(--coral)}
+@media(max-width:600px){.steps li{grid-template-columns:1fr;gap:4px}}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.st{white-space:nowrap;font-weight:600}
+.open{color:var(--coral)}
+.done{color:var(--acc)}
+code{font-size:.92em;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>One SQLite file, written only at merge</h1>
+<p>Prospective design for moving the Simple Substrate record off Oxigraph, as agreed in dmarx/simple-substrate#206 (WS-023, ADR-004 to ADR-006). Luria, the authoring layer, allocates every id and resolves identifiers in text. Pull requests carry contributions. A merge workflow applies them to the committed database as one checked batch.</p>
+<figure>
+<svg viewBox="0 0 1100 300" role="img" aria-label="A contribution flows from a worktree through a pull request and CI preview to the merge workflow, which alone writes the committed database; projections are read from it.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<rect x="10" y="60" width="200" height="150" rx="8"/>
+<rect x="270" y="60" width="160" height="150" rx="8"/>
+<rect x="490" y="60" width="180" height="150" rx="8" stroke="#e6f5c8" stroke-width="3"/>
+<rect x="730" y="60" width="170" height="150" rx="8"/>
+<rect x="950" y="60" width="140" height="150" rx="8" stroke-dasharray="5 4"/>
+<line x1="210" y1="135" x2="266" y2="135" marker-end="url(#a1)"/>
+<line x1="430" y1="135" x2="486" y2="135" marker-end="url(#a1)"/>
+<line x1="670" y1="135" x2="726" y2="135" marker-end="url(#a1)"/>
+<line x1="900" y1="135" x2="946" y2="135" marker-end="url(#a1)"/>
+<path d="M815,210 C815,250 350,250 350,214" marker-end="url(#a1)" stroke-dasharray="4 4"/>
+</g>
+<g fill="currentColor" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">
+<text x="110" y="88" font-weight="700" font-size="15">Worktree · Luria</text>
+<text x="110" y="116">seed + counter → ids</text>
+<text x="110" y="138">resolve OBS-056 → uuid</text>
+<text x="110" y="160">record row versions read</text>
+<text x="110" y="182">draft contributions</text>
+<text x="350" y="88" font-weight="700" font-size="15">Pull request</text>
+<text x="350" y="116">contributions (JSON)</text>
+<text x="350" y="138">no .db changes</text>
+<text x="350" y="160">CI preview of effects</text>
+<text x="580" y="88" font-weight="700" font-size="15">Merge workflow</text>
+<text x="580" y="116">BEGIN on main's .db</text>
+<text x="580" y="138">guards · foreign keys</text>
+<text x="580" y="160">checks once</text>
+<text x="580" y="182">COMMIT or ROLLBACK</text>
+<text x="815" y="88" font-weight="700" font-size="15">record.db</text>
+<text x="815" y="116">committed to Git</text>
+<text x="815" y="138">source of truth</text>
+<text x="815" y="160">only writer: merge</text>
+<text x="1020" y="88" font-weight="700" font-size="15">Projections</text>
+<text x="1020" y="116">site · STATE.md</text>
+<text x="1020" y="138">burn previews</text>
+<text x="1020" y="160">exports</text>
+<text x="238" y="125" font-size="12">opens</text>
+<text x="458" y="125" font-size="12">merge</text>
+<text x="698" y="125" font-size="12">commits</text>
+<text x="923" y="125" font-size="12">reads</text>
+<text x="580" y="285" font-size="12">preview applies the same batch to a copy of main's .db</text>
+</g>
+</svg>
+<figcaption>The only thing that writes <code>record.db</code> is the merge workflow. Everything human-readable is derived from it and never reingested (SR-10, ADR-005).</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#tables">Tables</a><a href="#merge">Merge-time apply</a><a href="#text">Citable text</a><a href="#lifecycle">Retire and remove</a><a href="#parallel">Parallel authors</a><a href="#layers">Layers</a><a href="#open">Still open</a>
+</nav>
+
+<section class="band" id="tables">
+<div class="wrap">
+<h2>Every row has an id; relations point at any row</h2>
+<p>A single <code>node</code> registry makes "any row" a real foreign key, so a relation can target an entity, another relation, a text or a span. Every table also carries <code>id</code>, <code>created_at</code> and <code>updated_at</code> (SR-2); they are left off the boxes below except where they matter.</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1100 470" role="img" aria-label="Table layout: node registry referenced by entity, relation source and target, value, text, segment target and span; commit and change hold history.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="440" y="20" width="220" height="80" rx="6" stroke="var(--acc)" stroke-width="3"/>
+<rect x="20" y="170" width="200" height="90" rx="6"/>
+<rect x="250" y="170" width="250" height="130" rx="6"/>
+<rect x="530" y="170" width="230" height="110" rx="6"/>
+<rect x="790" y="170" width="290" height="140" rx="6"/>
+<rect x="790" y="340" width="290" height="110" rx="6"/>
+<rect x="20" y="340" width="230" height="110" rx="6"/>
+<rect x="280" y="340" width="300" height="110" rx="6"/>
+<rect x="610" y="340" width="150" height="90" rx="6"/>
+<line x1="120" y1="170" x2="460" y2="100" marker-end="url(#a2)"/>
+<line x1="330" y1="170" x2="500" y2="100" marker-end="url(#a2)"/>
+<line x1="420" y1="170" x2="530" y2="100" marker-end="url(#a2)"/>
+<line x1="640" y1="170" x2="580" y2="100" marker-end="url(#a2)"/>
+<line x1="880" y1="170" x2="640" y2="100" marker-end="url(#a2)"/>
+<line x1="935" y1="340" x2="935" y2="310" marker-end="url(#a2)"/>
+<line x1="860" y1="340" x2="650" y2="100" marker-end="url(#a2)" stroke-dasharray="4 4"/>
+<line x1="250" y1="395" x2="280" y2="395" marker-end="url(#a2)"/>
+</g>
+<g fill="currentColor" font-family="Inter,sans-serif" font-size="13">
+<text x="550" y="46" text-anchor="middle" font-weight="700" font-size="15">node</text>
+<text x="550" y="68" text-anchor="middle">id · kind</text>
+<text x="550" y="88" text-anchor="middle">every referenceable row</text>
+<text x="34" y="194" font-weight="700" font-size="15">entity</text>
+<text x="34" y="216">id → node</text>
+<text x="34" y="236">scheme, status are values</text>
+<text x="264" y="194" font-weight="700" font-size="15">relation</text>
+<text x="264" y="216">source → node</text>
+<text x="264" y="236">predicate (name)</text>
+<text x="264" y="256">target → node</text>
+<text x="264" y="276">position</text>
+<text x="264" y="292" font-size="12" fill="var(--mute)">body = relation(entry, body, text)</text>
+<text x="544" y="194" font-weight="700" font-size="15">value</text>
+<text x="544" y="216">row → node (entity or relation)</text>
+<text x="544" y="236">field (name)</text>
+<text x="544" y="256">value: text | integer</text>
+<text x="804" y="194" font-weight="700" font-size="15">text (citable)</text>
+<text x="804" y="216">id → node, immutable</text>
+<text x="804" y="240" font-weight="700" font-size="15">segment</text>
+<text x="804" y="262">text → text · position</text>
+<text x="804" y="282">literal string  or  target → node</text>
+<text x="804" y="364" font-weight="700" font-size="15">span</text>
+<text x="804" y="386">id → node · text → text</text>
+<text x="804" y="406">start · end (code points;</text>
+<text x="804" y="426">a reference counts as 1)</text>
+<text x="34" y="364" font-weight="700" font-size="15">commit</text>
+<text x="34" y="386">generation · actor · message</text>
+<text x="34" y="406">contribution · profile</text>
+<text x="294" y="364" font-weight="700" font-size="15">change</text>
+<text x="294" y="386">commit · table · row · op</text>
+<text x="294" y="406">before (JSON) · after (JSON)</text>
+<text x="294" y="426" font-size="12" fill="var(--mute)">exact history from cutover (SR-8)</text>
+<text x="624" y="364" font-weight="700" font-size="15">profile</text>
+<text x="624" y="386">version</text>
+<text x="624" y="406">definition (JSON)</text>
+<text x="905" y="330" font-size="12">on</text>
+<text x="700" y="140" font-size="12">mentions</text>
+</g>
+</svg>
+</div>
+<figcaption>Segment targets are foreign keys, so "where is X mentioned" is one query, and a mistyped id can't be stored as a reference. Status, scheme and code are ordinary values, including on relations (SR-1, SR-2, SR-9).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="merge">
+<div class="wrap">
+<h2>A pull request's contributions apply as one transaction at merge</h2>
+<p>The same steps run in the CI preview against a copy of main's database, so the reviewer sees exactly the ids and effects the merge will produce (SR-14, SR-15, ADR-005).</p>
+<ol class="steps">
+<li><b>BEGIN IMMEDIATE</b><span>One write transaction on main's <code>record.db</code>; nothing else writes it.</span></li>
+<li><b>Per contribution</b><span>Check the action definition it recorded still matches the profile. Check that every row version (<code>updated_at</code>) it recorded as read is unchanged.</span></li>
+<li><b>Write</b><span>Insert and update rows with the ids Luria allocated. Every write is logged to <code>change</code> and to a temporary <code>changed(id)</code> table.</span></li>
+<li><b>Foreign keys</b><span>Deferred to the end of the batch, so contributions in one PR may cite each other in any order.</span></li>
+<li><b>Checks, once</b><span>Every blocking check runs against the final state; write-scoped checks join <code>changed</code> (SR-5).</span></li>
+<li><b>COMMIT</b><span>The workflow commits <code>record.db</code> to the default branch and regenerates projections.</span></li>
+<li class="bad"><b>ROLLBACK</b><span>Any guard, foreign key or check fails: nothing changes, every failure is reported, and the contribution is redrafted (never rewritten). A missing prerequisite from an unmerged PR means wait, not redraft.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="text">
+<div class="wrap">
+<h2>Citable text keeps identifiers as references, not characters</h2>
+<p>Luria finds codes and UUIDs when text is ingested and resolves them to rows that exist or are created in the same contribution; anything else stays literal. The store keeps the result as immutable segments and recomposes it on read, showing each reference's current code (SR-9).</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1100 330" role="img" aria-label="An author's sentence becomes five segments, two of them references; a span is counted in code points with each reference as one unit; an edit writes a new text whose references align with the old ones.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-family="Inter,sans-serif" font-size="14" fill="currentColor">
+<text x="20" y="30" font-weight="700">Author writes</text>
+<text x="160" y="30">"Superseded by ADR-004 after OBS-055 showed rollback costs about a commit."</text>
+<text x="20" y="80" font-weight="700">Stored as</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="160" y="60" width="160" height="36" rx="4"/>
+<rect x="330" y="60" width="130" height="36" rx="4" stroke="var(--acc)" stroke-width="3"/>
+<rect x="470" y="60" width="90" height="36" rx="4"/>
+<rect x="570" y="60" width="130" height="36" rx="4" stroke="var(--acc)" stroke-width="3"/>
+<rect x="710" y="60" width="370" height="36" rx="4"/>
+<line x1="395" y1="120" x2="395" y2="140" marker-end="url(#a3)"/>
+<line x1="635" y1="120" x2="635" y2="140" marker-end="url(#a3)"/>
+<path d="M720,112 L720,124 L1070,124 L1070,112"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="240" y="83">"Superseded by "</text>
+<text x="395" y="83">ref → 59022a28…</text>
+<text x="515" y="83">" after "</text>
+<text x="635" y="83">ref → edc2ac29…</text>
+<text x="895" y="83">" showed rollback costs about a commit."</text>
+<text x="395" y="158">DECISION row</text>
+<text x="635" y="158">OBSERVATION row</text>
+<text x="895" y="144">span (text, 31, 60) = "rollback costs about a commit"</text>
+<text x="240" y="114" fill="var(--mute)">units 0–13</text>
+<text x="395" y="114" fill="var(--mute)">unit 14</text>
+<text x="515" y="114" fill="var(--mute)">15–21</text>
+<text x="635" y="114" fill="var(--mute)">unit 22</text>
+</g>
+<g font-family="Inter,sans-serif" font-size="14" fill="currentColor">
+<text x="20" y="220" font-weight="700">After an edit</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="160" y="200" width="160" height="36" rx="4"/>
+<rect x="330" y="200" width="130" height="36" rx="4" stroke="var(--acc)" stroke-width="3"/>
+<rect x="470" y="200" width="90" height="36" rx="4"/>
+<rect x="570" y="200" width="130" height="36" rx="4" stroke="var(--acc)" stroke-width="3"/>
+<rect x="710" y="200" width="370" height="36" rx="4" stroke="var(--coral)" stroke-width="3"/>
+<line x1="395" y1="236" x2="395" y2="260" stroke-dasharray="3 3"/>
+<line x1="635" y1="236" x2="635" y2="260" stroke-dasharray="3 3"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="240" y="223">"Superseded by "</text>
+<text x="395" y="223">ref → 59022a28…</text>
+<text x="515" y="223">" after "</text>
+<text x="635" y="223">ref → edc2ac29…</text>
+<text x="895" y="223">" showed rollback is as cheap as a commit."</text>
+<text x="515" y="284">references align, so the diff is one changed literal segment</text>
+<text x="515" y="304" fill="var(--mute)">the edit is a new text; the old body relation is retired and stays available</text>
+</g>
+</svg>
+</div>
+<figcaption>If ADR-004 were relabelled, the rendered sentence would change but no stored segment or span offset would, because offsets count each reference as one unit.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="lifecycle">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>Retired is a status; removal is garbage collection</h2>
+<p>Every row with an id can be referenced, retired or not. Removal is a separate decision, refused while anything still references the row, and history keeps what was removed (SR-2, SR-8).</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 230" role="img" aria-label="A row moves from present to retired by setting a status value; either can be removed only when nothing references it; history keeps the removed row.">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="10" y="30" width="140" height="56" rx="28"/>
+<rect x="190" y="30" width="140" height="56" rx="28"/>
+<rect x="370" y="30" width="140" height="56" rx="28" stroke-dasharray="5 4"/>
+<rect x="370" y="150" width="140" height="56" rx="6"/>
+<line x1="150" y1="58" x2="186" y2="58" marker-end="url(#a4)"/>
+<line x1="330" y1="58" x2="366" y2="58" marker-end="url(#a4)"/>
+<path d="M80,86 C80,130 300,120 400,30" stroke-dasharray="3 3" marker-end="url(#a4)"/>
+<line x1="440" y1="86" x2="440" y2="146" marker-end="url(#a4)"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="80" y="63" font-weight="700">present</text>
+<text x="260" y="63" font-weight="700">retired</text>
+<text x="440" y="63" font-weight="700">removed</text>
+<text x="440" y="183">in history only</text>
+<text x="168" y="22">status value</text>
+<text x="350" y="22" fill="var(--coral)">0 inbound refs</text>
+<text x="200" y="140" fill="var(--mute)">removal never needs retirement first</text>
+</g>
+</svg>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="parallel">
+<div class="wrap">
+<h2>Parallel authors never collide on ids, and stale reads are caught at merge</h2>
+<p>Each worktree has its own random seed, kept outside Git. Ids are <code>uuid5(contribution, operation, index)</code> and the contribution id comes from seed and counter, so the preview and the merge produce the same ids (SR-3, ADR-006).</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1100 280" role="img" aria-label="Two worktrees with different seeds draft in parallel; the first merges; the second applies at the new head and either succeeds, is refused for a changed row, or waits for a missing prerequisite.">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.8">
+<line x1="140" y1="140" x2="1080" y2="140"/>
+<circle cx="200" cy="140" r="7" fill="currentColor"/>
+<circle cx="520" cy="140" r="7" fill="currentColor"/>
+<circle cx="820" cy="140" r="7" fill="var(--acc)" stroke="var(--acc)"/>
+<path d="M200,140 C230,60 300,60 330,60 L470,60 C500,60 510,100 518,132" marker-end="url(#a5)"/>
+<path d="M200,140 C230,220 300,220 330,220 L760,220 C790,220 805,180 816,148" marker-end="url(#a5)"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<text x="20" y="145" font-weight="700">main record.db</text>
+<text x="190" y="170" text-anchor="middle">G n</text>
+<text x="520" y="170" text-anchor="middle">G n+1</text>
+<text x="820" y="170" text-anchor="middle">G n+2</text>
+<text x="340" y="50">worktree A · seed a7…  · ids from A</text>
+<text x="340" y="250">worktree B · seed 3c…  · ids from B: disjoint from A's</text>
+<text x="540" y="100">PR A merges</text>
+<text x="840" y="100" font-weight="700">PR B applies at G n+1:</text>
+<text x="840" y="120">rows it read unchanged → commits</text>
+<text x="840" y="190" fill="var(--coral)">a row it read changed → refused, redraft</text>
+<text x="840" y="210" fill="var(--coral)">cites an unmerged row → waits</text>
+</g>
+</svg>
+</div>
+<figcaption>A row-version guard detects change, not changed meaning. Two parallel inserts of the same finding are both valid; checks catch semantic duplicates. A copied worktree duplicates its seed, and the primary key refuses the resulting collision.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="layers">
+<div class="wrap">
+<h2>Who owns what</h2>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Owns</th><th>Does not</th></tr></thead>
+<tbody>
+<tr><td class="st">Luria (authoring)</td><td>Worktree seed and id allocation; resolving codes and UUIDs in text; recording row versions read and the action definition used; drafting contributions; previews</td><td>Write the committed database</td></tr>
+<tr><td class="st">Merge workflow</td><td>Applying a PR's contributions as one batch; committing <code>record.db</code>; regenerating projections</td><td>Rewrite a refused contribution</td></tr>
+<tr><td class="st">Simple Substrate store</td><td>Tables, primary and foreign keys, transactions, the change log, running stored checks and views in SQL</td><td>Allocate ids; parse text; know about Git</td></tr>
+<tr><td class="st">Engine module</td><td>The only code that imports <code>sqlite3</code> (SR-13), so a distributed database could replace it</td><td>Leak engine types to callers</td></tr>
+<tr><td class="st">Profile (data)</td><td>Schemes, fields, actions, checks and views as SQL, statuses such as Retired</td><td>Live in code</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>Decided, and still open</h2>
+<p>From the sketch's 13 questions and today's answers. My leans are marked; none of the open ones is filed as a decision.</p>
+<table class="stack">
+<thead><tr><th>Question</th><th>State</th><th>Answer or lean</th></tr></thead>
+<tbody id="qs"></tbody>
+</table>
+</div>
+</section>
+
+<script>
+{
+const Q=[
+["Source of truth in Git","done","The committed .db (ADR-005)"],
+["What keeps main valid after a merge","done","Merge workflow applies contributions as one checked batch (ADR-005)"],
+["A2 machinery","done","Replaced by row-version guards and foreign keys (SR-15)"],
+["Contribution base identity","done","Gone: row versions replace the whole-snapshot base digest"],
+["Identity allocation","done","Luria, from per-worktree seeds (ADR-006)"],
+["Material model","done","Citable text and spans; compositions deferred (SR-9)"],
+["Retirement and removal","done","Separate; removal refused while referenced (SR-2)"],
+["Codes in text","done","Display only; Luria resolves on ingestion, with an owner-reviewed report at reingest"],
+["Profile identity","open","Lean: a version number instead of a digest, and drop relation.profile_digest (the commit records the profile). SR-1 still lists the column."],
+["Historical reads (inspect --at, capture freshness)","open","Lean: rebuild a past generation by reversing the change log into a temporary database; pre-cutover captures marked as such"],
+["Checks and views at cutover","open","Lean: SQL forms swapped in inside the reingest batch, with the profile rewrite recorded in the cutover commit"],
+["Field and predicate names","open","Lean: plain profile-scoped names (code, evidence), not IRIs"],
+["Value types","open","Lean: text and integer only (the record holds 2,650 strings and 421 integers)"],
+["Citing a row created in the same contribution","open","My proposal: a Luria-local handle resolved to the allocated id"],
+["Other records and remotes","later","Deferred by owner"],
+["Who else uses luria_sdk","open","Not checked"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label={done:"Decided",open:"Open",later:"Deferred"};
+document.getElementById("qs").innerHTML=Q.map(([q,s,a])=>`<tr><td>${esc(q)}</td><td class="st ${s==="done"?"done":"open"}">${label[s]}</td><td>${esc(a)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
