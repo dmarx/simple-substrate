@@ -9,7 +9,7 @@ cannot violate it, and a new check governs its own filing.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from luria_sdk import install, invoke, contribution, revision_contribution, review, apply, snapshot, load
+from luria_sdk import install, invoke, contribution, revision_contribution, review, apply, snapshot, load, intent, review_difference
 from luria_sdk.runtime import validate_profile, PREFIX, field
 from simple_substrate import Store
 
@@ -139,6 +139,33 @@ def transport(db, ids):
     assert not summary["eligible"] and summary["identity"] in {x["check"] for x in summary["checks"] if "check" in x}, summary
 
 
+def review_identity(db, ids):
+    """A check-set change between two reviews of one intent is reported (dmarx/simple-substrate#159).
+
+    Check definitions are immutable (query, expect and severity cannot be edited
+    in place), so the governing set changes only by checks being added, superseded
+    or retired. Each changes the check identities a review lists, which
+    review_difference compares.
+    """
+    banned = PREFIX + "SELECT ?id WHERE { ?id <" + field("tag") + "> \"banned\" }"
+    original = check(db, banned)
+    with db.read() as r:
+        base = snapshot(r)[0]
+    c = intent(base, actor=ACTOR, reason="intent across a check change", action="add",
+               inputs={"title": "t", "body": "b", "tag": "x"}, rebase=True)
+    before = review(db, c)
+    replacement = check(db, banned, supersedes=[original])
+    act(db, "supersede-check", {"entry": original})
+    after = review(db, c)
+    governing = lambda s: {x["check"] for x in s["checks"] if "check" in x}
+    assert original in governing(before) - governing(after), (governing(before), governing(after))
+    assert replacement in governing(after) - governing(before)
+    assert before["check_set"] != after["check_set"]
+    diff = review_difference(before, after)
+    assert "checks" in diff["changed"] and diff["fresh_authorization_required"], diff
+    apply(db, c, after)
+
+
 def cli(path, ids):
     from luria_sdk.cli import parser, execute
     report = execute(parser().parse_args(["check", "--db", str(path)]))
@@ -187,6 +214,7 @@ def main():
             install(db, PROFILE, actor=ACTOR)
             ids = lifecycle(db)
             transport(db, ids)
+            review_identity(db, ids)
         cli(Path(tmp) / "db", ids)
         nativize(tmp)
     print("NATIVE_CHECKS_OK")

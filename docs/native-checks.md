@@ -63,6 +63,14 @@ checks' identities, query hashes, expectations and severities. Apply
 re-evaluates and must match, so a review is bound to the check set it
 was taken under.
 
+A check's definition (`query`, `expect`, `severity`) is immutable: profile
+validation refuses any action that edits one in place, so a check changes
+only by being superseded by a new check (or retired). The governing set
+therefore changes only by identities joining or leaving it, and
+`concurrent.review_difference` reports any such change between two
+reviews of one intent as `checks` (`scripts/test_native_checks.py`,
+`review_identity`).
+
 DEC-003 says the profile identity covers the Active check set. This
 implementation deliberately does **not** fold the check set into the
 snapshot descriptor's `profile` digest:
