@@ -1,0 +1,31 @@
+{
+  "action": {
+    "inputs": {
+      "aliases": [
+        "hash",
+        "content digest",
+        "SHA-256 digest"
+      ],
+      "body": "# Digest\n\nA digest is a fixed-length value computed deterministically from an exact byte sequence: in this project, the SHA-256 hex digest, either of bytes directly or of a canonical serialization. Equal inputs give equal digests, and any change to the input changes the digest with overwhelming probability. So a digest names one exact content and lets two parties confirm they hold the same content without exchanging it.\n\n## Digests in use\n\nComputed by the SDK at 549f8d9:\n- **Snapshot digest.** Over a sorted N-Quads dump of the whole dataset, history graphs included. It appears as the `sha256` of a base descriptor and of `baseline/base.json`, and restore checks a snapshot against it (luria_sdk/transport.py).\n- **Profile digest.** Over the canonical JSON of the live profile, carried in every base descriptor.\n- **Contribution, intent and delta digests.** These bind a review and its receipt to the exact contribution and to the exact added and removed quads.\n- **Check-set digest.** Over each governing check's identity, query digest, expectation and severity. A review binds it, and apply must match it (DEC-003, as revised).\n- **Commit-chain digest.** Proposed in DEC-013: each commit's digest is computed from the previous one and that commit's canonical delta, so its cost follows the size of the change rather than the size of the dataset.\n\n## What a digest does not establish\n\nA digest establishes exact equality of content. It does not establish:\n- where the content came from or who wrote it;\n- that the content is correct, adopted or authorized;\n- that the content is structurally valid.\n\nTrust comes from where the expected value is obtained. Restore accepts a snapshot only against a digest obtained out of band, for example from a reviewed Git tree, and \"a digest alone is not a signature or structural validity proof\" (transport.restore).\n\nA digest is only as stable as its canonical form. Changing a serialization, sort order or set of excluded graphs changes every digest computed under it. That is a format change, and it needs a version.\n\nA truncated digest is not a unique identifier (see CON-002). Digests identify content; permanent UUIDs identify entities whose content changes.\n\n## Distinct from\n\n- **Identity.** An entry keeps its UUID across revisions, while its content digest changes.\n- **Generation.** A position in one store's commit sequence. It is not content-binding, so two replicas can share a generation number while differing in content.",
+      "grounded_in": [
+        "c3797e0d-d9c8-5f3b-89bb-534e399a4fac",
+        "6cd9d33c-f50b-52a2-aa06-d03148821a4e"
+      ],
+      "title": "Digest"
+    },
+    "name": "define-concept"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 453,
+    "head": "3f0039f3-288e-57b7-a5a0-eac4d2e2f2ea",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "0e37c90c20857437d17e0d9d9624896c33e651634c915e66b6734faeecc50445"
+  },
+  "format": 1,
+  "id": "72ad32e7-d5ac-5502-b77e-6d3e10585700",
+  "profile": null,
+  "reason": "Owner request: add Digest to the project's concepts."
+}

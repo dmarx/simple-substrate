@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 451 (head a728c129-f661-5e8f-b64e-d8640692a766). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 454 (head 72ad32e7-d5ac-5502-b77e-6d3e10585700). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,19 +8,19 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 451 |
-| Head | a728c129-f661-5e8f-b64e-d8640692a766 |
-| Snapshot SHA-256 | f14375cb2d8ebec8a0bb3849ede4d2eac4ac58bb366cf8e19a117c772d43cd38 |
+| Generation | 454 |
+| Head | 72ad32e7-d5ac-5502-b77e-6d3e10585700 |
+| Snapshot SHA-256 | 43ab7730d71043efd5aee0f062887871e3c9f3b42ca385128951610c19745ba3 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 215 |
+| Indexed entries | 217 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 1 |
-| CONCEPT | Defined | 3 |
+| CONCEPT | Defined | 4 |
 | DECISION | Active | 12 |
-| DECISION | Proposed | 5 |
+| DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
 | GUIDELINE | Active | 11 |
@@ -55,6 +55,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-007 | DECISION | Proposed | Add a no-new-violations tier for checks | dccc428a-c680-525f-ad13-50c49abc3bae |
 | DEC-008 | DECISION | Proposed | Exemptions from checks must expire | 321bf979-a271-5ae5-8e4d-f8441e2c9779 |
 | DEC-009 | DECISION | Proposed | Citations are data: record, identity and pin | 106f7d01-30f6-5f8e-80f0-81339109b95f |
+| DEC-013 | DECISION | Proposed | Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot | 6cd9d33c-f50b-52a2-aa06-d03148821a4e |
 | DP-007 | PRINCIPLE | Proposed | Origin, evidence, and implementation are different | 3215b26f-4287-505a-8429-1e09abcae2b6 |
 | DP-009 | PRINCIPLE | Proposed | Derive projections; serialize publication | d10a24b0-e507-54d7-9a3a-892a68228679 |
 | DP-010 | PRINCIPLE | Proposed | Absence is observable | 000dbc8e-8ff8-5fe0-be2c-49e8484ecfae |
@@ -110,6 +111,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
+| CON-004 | CONCEPT | Defined | Digest | 1921a610-47c8-52e9-ba63-7e07edc87424 |
 | DEC-001 | DECISION | Active | Generate orientation documents from the native record | 26a12058-8d53-5819-8432-9c3be99bffb4 |
 | DEC-002 | DECISION | Active | Publish the repository README from grounded native sections | ed389756-4c87-5477-a97b-ec0d03b34a2b |
 | DEC-003 | DECISION | Active | Treat grammar elements as native knowledge, starting with checks | c3797e0d-d9c8-5f3b-89bb-534e399a4fac |

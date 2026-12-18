@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 451,
-    "head": "a728c129-f661-5e8f-b64e-d8640692a766",
+    "generation": 454,
+    "head": "72ad32e7-d5ac-5502-b77e-6d3e10585700",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "f14375cb2d8ebec8a0bb3849ede4d2eac4ac58bb366cf8e19a117c772d43cd38"
+    "sha256": "43ab7730d71043efd5aee0f062887871e3c9f3b42ca385128951610c19745ba3"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "b72b73334af100a665473cd7b13020fca53d2c88b0096ceb14dc06867f791efa",
-    "ROADMAP.md": "15ddc4fa9c09dcb94d48471c445af396b41a0b81a11b2f60fc47477651edd9fe",
-    "STATE.md": "7e079f73af28b172b7b0afc8ea875cd6db2f7710029a198d4c6d8c2480833df2"
+    "README.md": "671d43bcd7c224614999f148c68c791e82590b6fa21d41d97c16b0bd8dd95c92",
+    "ROADMAP.md": "4d05877c9540a330e4c0010aa6f3b50c8788361965c80af5cf3fdb14ef542ec0",
+    "STATE.md": "d644a8c4b6055e36e368288322913aac5fa5433dd2c242cdb7b962ed95623116"
   },
   "entries": [
     {
@@ -142,6 +142,13 @@
       "title": "\"Standing\""
     },
     {
+      "code": "\"CON-004\"",
+      "id": "<urn:simple-substrate:v3:entity/1921a610-47c8-52e9-ba63-7e07edc87424>",
+      "scheme": "\"CONCEPT\"",
+      "status": "\"Defined\"",
+      "title": "\"Digest\""
+    },
+    {
       "code": "\"CPL-001\"",
       "id": "<urn:simple-substrate:v3:entity/ca12a50a-5803-5bd9-af3e-63000254ec51>",
       "scheme": "\"PERSPECTIVAL_COUPLING\"",
@@ -245,6 +252,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Active\"",
       "title": "\"Import designed checks from legacy records, not the linter's in-force findings\""
+    },
+    {
+      "code": "\"DEC-013\"",
+      "id": "<urn:simple-substrate:v3:entity/6cd9d33c-f50b-52a2-aa06-d03148821a4e>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Proposed\"",
+      "title": "\"Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot\""
     },
     {
       "code": "\"DP-001\"",
@@ -1551,6 +1565,7 @@
     "CON-001": "082cd110-4d74-5107-9e9b-27243c9dbc90",
     "CON-002": "c2dab2ae-917c-5b46-a5e5-d02e418df716",
     "CON-003": "b164c7c3-3bdf-54c9-a72d-a4b50432f5f9",
+    "CON-004": "1921a610-47c8-52e9-ba63-7e07edc87424",
     "CPL-001": "ca12a50a-5803-5bd9-af3e-63000254ec51",
     "CPL-002": "6d6241da-6bcf-50c0-81b1-794553a0dd95",
     "CPL-003": "b17ae812-0a22-57cb-a6af-ffb4afa62b20",
@@ -1566,6 +1581,7 @@
     "DEC-010": "049e7eeb-6555-586a-851c-6f90df29d9bb",
     "DEC-011": "59201fb8-3ea5-513a-a86c-829761792588",
     "DEC-012": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+    "DEC-013": "6cd9d33c-f50b-52a2-aa06-d03148821a4e",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",
