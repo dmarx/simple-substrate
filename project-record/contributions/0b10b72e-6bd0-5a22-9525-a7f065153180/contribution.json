@@ -1,0 +1,23 @@
+{
+  "action": {
+    "inputs": {
+      "body": "# Adoption triples filing chains, and each step re-exports the whole snapshot\n\nPublishing the 28 requirement rows natively (dmarx/simple-substrate#174, G293 to G407) took 114 actions: 28 rows times three (propose, record basis, adopt), plus the inventory observation and 25 workstream links. GL-006 asks for adoption in the same chain, and the profile has no single action that creates an entry in an adopted standing, so every adopted entry costs three actions and three generations that nobody reviews separately.\n\nMeasured locally on that chain: about 8 minutes to author (the drafting helper exports the full snapshot before each step, so authoring cost grows roughly with the square of chain length), about 6 minutes for direct publication, and about 6 minutes for a local publish_record.py replay, which CI then repeats. The chain also left 114 contribution directories in the repository.\n\nBears on atomic multi-operation intents (#83) and publication cost (#87). Measured on one machine, once; the timings are indicative, not a benchmark.",
+      "source": "https://github.com/dmarx/simple-substrate/pull/174 ; https://github.com/dmarx/simple-substrate/issues/83#issuecomment-7828547636",
+      "title": "Adoption triples filing chains, and each step re-exports the whole snapshot"
+    },
+    "name": "observe-auto"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 443,
+    "head": "058b3ac7-9352-546d-9bcc-f30c791e9f12",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "723b3dd8ec76d30e6152cd07c3c9ca008a9d03986e7a60a09f00e7c6ee904f8f"
+  },
+  "format": 1,
+  "id": "0b10b72e-6bd0-5a22-9525-a7f065153180",
+  "profile": null,
+  "reason": "GL-008: record filing friction met while disposing of #120."
+}
