@@ -1,0 +1,21 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "989165cf-2c37-53fe-9f7d-00de0ef22510"
+    },
+    "name": "adopt-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 371,
+    "head": "331e81fa-263b-5161-866f-8a85217de970",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "fb9ee78e94b2cb1db860e94e4616135e9d09967e4d314f0fee9a22eda0b6d778"
+  },
+  "format": 1,
+  "id": "0d2558bb-20b1-5463-9d42-ec6b5c68a926",
+  "profile": null,
+  "reason": "Owner direction (\"Requirements Active\"): adopt row U1."
+}

@@ -1,0 +1,193 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Report correctness, end-to-end operation distributions, wall time, memory, disk, RDF expansion/history and workload parameters at each size. Include realistic mixed inquiry/updates and scale-related fallback behavior. Record timeout/OOM as results.",
+      "body": "# S1 — Representative scale investigation targets\n\n## Existing product requirement S1\n\nTest 100K logical graph elements as floor, 1M as collaborative-growth workload, 10M as exploratory scale. These are test sizes, not claimed capacities or a requirement for arbitrary low-latency global queries.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L195; row S1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing S1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier S1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing S1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "840f695a-b6db-46e0-a737-ff9a68a8e58d",
+        "826824bf-c846-4156-8e22-439be10d7703"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L195; row S1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "S1 — Representative scale investigation targets"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "amendment": null,
+  "base": {
+    "format": 1,
+    "generation": 309,
+    "head": "bd12e51b-e82b-5c71-9de3-67ce9eab2c10",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "c0d4d2226dac9c9e0bbeb0f8af35f74568ab825237347dbcd60f1132353b7745"
+  },
+  "candidate_generation": 310,
+  "candidate_profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+  "check_set": "98b372f3b997da647a8d325cb341e9902a918b61388660292f4ef214dabc9f4a",
+  "checks": [
+    {
+      "check": "069d7619-7207-5277-be80-f3b99f9ad290",
+      "expect": "empty",
+      "index": 0,
+      "query_sha256": "bdf03c52a2e557035d0311f9b55b7ff50fe2d88469089d0e37358e4f0ef17cf2",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id",
+          "p"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "09ef6c09-c436-5fdc-a51b-1b22d879d921",
+      "expect": "empty",
+      "index": 1,
+      "query_sha256": "53ad7cc66aee173102b205b0b5e798a78152eba6be08a1dfe8fb5d7bb38a8fed",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "15fcfc4e-23c6-5f08-b9f1-ab9627785439",
+      "expect": "empty",
+      "index": 2,
+      "query_sha256": "91a213f1f09efc6455d87db4898732baafbd36cf745c4439c55d5c80d44f22cc",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "2ae5cbb5-3241-53ea-acee-f9d710c3f54c",
+      "expect": "empty",
+      "index": 3,
+      "query_sha256": "4ea747bde879a5d5039b78eb3f06489ec9dba8e6e9c1d2af651a5b1622d3ac91",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "50c75c46-7c42-5cea-b168-e428dcc8e5de",
+      "expect": "empty",
+      "index": 4,
+      "query_sha256": "a49c5dece52c6c8640c5ffd7396260a8332e4391efb50bfc76064191919dd9ae",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "62d31232-86ab-5f2b-a4b9-a3baf5acdc01",
+      "expect": "empty",
+      "index": 5,
+      "query_sha256": "7a5035ace665af5ff947a463209a1107c844d70f6abcb7a1a909a1f74b9b4052",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "77ce9142-895c-529c-97e8-750956f84353",
+      "expect": "empty",
+      "index": 6,
+      "query_sha256": "9a1464dd026c5b5088ed8752ca5435a100aaf01e1629d3b1f9f30e07eadfc220",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    },
+    {
+      "check": "870f966d-da5b-56b2-b4a2-d7f83f010a49",
+      "expect": "empty",
+      "index": 7,
+      "query_sha256": "09968a9b580b678ec9ac6b40241c38c5bcc073ac70227d8e4d6b014eefc0e7af",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "93e7944c-c51d-5a79-a856-e011d70342dd",
+      "expect": "empty",
+      "index": 8,
+      "query_sha256": "dd6784b541445fd31a9c389b613f0a9b9e84f56c91f6496385cf902ed1f021d1",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "code"
+        ]
+      },
+      "satisfied": true,
+      "severity": "blocking"
+    },
+    {
+      "check": "e1af09a0-d174-53d1-974a-ee90ee2a219f",
+      "expect": "empty",
+      "index": 9,
+      "query_sha256": "de0c4f3972e6773da50c8b71e5b8e1545aecb7e3d127c54a9bdbf8ed01769ae9",
+      "result": {
+        "kind": "select",
+        "rows": [],
+        "variables": [
+          "id"
+        ]
+      },
+      "satisfied": true,
+      "severity": "advisory"
+    }
+  ],
+  "contribution_sha256": "7f76116fd0d86cc6dc7bcf86e464a6721a2fe4436437de545ce5c5575bba7778",
+  "delta": {
+    "added": 34,
+    "removed": 0,
+    "sha256": "ad2382b444cb484d70bad3395a0c1dadf00ef19877455c24d941de5977df50a3"
+  },
+  "eligible": true,
+  "format": 1,
+  "identity": "76b64a5d-5444-5c00-af22-a7a0d2e0adaa",
+  "reason": "Refile submitted intent 4711e295-3af4-49b5-8a9e-272ac6b6628a (G68), row S1, under #120; transcription unchanged."
+}

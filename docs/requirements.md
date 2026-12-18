@@ -15,6 +15,14 @@ decisions. See [acceptance and implementation gaps](acceptance.md) for
 the evidence-based assessment, [roadmap](roadmap.md) for sequencing and
 [developer handoff](developer-handoff.md) for operating the current code.
 
+> **Native entries control (2026-12-18).** Each requirement row below is now an Active
+> REQUIREMENT entry in the native project record, transcribed verbatim (statement and
+> acceptance evidence) and adopted by the owner
+> ([#120](https://github.com/dmarx/simple-substrate/issues/120)): Q1 REQ-008, Q2 REQ-015, Q3 REQ-006, I1 REQ-014, I2 REQ-003, I3 REQ-005, I4 REQ-031, I5 REQ-020, G1 REQ-019, M1 REQ-026, K1 REQ-010, K2 REQ-028, K3 REQ-013, K4 REQ-023, C1 REQ-018, C2 REQ-004, C3 REQ-001, C4 REQ-016, U1 REQ-029, U2 REQ-007, U3 REQ-022, A1 REQ-030, A2 REQ-011, A3 REQ-024, A4 REQ-012, S1 REQ-009, S2 REQ-025, B1 REQ-021, P1 REQ-027, P2 REQ-017.
+> Where this page and an entry differ, the entry governs; change a requirement by filing
+> against its entry, not by editing this page. The introduction's description of A1–A4
+> and U1–U3 as proposed refinements is historical: they are adopted.
+
 ## 1. What are we building?
 
 Luria should be a **programmable, evolving shared knowledge environment

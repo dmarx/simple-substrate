@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "feea7f5e-e51d-58b6-98b7-7338313fc2ec",
+      "value": "Owner adopted the 28 transcribed rows of the working requirements specification on 2026-12-18 (\"Requirements Active\"), after reviewing a per-intent disposition of project-record/submitted/ (dmarx/simple-substrate#120). Row C4 of docs/requirements.md is unchanged since the pinned source f60ec85: statement and acceptance evidence were compared verbatim at native generation 293. PROP-003 is Active. Adopted as transcribed, without revision."
+    },
+    "name": "record-requirement-basis"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 331,
+    "head": "7fa47faf-a916-5e98-9029-ae6697c495a0",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "66f2fc1fa2fc6d600fffb4ec613c69ed7a0cbb63e9a57239eb798c44258b853a"
+  },
+  "format": 1,
+  "id": "daaba1f2-d89b-5229-8647-0f5b957f4b27",
+  "profile": null,
+  "reason": "Record the owner's adoption basis for row C4."
+}

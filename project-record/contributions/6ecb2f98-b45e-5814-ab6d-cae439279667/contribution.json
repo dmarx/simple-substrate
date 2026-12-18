@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "source": "39d43e32-137d-5c2c-a77e-9a90b4a6fd4b",
+      "target": "8444cfc2-5645-5ac3-b55f-af7a7c928eb8"
+    },
+    "name": "link-workstream-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 404,
+    "head": "179a4ab9-a5e5-5c7d-84a2-f3b1970458af",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "e51ac0585b9d99d8b0bc10cf02c600ee5c6e205115a69fc2aa7efa2f50c4cc8b"
+  },
+  "format": 1,
+  "id": "6ecb2f98-b45e-5814-ab6d-cae439279667",
+  "profile": null,
+  "reason": "Link WS-012 to requirement row U2, which its body names (#120)."
+}

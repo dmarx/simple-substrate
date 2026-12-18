@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Discard derived state, restore from trusted graph/history/profile and compare to full results. Simulate skipped changes, crash/restart, out-of-order processing and profile changes; mark stale/unknown until correctly rebuilt.",
+      "body": "# I5 — Reconstructible derived computation and explicit freshness\n\n## Existing product requirement I5\n\nDerived computation is reconstructible and missed changes, interrupted processing or unknown evaluation state never imply validity.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L154; row I5; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing I5 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I5 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing I5 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "0db5c85a-10ba-52bf-aa2f-a94f7ce255a2",
+        "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L154; row I5; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "I5 — Reconstructible derived computation and explicit freshness"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 342,
+    "head": "472735b9-73fb-5fac-b321-7054a7dd21a5",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "adb2926bebb51b0513baca24fc9e81bcce5ac1c193029e032ee0638f2e6255af"
+  },
+  "format": 1,
+  "id": "080efce3-94be-5c13-8509-543212e6e22a",
+  "profile": null,
+  "reason": "Refile submitted intent 80eb28e0-7b64-486b-82ee-8b0c5b501723 (G68), row I5, under #120; transcription unchanged."
+}

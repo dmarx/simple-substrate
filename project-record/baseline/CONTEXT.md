@@ -1,6 +1,6 @@
 # Project context
 
-Generation 293. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 407. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -497,6 +497,426 @@ Acceptance evidence (not verdict): Differential test each transaction sequence a
 Standing is Proposed. Local adoption and scoped evidence of satisfaction are separate. No previously recorded standing or source authority is changed by this submission.
 
 Reference: 4f6d79c4-fb94-577a-be09-2bd1af2f9910
+
+# C2 — Discoverable contributor interface and context
+
+## Existing product requirement C2
+
+A contributor discovers local contracts, orients via task/role context, investigates sources and contributes without raw RDF writes.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L172; row C2; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing C2 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier C2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: c37f3295-8a56-5f71-94d2-3a2d1c63b8db
+
+# I3 — Automatic dependency handling and conservative fallback
+
+## Existing product requirement I3
+
+Constraint/view authors do not supply or manually guarantee invalidation algorithms. Unknown dependency coverage uses conservative fallback.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L152; row I3; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing I3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 2eb3ba46-7d28-555c-ae93-161c4bcc43ae
+
+# Q3 — Reuse mature execution infrastructure
+
+## Existing product requirement Q3
+
+Reuse mature storage/query execution and standards infrastructure. Avoid reinventing a graph engine, transaction manager or general query language.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L139; row Q3; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing Q3 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: c0533f24-4527-5ec1-ad5b-c19553b10856
+
+# U2 — Inspectable reproducible scoped context
+
+## Existing product requirement U2
+
+Context is inspectable, reproducible and appropriately scoped. A rendered brief is distinct from selected source material and records the profile, parameters, state and exact membership.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L176; row U2; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing U2 scope in the pinned working specification; Proposed acceptance refinement of earlier collaboration/corpus work, not newly adopted governance. Preserve target and pilot distinctions; publication of this transcription is not adoption.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier U2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 4041bf87-3404-5315-b3e8-5ca959340c1a
+
+# Q1 — Standard expressive inquiry and constraint authoring
+
+## Existing product requirement Q1
+
+Simple, standardized, expressive graph inquiry and constraint authoring. Prefer mature standards; original GQL/Cypher preference was an exploration, not a mandate. SPARQL is the current adopted execution surface; investigate SHACL for shape/constraint authoring. No bespoke query DSL.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L137; row Q1; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing Q1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 3bae057f-18ab-5c7c-b455-52872da9d13f
+
+# S1 — Representative scale investigation targets
+
+## Existing product requirement S1
+
+Test 100K logical graph elements as floor, 1M as collaborative-growth workload, 10M as exploratory scale. These are test sizes, not claimed capacities or a requirement for arbitrary low-latency global queries.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L195; row S1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing S1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier S1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: d3e22628-85bd-5982-b3c0-971715b5884c
+
+# K1 — Stable identity, coherent native inquiry and history
+
+## Existing product requirement K1
+
+Stable object/statement identity, coherent current native inquiry and exact history.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L162; row K1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing K1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier K1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 6ed0f65b-75d6-5267-9053-434a35f05e00
+
+# A2 — Immutable intents, dependencies and semantic preconditions
+
+## Existing product requirement A2
+
+Independent immutable intents, explicit dependencies and semantic preconditions; separate inspected context from current integration base.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L187; row A2; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing A2 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: a1c2d790-d044-5aec-8235-191b999361d6
+
+# A4 — Recoverable verifiable publication and continuity
+
+## Existing product requirement A4
+
+Recoverable, verifiable publication; idempotent retries, intrinsic continuity plus authorized transition verification.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L189; row A4; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing A4 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: fdae3b8b-36b6-5176-82b1-a9716918fadb
+
+# K3 — Coherent checked transactions and fail-closed capabilities
+
+## Existing product requirement K3
+
+Graph/material/history commit together, final candidate queries, advisory and strict veto; unavailable capability fails closed.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L164; row K3; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing K3 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier K3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 62f4bc39-f6c9-56c3-adad-78cdb651f69e
+
+# I1 — Localized validation and realization
+
+## Existing product requirement I1
+
+Localized edits normally require localized validation/realization. Genuine global dependencies may require global work.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L150; row I1; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing I1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 23512d9e-5925-5761-bea7-e08d11fc91d9
+
+# Q2 — Representative graph inquiry patterns and witnesses
+
+## Existing product requirement Q2
+
+Support real inquiry patterns: traversal (including variable length), negation/absence, joins/composition, aggregation and multiple witnesses, and semantics of independently addressable relations.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L138; row Q2; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing Q2 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 218277d9-40b7-59fd-8694-52cb71a40308
+
+# C4 — Independent checkout collaboration and recovery
+
+## Existing product requirement C4
+
+Independent checkouts exchange reviewed contributions and recover prior material/profile, with Git as one transport.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L174; row C4; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing C4 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier C4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 924f7ba7-9cff-53a7-a766-c46b6bfd334a
+
+# P2 — Maintained API and explicit migration scope
+
+## Existing product requirement P2
+
+One maintained API/CLI and explicit source migration scope, not overlapping prototypes treated as supported systems.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L199; row P2; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing P2 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier P2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 861cdcf0-434c-5719-9d7e-b4849e78e168
+
+# C1 — Project-configurable knowledge grammar
+
+## Existing product requirement C1
+
+A project defines schemes, fields, vocabularies, relations, actions, views and checks. Shared runtime imposes no universal knowledge ontology.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L171; row C1; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing C1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier C1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: ac1dce32-86b8-5cf5-9506-ebd7c05860da
+
+# G1 — Independent identity of assertions
+
+## Existing product requirement G1
+
+Independent assertion identity, parallel assertions and relations about assertions; no silent edge collapse.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L160; row G1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing G1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier G1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 11e6b608-6353-588d-9ddc-31c24377134c
+
+# I5 — Reconstructible derived computation and explicit freshness
+
+## Existing product requirement I5
+
+Derived computation is reconstructible and missed changes, interrupted processing or unknown evaluation state never imply validity.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L154; row I5; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing I5 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I5 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 34fbd01a-07f2-593e-93e1-b8d16b28d4f1
+
+# B1 — Separable reusable architecture
+
+## Existing product requirement B1
+
+Keep storage/query, material, computation and Luria-specific interpretation separable. Avoid importing experimental implementation commitments uncritically.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L197; row B1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing B1 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier B1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 45fc147e-2174-5cd7-afd0-9c27020bb39b
+
+# U3 — Deliberate evaluation and migration of existing workflows
+
+## Existing product requirement U3
+
+Existing project workflows can be evaluated or migrated deliberately, not implicitly replaced.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L177; row U3; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing U3 scope in the pinned working specification; Proposed acceptance refinement of earlier collaboration/corpus work, not newly adopted governance. Preserve target and pilot distinctions; publication of this transcription is not adoption.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier U3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: a8f467c9-df3c-5edd-a8df-30b30aa1e67d
+
+# K4 — Correction, withdrawal and standing evolution
+
+## Existing product requirement K4
+
+Correct or withdraw existing relations, revise material and change project-defined standing without destroying earlier statements or citations.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L165; row K4; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing K4 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier K4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 8e7352c5-d3bf-5446-bd53-9c872637db86
+
+# A3 — Explicit authority and current-state publication review
+
+## Existing product requirement A3
+
+Publication requires explicit authority and current-state review. Authored/submitted/reviewed/authorized/published states are distinct from domain standing.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L188; row A3; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing A3 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A3 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 92da3691-26a5-5f7d-afcc-a47ead7b949e
+
+# S2 — Contention, topology and resource envelope
+
+## Existing product requirement S2
+
+Evaluate graph degree distribution, contention, concurrent access, localized edits, imports, history and material/storage costs.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L196; row S2; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing S2 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier S2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 282fb8da-d0a8-5407-b11a-9d09e4b7e842
+
+# M1 — Attributed material and exact composition provenance
+
+## Existing product requirement M1
+
+Independently addressable attributed material and exact provenance through composition without a second authoritative store.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L161; row M1; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing M1 scope in the pinned working specification; Earlier direction requirement explicitly included in K1 or K2 respectively in the current specification. Preserve independent source ID and acceptance criteria; relationship is inclusion, not an additional gate invented by this migration.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier M1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: ee828403-127b-5e9a-a97a-c49e3af9e8ac
+
+# P1 — Identified installable checked-update binding and SDK
+
+## Existing product requirement P1
+
+Reproducibly identified, installable strict checked-update binding and supported SDK entry point.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L198; row P1; source section: Scale, deployment and engineering boundaries; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing P1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier P1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 1b6756b7-39f3-5551-adda-c19629784763
+
+# K2 — Attributed material, revisions and retained context
+
+## Existing product requirement K2
+
+Attributed fragments, composition, pinned selections, revision and retained context.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L163; row K2; source section: Identity, material, history and lifecycle; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing K2 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier K2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: af1dafb9-1d05-509b-8e77-ecda37a9a684
+
+# U1 — Project-evolvable representation and collaboration
+
+## Existing product requirement U1
+
+Knowledge representation and collaboration practices are project-evolvable: relation distinctions, governance, work coordination, actions and role/task views are configurable.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L175; row U1; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing U1 scope in the pinned working specification; Proposed acceptance refinement of earlier collaboration/corpus work, not newly adopted governance. Preserve target and pilot distinctions; publication of this transcription is not adoption.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier U1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: a3cfb0c9-edb6-5c33-ae3b-aa3131a08f51
+
+# A1 — Permanent identities independent of display codes
+
+## Existing product requirement A1
+
+Permanent locally allocated identities, optional display codes assigned independently of identity; parallel authors do not concretize/rewrite references.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L186; row A1; source section: Distributed authorship and authoritative publication; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing A1 scope in the pinned working specification; Distributed-authorship refinement of C4 and K1/K3 from issue #26. Preserve as a working-specification requirement for review; not independently adopted solely by this filing.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier A1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: 0d0bcb93-b469-5a09-8a0b-8da0340eb38d
+
+# I4 — Coherent advisory findings and transactional enforcement
+
+## Existing product requirement I4
+
+Separate transactional enforcement from advisory findings. Both refer to coherent state and have explicit freshness.
+
+## Source and applicability
+
+https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L153; row I4; source section: Incremental computation and freshness; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.
+
+Exactly the existing I4 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.
+
+The native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier I4 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.
+Reference: bd0ec890-e6b7-5dd4-981b-637ad89915af
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Observations (not instructions)
@@ -1163,6 +1583,29 @@ Belonging elsewhere:
 
 **Cost.** In one run on the development container, the legacy scan took 58 s, the conversion 50 s and the designed check 0.10 s. The check's query shape matters (OBS-037): 0.08 s for the successor test as written, and 4 s and 26 s for two other formulations.
 Reference: a767d4c6-57c6-5a19-8fb3-3bfc89c32f4b
+
+# Inventory and authority of the existing working requirements specification
+
+The pinned docs/requirements.md contains 30 uniquely identified requirement rows, each with separate requirement and acceptance-evidence columns. Source Git head f60ec85e558947b17d97fb45b9e92939b83b5f5d; file blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; source introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx; not a claim of sole intellectual authorship). The authoring history and row addresses are retained as provenance, distinct from the contributor transcribing them.
+
+Inventory by source section:
+- Graph inquiry and constraint authoring: Q1, Q2, Q3
+- Incremental computation and freshness: I1, I2, I3, I4, I5
+- Identity, material, history and lifecycle: G1, M1, K1, K2, K3, K4
+- Configurable knowledge work and collaboration: C1, C2, C3, C4, U1, U2, U3
+- Distributed authorship and authoritative publication: A1, A2, A3, A4
+- Scale, deployment and engineering boundaries: S1, S2, B1, P1, P2
+
+Two exact existing native transcriptions were compared against the pinned current rows: C3 = REQ-001 (067f82b1-0d5a-5bb7-9875-11f53c3d2288) and I2 = REQ-003 (4968a93c-d8e9-58f4-8e37-9972439d7c0f). Both statement and acceptance evidence agree exactly, so they are reused. REQ-002 is the distinct imported justifiability requirement, outside this source inventory. 28 new row representations complete the 30-ID inventory. This observation records source inspection and migration motivation, not successful implementation tests or assessments.
+
+Authority at G68: PROP-003 is Active (explicit adoption of scoped MVP acceptance and retained technical requirements at G45). The working specification still describes PROP-003 as Proposed at time of writing; this is historical wording, not current standing. Q/I/S/B are retained technical requirements and K/C/P immediate gates; G1/M1 are independently identified direction requirements included by K1/K2; A requirements are later distributed-authorship refinements and U requirements proposed workflow refinements. Transcription does not expand the active umbrella decision or erase proposed standing of refinements. The source's pilot/target distinction, non-row product vision, milestone, architecture discussion and acceptance ledger remain separate. The source document must stay available until all 30 native rows and their authority/coverage can be independently reconciled and a derived projection verified. No fulfillment verdict or new constraint is asserted.
+
+Source: https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md; acceptance ledger at https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md (historical assessment, not a current assessment).
+
+## Refiling
+
+Filed at native generation 293 from submitted intent 49934c2f-dbdb-4056-ab6c-75e8115c4532 (authored against G68), without its display code OBS-013, which another entry now holds. Rechecked then: docs/requirements.md is unchanged since the pinned source, all 28 row transcriptions match it verbatim, and REQ-001 (C3) and REQ-003 (I2) are Active (dmarx/simple-substrate#120).
+Reference: 6c4ee618-818d-53e7-a663-60f2b7a57ddb
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

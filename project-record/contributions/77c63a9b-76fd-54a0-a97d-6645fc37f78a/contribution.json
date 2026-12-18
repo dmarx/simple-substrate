@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Same installed runtime runs materially different actual project profiles. Change field semantics, allowed actions and views through configuration rather than SDK patches; verify enforcement and identify unsupported semantics.",
+      "body": "# C1 — Project-configurable knowledge grammar\n\n## Existing product requirement C1\n\nA project defines schemes, fields, vocabularies, relations, actions, views and checks. Shared runtime imposes no universal knowledge ontology.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L171; row C1; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing C1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier C1 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing C1 scope in the pinned working specification; Existing immediate MVP gate identified in Active PROP-003; the pinned working specification supplies detailed wording and acceptance evidence for review. The umbrella decision remains authoritative for adopted scope; this transcription does not silently adopt its refinements or assess fulfillment.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "074fe1c2-0ce7-5e02-979a-45ddc8fb3a4d",
+        "7d057f6a-1b63-5065-91b1-48ec2066399d"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L171; row C1; source section: Configurable knowledge work and collaboration; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "C1 — Project-configurable knowledge grammar"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 336,
+    "head": "6eca2d42-278b-5172-accf-dad98a2885da",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "62e34f52120b5203085e603e2c2d4a18c23de8402035cf8477ac3ca5efe92633"
+  },
+  "format": 1,
+  "id": "77c63a9b-76fd-54a0-a97d-6645fc37f78a",
+  "profile": null,
+  "reason": "Refile submitted intent 6151d0af-3dfc-4925-9650-b9f3e92cdafc (G68), row C1, under #120; transcription unchanged."
+}

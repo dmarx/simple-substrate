@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from native generation 293 (head 275855b2-556c-50cc-9799-3d59bf66ee47). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 407 (head 52c3d114-78f0-595a-8afe-0380c1e8b5e6). Derived projection: do not edit; the native record is authoritative.
 
 Working priorities derived from native workstream, goal and requirement entries. Sequencing is not adoption; each entry's own standing governs.
 
@@ -293,3 +293,31 @@ Reference: ef535deb-9fd2-5946-8d66-64ba6a9524da
 | REQ-001 | REQUIREMENT | Active | C3 — Reviewed grammar extension and historical interpretation | 067f82b1-0d5a-5bb7-9875-11f53c3d2288 |
 | REQ-002 | REQUIREMENT | Active | Expose consequential grounds and justification gaps | c8507dcf-8160-50c0-ab14-5f1b2f1d1d40 |
 | REQ-003 | REQUIREMENT | Active | I2 — Equivalence of incremental and fresh evaluation | 4968a93c-d8e9-58f4-8e37-9972439d7c0f |
+| REQ-004 | REQUIREMENT | Active | C2 — Discoverable contributor interface and context | 235772d4-e8bd-58d3-91f6-5f3ac805cc75 |
+| REQ-005 | REQUIREMENT | Active | I3 — Automatic dependency handling and conservative fallback | 6ed9ed58-bc3e-53ee-8b4c-53b9b178828b |
+| REQ-006 | REQUIREMENT | Active | Q3 — Reuse mature execution infrastructure | b00bf180-1467-5ce3-8d88-650da4a342d4 |
+| REQ-007 | REQUIREMENT | Active | U2 — Inspectable reproducible scoped context | 8444cfc2-5645-5ac3-b55f-af7a7c928eb8 |
+| REQ-008 | REQUIREMENT | Active | Q1 — Standard expressive inquiry and constraint authoring | 61a1b2d8-b0b0-539a-a010-38f85350bcf0 |
+| REQ-009 | REQUIREMENT | Active | S1 — Representative scale investigation targets | 76b64a5d-5444-5c00-af22-a7a0d2e0adaa |
+| REQ-010 | REQUIREMENT | Active | K1 — Stable identity, coherent native inquiry and history | f1334080-7a1c-5379-8167-78c60c0b7bc9 |
+| REQ-011 | REQUIREMENT | Active | A2 — Immutable intents, dependencies and semantic preconditions | a26e60ff-6b01-52db-92cb-6fcd3b30b7c1 |
+| REQ-012 | REQUIREMENT | Active | A4 — Recoverable verifiable publication and continuity | 9d426ad4-66da-55e7-a7c3-13091ae66868 |
+| REQ-013 | REQUIREMENT | Active | K3 — Coherent checked transactions and fail-closed capabilities | d4682df3-c59e-58f9-bc47-b08390f87f3b |
+| REQ-014 | REQUIREMENT | Active | I1 — Localized validation and realization | 568ece81-f91a-5ff8-a11d-e09ace5ae9ba |
+| REQ-015 | REQUIREMENT | Active | Q2 — Representative graph inquiry patterns and witnesses | 2a00c981-6021-5967-956b-8c29f6b08d32 |
+| REQ-016 | REQUIREMENT | Active | C4 — Independent checkout collaboration and recovery | feea7f5e-e51d-58b6-98b7-7338313fc2ec |
+| REQ-017 | REQUIREMENT | Active | P2 — Maintained API and explicit migration scope | ae29fb3a-4e85-5a99-af34-6fec2d237106 |
+| REQ-018 | REQUIREMENT | Active | C1 — Project-configurable knowledge grammar | fd420dea-968b-5e3e-ad94-7d4a0fc3c148 |
+| REQ-019 | REQUIREMENT | Active | G1 — Independent identity of assertions | 839abb48-bdb7-589c-8fca-8eb459f76226 |
+| REQ-020 | REQUIREMENT | Active | I5 — Reconstructible derived computation and explicit freshness | 3aba757a-2852-5a2c-9a19-5373909e80ff |
+| REQ-021 | REQUIREMENT | Active | B1 — Separable reusable architecture | e82cb268-e4f2-5b5a-a23b-ca9611a28a09 |
+| REQ-022 | REQUIREMENT | Active | U3 — Deliberate evaluation and migration of existing workflows | d7138255-040a-5e31-abcc-bf55544ced16 |
+| REQ-023 | REQUIREMENT | Active | K4 — Correction, withdrawal and standing evolution | 01a52eb7-eef4-5cb6-9a1b-9b2b33a183b6 |
+| REQ-024 | REQUIREMENT | Active | A3 — Explicit authority and current-state publication review | 740bccc2-562b-5e03-b4d6-da6807b56b91 |
+| REQ-025 | REQUIREMENT | Active | S2 — Contention, topology and resource envelope | e91d7dd0-19d5-56fb-a481-af2cca632555 |
+| REQ-026 | REQUIREMENT | Active | M1 — Attributed material and exact composition provenance | b1661177-2b51-5c5a-8b29-2c2f5b6f3cb7 |
+| REQ-027 | REQUIREMENT | Active | P1 — Identified installable checked-update binding and SDK | 2ffebe25-6c97-586a-9f32-8dfc0d35ee67 |
+| REQ-028 | REQUIREMENT | Active | K2 — Attributed material, revisions and retained context | 1b5b4453-ed98-562a-b3e7-1d490891e528 |
+| REQ-029 | REQUIREMENT | Active | U1 — Project-evolvable representation and collaboration | 989165cf-2c37-53fe-9f7d-00de0ef22510 |
+| REQ-030 | REQUIREMENT | Active | A1 — Permanent identities independent of display codes | 9f108c74-ffa4-5527-a7db-6966aa2844e1 |
+| REQ-031 | REQUIREMENT | Active | I4 — Coherent advisory findings and transactional enforcement | c98704d6-0474-579f-8658-1c04c341b47f |

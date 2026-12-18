@@ -1,0 +1,30 @@
+{
+  "action": {
+    "inputs": {
+      "acceptance": "Pinned representative workloads from real projects, with independent expected answer/witness sets (e.g. legacy clingo where applicable); include missing/extra witnesses, empty results and changed graph states. Scoped parity is not full lint parity.",
+      "body": "# Q2 — Representative graph inquiry patterns and witnesses\n\n## Existing product requirement Q2\n\nSupport real inquiry patterns: traversal (including variable length), negation/absence, joins/composition, aggregation and multiple witnesses, and semantics of independently addressable relations.\n\n## Source and applicability\n\nhttps://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L138; row Q2; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.\n\nExactly the existing Q2 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.\n\nThe native acceptance field retains the source row's acceptance evidence verbatim. The source-local identifier Q2 is retained independently of the allocated native label. The source inventory observation and any other typed observation links motivate or contextualize the representation, not a verdict of fulfillment. This is a proposed native representation of an existing requirement, not a new obligation or a revision of the source row. Reconcile the adopted scope with PROP-003 before separate adoption of the representation; do not infer satisfaction, reduced gates, or broader applicability.",
+      "condition": "Exactly the existing Q2 scope in the pinned working specification; Retained technical requirement in the scope of Active PROP-003 and intended general end state. Preserve bounded pilot sequencing and explicit evidence gaps; a full-check pilot fallback is not satisfaction of incremental or scale requirements. No new standing or performance claim.",
+      "evidence": [
+        "71341e89-85c4-5306-b530-0c39d3f7c0cb",
+        "c7404fbc-1ab3-55ef-8dd5-0c27fc513f20",
+        "0e485ce1-d756-5503-b225-59acfc3249e6"
+      ],
+      "source": "https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/requirements.md#L138; row Q2; source section: Graph inquiry and constraint authoring; Git blob dc42d3a962b43a392a196ce7ae468be792f8bdb1; introduction commit cf67eb7fd9b7e1130e4170f5e86c4ca3f8173282 (Git author metadata: David Marx); acceptance ledger https://github.com/dmarx/simple-substrate/blob/f60ec85e558947b17d97fb45b9e92939b83b5f5d/docs/acceptance.md; native source authority inspected at G68, PROP-003 Active.",
+      "title": "Q2 — Representative graph inquiry patterns and witnesses"
+    },
+    "name": "propose-requirement"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 327,
+    "head": "967a6458-bd56-576e-9e37-3e6640edd2b6",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "a276dd4046fd4f4a8dd04a3562eb6b2187a3a48bf6d0d25c32ac4f45deb6a366"
+  },
+  "format": 1,
+  "id": "996d0809-4e22-57a2-aaae-f201e18ad254",
+  "profile": null,
+  "reason": "Refile submitted intent 5b28a048-2c74-4bf3-909c-1901f8e47832 (G68), row Q2, under #120; transcription unchanged."
+}
