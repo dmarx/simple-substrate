@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 461,
-    "head": "a03dbade-ea2f-4dde-8db2-a42fa70854a6",
+    "generation": 462,
+    "head": "06c2ab28-a19d-4c90-8df8-b0babed34e13",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "1b2a118d4e94dbd3c4681652f8d426a9d606cb50c11cb57a5b8e8e0a39df9f37"
+    "sha256": "1fa708ef57783d70c2f38d45183d4058d206b612d66cee315bc1bc118f4cffdd"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "c8c4295c80ba34ebdc789f2b8fb9398bf5539cf6fd6f47372532594b9bfd5010",
-    "ROADMAP.md": "ef5b5de22b7cb0b0cbf84edfab97266647b793e67d196b0420a59f7896a84c59",
-    "STATE.md": "93589a104173ed80752db1e48bdee01356b2288374c6decb0de0dda29d6203ea"
+    "README.md": "71aadf4ba4fee8fbfbe276a85f8451ef8849ff8991c4129d929faab47958cf81",
+    "ROADMAP.md": "f6a5718be9ac9398896a1e0410c62914b5dcca65941e7d5c79d7fffde9b607ee",
+    "STATE.md": "4611a6feb6b801384480780c65a4daa33e326e364f028716fe75f89c4d88ef6a"
   },
   "entries": [
     {
@@ -891,6 +891,13 @@
       "title": "\"Scripted authoring of a 322-entry record: cost, refusals and requiredness\""
     },
     {
+      "code": "\"OBS-053\"",
+      "id": "<urn:simple-substrate:v3:entity/54ae95b7-c3ed-5ee2-a237-db1d0e8ede44>",
+      "scheme": "\"OBSERVATION\"",
+      "status": "\"Observed\"",
+      "title": "\"Working with both records' tooling in one session: an assistant's account\""
+    },
+    {
       "code": "\"OBS-DIRECT-PUBLICATION-COST\"",
       "id": "<urn:simple-substrate:v3:entity/4dc1455e-ad43-5d15-8890-9b7ae6312a7e>",
       "scheme": "\"OBSERVATION\"",
@@ -1693,6 +1700,7 @@
     "OBS-050": "81c6a06f-e9fd-5d65-a068-6655bfd9d2ce",
     "OBS-051": "00fac806-a8c9-553e-ba83-2a414f3a8fa3",
     "OBS-052": "d5692da8-bd18-5d59-ab53-6d84ef513fd0",
+    "OBS-053": "54ae95b7-c3ed-5ee2-a237-db1d0e8ede44",
     "OBS-DIRECT-PUBLICATION-COST": "4dc1455e-ad43-5d15-8890-9b7ae6312a7e",
     "OBS-LURIA-023": "5d5baeb0-2e01-584e-a706-87552046b79e",
     "OBS-LURIA-027": "2c04ee66-fd80-5aef-a2b7-0a2e33daee48",
