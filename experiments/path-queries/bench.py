@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import corpus  # noqa: E402
 import oracle  # noqa: E402
-from duckdb_arm import A3  # noqa: E402
+from sql_arms import SQL_ARMS  # noqa: E402
 from oxigraph_arms import ARMS  # noqa: E402
 
 FEATURES = ("F1-supersession", "F2-reliance", "F3-lines", "F4-argument")
@@ -76,13 +76,13 @@ def main(argv=None):
         "luria_premises": len(luria_dependents),
     }
     print(json.dumps(checks), flush=True)
-    arms = [arm for arm in ARMS + (A3,) if not a.arms or arm.name in a.arms.split(",")]
+    arms = [arm for arm in ARMS + SQL_ARMS if not a.arms or arm.name in a.arms.split(",")]
     report = {"checks": checks, "plant_every": a.plant_every, "runs": a.runs, "scales": {}}
     for k in [int(s) for s in a.scales.split(",")]:
         print(f"scale {k}x", flush=True)
         report["scales"][str(k)] = bench(corpus.plant(corpus.scale(base, k), a.plant_every), a.runs, arms)
     a.output.mkdir(parents=True, exist_ok=True)
-    name = "path-queries.json" if not a.arms else f"path-queries-{'-'.join(arm.name[:2] for arm in arms)}.json"
+    name = "path-queries.json" if not a.arms else f"path-queries-{'+'.join(arm.name for arm in arms)}.json"
     (a.output / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     ok = checks["oracle_dependents_equal_luria"] and all(
         f["correct"] for s in report["scales"].values() for arm in s["arms"].values() for f in arm["features"].values())

@@ -38,3 +38,47 @@ jobs:
         with:
           name: path-queries-report
           path: results/path-queries.json
+  writes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/checkout@v4
+        with:
+          repository: dmarx/nucleation
+          ref: 85ec15fd678b23957ecc08ab5fdcf3549ea52a7c
+          path: _nucleation
+          persist-credentials: false
+      - name: Reuse verified patched native wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: installed-sdk-patched
+          run-id: 49430898424
+          github-token: ${{ github.token }}
+          path: verified-build
+      - name: Install the patched binding, SDK, DuckDB and luria
+        run: |
+          if [ -f verified-build/dist/SHA256SUMS ]; then (cd verified-build && sha256sum -c dist/SHA256SUMS); fi
+          python -m pip install verified-build/native-wheels/pyoxigraph*.whl
+          python -m pip install '.[sdk]' 'luria==2.0.0' 'duckdb==2.0.1'
+          python -c "from pyoxigraph import Store; assert hasattr(Store, 'checked_update')"
+      - name: Checked writes on the hand-built fixture
+        run: python -I experiments/path-queries/test_writes.py
+      - name: Read the corpus with luria
+        working-directory: _nucleation
+        run: python -I ../experiments/path-queries/extract.py --output ../corpus.json
+      - name: Checked writes against the oracle at 1x and 10x
+        run: python -I experiments/path-queries/write_bench.py --corpus corpus.json --output results --scales 1,10 --writes 5 --enforce
+      - name: Migration inventory of this repository's record
+        run: python -I experiments/path-queries/migration.py --record project-record --output results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: path-queries-writes-report
+          path: results/
