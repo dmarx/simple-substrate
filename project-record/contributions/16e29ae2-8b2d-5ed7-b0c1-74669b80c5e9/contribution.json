@@ -1,0 +1,22 @@
+{
+  "action": {
+    "inputs": {
+      "entry": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
+      "value": "Adopt when the converted nucleation record carries the working-documents gate as a blocking native check whose findings equal nucleation's gate on a pinned corpus and on planted retired citations, except by design: a retired entry cited in the same working document as one of its recorded successors is history, not a finding (this replaces the legacy gate's inactive-ok acknowledgements, and is the only permitted difference); and every legacy in-force finding class is either imported as a designed check or listed as not imported, with its measured volume and the reason."
+    },
+    "name": "revise-decision-condition"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 288,
+    "head": "53d41b99-13ac-55c8-bf1e-a46ff4ed266f",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "440de8e19b0dbf9a49bc1a76cc5d238e4cdf119fde355f39b8b8b816a65fe0b3"
+  },
+  "format": 1,
+  "id": "16e29ae2-8b2d-5ed7-b0c1-74669b80c5e9",
+  "profile": null,
+  "reason": "Owner direction: state DEC-012's designed difference in its condition instead of 'finding for finding' (OBS-040)."
+}
