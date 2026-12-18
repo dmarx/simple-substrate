@@ -1,6 +1,6 @@
 # Project context
 
-Generation 461. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 462. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1792,6 +1792,68 @@ at 79c056fbbf8b2fb11f23d6af08e7eaef76cbfa5d.
 
 No change to the kernel, SDK or any standing is proposed here.
 Reference: ab3b3eed-ad70-5d29-a165-7330f5668922
+
+# Working with both records' tooling in one session: an assistant's account
+
+On 2026-12-18 one assistant session used both records' tooling end to end. It built a native record of the
+nucleation manuscript governance-of-possibility on this substrate (#189), filed OBS-052 here by
+direct publication (#190), and relayed the experiment's open items into nucleation with its
+`luria` 2.0.0 CLI (dmarx/nucleation#1124). This is that assistant's account of the ergonomics,
+for WS-019 (onboarding) and WS-018 (relay). The defects behind it are OBS-052 and issues #192-#197.
+
+## This substrate
+
+**What worked.**
+- Checks as entries (DEC-003) were the best of it. Writing five checks felt like stating principles,
+  and a blocking check refused the author's own out-of-order split (OBS-052, item 4).
+- Actions as grammar did argument work. A `propose-claim` that requires `promote_when` made it
+  impossible to propose a claim without saying what would promote it.
+- Deterministic identities made rebuilds and tests stable.
+- Direct publication took a drafted intent to a checked candidate in about 20 s, and CI agreed.
+
+**What cost time.**
+- Some failures appeared far from their cause, or not at all:
+  - a quadratic build with no progress output (#192);
+  - a refusal that does not name its check (#193);
+  - scheme-level `required` that is never enforced (#194);
+  - bare validation errors (#195).
+- Discovery took restores and reading:
+  - Reading the current grammar needed a restore (#196).
+  - The project-record README had to be read nearly whole to find the current filing path,
+    including the easily missed mirror refresh (#197; cf. OBS-027).
+- Setup needs the patched binding (#82). Once installed with a verified checksum, it worked.
+
+## nucleation's file-based tooling
+
+**What worked.**
+- `luria new` scaffolds an entry and allocates a temporary code in one step.
+- Leaving the mechanical work to CI worked as designed: the author writes bare codes, and the pull
+  request's docs-check pushed one repair commit spelling the link targets in 13 files, then passed.
+
+**What cost time.** The conventions are spread across CLAUDE.md, the ADRs and a generated
+docs/record.md. The author slipped on two of them, and re-reading caught both; no tool did:
+- link targets written by hand, which CLAUDE.md forbids;
+- manuscript membership (`works`) set on a reading the owner had not ruled on, which under
+  nucleation's ADR-187 would have made it held and pre-empted the ruling.
+
+The per-file acknowledgements of citations to Proposed entries (`inactive-ok-file`) were tedious
+enough to script. The CLI version had to be found in the CI workflow.
+
+## Across the two
+
+- **The contrast.** Here, a blocking check caught the author's ordering slip mechanically, at filing
+  time. In nucleation the analogous slips were caught only by reading. The membership slip is the kind
+  of designed check DEC-012 says a converted record should get: an entry made a member of a work while
+  a ruling on it is open.
+- **Relay is manual.** No shared citation exists yet (WS-020), so the relay was hand translation.
+  The translation was also where the experiment's claims of novelty were corrected: two of its three
+  open items were already held in nucleation as prose, and the third was part of an existing claim.
+  A relay that can only add entries would have duplicated them. Reading the target record before
+  filing was the step that mattered.
+
+The account is the assistant's (Claude, in a Claude Code session), at the owner's request. It
+proposes nothing; the issues carry the proposals.
+Reference: a024a247-cd1b-5f63-aa28-14efcb9db544
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 
