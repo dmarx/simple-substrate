@@ -1,6 +1,6 @@
 # Project context
 
-Generation 470. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 477. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -1940,24 +1940,30 @@ Reference: f1395a4f-4b4e-55cb-8435-87937bea017f
 Measured on 2026-12-18 at G466 (15,183 quads) with experiments/path-queries/not_exists.py, Oxigraph 0.5.14, median of 10. Every profile check and CHECK entry whose query uses FILTER NOT EXISTS was timed as written and rewritten to OPTIONAL { … } FILTER(!BOUND(?v)), where ?v is a variable only the inner pattern binds.
 
 **Where it is slow.**
-- missing-body (profile check, and the duplicate CHECK entry 870f966d): about 94–96 ms as written, 3.4–3.7 ms rewritten.
-- active-evidence (profile check, and the duplicate CHECK entry 2ae5cbb5): 16–21 ms as written, about 4 ms rewritten.
-- Together these four checks cost about 225 ms of the roughly 237 ms of checks every publication transaction runs.
+- missing-body (CHK-003): about 94–96 ms as written, 3.4–3.7 ms rewritten.
+- active-evidence (CHK-008): about 16 ms as written, about 4 ms rewritten.
+- Together these two checks cost about 106 ms of the roughly 125 ms that the 10 Active CHECK entries take on every publication transaction. With both rewritten, the total is about 19 ms.
 - Reordering the inner pattern (owner-first instead of type-first) did not help: about 95 ms either way. NOT EXISTS itself is the cost.
 - WS-022 run 2 found the same with a conditional delete: about 57 ms with FILTER NOT EXISTS against under 1 ms with OPTIONAL and !BOUND, every term constant.
 
 **Where it is not.**
-- The other 10 rewritten checks took 0.5–1.3 ms either way. The rewrite was up to about 0.1 ms slower on those.
+- The other six CHECK entries that use it (five Active, one Superseded) took 0.5–1.3 ms either way. The rewrite was up to about 0.1 ms slower on those.
 - The cheap cases are those where few rows reach the NOT EXISTS, such as the handful of Active DECISION entries. The cost appears to grow with the number of outer rows, which suggests per-row evaluation. That is inferred from these timings, not read from Oxigraph's planner.
 
 **Equivalence.**
 - After planting violations (retiring every body reference whose IRI ends in 7, and evidence assertions whose IRI ends in 0–7), both forms returned identical rows for every rewritten check: 14 rows for missing-body and 8 for active-evidence.
 - Most other checks returned no rows under that plant, so for them this shows agreement only on the empty result.
-- Two queries, active-reliance and CHECK 069d7619, nest a FILTER inside the NOT EXISTS and were not rewritten mechanically.
+- One query, CHK-009, nests a FILTER inside the NOT EXISTS and was not rewritten mechanically.
 - MINUS is not a substitute. It was as fast here (3.1 ms), but it removes nothing when the two sides share no variable, which WS-022 run 2 hit.
 
 **Where NOT EXISTS is used.** Besides the record's checks, it appears in the SDK's generated checks (luria_sdk/mediate.py), the telemetry collector's profile checks, the sdk-record and telemetry-record genesis profiles, and the graph-equality ASK in luria_sdk/transport.py, which is verification-path code.
-Reference: 3c2e3bee-cb2e-55e6-9480-cb2309386dc6
+
+## Correction (G471)
+
+The first version of this observation counted the checks listed in project-record/profile.json as running on every transaction, alongside the CHECK entries. They do not. That file is a genesis artifact: the nine profile checks it lists were filed as CHK-001 to CHK-009 and moved off the installed profile by the nativize-checks migration, and the installed profile holds no checks. Only the CHECK entries run. The figures above are restated for CHECK entries only. The original said four checks cost about 225 of 237 ms; the correct figures are two checks and about 106 of 125 ms.
+
+The figures are for the patched binding, which checked writes use. The stock 0.5.14 wheel runs the same queries about 4–7× faster in both forms: missing-body takes about 22 ms as written and 0.9 ms rewritten. The rewrite is still 3–27× faster there. Why the patched binding is slower across the board is tracked separately (dmarx/simple-substrate#203).
+Reference: 8c9a5352-1f52-588d-be31-fd0f6aa41cfd
 
 # Real workload: recover OBS-LURIA-072 without reauthoring
 

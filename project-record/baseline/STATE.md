@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 470 (head 41cf7b9d-77da-53e3-9266-a1cca51863bb). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 477 (head 7599359d-fad3-5527-be0d-a4355bae833c). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,16 +8,16 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 470 |
-| Head | 41cf7b9d-77da-53e3-9266-a1cca51863bb |
-| Snapshot SHA-256 | 4fca84947baefbb4c33c2d11e872e621b9dcfe7d4f77e860666c0fd21c598fb9 |
+| Generation | 477 |
+| Head | 7599359d-fad3-5527-be0d-a4355bae833c |
+| Snapshot SHA-256 | 721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 225 |
+| Indexed entries | 227 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
-| CHECK | Superseded | 1 |
+| CHECK | Superseded | 3 |
 | CONCEPT | Defined | 4 |
 | DECISION | Active | 12 |
 | DECISION | Proposed | 6 |
@@ -99,15 +99,15 @@ Orientation for collaborators and agents: the exact published state and what awa
 | ADR-002 | DECISION | Active | Implement material natively | cab3b5b0-a685-4405-abe9-387443bd049e |
 | ADR-003 | DECISION | Active | Pilot the Luria SDK here | 7ed613b1-57d7-4a2b-ac37-e37b14e29ab7 |
 | CHK-002 | CHECK | Active | Display labels are unique | 93e7944c-c51d-5a79-a856-e011d70342dd |
-| CHK-003 | CHECK | Active | Every labelled entry has a body | 870f966d-da5b-56b2-b4a2-d7f83f010a49 |
 | CHK-004 | CHECK | Active | Every labelled entry has exactly one body | 62d31232-86ab-5f2b-a4b9-a3baf5acdc01 |
 | CHK-005 | CHECK | Active | Observations record their source | 50c75c46-7c42-5cea-b168-e428dcc8e5de |
 | CHK-006 | CHECK | Active | Proposed decisions state their condition | 09ef6c09-c436-5fdc-a51b-1b22d879d921 |
 | CHK-007 | CHECK | Active | Active decisions record their basis | 15fcfc4e-23c6-5f08-b9f1-ab9627785439 |
-| CHK-008 | CHECK | Active | Active decisions cite an observation | 2ae5cbb5-3241-53ea-acee-f9d710c3f54c |
 | CHK-009 | CHECK | Active | Active decisions rely only on Active decisions | 069d7619-7207-5277-be80-f3b99f9ad290 |
 | CHK-010 | CHECK | Active | Entries should carry a display label | 77ce9142-895c-529c-97e8-750956f84353 |
 | CHK-011 | CHECK | Active | Observations tagged for upstream are relayed | e1af09a0-d174-53d1-974a-ee90ee2a219f |
+| CHK-012 | CHECK | Active | Every labelled entry has a body | af5cec14-3795-5001-828f-14f03a6f266f |
+| CHK-013 | CHECK | Active | Active decisions cite an observation | bde7ccaf-309a-59d3-adb6-090898dd7ee5 |
 | CON-001 | CONCEPT | Defined | Material | 082cd110-4d74-5107-9e9b-27243c9dbc90 |
 | CON-002 | CONCEPT | Defined | UUID-conditioned randomness | c2dab2ae-917c-5b46-a5e5-d02e418df716 |
 | CON-003 | CONCEPT | Defined | Standing | b164c7c3-3bdf-54c9-a72d-a4b50432f5f9 |
@@ -198,5 +198,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | Label | Scheme | Standing | Title | Identity |
 | --- | --- | --- | --- | --- |
 | CHK-001 | CHECK | Superseded | Every entry carries a display label | c289e103-dd2f-5744-a450-35ba2e0ae1f6 |
+| CHK-003 | CHECK | Superseded | Every labelled entry has a body | 870f966d-da5b-56b2-b4a2-d7f83f010a49 |
+| CHK-008 | CHECK | Superseded | Active decisions cite an observation | 2ae5cbb5-3241-53ea-acee-f9d710c3f54c |
 | DEC-011 | DECISION | Withdrawn | Convert legacy in-force semantics into locally configured native checks | 59201fb8-3ea5-513a-a86c-829761792588 |
 | POL-001 | POLICY | Withdrawn | Applicability and authority of native record publication | e6413584-aee4-5ba0-a8f2-b032163f1c37 |

@@ -1,0 +1,29 @@
+{
+  "action": {
+    "inputs": {
+      "basis": "Replaces CHK-008 with the same rule written as OPTIONAL with !BOUND instead of FILTER NOT EXISTS, under GL-019 (dmarx/simple-substrate#202). On the record at G470 with the patched binding, CHK-008 took about 16 ms per transaction and this form about 4 ms (OBS-056). The query was produced mechanically by experiments/path-queries/not_exists.py, which also confirmed that both forms return the same rows on planted violations.",
+      "body": "Active decisions cite an observation. The same rule as CHK-008, which it supersedes, written as OPTIONAL with !BOUND under GL-019. The query returns each violating entry, and the check blocks unless it returns none.",
+      "expect": "empty",
+      "query": "PREFIX ss: <urn:simple-substrate:v3:> PREFIX sf: <urn:luria:surface:v1:> SELECT ?id WHERE { ?id sf:scheme \"DECISION\" ; <urn:luria:surface:v1:field/status> \"Active\" . OPTIONAL { ?a a ss:Assertion ; ss:source ?id ; ss:predicate <urn:luria:surface:v1:relation/evidence> ; ss:target ?e . ?e sf:scheme \"OBSERVATION\" } FILTER(!BOUND(?a))}",
+      "severity": "blocking",
+      "supersedes": [
+        "2ae5cbb5-3241-53ea-acee-f9d710c3f54c"
+      ],
+      "title": "Active decisions cite an observation"
+    },
+    "name": "define-check"
+  },
+  "actor": "Claude (assistant, Claude Code session)",
+  "base": {
+    "format": 1,
+    "generation": 474,
+    "head": "e09723e4-d6ad-57b2-b5b5-ded8048bc511",
+    "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
+    "schema": "urn:simple-substrate:v3:",
+    "sha256": "19141acc8441267c9ca6a0566989d938fe12f16b5af65d745b81a03b789d1bc9"
+  },
+  "format": 1,
+  "id": "691ecb6c-ff0d-5aed-9b26-bda282c658be",
+  "profile": null,
+  "reason": "Replace CHK-008 with its OPTIONAL/!BOUND form (GL-019, #202)."
+}
