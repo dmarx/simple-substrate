@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - simple_substrate/**
+      - substrate_sqlite/**
       - tests/**
       - pyproject.toml
       - README.md
