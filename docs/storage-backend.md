@@ -1,30 +1,8 @@
 # docs/storage-backend.md
 
-# Storage backend: interface review and a path to SQLite
+# Storage backend: current coupling inventory
 
-Status: review and proposal (2026-12-18). This is not yet a decision. Replacing the engine revisits ADR-001 ("Use Oxigraph for Simple Substrate"), which is the owner's call and would be filed as a DECISION in the record.
-
-## Scope
-
-In scope:
-- where Simple Substrate and the SDK depend on Oxigraph;
-- which of those dependencies can sit behind a narrow interface;
-- which engine to target;
-- an order of work that keeps every published record verifiable throughout.
-
-Out of scope here:
-- implementing a second backend;
-- changing any stored query;
-- changing the record format.
-
-## Engine choice: SQLite
-
-WS-022 (runs 1–3, `experiments/path-queries/`) measured DuckDB and SQLite against Oxigraph on the converted nucleation record. Both SQL engines answered every feature exactly. SQLite fits this workload better:
-
-- **Transactions.** The substrate is a stream of small checked transactions. With checks scoped to the write, SQLite checked a write in 0.1 ms, or 7.6–15 ms when it walked a supersession chain. DuckDB took 11–13 ms. Both rolled back at about the cost of a commit.
-- **No dependency.** `sqlite3` ships with Python. Choosing SQLite removes the patched pyoxigraph fork, its pinned build, the wheel artifact and #203. Checked writes become an ordinary transaction: BEGIN, write, run checks, then COMMIT or ROLLBACK.
-- **Single-file, WAL-mode durability, and concurrent readers.** These match the current on-disk store.
-- **The cost:** SQLite was the slowest arm on deep recursive reads at 100× (the dependents walk took 3.6 s, against 0.74 s for DuckDB and 6.6–11 s for Oxigraph). At the record's real size every arm answers in milliseconds. DuckDB remains the candidate for an analytical read replica if that ever matters.
+Status: inventory (2026-12-18). It records where Simple Substrate, the SDK and the record depend on Oxigraph today. Requirements and exit criteria for replacing it are in [storage-requirements.md](storage-requirements.md). An earlier draft of this file proposed a step-by-step, digest-preserving migration; the owner set that aside in favour of settling requirements first.
 
 ## The current interface, layer by layer
 
@@ -82,48 +60,4 @@ They use no property paths, aggregates, `UNION` or `GRAPH` clauses. Code-generat
 - The published artifact is canonical sorted N-Quads (`base.nq`) plus its sha256. Every receipt, replay and archive check compares those digests.
 - The format names no engine. Today it is produced by a SPARQL scan (`transport.snapshot`) and loaded with `NativeStore.load` (`transport.restore`), but both are simply "iterate quads" and "insert quads".
 
-**Consequence:** if a SQLite backend emits byte-identical canonical N-Quads for the same quads, every published generation still verifies. No record migration is needed.
-
-## Proposed seams
-
-1. **`QuadBackend` protocol** (new `simple_substrate/backend.py`):
-
-   ```
-   quads(s=None, p=None, o=None, g=None) -> Iterator[Quad]
-   apply(remove: set[Quad], add: set[Quad], checks=()) -> (accepted, results)   # atomic
-   query(text) -> rows | bool | triples                                       # stored-query evaluation
-   count() -> int;  flush();  close()
-   ```
-
-   - `Store`, `Reader`, `Transaction` and `HistoricalReader` use only these calls. The commit path passes quad sets instead of building `INSERT DATA` text.
-   - `OxigraphBackend` wraps today's behaviour exactly. `apply` with checks calls `checked_update`.
-2. **Substrate-owned terms.** Small frozen `IRI` and `Literal` value types (lexical form plus datatype or language), with N-Triples serialisation and XSD canonicalisation in pure Python. Adapters convert at the Oxigraph boundary. Callers import terms from `simple_substrate`, not from `pyoxigraph`.
-3. **Snapshot and restore over `quads()` and `apply()`**, not SPARQL scans and `NativeStore.load`. The digest stays the same by construction, and the existing replay is the regression test.
-4. **Typed structural reads** (`entries(scheme)`, `references(owner, role)`, `assertions(...)`) for the fixed-shape queries in code. Only stored queries then need a query language.
-5. **Stored-query evaluation as its own component.** This is where the remaining design decision lives (next section).
-
-Seams 1–4 change no behaviour and no data. Each can land as its own PR, verified by the existing test suite plus full record replay, which must return identical digests.
-
-## The decision that remains: what runs stored queries on SQLite
-
-| option | record impact | risk |
-|---|---|---|
-| **A. Translate the SPARQL subset to SQL** over a `quads(g, s, p, o)` table (each triple pattern becomes a self-join, `OPTIONAL` a LEFT JOIN, `NOT EXISTS` an anti-join, `VALUES` a CTE) | None. Stored queries, digests and reviews are unchanged | Semantic edge cases (OPTIONAL/FILTER scope, literal equality and ordering). This is mitigated by differential testing against Oxigraph on every stored query, on the record and on planted violations, as `not_exists.py` already does for one rewrite |
-| B. Rewrite stored queries in SQL | 11 CHECKs superseded, profile views changed by a non-additive amendment, which the current amendment rules refuse. `mediate.py` emits SQL | Splits the record's query language by generation, and needs a new amendment kind |
-| C. A typed check/view DSL compiled to either engine | The largest migration: every stored query is re-expressed | The cleanest long term, but a design project of its own |
-
-**Recommendation: A.** It is the only option that leaves the record untouched. The subset is small and closed: a CHECK can be required to fall inside it, and anything outside is refused at review. Oxigraph remains the reference implementation for differential tests until the owner retires it.
-
-## Order of work (each step is its own PR)
-
-1. `QuadBackend` with `OxigraphBackend`, and `store.py` moved onto it. No behaviour change; replay must return identical digests.
-2. Substrate-owned terms, and the SDK and scripts moved off direct `pyoxigraph` imports.
-3. Snapshot and restore over the backend.
-4. `SQLiteBackend` for quads and transactions, so the whole Store test suite runs on both backends. Its checks use only the typed reads.
-5. The SPARQL-subset translator, with differential tests over all stored queries and every replayed generation.
-6. The owner decides whether to make SQLite the default, which revisits ADR-001. Only then does the patched wheel stop being needed.
-
-## Open questions for the owner
-
-- Is option A acceptable, keeping SPARQL as the record's query language with SQLite evaluating a declared subset? Or should the language itself change (B or C)?
-- Should Oxigraph stay available as a second backend, or exist only as the test oracle?
+The owner has ruled out byte compatibility as a constraint: the migration may change the format, verified by a markdown round-trip instead (SR-10).
