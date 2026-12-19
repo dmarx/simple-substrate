@@ -1,11 +1,11 @@
 {
   "base": {
     "format": 1,
-    "generation": 477,
-    "head": "7599359d-fad3-5527-be0d-a4355bae833c",
+    "generation": 480,
+    "head": "dce482ac-f770-5bec-9a0c-5ca16ac0bc60",
     "profile": "5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47",
     "schema": "urn:simple-substrate:v3:",
-    "sha256": "721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d"
+    "sha256": "44a719b9fb6ca2b1c1cb51fa6f16d243808da07ebbe4fc949d62eb3f2d9d7270"
   },
   "capture_status": {
     "governing_capture": {
@@ -17,9 +17,9 @@
     }
   },
   "documents": {
-    "README.md": "19d9ba7ff4c6ba334b12c2a7545d6158a6b6d5cc7dde0a9538f9a5c3b6ddf91c",
-    "ROADMAP.md": "b83225b9645c298512f5d5573690adec46c1936537e993ca89a58a12da1e6d46",
-    "STATE.md": "6713d071109b645aaccacc6e4cb445967b7ff779af708c459bde5040fe477b5a"
+    "README.md": "454a0f86fa2cfe3704ca2f6ba577f85e51bd9eb498ed859b9acbda79a52013e2",
+    "ROADMAP.md": "1ef8fb193fcf247590b5a8e7457e8d114a081c23b30a3185aa6f191318c7da1f",
+    "STATE.md": "055d7d01092825d625531e8c6d46a7d31d509d9a6d2338e9d647698b9f75eed6"
   },
   "entries": [
     {
@@ -273,6 +273,13 @@
       "scheme": "\"DECISION\"",
       "status": "\"Proposed\"",
       "title": "\"Bind contribution bases to an incremental commit-chain digest instead of a whole-dataset snapshot\""
+    },
+    {
+      "code": "\"DEC-014\"",
+      "id": "<urn:simple-substrate:v3:entity/55add74c-8baa-5deb-90ef-4ccf8924bab5>",
+      "scheme": "\"DECISION\"",
+      "status": "\"Active\"",
+      "title": "\"Abandon the storage migration; the record stays where it is\""
     },
     {
       "code": "\"DP-001\"",
@@ -1654,6 +1661,7 @@
     "DEC-011": "59201fb8-3ea5-513a-a86c-829761792588",
     "DEC-012": "ee19c8bf-a46f-5dd3-a3cd-032275dddbe0",
     "DEC-013": "6cd9d33c-f50b-52a2-aa06-d03148821a4e",
+    "DEC-014": "55add74c-8baa-5deb-90ef-4ccf8924bab5",
     "DP-001": "912d0ae1-f6b9-5f87-aa94-ae1de222ca3d",
     "DP-002": "8bad9257-0240-5a7c-a275-1b47b7e1bde5",
     "DP-003": "e1f93533-791a-568c-b276-423106760259",

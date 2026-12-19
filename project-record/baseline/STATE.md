@@ -1,6 +1,6 @@
 # Record state
 
-Generated from native generation 477 (head 7599359d-fad3-5527-be0d-a4355bae833c). Derived projection: do not edit; the native record is authoritative.
+Generated from native generation 480 (head dce482ac-f770-5bec-9a0c-5ca16ac0bc60). Derived projection: do not edit; the native record is authoritative.
 
 Orientation for collaborators and agents: the exact published state and what awaits a decision. Standing is not fulfillment; Proposed entries are not adopted.
 
@@ -8,18 +8,18 @@ Orientation for collaborators and agents: the exact published state and what awa
 
 | Item | Value |
 | --- | --- |
-| Generation | 477 |
-| Head | 7599359d-fad3-5527-be0d-a4355bae833c |
-| Snapshot SHA-256 | 721b7abe3dbd567250e62a948908797bee6d132247258b75c3d5facb478ae13d |
+| Generation | 480 |
+| Head | dce482ac-f770-5bec-9a0c-5ca16ac0bc60 |
+| Snapshot SHA-256 | 44a719b9fb6ca2b1c1cb51fa6f16d243808da07ebbe4fc949d62eb3f2d9d7270 |
 | Profile SHA-256 | 5b0e78f999f91f431d6aa0ad8e3fb6cf072bd1cae4e57dd0201fc057dafa5f47 |
-| Indexed entries | 227 |
+| Indexed entries | 228 |
 
 | Scheme | Standing | Entries |
 | --- | --- | --- |
 | CHECK | Active | 10 |
 | CHECK | Superseded | 3 |
 | CONCEPT | Defined | 4 |
-| DECISION | Active | 12 |
+| DECISION | Active | 13 |
 | DECISION | Proposed | 6 |
 | DECISION | Withdrawn | 1 |
 | GOAL | Active | 1 |
@@ -119,6 +119,7 @@ Orientation for collaborators and agents: the exact published state and what awa
 | DEC-005 | DECISION | Active | Distribute a reproducible checked-update binding | 20c11162-4a13-4b86-91ee-bf6d054cb161 |
 | DEC-010 | DECISION | Active | Telemetry events enter a separate record under a purpose-limited append authority | 049e7eeb-6555-586a-851c-6f90df29d9bb |
 | DEC-012 | DECISION | Active | Import designed checks from legacy records, not the linter's in-force findings | ee19c8bf-a46f-5dd3-a3cd-032275dddbe0 |
+| DEC-014 | DECISION | Active | Abandon the storage migration; the record stays where it is | 55add74c-8baa-5deb-90ef-4ccf8924bab5 |
 | DP-001 | PRINCIPLE | Active | Establish the need before designing an intervention | 912d0ae1-f6b9-5f87-aa94-ae1de222ca3d |
 | DP-002 | PRINCIPLE | Active | Make consequential knowledge increasingly justifiable | 8bad9257-0240-5a7c-a275-1b47b7e1bde5 |
 | DP-003 | PRINCIPLE | Active | Give consequential knowledge discoverable addresses | e1f93533-791a-568c-b276-423106760259 |

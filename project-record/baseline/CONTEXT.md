@@ -1,6 +1,6 @@
 # Project context
 
-Generation 477. Derived views, not an independent authority. Historical captures are listed separately in index.json.
+Generation 480. Derived views, not an independent authority. Historical captures are listed separately in index.json.
 
 Role: contributor. Submit portable contributions for review; do not change governing standing without explicit approval.
 ## Governing decisions, policies and adopted commitments (not assessments of fulfillment)
@@ -190,6 +190,18 @@ For nucleation (OBS-038):
 
 This replaces DEC-011, which proposed converting each in-force finding class and its acknowledgements into native checks whose findings match the legacy linter finding for finding. No generic profile-level standing attribute is added; a remote's soundness is a question for checks in the citing record, as DEC-011 said.
 Reference: c683c63b-9687-5e45-98b1-008ffb411b9b
+
+On 2026-12-18 a migration of this record from Oxigraph to SQLite was specified and prototyped in stacked pull requests dmarx/simple-substrate#206, #208, #209 and #210: storage requirements SR-1 to SR-15, an SQLite store, identity allocation and mention resolution in Luria, and contribution drafting with batch apply. The owner stopped it the same day, and all four pull requests were closed unmerged.
+
+Why: a large part of what makes Luria work is markdown as an interaction surface. Making a database the source of truth would have replaced that surface, not improved it. Much of the machinery the migration was meant to simplify (action profiles, contribution formats, publication verification, generation digests) exists to compensate for keeping the record outside files that Git can merge. The owner also judged the action configuration system a hindrance rather than a productive constraint.
+
+Consequences:
+- ADR-001 stays Active and the record stays on Oxigraph. There is no further storage-migration work in this repository.
+- The record filings made on the #206 branch (G478 to G532: storage requirements, revisions, decisions and a workstream) never reached main and are not part of this record. The branches are kept for reference.
+- The ideas worth keeping were filed upstream as dmarx/luria#440 (project-authored checks), #441 (constrain states, not edits), #442 (cite a passage and notice when it changes) and #443 (relations that carry their own status and basis).
+
+Evidence weighed: the path-query runs that started the migration (OBS-054, OBS-055). They measured engines; the decision turned on the interaction surface, which they did not measure.
+Reference: 2de7074a-50a0-52db-addb-89a19237cc82
 
 # Establish the need before designing an intervention
 
