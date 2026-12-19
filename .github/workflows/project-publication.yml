@@ -107,6 +107,10 @@ jobs:
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
           "${{ runner.temp }}/record-env/bin/python" -I scripts/test_record_documents.py
+      - name: Exercise the Markdown export for upstream Luria
+        if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
+        run: |
+          "${{ runner.temp }}/record-env/bin/python" -I scripts/test_export_luria.py
       - name: Exercise label actions
         if: ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && steps.regression.outputs.mechanism != 'false') || (github.event_name == 'workflow_dispatch' && inputs.run_regressions)
         run: |
