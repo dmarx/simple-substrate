@@ -17,4 +17,4 @@ Real G17–G19 reconciliation establishes additive amendment composition but for
 
 Keep original opt-in same-profile semantics unchanged for older intents. Do not infer compatibility for nonadditive migrations, changed checks, existing-entry edits or arbitrary semantic equivalence. Use a disposable real-input fixture to exercise both success and refusal, and an actual reviewed contribution sequence before claiming collaborative acceptance.
 
-This is a Proposed scope and acceptance gate, not endorsement of PROP-003 or permission to bypass policy.
+This is a Proposed scope and acceptance gate, not endorsement of [PROP-003](PROP-003.md) or permission to bypass policy.
